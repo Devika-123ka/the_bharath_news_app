@@ -1,0 +1,9 @@
+class RouteList {
+  RouteList._();
+
+  static const String initial = '/';
+
+  static const String splash = '/splash';
+  static const String getstart = '/getstarted';
+  static const String signup = '/signup';
+}
