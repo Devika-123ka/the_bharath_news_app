@@ -12,6 +12,6 @@ class SampleViewModel with ChangeNotifier {
     print("signup values$result");
    // Loaders.circularHideLoader(context);
     details = result;
-    notifyListeners();
+  notifyListeners();
   }
 }

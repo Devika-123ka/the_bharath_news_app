@@ -13,5 +13,6 @@ class ValidationMixins {
       return StringConstants.login;
     }
     return null;
-  }
+  } 
+  
 }
