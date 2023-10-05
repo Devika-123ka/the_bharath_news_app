@@ -28,7 +28,7 @@ class SplashScreen extends StatelessWidget with BaseContextHelpers {
             TextButton(
                 onPressed: () {
                   viewModel.userDetail(context);
-                  context.go(RouteList.signup);
+                  context.go(RouteList.onboardingScreen);
                 },
                 child: Text(
                   StringConstants.Continue.t(context),

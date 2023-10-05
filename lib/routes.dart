@@ -1,11 +1,12 @@
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/view/onboarding_screen/onboarding_screen.dart';
 
 import 'common/constants/route_constant.dart';
 import 'view/sample/sample_screen.dart';
 import 'view/splash/splash_screen.dart';
 
 class Routes {
-  static GoRouter router = GoRouter(initialLocation: RouteList.splash, routes: <GoRoute>[
+  static GoRouter router = GoRouter(initialLocation: RouteList.onboardingScreen, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
@@ -15,6 +16,12 @@ class Routes {
       path: RouteList.signup,
       name: RouteList.signup,
       builder: (context, state) => SampleScreen(),
+      
+    ),
+    GoRoute(
+      path: RouteList.onboardingScreen,
+      name: RouteList.onboardingScreen,
+      builder: (context, state) => OnBoardingScreen(),
     ),
   ]);
 }
