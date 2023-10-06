@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
+import 'app_colors.dart';
 
 class TextStyles {
   static title(

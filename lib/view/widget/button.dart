@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../core/api_mixin.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
+import '../../core/api_mixin.dart';
 
 class Button extends StatelessWidget with BaseContextHelpers {
   final String text;

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-
+import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
@@ -87,12 +86,12 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                       ),
                       addVertical(10),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Text(
-                            StringConstants.idintreceivecode.t(context),
-                            style: TextStyles.body2(),
-                          ),
+                          // Text(
+                          //   StringConstants.idintreceivecode.t(context),
+                          //   style: TextStyles.body2(),
+                          // ),
                           InkWell(
                             onTap: () {},
                             child: Text(

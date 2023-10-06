@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../common/constants/app_colors.dart';
+import '../../core/api_mixin.dart';
+
+import '../../common/constants/text_styles.dart';
 
 class InputTextField extends StatelessWidget with BaseContextHelpers {
   final TextEditingController? controller;
@@ -57,58 +59,48 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        addVertical(10),
-        Container(
-          height: getSize(context).height*0.06,
-          child: TextFormField(
-            style: TextStyle(
+    return TextFormField(
+      style: TextStyles.body3(
+        color: AppColors.app_text_color,
+        fontWeight: FontWeight.w400,
+      ),
+      controller: controller,
+      maxLines: maxLines ?? 1,
+      obscureText: obsecureText,
+      validator: validator,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      maxLength: maxLength,
+      keyboardType: keyboardType,
+      textAlign: textAlign ?? TextAlign.start,
+      decoration: InputDecoration(
+        errorStyle: TextStyle(
+          color: AppColors.error_message_color,
+        ),
+        labelStyle: labelstyle,
+        fillColor: fillcolor,
+        filled: isfilled ?? false,
+        enabledBorder: enableborder ??
+            OutlineInputBorder(
+              borderRadius: BorderRadius.circular(30),
+              borderSide: BorderSide(color: AppColors.app_text_color),
+            ),
+        labelText: label,
+        contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),
+        suffixIcon: suffixIcon,
+        hintText: hintText,
+        hintStyle: hintstyle ??
+            TextStyles.body2(
               color: AppColors.app_text_color,
-              backgroundColor: AppColors.white,
               fontWeight: FontWeight.w400,
             ),
-            controller: controller,
-            maxLines: maxLines ?? 1,
-            obscureText: obsecureText,
-            validator: validator,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            maxLength: maxLength,
-            keyboardType: keyboardType,
-            textAlign: textAlign ?? TextAlign.start,
-            decoration: InputDecoration(
-              errorStyle: TextStyle(
-                color: AppColors.error_message_color,
-              ),
-              labelStyle: labelstyle,
-              fillColor: fillcolor,
-              filled: isfilled ?? false,
-              enabledBorder: enableborder ??
-                  OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(30),
-                    borderSide: BorderSide(color: AppColors.app_text_color),
-                  ),
-              labelText: label,
-              contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),
-              suffixIcon: suffixIcon,
-              hintText: hintText,
-              hintStyle: hintstyle ??
-                  TextStyle(
-                    color: AppColors.app_text_color,
-                    fontWeight: FontWeight.w400,
-                  ),
-              prefixIcon: prefixIcon,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(30),
-                borderSide: BorderSide(
-                  color: AppColors.app_text_color,
-                ),
-              ),
-            ),
+        prefixIcon: prefixIcon,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(30),
+          borderSide: BorderSide(
+            color: AppColors.app_text_color,
           ),
         ),
-      ],
+      ),
     );
   }
 }

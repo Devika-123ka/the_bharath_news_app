@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
+import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-
+import '../../core/api_mixin.dart';
 import '../widget/button.dart';
-
 class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
   final List<String> languages = ['English', 'తెలుగు'];
   int selectedLanguageIndex = 0;

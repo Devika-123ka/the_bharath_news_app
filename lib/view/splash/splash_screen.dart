@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/extenstions/string_extenstions.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../core/api_mixin.dart';
 import '../../common/constants/text_styles.dart';
 import '../../view_model/sample_viewmodel.dart';
 
@@ -28,7 +28,7 @@ class SplashScreen extends StatelessWidget with BaseContextHelpers {
             TextButton(
                 onPressed: () {
                   viewModel.userDetail(context);
-                  context.go(RouteList.onboardingScreen);
+                  context.go(RouteList.otpScreen);
                 },
                 child: Text(
                   StringConstants.Continue.t(context),

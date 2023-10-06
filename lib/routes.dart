@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/view/otp_screen/otp_screen.dart';
-import 'package:the_bharat_news_app/view/onboarding_screen/onboarding_screen.dart';
+import 'view/otp_screen/otp_screen.dart';
+import 'view/onboarding_screen/onboarding_screen.dart';
 
 import 'common/constants/route_constant.dart';
 import 'view/sample/sample_screen.dart';
