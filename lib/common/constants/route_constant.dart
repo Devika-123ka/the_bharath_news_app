@@ -7,4 +7,8 @@ class RouteList {
   static const String getstart = '/getstarted';
   static const String signup = '/signup';
   static const String onboardingScreen = '/onboardingScreen';
+  static const String loginScreen = '/loginScreen';
+   static const String profileScreen = '/profileScreen';
+  
+
 }
