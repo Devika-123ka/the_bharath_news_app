@@ -9,7 +9,7 @@ void showSnackBarMessage(BuildContext context, String message) {
     backgroundColor: Theme.of(context).colorScheme.primary,
     content: Text(
       message,
-      style: TextStyles.heading16()
+      style: TextStyles.subtitle()
     ),
     behavior: SnackBarBehavior.floating,
   ));

@@ -22,7 +22,7 @@ class SplashScreen extends StatelessWidget with BaseContextHelpers {
           children: [
             Text(
               'The Bharat News App',
-              style: TextStyles.heading16(color: Colors.red),
+              style: TextStyles.subtitle(color: Colors.red),
             ),
             addVertical(50),
             TextButton(
@@ -32,7 +32,7 @@ class SplashScreen extends StatelessWidget with BaseContextHelpers {
                 },
                 child: Text(
                   StringConstants.Continue.t(context),
-                  style: TextStyles.heading16(),
+                  style: TextStyles.subtitle(),
                 ))
           ],
         ),
