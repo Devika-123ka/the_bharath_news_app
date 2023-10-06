@@ -10,5 +10,15 @@
     "enterPhoneNumber":"Enter Your Phone Number",
     "selectLanguage":"Select Language",
     "pleaseSelectyour":"Please Select your Preferred Language",
-    "getStarted":"Get Started"
+    "getStarted":"Get Started",
+    "welcomeBack":"Welcome back",
+    "loginnScreentext1":"Simply enter your phone number\n to login or create an account.",
+    " enteryourPhoneNumber":"Enter your Phone Number",
+    "loginnScreentext2":"By using our mobile app, you agree to our",
+    "privacyPolicy":"Privacy Policy",
+    "and":"and",
+    "termsofUse":"Terms of Use",
+    " needhelpContactusat":"Need help? Contact us at",
+    "loginScreenMail":"help@thebharatnews.in"
+    
 }

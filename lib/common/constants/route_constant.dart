@@ -9,4 +9,8 @@ class RouteList {
   static const String otpScreen = '/otpScreen';
   static const String selectlanguagesScreen = "/selectlanguagesScreen";
   static const String onboardingScreen = '/onboardingScreen';
+  static const String loginScreen = '/loginScreen';
+   static const String profileScreen = '/profileScreen';
+  
+
 }
