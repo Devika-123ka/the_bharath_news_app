@@ -13,4 +13,5 @@ class StringConstants {
   static const String selectLanguage = "selectLanguage";
   static const String pleaseSelectyour = "pleaseSelectyour";
   static const String getStarted = "getStarted";
+
 }

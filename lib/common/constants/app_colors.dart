@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
+// ignore: constant_identifier_names
 class AppColors {
   AppColors._();
 
   static const Color white = Color(0xffFFFFFF);
+  
   static const Color app_primary_color= Color(0xff780303);
   static const Color app_secondary_color=Color(0xffF2BA49);
   static const Color black=Color(0xff000000);

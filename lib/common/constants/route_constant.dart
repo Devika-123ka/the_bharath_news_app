@@ -8,4 +8,5 @@ class RouteList {
   static const String signup = '/signup';
   static const String otpScreen = '/otpScreen';
   static const String selectlanguagesScreen = "/selectlanguagesScreen";
+  static const String onboardingScreen = '/onboardingScreen';
 }
