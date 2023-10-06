@@ -1,10 +1,11 @@
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/view/login_screen/login_screen.dart';
-import 'package:the_bharat_news_app/view/onboarding_screen/onboarding_screen.dart';
-import 'package:the_bharat_news_app/view/profile_screen/profile_screen.dart';
-
+import 'view/otp_screen/otp_screen.dart';
+import 'view/onboarding_screen/onboarding_screen.dart';
+import 'view/login_screen/login_screen.dart';
+import 'view/profile_screen/profile_screen.dart';
 import 'common/constants/route_constant.dart';
 import 'view/sample/sample_screen.dart';
+import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
 class Routes {
@@ -12,19 +13,27 @@ class Routes {
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
-      builder: (context, state) => SplashScreen(),
+      builder: (contex, state) => SplashScreen(),
     ),
     GoRoute(
       path: RouteList.signup,
       name: RouteList.signup,
       builder: (context, state) => SampleScreen(),
-      
     ),
     GoRoute(
       path: RouteList.onboardingScreen,
       name: RouteList.onboardingScreen,
       builder: (context, state) => OnBoardingScreen(),
     ),
+    GoRoute(
+      path: RouteList.otpScreen,
+      name: RouteList.otpScreen,
+      builder: (context, state) => OTPScreen(),
+    ),
+    GoRoute(
+      path: RouteList.selectlanguagesScreen,
+      name: RouteList.selectlanguagesScreen,
+      builder: (context, state) => SelectlanguagesScreen(),),
      GoRoute(
       path: RouteList.loginScreen,
       name: RouteList.loginScreen,

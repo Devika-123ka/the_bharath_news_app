@@ -21,14 +21,14 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => SampleViewModel()),
       ],
       child: MaterialApp.router(
-          title: "The Bharat News App",
-          debugShowCheckedModeBanner: false,
-           supportedLocales:
-                  Languages.languages.map((e) => Locale(e.code)).toList(),
-              locale: const Locale('en', 'US'),
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-              ],
+        title: "The Bharat News App",
+        debugShowCheckedModeBanner: false,
+        supportedLocales:
+            Languages.languages.map((e) => Locale(e.code)).toList(),
+        locale: const Locale('en', 'US'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+        ],
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
