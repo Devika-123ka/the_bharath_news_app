@@ -56,13 +56,16 @@ class TextStyles {
   }
 
   static TextStyle getBaseStyle(
-      double fontSize, FontWeight fontWeight, Color color, double? height) {
+      double fontSize, FontWeight fontWeight, Color color, double? height,
+      {TextDecoration? decoration, Color? decorationColor}) {
     return TextStyle(
       fontFamily: interfamily,
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
       height: height,
+      decoration: decoration,
+      decorationColor: decorationColor,
     );
   }
 }

@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:the_bharat_news_app/common/constants/app_colors.dart';
+
+import '../../common/constants/string_constants.dart';
+import '../../common/constants/text_styles.dart';
+import '../../common/extenstions/string_extenstions.dart';
+import '../../core/api_mixin.dart';
+import '../widget/button.dart';
+
+class OTPScreen extends StatelessWidget with BaseContextHelpers {
+  const OTPScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.app_bgcolor,
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              addVertical(20),
+              Container(
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.white,
+                ),
+                margin: EdgeInsets.all(10),
+                child: InkWell(
+                  onTap: () {},
+                  child: const Icon(
+                    Icons.arrow_back,
+                    color: AppColors.app_text_color,
+                  ),
+                ),
+              ),
+              addVertical(25),
+              Padding(
+                padding: const EdgeInsets.only(left: 10),
+                child: Text(
+                  StringConstants.verifyotp.t(context),
+                  style: TextStyles.subtitle(),
+                ),
+              ),
+              Card(
+                color: AppColors.white,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusDirectional.circular(12)),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      addVertical(20),
+                      Text(
+                        StringConstants.enterotptitle.t(context),
+                        style: TextStyles.body2(fontWeight: FontWeight.w500),
+                      ),
+                      addVertical(20),
+                      PinCodeTextField(
+                        enablePinAutofill: false,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        appContext: context,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        keyboardType: const TextInputType.numberWithOptions(
+                            signed: true, decimal: true),
+                        pinTheme: PinTheme(
+                          activeColor: AppColors.border_color,
+                          disabledColor: AppColors.border_color,
+                          selectedColor: AppColors.border_color,
+                          inactiveColor: AppColors.border_color,
+                          shape: PinCodeFieldShape.circle,
+                          borderRadius: BorderRadius.circular(33),
+                          fieldHeight: 60,
+                          fieldWidth: 60,
+                        ),
+                        length: 4,
+                        onCompleted: (v) {},
+                        onChanged: (value) {},
+                      ),
+                      addVertical(10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            StringConstants.idintreceivecode.t(context),
+                            style: TextStyles.body2(),
+                          ),
+                          InkWell(
+                            onTap: () {},
+                            child: Text(
+                              StringConstants.resendCode.t(context),
+                              style: TextStyles.body4(
+                                decoration: TextDecoration.underline,
+                                decorationColor: AppColors.blue,
+                                color: AppColors.blue,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              addVertical(20),
+              Padding(
+                padding: const EdgeInsets.only(left: 10),
+                child: Text(
+                  StringConstants.editPhoneNumber.t(context),
+                  style: TextStyles.body4(
+                    color: AppColors.border_color,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+              addVertical(30),
+              Button(
+                text: StringConstants.verifyNow.t(context),
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

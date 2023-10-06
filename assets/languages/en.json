@@ -1,4 +1,14 @@
 {
     "login": "Log In",
-    "continue": "Continue"
+    "continue": "Continue",
+    "verifyotp":"Verify OTP",
+    "enterotptitle":"Enter OTP sent on +91",
+    "idintreceivecode": "I didn't receive code.",
+    "resendCode":"Resend Code",
+    "editPhoneNumber":"Edit phone number",
+    "verifyNow":"Verify Now",
+    "enterPhoneNumber":"Enter Your Phone Number",
+    "selectLanguage":"Select Language",
+    "pleaseSelectyour":"Please Select your Preferred Language",
+    "getStarted":"Get Started"
 }
