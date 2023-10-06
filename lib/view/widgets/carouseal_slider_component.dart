@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../common/constants/app_colors.dart';
+import '../../common/constants/text_styles.dart';
+import '../../core/api_mixin.dart';
 
 class CarousealSliders extends StatefulWidget with BaseContextHelpers{
  const   CarousealSliders ({super.key});
@@ -32,89 +33,83 @@ class _CarousealSlidersState extends State<CarousealSliders> {
       children: [
        CarouselSlider(items: introductionScreenlist.map((e) {
            return Container(
-            width:MediaQuery.of(context).size.width*0.4,
-            height: MediaQuery.of(context).size.height*0.4,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
                   color:AppColors.white
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Align(
-                    alignment: Alignment.center,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                      
-                        Text(e.title,textAlign:TextAlign.center, style:const TextStyle(fontSize: 30,fontWeight: FontWeight.bold,color: Color(0xff15294B)),),
-                       const  SizedBox(height: 4,),
-                      
-                        Text(e.subtitle??"",textAlign:TextAlign.center,style:const TextStyle(fontSize: 16,fontWeight: FontWeight.w400,color: Color(0xff15294B) ),),
-                        Text(e.description,textAlign:TextAlign.center,style:const TextStyle(fontSize: 16,fontWeight: FontWeight.w400,color:  Color(0xff15294B)),),
-                       const SizedBox(height: 12,),
-                        currentIndex==introductionScreenlist.length-1 ?
-                         Container(
-                        height: 40,
-                        width: 160,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color:const Color.fromARGB(255, 101, 15, 15) ,
+                child: Align(
+                  alignment: Alignment.center,
+                  child: Column(
+                    children: [
+                      SizedBox(height: MediaQuery.of(context).size.height*0.05),
+                      Text(e.title,textAlign:TextAlign.center, style: TextStyles.subtitle(fontSize: 30),),
+                     SizedBox(height: MediaQuery.of(context).size.height*0.003,),       
+                      Text(e.subtitle??"",textAlign:TextAlign.center,style:TextStyles.body2(),),
+                     SizedBox(height:MediaQuery.of(context).size.height*0.01),
+                      Text(e.description,textAlign:TextAlign.center,style:TextStyles.body2(fontSize: 18),),
+                      SizedBox(height: MediaQuery.of(context).size.height*0.02),
+                      currentIndex==introductionScreenlist.length-1 ?
+                       Flexible(
+                        flex: 1,
+                         child: Container(
+                                             height: MediaQuery.of(context).size.height*0.06,
+                                             width: MediaQuery.of(context).size.width*0.6,
+                                             alignment: Alignment.center,
+                                             decoration: BoxDecoration(
+                          color:AppColors.app_primary_color ,
                           borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: Text(e.text??"",style: const TextStyle(color: Colors.white,fontSize: 12),),
-                     
-                      ): const SizedBox()
-                      ],
-                    ),
+                                             ),
+                                             child: Text(e.text??"",style: TextStyles.body2(color: AppColors.white,fontSize: 18),),
+                                          
+                                           ),
+                       ): const SizedBox()
+                    ],
                   ),
                 ),
         );
        }).toList(), options: CarouselOptions (
-                 
-                   height: 300 ,
                    enlargeCenterPage: true,
                     autoPlay: false,
-                    aspectRatio: 16 / 9,
+                    aspectRatio: 16 / 12,
                     autoPlayCurve: Curves.fastOutSlowIn,
-                    enableInfiniteScroll: false,
-                    autoPlayAnimationDuration:const Duration(seconds: 3),
-                    viewportFraction: 0.8,
+                    enableInfiniteScroll: true,
+                    viewportFraction: 0.82,
                     reverse: false,
                     onPageChanged: (index, reason) {
                       setState(() {
                       currentIndex=index;
-                      });
-                      
+                      });             
                        
                     },
                   ),),
                 const  SizedBox(height: 18,),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                          for(int i=0;i<introductionScreenlist.length;i++)
-                          Container(
-                            height: 6,
-                            width: 20,
-                            margin:const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                                  color: currentIndex==i?AppColors.app_secondary_color:AppColors.app_bgcolor,
-                                  shape: BoxShape.rectangle,
-                                  borderRadius: BorderRadius.circular(100)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                        for(int i=0;i<introductionScreenlist.length;i++)
+                        Container(
+                          height: 6,
+                          width: 24,
+                          margin:const EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                                color: currentIndex==i?AppColors.app_secondary_color:AppColors.slidercolor,
+                                shape: BoxShape.rectangle,
+                                borderRadius: BorderRadius.circular(100)
                  
-                            ),
-                          )
-                      ],
-                  ),
-                )
-           
+                          ),
+                        )
+                    ],
+                ),
+           TextButton(onPressed:(){},
+            child: Text("Skip",
+            style:TextStyles.subtitle(
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+              color:AppColors.border_color ) ,))
       ],
     );
   }
 }
-
 
 class IntroductionScreenData {
   final String title;

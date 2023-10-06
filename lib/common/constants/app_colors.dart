@@ -15,4 +15,5 @@ class AppColors {
   static const Color border_color=Color(0xff707070);
   static const Color sub_title_color=Color(0XFF64748B);
   static const Color blue= Color(0xff1A74FF);
+  static const Color slidercolor=Color(0xffD9D9D9);
 }
