@@ -7,13 +7,13 @@ import 'utils/app_localization.dart';
 import 'view_model/sample_viewmodel.dart';
 
 void main() {
+  
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -21,14 +21,14 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => SampleViewModel()),
       ],
       child: MaterialApp.router(
-          title: "The Bharat News App",
-          debugShowCheckedModeBanner: false,
-           supportedLocales:
-                  Languages.languages.map((e) => Locale(e.code)).toList(),
-              locale: const Locale('en', 'US'),
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-              ],
+        title: "The Bharat News App",
+        debugShowCheckedModeBanner: false,
+        supportedLocales:
+            Languages.languages.map((e) => Locale(e.code)).toList(),
+        locale: const Locale('en', 'US'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+        ],
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,

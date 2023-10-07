@@ -6,4 +6,9 @@ class RouteList {
   static const String splash = '/splash';
   static const String getstart = '/getstarted';
   static const String signup = '/signup';
+  static const String feedScreen = '/feedScreen';
+  static const String accountsuccess = '/accountsuccess';
+  // ignore: constant_identifier_names
+  static const String splashScreen= '/splashScreen';
+  static const String home= '/home';
 }
