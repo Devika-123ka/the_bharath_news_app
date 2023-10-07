@@ -11,7 +11,7 @@ class RouteList {
   static const String onboardingScreen = '/onboardingScreen';
   static const String loginScreen = '/loginScreen';
   static const String profileScreen = '/profileScreen';
-  static const String loginButtonScreen = '/loginButtonScreen';
+  static const String preLoginScreen = '/preLoginScreen';
   
 
 }

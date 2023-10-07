@@ -12,7 +12,6 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final TextStyle? hintstyle;
   final Widget? prefixIcon;
   final bool obsecureText;
-  final InputDecoration? decoration;
   final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final Function(String value)? onTap;
@@ -38,7 +37,6 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       this.maxLines,
       this.isfilled = false,
       this.width,
-      this.decoration,
       this.contentPadding,
       this.onTap,
       this.border,
@@ -73,9 +71,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       keyboardType: keyboardType,
       textAlign: textAlign ?? TextAlign.start,
       decoration: InputDecoration(
-        errorStyle: TextStyle(
-          color: AppColors.error_message_color,
-        ),
+        errorStyle: TextStyles.body3(fontWeight: FontWeight.w400,color: AppColors.error_message_color),
         labelStyle: labelstyle,
         fillColor: fillcolor,
         filled: isfilled ?? false,
