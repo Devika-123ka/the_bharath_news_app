@@ -20,12 +20,17 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers{
    body: Padding(
      padding:  EdgeInsets.symmetric(horizontal: 20),
      child: SingleChildScrollView(
-       child: Card(
-        color: AppColors.white,
-        shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(20)),
-        margin:const EdgeInsets.only(top: 25,left: 25,right: 25),
-        
-      //  child: ,
+       child: Container(
+           width: getSize(context).width*0.9,
+           decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(20),
+           ),
+         child: Column(
+          children: [
+            
+          ],
+         ),
        ),
      ),
    ),

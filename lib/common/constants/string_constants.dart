@@ -19,10 +19,13 @@ class StringConstants {
   static const String loginnScreentext2 = 'loginnScreentext2';
   static const String privacyPolicy = 'privacyPolicy';
   static const String and = 'and';
-  static const String termsofUse = 'termsofUse';
-   static const String needhelpContactusat  = 'needhelpContactusat ';
+  static const String termsfUse = 'termsfUse';
+   static const String needHelpContactUS = 'needHelpContactUS';
    static const String loginScreenMail = 'loginScreenMail';
-
+   static const String getOTP = 'getOTP';
+  static const String letsjoinwithusExploreNews="letsjoinwithusExploreNews";
+   static const String loginButtonScreenSubTitle="loginButtonScreenSubTitle";
+   static const String loginButtonName ="loginButtonName";
 
 
 }

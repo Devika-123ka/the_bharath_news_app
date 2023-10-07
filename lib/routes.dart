@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/view/login_button_screen/login_button_screen.dart';
 import 'view/otp_screen/otp_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
 import 'view/login_screen/login_screen.dart';
@@ -9,7 +10,7 @@ import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
 class Routes {
-  static GoRouter router = GoRouter(initialLocation: RouteList.profileScreen, routes: <GoRoute>[
+  static GoRouter router = GoRouter(initialLocation: RouteList.loginButtonScreen, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
@@ -43,6 +44,11 @@ class Routes {
       path: RouteList.profileScreen,
       name: RouteList.profileScreen,
       builder: (context, state) => ProfileScreen(),
+    ),
+     GoRoute(
+      path: RouteList.loginButtonScreen,
+      name: RouteList.loginButtonScreen,
+      builder: (context, state) => LoginButtonScreen(),
     ),
   ]);
 }

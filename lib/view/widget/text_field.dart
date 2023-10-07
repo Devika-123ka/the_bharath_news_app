@@ -96,7 +96,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         prefixIcon: prefixIcon,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide(
+          borderSide:  BorderSide(
             color: AppColors.app_text_color,
           ),
         ),
