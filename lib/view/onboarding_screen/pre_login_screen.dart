@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -31,11 +32,13 @@ class PreLoginScreen extends StatelessWidget with BaseContextHelpers{
                 style: TextStyles.body2(fontSize: 18,fontWeight: FontWeight.w400,),textAlign: TextAlign.center,),
                 addVertical(37),
               Button(
-                onPressed: (){},
+                onPressed: (){
+                  context.goNamed("/loginScreen");
+                },
                 width: getSize(context).width*0.6,
                 buttonHeight: getSize(context).height*0.06,
                 text: StringConstants.loginButtonName.t(context),style: TextStyles.body3(fontSize: 18,color: AppColors.white),) ,
-                addVertical(25) 
+               
               ],
             ),
           ),
