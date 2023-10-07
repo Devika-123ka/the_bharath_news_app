@@ -25,6 +25,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers{
         shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(20)),
         margin:const EdgeInsets.only(top: 25,left: 25,right: 25),
         
+      //  child: ,
        ),
      ),
    ),
