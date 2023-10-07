@@ -77,11 +77,13 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers{
                 Text(StringConstants.loginScreenMail,style: TextStyles.body4(color: AppColors.app_primary_color),)
               ],
             ),
-          )
+          ),
+          
           ]
            ),
-        )
-    
+        ),
+
+   
         ],
       ),
     ),
