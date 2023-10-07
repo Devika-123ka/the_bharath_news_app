@@ -1,16 +1,15 @@
 import 'package:go_router/go_router.dart';
-import 'view/login_button_screen/pre_login_screen.dart';
 import 'view/otp_screen/otp_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
 import 'view/login_screen/login_screen.dart';
+import 'view/otp_screen/otp_screen.dart';
 import 'view/profile_screen/profile_screen.dart';
-import 'common/constants/route_constant.dart';
 import 'view/sample/sample_screen.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
 class Routes {
-  static GoRouter router = GoRouter(initialLocation: RouteList.loginScreen, routes: <GoRoute>[
+  static GoRouter router = GoRouter(initialLocation: RouteList.profileScreen, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
@@ -22,10 +21,24 @@ class Routes {
       builder: (context, state) => SampleScreen(),
     ),
     GoRoute(
-      path: RouteList.onboardingScreen,
-      name: RouteList.onboardingScreen,
-      builder: (context, state) => OnBoardingScreen(),
+      path: RouteList.feedScreen,
+      name: RouteList.feedScreen,
+      builder: (context, state) => FeedScreen(),
     ),
+    GoRoute(
+      path: RouteList.accountsuccess,
+      name: RouteList.accountsuccess,
+      builder: (context, state) => SuccessFull(),
+    ),
+    GoRoute(
+      path: RouteList.home,
+      name: RouteList.home,
+      builder: (context, state) => BottomNavigationHome(),
+    ),
+    //  GoRoute( path: RouteList.onboardingScreen,
+    //   name: RouteList.onboardingScreen,
+    //   builder: (context, state) => OnBoardingScreen(),
+    // ),
     GoRoute(
       path: RouteList.otpScreen,
       name: RouteList.otpScreen,
@@ -34,13 +47,14 @@ class Routes {
     GoRoute(
       path: RouteList.selectlanguagesScreen,
       name: RouteList.selectlanguagesScreen,
-      builder: (context, state) => SelectlanguagesScreen(),),
-     GoRoute(
+      builder: (context, state) => SelectlanguagesScreen(),
+    ),
+    GoRoute(
       path: RouteList.loginScreen,
       name: RouteList.loginScreen,
       builder: (context, state) => LoginScreen(),
     ),
-     GoRoute(
+    GoRoute(
       path: RouteList.profileScreen,
       name: RouteList.profileScreen,
       builder: (context, state) => ProfileScreen(),

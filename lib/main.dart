@@ -7,13 +7,13 @@ import 'utils/app_localization.dart';
 import 'view_model/sample_viewmodel.dart';
 
 void main() {
+  
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(

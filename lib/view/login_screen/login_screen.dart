@@ -96,33 +96,19 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers{
                   ) ,       
               ],
             ),
-          ),
-          addVertical(30),
-         Padding(
-           padding: const EdgeInsets.only(left: 30),
-           child: Align(
-            alignment:Alignment.centerLeft ,
-             child: Button(
-              onPressed: (){},
-               width:getSize(context).width*0.6,
-               buttonHeight: getSize(context).height*0.06,
-               text:StringConstants.getOTP.t(context) ,
-               style: TextStyles.body1(fontSize: 18,color: AppColors.white),),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(StringConstants.needhelpContactusat,style:TextStyles.body4() ,),
+                Text(StringConstants.loginScreenMail,style: TextStyles.body4(color: AppColors.app_primary_color),)
+              ],
+            ),
+          )
+          ]
            ),
-         ) ,
-          addVertical(15),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text(StringConstants.needHelpContactUS.t(context),style:TextStyles.body4()),
-              Text(StringConstants.loginScreenMail.t(context),style: TextStyles.body4(color: AppColors.app_primary_color),)
-            ],
-          ),
         )
-        ]
-         )
     
         ],
       ),
