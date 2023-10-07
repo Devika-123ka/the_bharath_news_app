@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
+import 'app_colors.dart';
 
 class TextStyles {
   static title(
@@ -51,10 +51,14 @@ class TextStyles {
       {double? fontSize,
       FontWeight? fontWeight,
       Color? color,
+      TextDecoration? decoration,
+      Color? decorationColor,
       double? height}) {
     return getBaseStyle(fontSize ?? 14, fontWeight ?? FontWeight.w400,
-        color ?? AppColors.app_text_color, height);
+        color ?? AppColors.app_text_color, height,
+        decoration: decoration, decorationColor: decorationColor);
   }
+
   static caption1(
       {double? fontSize,
       FontWeight? fontWeight,
@@ -63,6 +67,7 @@ class TextStyles {
     return getBaseStyle(fontSize ?? 12, fontWeight ?? FontWeight.w700,
         color ?? AppColors.app_text_color, height);
   }
+
   static caption2(
       {double? fontSize,
       FontWeight? fontWeight,
@@ -73,16 +78,17 @@ class TextStyles {
   }
 
   static TextStyle getBaseStyle(
-      double fontSize, FontWeight fontWeight, Color color, double? height) {
+      double fontSize, FontWeight fontWeight, Color color, double? height,
+      {TextDecoration? decoration, Color? decorationColor}) {
     return TextStyle(
-      fontFamily: robotofamily,
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-      height: height,
-    );
+        fontFamily: robotofamily,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color,
+        height: height,
+        decoration: decoration,
+        decorationColor: decorationColor);
   }
 }
 
 const robotofamily = "Roboto";
-

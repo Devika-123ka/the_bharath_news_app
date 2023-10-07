@@ -11,4 +11,11 @@ class RouteList {
   // ignore: constant_identifier_names
   static const String splashScreen= '/splashScreen';
   static const String home= '/home';
+  static const String otpScreen = '/otpScreen';
+  static const String selectlanguagesScreen = "/selectlanguagesScreen";
+  static const String onboardingScreen = '/onboardingScreen';
+  static const String loginScreen = '/loginScreen';
+   static const String profileScreen = '/profileScreen';
+  
+
 }

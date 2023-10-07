@@ -2,12 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
 
+import '../../common/constants/app_colors.dart';
+import '../../common/constants/image_constants.dart';
 import '../dash_board/bottom_navigation_bar/bottom_navigation_bar_screen.dart';
-
-
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -20,11 +18,9 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   @override
   void initState() {
-    
     super.initState();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     Future.delayed(Duration(seconds: 5), () {
-      
       Navigator.of(context)
           .push(MaterialPageRoute(builder: (Contex) => BottomNavigationHome()));
     });
@@ -40,14 +36,14 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-  backgroundColor: AppColors.app_primary_color,
-  body:
-
-  Container(child: Column(children: [
-  SizedBox(height: MediaQuery.of(context).size.height*0.35),
-    Image.asset(ImageConstants.logo)
-  ],),
-)
-    );
+        backgroundColor: AppColors.app_primary_color,
+        body: Container(
+          child: Column(
+            children: [
+              SizedBox(height: MediaQuery.of(context).size.height * 0.35),
+              Image.asset(ImageConstants.logo)
+            ],
+          ),
+        ));
   }
 }
