@@ -6,6 +6,6 @@ class ImageConstants {
   static const String kebabmenu = "assets/png/kebabmenu.png";
 
   // SVGS
-  static const String logoSvg = 'assets/';
   
+  static const String languageSvg = 'assets/svg/language.svg';
 }
