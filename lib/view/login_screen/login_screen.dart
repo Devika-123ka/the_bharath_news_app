@@ -1,5 +1,5 @@
  import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/widget/text_field.dart';
+import '../widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../widget/button.dart';
 import '../../common/constants/app_colors.dart';

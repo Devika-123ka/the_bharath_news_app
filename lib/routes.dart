@@ -7,14 +7,13 @@ import 'view/login_button_screen/pre_login_screen.dart';
 import 'view/otp_screen/otp_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
 import 'view/login_screen/login_screen.dart';
-import 'view/otp_screen/otp_screen.dart';
 import 'view/profile_screen/profile_screen.dart';
 import 'view/sample/sample_screen.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
 class Routes {
-  static GoRouter router = GoRouter(initialLocation: RouteList.loginScreen, routes: <GoRoute>[
+  static GoRouter router = GoRouter(initialLocation: RouteList.profileScreen, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
@@ -40,10 +39,10 @@ class Routes {
       name: RouteList.home,
       builder: (context, state) => BottomNavigationHome(),
     ),
-    //  GoRoute( path: RouteList.onboardingScreen,
-    //   name: RouteList.onboardingScreen,
-    //   builder: (context, state) => OnBoardingScreen(),
-    // ),
+      GoRoute( path: RouteList.onboardingScreen,
+       name: RouteList.onboardingScreen,
+       builder: (context, state) => OnBoardingScreen(),
+     ),
     GoRoute(
       path: RouteList.otpScreen,
       name: RouteList.otpScreen,

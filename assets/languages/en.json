@@ -23,6 +23,15 @@
     "getOTP":"Get OTP",
     "letsjoinwithusExploreNews":"Let’s join with us\n Explore News",
     "loginButtonScreenSubTitle":"Reference site about Lorem\n Ipsum, giving information origins",
-    "loginButtonName":"Login"
+    "loginButtonName":"Login",
+    "myProfile":"My Profile",
+    "fullName":"*Full Name",
+    "email":"*Email",
+    "gender":"*Gender",
+    "dateOfBirth":"*DD-MM-YYYY",
+    "settings":"Settings",
+    "aboutUs":"About Us",
+    "fAQ":"FAQ",
+    "submit":"Submit"
     
 }
