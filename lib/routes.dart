@@ -9,7 +9,7 @@ import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
 class Routes {
-  static GoRouter router = GoRouter(initialLocation: RouteList.profileScreen, routes: <GoRoute>[
+  static GoRouter router = GoRouter(initialLocation: RouteList.selectlanguagesScreen, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
