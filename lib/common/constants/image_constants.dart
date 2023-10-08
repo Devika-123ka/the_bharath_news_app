@@ -4,7 +4,12 @@ class ImageConstants {
 // PNGS
   static const String logo = 'assets/png/logo.png';
   static const String kebabmenu = "assets/png/kebabmenu.png";
-  static const String clockSvg = "assets/png/time.png";
+  static const String clockpng = "assets/png/time.png";
+  static const String favoriteicon = "assets/png/like.png";
+  static const String editicon = "assets/png/edit.png";
+  static const String feedicon = "assets/png/feed.png";
+  static const String notificationicon = "assets/png/notification.png";
+  static const String person = "assets/png/profile.png";
 
   // SVGS
 

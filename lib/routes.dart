@@ -14,7 +14,7 @@ import 'view/splash/splash_screen.dart';
 
 class Routes {
   static GoRouter router =
-      GoRouter(initialLocation: RouteList.feedScreen, routes: <GoRoute>[
+      GoRouter(initialLocation: RouteList.homeScreen, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
@@ -36,8 +36,8 @@ class Routes {
       builder: (context, state) => SuccessFull(),
     ),
     GoRoute(
-      path: RouteList.home,
-      name: RouteList.home,
+      path: RouteList.homeScreen,
+      name: RouteList.homeScreen,
       builder: (context, state) => BottomNavigationHome(),
     ),
     //  GoRoute( path: RouteList.onboardingScreen,

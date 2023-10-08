@@ -40,7 +40,7 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
               children: [
                 
                 Image.asset(
-                  ImageConstants.clockSvg,
+                  ImageConstants.clockpng,
                   height: getSize(context).height*0.05,
                   width: getSize(context).width*0.05,
                 ),

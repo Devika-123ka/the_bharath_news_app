@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
 
-class notification extends StatefulWidget {
-  const notification({super.key});
+class NotificationScreen extends StatelessWidget {
+  const NotificationScreen({super.key});
 
-  @override
-  State<notification> createState() => _notificationState();
-}
-
-class _notificationState extends State<notification> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text("notification screen"),),
+      body: Center(child: Text("feed screen"),),
     );
   }
 }
