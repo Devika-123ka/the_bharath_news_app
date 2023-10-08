@@ -10,6 +10,7 @@ class ImageConstants {
   static const String feedicon = "assets/png/feed.png";
   static const String notificationicon = "assets/png/notification.png";
   static const String person = "assets/png/profile.png";
+  static const String share = "assets/png/Share.png";
 
   // SVGS
 

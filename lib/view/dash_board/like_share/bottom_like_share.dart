@@ -11,8 +11,9 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
       required this.image_upload_time,
       required this.image_upload_likes,
       required this.share_project_bundle_id,
-    
       required this.image_uplod_share,
+      required this.kebab_name,
+      required this.share_image,
       this.time,
       this.favorite});
 
@@ -20,6 +21,8 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
   final String image_upload_likes;
   final String image_uplod_share;
   final String share_project_bundle_id;
+  final String kebab_name;
+  final String share_image;
 
   final Widget? time;
   final Widget? favorite;
@@ -28,7 +31,6 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-     
       height: getSize(context).height * 0.08,
       width: getSize(context).width * 0.92,
       child: Padding(
@@ -36,47 +38,21 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                
-                Image.asset(
-                  ImageConstants.clockpng,
-                  height: getSize(context).height*0.05,
-                  width: getSize(context).width*0.05,
-                ),
-                addHorizontal(5),
-                Text(
-                  image_upload_time,
-                  
-                  style: TextStyles.body1(color: AppColors.black),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                favorite ?? Icon(Icons.favorite),
-                addHorizontal(5),
-                Text(image_upload_likes,
-                    style: TextStyles.body1(color: AppColors.black)),
-              ],
-            ),
-            Row(
-              children: [
-                InkWell(
-                  onTap: () {
-                    Share.share(share_project_bundle_id);
-                  },
-                  child: Icon(Icons.share),
-                ),
-                addHorizontal(5),
-                Text(image_uplod_share,
-                    style: TextStyles.body1(color: AppColors.black))
-              ],
-            ),
-            Image.asset(
-              ImageConstants.kebabmenu,
-              color: AppColors.black,
-            )
+            iconAndNames(ImageConstants.clockpng, image_upload_time,
+                getSize(context).height * 0.05, getSize(context).width * 0.05),
+            iconAndNames(ImageConstants.favoriteicon, image_upload_likes,
+                getSize(context).height * 0.05, getSize(context).width * 0.05),
+            InkWell(
+                onTap: () {
+                  Share.share(share_project_bundle_id);
+                },
+                child: iconAndNames(
+                    ImageConstants.share,
+                    image_uplod_share,
+                    getSize(context).height * 0.05,
+                    getSize(context).width * 0.05)),
+            iconAndNames(ImageConstants.kebabmenu, kebab_name,
+                getSize(context).height * 0.05, getSize(context).width * 0.05),
           ],
         ),
       ),
@@ -95,6 +71,20 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
           ),
         ],
       ),
+    );
+  }
+
+  Widget iconAndNames(
+      var iconimage, String iconname, double height, double width) {
+    return Row(
+      children: [
+        Image.asset(iconimage, height: height, width: width),
+        addHorizontal(5),
+        Text(
+          iconname,
+          style: TextStyles.body1(color: AppColors.black),
+        ),
+      ],
     );
   }
 }

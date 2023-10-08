@@ -30,4 +30,5 @@ class StringConstants {
   static const String likes = "likes";
   static const String bundleid = "bundleid";
   static const String share = "share";
+  static const String kebabmenu = "";
 }

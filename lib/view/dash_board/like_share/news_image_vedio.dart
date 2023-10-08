@@ -32,9 +32,14 @@ class FeedThumbnail extends StatelessWidget with BaseContextHelpers {
               radius: 18,
               backgroundColor: AppColors.app_bgcolor,
               child: Center(
-                  child: Icon(
-                Icons.favorite,
-                color: AppColors.app_primary_color,
+                  child: InkWell(
+                onTap: () {
+                  print("you like that image");
+                },
+                child: Icon(
+                  Icons.favorite,
+                  color: AppColors.app_primary_color,
+                ),
               )),
             ),
           ),

@@ -47,8 +47,9 @@ class LikeAndShareButton extends StatelessWidget with BaseContextHelpers {
             image_upload_time:  StringConstants.time.t(context),
             image_upload_likes:  StringConstants.likes.t(context),
             share_project_bundle_id:  StringConstants.bundleid.t(context),
-            
+            kebab_name:StringConstants.kebabmenu.t(context),
             image_uplod_share:  StringConstants.share.t(context),
+            share_image:ImageConstants.share.t(context),
           )
         ],
       ),
