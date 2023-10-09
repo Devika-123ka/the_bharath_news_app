@@ -12,9 +12,8 @@ import '../widget/button.dart';
 
 class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
   SelectlanguagesScreen({super.key});
- final ValueNotifier<String> selectedImageNotifier = ValueNotifier<String>(ImageConstants.englishlang);
- final ValueNotifier<Color> selectedButtonColorNotifier = ValueNotifier<Color>(AppColors.white);
-    final ValueNotifier<Color> selectedButtonColor = ValueNotifier<Color>(AppColors.white);
+
+ final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
 
   @override
   Widget build(BuildContext context) {
@@ -38,37 +37,33 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                 style: TextStyles.body2(),
               ),
               addVertical(getSize(context).height * 0.12),
-              Center(
-                child:
-                 ValueListenableBuilder<String>(
-              valueListenable: selectedImageNotifier,
-              builder: (context, selectedImage, child) {
-                return SvgPicture.asset(selectedImage);
-              },
-            ),
-                //  SvgPicture.asset(
-                //   ImageConstants.languageSvg,
-                //   height: getSize(context).height * 0.15,
-                //   width: getSize(context).width * 0.05,
-                // ),
+              ValueListenableBuilder(
+                valueListenable:selecteButtonNotifier,
+                builder: (BuildContext context, dynamic value, Widget? child) {
+                  return   Center(
+                    child:value == 0 ?
+                     SvgPicture.asset(ImageConstants.englishlang):SvgPicture.asset(ImageConstants.telugulang),
+                    
+                  );
+                },
               ),
               addVertical(getSize(context).height * 0.12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   ValueListenableBuilder(
-                    valueListenable: selectedButtonColorNotifier,
-                    builder: (context, selecteColor, child) {
+                    valueListenable: selecteButtonNotifier,
+                    builder: (context, value, child) {
                       return Button(
                         width: getSize(context).width * 0.4,
                         buttonHeight: getSize(context).height * 0.05,
                         text: "English",
                         btnTxtColor: AppColors.app_primary_color,
-                        primary: selecteColor,
+                        primary: value==0?AppColors.app_secondary_color:AppColors.white,
                         borderRadius: BorderRadius.circular(10),
                         onPressed: () {
-                          selectedImageNotifier.value=ImageConstants.englishlang;
-                           selectedButtonColorNotifier.value=AppColors.app_secondary_color;
+                          
+                          selecteButtonNotifier.value=0;
                         
                         },
                       );
@@ -76,20 +71,20 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                   ),
                   addHorizontal(5),
                   ValueListenableBuilder(
-                    valueListenable: selectedButtonColor,
-                    builder: (BuildContext context, selectColor, Widget? child) {
+                    valueListenable: selecteButtonNotifier,
+                    builder: (BuildContext context, value, Widget? child) {
                       return Button(
                         width: getSize(context).width * 0.4,
                         buttonHeight: getSize(context).height * 0.05,
                         text: "తెలుగు",
                         btnTxtColor: AppColors.app_primary_color,
-                        primary: selectColor,
+                        primary:  value==1?AppColors.app_secondary_color:AppColors.white,
                         borderRadius: BorderRadius.circular(10),
                         onPressed: () {
-                          selectedImageNotifier.value=ImageConstants.telugulang;
-                          selectedButtonColor.value=AppColors.app_secondary_color;
+                         
+                          selecteButtonNotifier.value=1;
                         },
-                      );;
+                      );
                     },
                   ),
                 ],
