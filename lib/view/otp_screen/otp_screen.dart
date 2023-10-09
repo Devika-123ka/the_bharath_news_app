@@ -129,7 +129,9 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 child: Button(
                   width: getSize(context).width*0.68,
                   text: StringConstants.verifyNow.t(context),
-                  onPressed: () {},
+                  onPressed: () {
+                    context.goNamed("/profileScreen");
+                  },
                 ),
               ),
             ],

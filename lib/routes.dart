@@ -19,11 +19,6 @@ class Routes {
       name: RouteList.splash,
       builder: (contex, state) => SplashScreen(),
     ),
-     GoRoute(
-      path: RouteList.onboardingScreen,
-      name: RouteList.onboardingScreen,
-      builder: (contex, state) => OnBoardingScreen(),
-    ),
     GoRoute(
       path: RouteList.signup,
       name: RouteList.signup,
