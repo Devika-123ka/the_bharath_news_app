@@ -82,7 +82,7 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
                    ),
                     InkWell(
                       onTap: (){},
-                      child:Text(StringConstants.termsfUse.t(context),
+                      child:Text(StringConstants..t(context),
                       style: TextStyle(decoration: TextDecoration.underline,
                       decorationThickness:2,
                       decorationColor: AppColors.sub_title_color,
