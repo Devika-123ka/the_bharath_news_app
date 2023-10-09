@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -33,7 +34,7 @@ class PreLoginScreen extends StatelessWidget with BaseContextHelpers{
                 addVertical(37),
               Button(
                 onPressed: (){
-                  context.goNamed("/loginScreen");
+                  context.go(RouteList.loginScreen);
                 },
                 width: getSize(context).width*0.6,
                 buttonHeight: getSize(context).height*0.06,
