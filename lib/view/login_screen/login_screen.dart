@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
@@ -82,7 +83,7 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
                    ),
                     InkWell(
                       onTap: (){},
-                      child:Text(StringConstants..t(context),
+                      child:Text(StringConstants.termsofUse.t(context),
                       style: TextStyle(decoration: TextDecoration.underline,
                       decorationThickness:2,
                       decorationColor: AppColors.sub_title_color,
@@ -96,7 +97,7 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
                   onPressed: (){
                     if(_formKey.currentState!.validate()){
                       _formKey.currentState!.save();
-                      context.goNamed("/otpScreen");
+                      context.go(RouteList.otpScreen);
                     }
                   },
                    width:getSize(context).width*0.6,

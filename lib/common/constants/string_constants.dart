@@ -20,7 +20,7 @@ class StringConstants {
   static const String privacyPolicy = 'privacyPolicy';
   static const String and = 'and';
   static const String termsofUse = 'termsofUse';
-  static const String needhelpContactusat = 'needhelpContactusat ';
+  static const String needHelpContactUS = 'needHelpContactUS';
   static const String loginScreenMail = 'loginScreenMail';
   static const String elonMusk = "elonMusk";
   static const String feedMainContent = "feedMainContent";
