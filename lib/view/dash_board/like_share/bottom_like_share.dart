@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
-import 'package:the_bharat_news_app/common/constants/text_styles.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../common/constants/text_styles.dart';
+import '../../../core/api_mixin.dart';
 
 class BottomShareLike extends StatelessWidget with BaseContextHelpers {
   const BottomShareLike(

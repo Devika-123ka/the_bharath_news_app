@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import '../../common/constants/route_constant.dart';
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';

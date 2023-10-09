@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../core/api_mixin.dart';
 
 import 'creator_screen.dart';
 import 'favorite_screen.dart';
