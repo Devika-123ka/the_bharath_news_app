@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../common/constants/app_colors.dart';
 import '../../core/api_mixin.dart';
-import '../widgets/carouseal_slider_component.dart';
+import '../widget/carouseal_slider_component.dart';
 
 class OnBoardingScreen extends StatelessWidget with BaseContextHelpers{
   const OnBoardingScreen({super.key});
