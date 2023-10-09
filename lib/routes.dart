@@ -1,19 +1,22 @@
 import 'package:go_router/go_router.dart';
-import 'view/onboarding_screen/onboarding_screen.dart';
+import 'package:the_bharat_news_app/view/onboarding_screen/onboarding_screen.dart';
+import 'package:the_bharat_news_app/view/onboarding_screen/pre_login_screen.dart';
+import 'view/dash_board/like_share/feed_screen.dart';
+
 import 'common/constants/route_constant.dart';
 import 'view/dash_board/bottom_navigation_bar/bottom_navigation_bar_screen.dart';
-import 'view/dash_board/feed_screen/feed_screen.dart';
+
 import 'view/dash_board/feed_screen/success.dart';
-import 'view/onboarding_screen/pre_login_screen.dart';
-import 'view/otp_screen/otp_screen.dart';
 import 'view/login_screen/login_screen.dart';
+import 'view/otp_screen/otp_screen.dart';
 import 'view/profile_screen/profile_screen.dart';
 import 'view/sample/sample_screen.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
 class Routes {
-  static GoRouter router = GoRouter(initialLocation: RouteList.splash, routes: <GoRoute>[
+  static GoRouter router =
+      GoRouter(initialLocation: RouteList.splash, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,
@@ -27,7 +30,7 @@ class Routes {
     GoRoute(
       path: RouteList.feedScreen,
       name: RouteList.feedScreen,
-      builder: (context, state) => FeedScreen(),
+      builder: (context, state) => LikeAndShareButton(),
     ),
     GoRoute(
       path: RouteList.accountsuccess,
@@ -35,14 +38,14 @@ class Routes {
       builder: (context, state) => SuccessFull(),
     ),
     GoRoute(
-      path: RouteList.home,
-      name: RouteList.home,
+      path: RouteList.homeScreen,
+      name: RouteList.homeScreen,
       builder: (context, state) => BottomNavigationHome(),
     ),
-      GoRoute( path: RouteList.onboardingScreen,
-       name: RouteList.onboardingScreen,
-       builder: (context, state) => OnBoardingScreen(),
-     ),
+     GoRoute( path: RouteList.onboardingScreen,
+      name: RouteList.onboardingScreen,
+      builder: (context, state) => OnBoardingScreen(),
+    ),
     GoRoute(
       path: RouteList.otpScreen,
       name: RouteList.otpScreen,

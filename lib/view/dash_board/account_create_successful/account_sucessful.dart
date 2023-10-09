@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/common/constants/text_styles.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/text_styles.dart';
+import '../../../core/api_mixin.dart';
 
 class AccountSuccess extends StatelessWidget with BaseContextHelpers {
   AccountSuccess({
@@ -25,7 +25,7 @@ class AccountSuccess extends StatelessWidget with BaseContextHelpers {
         child: Container(
           height: getSize(context).height * 0.4,
           width: getSize(context).width * 0.9,
-          // color: Colors.white,
+          
           decoration: BoxDecoration(
               color: AppColors.app_bgcolor,
               borderRadius: BorderRadius.circular(15)),

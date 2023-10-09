@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import '../../common/constants/route_constant.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -12,6 +13,8 @@ import '../widget/button.dart';
 
 class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
   SelectlanguagesScreen({super.key});
+
+ final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
 
   @override
   Widget build(BuildContext context) {
@@ -35,35 +38,55 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                 style: TextStyles.body2(),
               ),
               addVertical(getSize(context).height * 0.12),
-              Center(
-                child: SvgPicture.asset(
-                  ImageConstants.languageSvg,
-                  height: getSize(context).height * 0.15,
-                  width: getSize(context).width * 0.05,
-                ),
+              ValueListenableBuilder(
+                valueListenable:selecteButtonNotifier,
+                builder: (BuildContext context, dynamic value, Widget? child) {
+                  return   Center(
+                    child:value == 0 ?
+                     SvgPicture.asset(ImageConstants.englishlang):SvgPicture.asset(ImageConstants.telugulang),
+                    
+                  );
+                },
               ),
               addVertical(getSize(context).height * 0.12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Button(
-                    width: getSize(context).width * 0.4,
-                    buttonHeight: getSize(context).height * 0.05,
-                    text: "English",
-                    btnTxtColor: AppColors.app_primary_color,
-                    primary: AppColors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    onPressed: () {},
+                  ValueListenableBuilder(
+                    valueListenable: selecteButtonNotifier,
+                    builder: (context, value, child) {
+                      return Button(
+                        width: getSize(context).width * 0.4,
+                        buttonHeight: getSize(context).height * 0.05,
+                        text: "English",
+                        btnTxtColor: AppColors.app_primary_color,
+                        primary: value==0?AppColors.app_secondary_color:AppColors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        onPressed: () {
+                          
+                          selecteButtonNotifier.value=0;
+                        
+                        },
+                      );
+                    }, 
                   ),
                   addHorizontal(5),
-                  Button(
-                    width: getSize(context).width * 0.4,
-                    buttonHeight: getSize(context).height * 0.05,
-                    text: "తెలుగు",
-                    btnTxtColor: AppColors.app_primary_color,
-                    primary: AppColors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    onPressed: () {},
+                  ValueListenableBuilder(
+                    valueListenable: selecteButtonNotifier,
+                    builder: (BuildContext context, value, Widget? child) {
+                      return Button(
+                        width: getSize(context).width * 0.4,
+                        buttonHeight: getSize(context).height * 0.05,
+                        text: "తెలుగు",
+                        btnTxtColor: AppColors.app_primary_color,
+                        primary:  value==1?AppColors.app_secondary_color:AppColors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        onPressed: () {
+                         
+                          selecteButtonNotifier.value=1;
+                        },
+                      );
+                    },
                   ),
                 ],
               ),
@@ -74,7 +97,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                   buttonHeight: getSize(context).height * 0.06,
                   text: StringConstants.getStarted.t(context),
                   onPressed: () {
-                    context.goNamed("/onboardingScreen");
+                    context.go(RouteList.onboardingScreen);
                   },
                 ),
               ),
