@@ -63,6 +63,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         fontWeight: FontWeight.w400,
       ),
       controller: controller,
+      inputFormatters: inputFormatters,
       maxLines: maxLines ?? 1,
       obscureText: obsecureText,
       validator: validator,
@@ -85,8 +86,8 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         suffixIcon: suffixIcon,
         hintText: hintText,
         hintStyle: hintstyle ??
-            TextStyles.body2(
-              color: AppColors.app_text_color,
+            TextStyles.body4(
+              color: AppColors.sub_title_color,
               fontWeight: FontWeight.w400,
             ),
         prefixIcon: prefixIcon,
