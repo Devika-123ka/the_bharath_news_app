@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
@@ -30,8 +31,11 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 ),
                 margin: EdgeInsets.all(10),
                 child: InkWell(
-                  onTap: () {},
-                  child: const Icon(
+                 onTap: () {
+                 context.go("/loginScreen");
+
+                 },
+                  child:  Icon(
                     Icons.arrow_back,
                     color: AppColors.app_text_color,
                   ),
@@ -68,7 +72,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        keyboardType: const TextInputType.numberWithOptions(
+                        keyboardType:  TextInputType.numberWithOptions(
                             signed: true, decimal: true),
                         pinTheme: PinTheme(
                           activeColor: AppColors.border_color,
@@ -121,9 +125,14 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 ),
               ),
               addVertical(30),
-              Button(
-                text: StringConstants.verifyNow.t(context),
-                onPressed: () {},
+              Center(
+                child: Button(
+                  width: getSize(context).width*0.68,
+                  text: StringConstants.verifyNow.t(context),
+                  onPressed: () {
+                    
+                  },
+                ),
               ),
             ],
           ),

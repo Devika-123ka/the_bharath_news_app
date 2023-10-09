@@ -47,10 +47,9 @@ class Button extends StatelessWidget with BaseContextHelpers {
         child: Text(
           text,
           style: style ??
-              TextStyles.body3(
-                color: btnTxtColor?? AppColors.white,
+            TextStyles.body1(fontSize: 18,color: btnTxtColor??AppColors.white),
               
-              ),
+              
         ),
       ),
     );

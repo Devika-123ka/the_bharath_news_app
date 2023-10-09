@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:go_router/go_router.dart';
+import '../../common/constants/route_constant.dart';
+import 'button.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
@@ -50,19 +53,15 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                       SizedBox(height: MediaQuery.of(context).size.height*0.02),
                       currentIndex==introductionScreenlist.length-1 ?
                        Flexible(
-                        flex: 1,
-                         child: Container(
-                                             height: MediaQuery.of(context).size.height*0.06,
-                                             width: MediaQuery.of(context).size.width*0.6,
-                                             alignment: Alignment.center,
-                                             decoration: BoxDecoration(
-                          color:AppColors.app_primary_color ,
-                          borderRadius: BorderRadius.circular(100),
-                                             ),
-                                             child: Text(e.text??"",style: TextStyles.body2(color: AppColors.white,fontSize: 18),),
-                                          
-                                           ),
-                       ): const SizedBox()
+                        flex: 2,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 30),
+                          child: Button(
+                            buttonWidth: MediaQuery.of(context).size.width*0.6,
+                            text: e.text??"",style: TextStyles.body2(color: AppColors.white,fontSize: 18),),
+                        )
+                      
+                       ):  SizedBox()
                     ],
                   ),
                 ),
@@ -100,7 +99,10 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                         )
                     ],
                 ),
-           TextButton(onPressed:(){},
+                SizedBox(height: 20,),
+           InkWell(onTap:(){
+            context.go(RouteList.preLoginScreen);
+           },
             child: Text("Skip",
             style:TextStyles.subtitle(
               fontSize: 20,

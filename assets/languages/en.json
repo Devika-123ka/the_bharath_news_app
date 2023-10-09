@@ -12,13 +12,26 @@
     "pleaseSelectyour":"Please Select your Preferred Language",
     "getStarted":"Get Started",
     "welcomeBack":"Welcome back",
-    "loginnScreentext1":"Simply enter your phone number\n to login or create an account.",
+    "loginnScreentext1":"Simply enter your phone number\nto login or create an account.",
     " enteryourPhoneNumber":"Enter your Phone Number",
     "loginnScreentext2":"By using our mobile app, you agree to our",
     "privacyPolicy":"Privacy Policy",
     "and":"and",
     "termsofUse":"Terms of Use",
-    " needhelpContactusat":"Need help? Contact us at",
-    "loginScreenMail":"help@thebharatnews.in"
+    "needHelpContactUS":"Need help? Contact us at ",
+    "loginScreenMail":"help@thebharatnews.in",
+    "elonMusk":"Elon Musk",
+    "feedMainContent":  "The countdown to the final battle of 2023 has begun with Prime Minister Narendra Modi sounding the poll bugle in Madhya Pradesh…",
+    "feedSubContent":  "The countdown to the final battle of 2023 has begun with Prime Minister Narendra Modi sounding the poll bugle in Madhya Pradesh and Rajasthan. While Congress leader Rahul Gandhi has kick-started his party’s campaigning in Telangana, Rajasthan and in Chhattisgarh. For these assembly polls ahead of the Lok Sabha polls, the BJP is banking on the Modi factor while Congress is on its regional leaders",
+    "feedBottomContent": "If you have any questions about this post you can flag",
+    "time": "5min",
+    "likes": "10 Likes",
+    "bundleid": "com.example.newsapp",
+    "share": "Share",
+
+    "getOTP":"Get OTP",
+    "letsjoinwithusExploreNews":"Let’s join with us\n Explore News",
+    "loginButtonScreenSubTitle":"Reference site about Lorem\n Ipsum, giving information origins",
+    "loginButtonName":"Login"
     
 }

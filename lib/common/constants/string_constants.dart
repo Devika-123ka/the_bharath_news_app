@@ -20,9 +20,22 @@ class StringConstants {
   static const String privacyPolicy = 'privacyPolicy';
   static const String and = 'and';
   static const String termsofUse = 'termsofUse';
-   static const String needhelpContactusat  = 'needhelpContactusat ';
-   static const String loginScreenMail = 'loginScreenMail';
-
+  static const String needHelpContactUS = 'needHelpContactUS';
+  static const String loginScreenMail = 'loginScreenMail';
+  static const String elonMusk = "elonMusk";
+  static const String feedMainContent = "feedMainContent";
+  static const String feedSubContent = "feedSubContent";
+  static const String feedBottomContent = "feedBottomContent";
+  static const String time = "time";
+  static const String likes = "likes";
+  static const String bundleid = "bundleid";
+  static const String share = "share";
+  static const String kebabmenu = "";
+ 
+   static const String getOTP = 'getOTP';
+  static const String letsjoinwithusExploreNews="letsjoinwithusExploreNews";
+   static const String loginButtonScreenSubTitle="loginButtonScreenSubTitle";
+   static const String loginButtonName ="loginButtonName";
 
 
 }
