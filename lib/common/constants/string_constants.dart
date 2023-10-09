@@ -31,4 +31,11 @@ class StringConstants {
   static const String bundleid = "bundleid";
   static const String share = "share";
   static const String kebabmenu = "";
+ 
+   static const String getOTP = 'getOTP';
+  static const String letsjoinwithusExploreNews="letsjoinwithusExploreNews";
+   static const String loginButtonScreenSubTitle="loginButtonScreenSubTitle";
+   static const String loginButtonName ="loginButtonName";
+
+
 }

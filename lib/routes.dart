@@ -1,5 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/view/dash_board/like_share/feed_screen.dart';
+import 'view/dash_board/like_share/feed_screen.dart';
 
 import 'common/constants/route_constant.dart';
 import 'view/dash_board/bottom_navigation_bar/bottom_navigation_bar_screen.dart';
@@ -14,7 +14,7 @@ import 'view/splash/splash_screen.dart';
 
 class Routes {
   static GoRouter router =
-      GoRouter(initialLocation: RouteList.feedScreen, routes: <GoRoute>[
+      GoRouter(initialLocation: RouteList.splash, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,

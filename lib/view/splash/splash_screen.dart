@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../select_languages/select_languages.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
-import '../dash_board/bottom_navigation_bar/bottom_navigation_bar_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -22,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen>
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     Future.delayed(Duration(seconds: 5), () {
       Navigator.of(context)
-          .push(MaterialPageRoute(builder: (Contex) => BottomNavigationHome()));
+          .push(MaterialPageRoute(builder: (Contex) => SelectlanguagesScreen()));
     });
   }
 
@@ -37,12 +37,9 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.app_primary_color,
-        body: Container(
-          child: Column(
-            children: [
-              SizedBox(height: MediaQuery.of(context).size.height * 0.35),
-              Image.asset(ImageConstants.logo)
-            ],
+        body: Center(
+          child: Container(
+            child: Image.asset(ImageConstants.logo),
           ),
         ));
   }

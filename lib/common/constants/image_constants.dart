@@ -2,6 +2,13 @@ class ImageConstants {
   ImageConstants._();
 
 // PNGS
+
+  static const String camera='assets/png/camera.png';
+  // SVGS
+  static const String logoSvg = 'assets/';
+  
+ 
+  
   static const String logo = 'assets/png/logo.png';
   static const String kebabmenu = "assets/png/kebabmenu.png";
   static const String clockpng = "assets/png/time.png";
