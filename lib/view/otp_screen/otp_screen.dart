@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -129,7 +130,9 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 child: Button(
                   width: getSize(context).width*0.68,
                   text: StringConstants.verifyNow.t(context),
-                  onPressed: () {},
+                  onPressed: () {
+                    
+                  },
                 ),
               ),
             ],

@@ -25,7 +25,7 @@ class AccountSuccess extends StatelessWidget with BaseContextHelpers {
         child: Container(
           height: getSize(context).height * 0.4,
           width: getSize(context).width * 0.9,
-          // color: Colors.white,
+          
           decoration: BoxDecoration(
               color: AppColors.app_bgcolor,
               borderRadius: BorderRadius.circular(15)),

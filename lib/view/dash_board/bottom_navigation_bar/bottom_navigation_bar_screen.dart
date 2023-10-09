@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../core/api_mixin.dart';
 
-import 'package:provider/provider.dart';
 import 'creator_screen.dart';
 import 'favorite_screen.dart';
 import 'feed_screen.dart';
 import 'notification_screen.dart';
 import 'profile_screen.dart';
 
-
-
-class BottomNavigationHome extends StatelessWidget {
+class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
   BottomNavigationHome({super.key});
 
   @override
@@ -20,8 +19,6 @@ class BottomNavigationHome extends StatelessWidget {
         child: ValueListenableBuilder<int>(
           valueListenable: selectedIndex,
           builder: (context, index, child) {
-           
-
             switch (index) {
               case 0:
                 return FavoriteScreen();
@@ -30,9 +27,9 @@ class BottomNavigationHome extends StatelessWidget {
               case 2:
                 return FeedScreens();
               case 3:
-                return notification();
+                return NotificationScreen();
               case 4:
-                return profile();
+                return ProfileScreen();
 
               default:
                 return Container();
@@ -54,23 +51,39 @@ class BottomNavigationHome extends StatelessWidget {
             },
             items: [
               BottomNavigationBarItem(
-                icon: Icon(Icons.favorite),
+                icon: Image.asset(
+                  ImageConstants.favoriteicon,
+                  height: getSize(context).height * 0.06,
+                  width: getSize(context).width * 0.06,
+                ),
                 label: '',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.edit_outlined),
+                icon: Image.asset(ImageConstants.editicon,
+                 height: getSize(context).height * 0.06,
+                  width: getSize(context).width * 0.06,
+                ),
                 label: '',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.home),
+                icon: Image.asset(ImageConstants.feedicon,
+                 height: getSize(context).height * 0.06,
+                  width: getSize(context).width * 0.06,
+                ),
                 label: '',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.notification_add),
+                icon: Image.asset(ImageConstants.notificationicon,
+                 height: getSize(context).height * 0.06,
+                  width: getSize(context).width * 0.06,
+                ),
                 label: '',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.person),
+                icon: Image.asset(ImageConstants.person,
+                 height: getSize(context).height * 0.06,
+                  width: getSize(context).width * 0.06,
+                ),
                 label: '',
               ),
             ],
