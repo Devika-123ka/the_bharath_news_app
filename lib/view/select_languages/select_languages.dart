@@ -12,6 +12,9 @@ import '../widget/button.dart';
 
 class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
   SelectlanguagesScreen({super.key});
+ final ValueNotifier<String> selectedImageNotifier = ValueNotifier<String>(ImageConstants.englishlang);
+ final ValueNotifier<Color> selectedButtonColorNotifier = ValueNotifier<Color>(AppColors.white);
+    final ValueNotifier<Color> selectedButtonColor = ValueNotifier<Color>(AppColors.white);
 
   @override
   Widget build(BuildContext context) {
@@ -36,34 +39,58 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
               ),
               addVertical(getSize(context).height * 0.12),
               Center(
-                child: SvgPicture.asset(
-                  ImageConstants.languageSvg,
-                  height: getSize(context).height * 0.15,
-                  width: getSize(context).width * 0.05,
-                ),
+                child:
+                 ValueListenableBuilder<String>(
+              valueListenable: selectedImageNotifier,
+              builder: (context, selectedImage, child) {
+                return SvgPicture.asset(selectedImage);
+              },
+            ),
+                //  SvgPicture.asset(
+                //   ImageConstants.languageSvg,
+                //   height: getSize(context).height * 0.15,
+                //   width: getSize(context).width * 0.05,
+                // ),
               ),
               addVertical(getSize(context).height * 0.12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Button(
-                    width: getSize(context).width * 0.4,
-                    buttonHeight: getSize(context).height * 0.05,
-                    text: "English",
-                    btnTxtColor: AppColors.app_primary_color,
-                    primary: AppColors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    onPressed: () {},
+                  ValueListenableBuilder(
+                    valueListenable: selectedButtonColorNotifier,
+                    builder: (context, selecteColor, child) {
+                      return Button(
+                        width: getSize(context).width * 0.4,
+                        buttonHeight: getSize(context).height * 0.05,
+                        text: "English",
+                        btnTxtColor: AppColors.app_primary_color,
+                        primary: selecteColor,
+                        borderRadius: BorderRadius.circular(10),
+                        onPressed: () {
+                          selectedImageNotifier.value=ImageConstants.englishlang;
+                           selectedButtonColorNotifier.value=AppColors.app_secondary_color;
+                        
+                        },
+                      );
+                    }, 
                   ),
                   addHorizontal(5),
-                  Button(
-                    width: getSize(context).width * 0.4,
-                    buttonHeight: getSize(context).height * 0.05,
-                    text: "తెలుగు",
-                    btnTxtColor: AppColors.app_primary_color,
-                    primary: AppColors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    onPressed: () {},
+                  ValueListenableBuilder(
+                    valueListenable: selectedButtonColor,
+                    builder: (BuildContext context, selectColor, Widget? child) {
+                      return Button(
+                        width: getSize(context).width * 0.4,
+                        buttonHeight: getSize(context).height * 0.05,
+                        text: "తెలుగు",
+                        btnTxtColor: AppColors.app_primary_color,
+                        primary: selectColor,
+                        borderRadius: BorderRadius.circular(10),
+                        onPressed: () {
+                          selectedImageNotifier.value=ImageConstants.telugulang;
+                          selectedButtonColor.value=AppColors.app_secondary_color;
+                        },
+                      );;
+                    },
                   ),
                 ],
               ),

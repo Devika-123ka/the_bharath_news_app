@@ -14,5 +14,7 @@ class ImageConstants {
 
   // SVGS
   
-  static const String languageSvg = 'assets/svg/language.svg';
+  
+  static const String englishlang="assets/svg/englishlang.svg";
+  static const String telugulang= "assets/svg/telugulang.svg";
 }
