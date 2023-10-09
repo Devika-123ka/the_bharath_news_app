@@ -38,47 +38,36 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            iconAndNames(ImageConstants.clockpng, image_upload_time,
-                getSize(context).height * 0.05, getSize(context).width * 0.05),
-            iconAndNames(ImageConstants.favoriteicon, image_upload_likes,
-                getSize(context).height * 0.05, getSize(context).width * 0.05),
+            iconAndNames(ImageConstants.clockpng, image_upload_time, context),
+            iconAndNames(
+                ImageConstants.favoriteicon, image_upload_likes, context),
             InkWell(
                 onTap: () {
                   Share.share(share_project_bundle_id);
                 },
                 child: iconAndNames(
-                    ImageConstants.share,
-                    image_uplod_share,
-                    getSize(context).height * 0.05,
-                    getSize(context).width * 0.05)),
-            iconAndNames(ImageConstants.kebabmenu, kebab_name,
-                getSize(context).height * 0.05, getSize(context).width * 0.05),
+                  ImageConstants.share,
+                  image_uplod_share,
+                  context,
+                )),
+            iconAndNames(ImageConstants.kebabmenu, kebab_name, context),
           ],
         ),
       ),
       decoration: BoxDecoration(
         border: Border.all(width: 1, color: AppColors.white),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.black,
-          ),
-          BoxShadow(
-            color: AppColors.white,
-            offset: Offset(0.0, 0.0),
-            blurRadius: 1.0,
-            spreadRadius: 0.0,
-          ),
-        ],
+      
       ),
     );
   }
 
-  Widget iconAndNames(
-      var iconimage, String iconname, double height, double width) {
+  Widget iconAndNames(var iconimage, String iconname, BuildContext context) {
     return Row(
       children: [
-        Image.asset(iconimage, height: height, width: width),
+        Image.asset(iconimage,
+            height: getSize(context).height * 0.05,
+            width: getSize(context).width * 0.05),
         addHorizontal(5),
         Text(
           iconname,
