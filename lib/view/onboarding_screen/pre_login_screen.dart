@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';

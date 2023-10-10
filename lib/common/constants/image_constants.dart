@@ -20,6 +20,10 @@ class ImageConstants {
   static const String share = "assets/png/Share.png";
 
   // SVGS
+  
+  
+  static const String englishlang="assets/svg/englishlang.svg";
+  static const String telugulang= "assets/svg/telugulang.svg";
 
   static const String languageSvg = 'assets/svg/language.svg';
 

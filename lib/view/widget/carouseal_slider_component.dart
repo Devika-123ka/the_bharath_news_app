@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
-import 'package:the_bharat_news_app/view/widget/button.dart';
+import '../../common/constants/route_constant.dart';
+import 'button.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
