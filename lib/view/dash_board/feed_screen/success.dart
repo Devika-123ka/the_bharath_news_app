@@ -12,7 +12,7 @@ class SuccessFull extends StatelessWidget {
           title_Success: "Account created successfully",
           subtitle_scuess: "You can edit anytime if you need.",
           bottom_help: "Need help? Email:",
-          email_help: " help@thebharatnews.in"),
+          email_help: " help@thebharat.in"),
     );
   }
 }
