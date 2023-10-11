@@ -11,7 +11,7 @@ class FeedVideos extends StatefulWidget with BaseContextHelpers{
 }
 
 class _FeedVideosState extends State<FeedVideos> {
-  final videoURL= "https://youtu.be/e8IdfoIYpK8?si=WvcxWWXR9TDpDagV";
+  final videoURL= "https://youtu.be/d83S_SBh-kg?si=-oE2rsEu4TI7R7N1";
  late YoutubePlayerController _controller;
   @override
   void initState() {
@@ -53,7 +53,7 @@ class _FeedVideosState extends State<FeedVideos> {
     ),
     Positioned(
        bottom: -22,
-          left: 330,
+          left: MediaQuery.of(context).size.width*0.8,
           child: Center(
             child: CircleAvatar(
               radius: 22,

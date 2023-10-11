@@ -17,5 +17,8 @@ class AppColors {
   static const Color blue= Color(0xff1A74FF);
   static const Color slidercolor=Color(0xffD9D9D9);
   static const Color profilecolor=Color(0xffEAEAEA);
+  static const Color writercolor=Color(0xffD8D9DD);
+
+  
   
 }

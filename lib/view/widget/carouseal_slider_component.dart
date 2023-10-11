@@ -64,10 +64,13 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                               buttonWidth: MediaQuery.of(context).size.width*0.6,
                               text: e.text??"",style: TextStyles.body2(color: AppColors.white,fontSize: 18),),
                           ),
-                        )
-                      
-                       ):  SizedBox()
+
+                        ),
+                    
+                       ):  SizedBox(),
+                       SizedBox(height: 15,)
                     ],
+                  
                   ),
                 ),
         );
