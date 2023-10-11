@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
@@ -41,15 +42,14 @@ class Button extends StatelessWidget with BaseContextHelpers {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-            backgroundColor:primary ?? AppColors.app_primary_color,
+            backgroundColor: primary ?? AppColors.app_primary_color,
             shape: RoundedRectangleBorder(
                 borderRadius: borderRadius ?? BorderRadius.circular(30))),
         child: Text(
           text,
           style: style ??
-            TextStyles.body1(fontSize: 18,color: btnTxtColor??AppColors.white),
-              
-              
+              TextStyles.body1(
+                  fontSize:fontSize ?? 18, color: btnTxtColor ?? AppColors.white),
         ),
       ),
     );

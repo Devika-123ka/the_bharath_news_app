@@ -3,12 +3,10 @@ class ImageConstants {
 
 // PNGS
 
-  static const String camera='assets/png/camera.png';
+  static const String camera = 'assets/png/camera.png';
   // SVGS
   static const String logoSvg = 'assets/';
-  
- 
-  
+
   static const String logo = 'assets/png/logo.png';
   static const String kebabmenu = "assets/png/kebabmenu.png";
   static const String clockpng = "assets/png/time.png";
@@ -20,12 +18,10 @@ class ImageConstants {
   static const String share = "assets/png/Share.png";
 
   // SVGS
-  
-  
-  static const String englishlang="assets/svg/englishlang.svg";
-  static const String telugulang= "assets/svg/telugulang.svg";
 
-  static const String languageSvg = 'assets/svg/language.svg';
+  static const String englishlang = "assets/svg/englishlang.svg";
+  static const String telugulang = "assets/svg/telugulang.svg";
+  static const String searchicon = "/assets/svg/searchicon.svg";
 
   //jpg
   static const String userimage = "assets/images/elon.jpeg";

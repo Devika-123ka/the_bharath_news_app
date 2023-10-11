@@ -12,12 +12,12 @@ import '../../core/api_mixin.dart';
 import '../../common/constants/string_constants.dart';
 
 // ignore: must_be_immutable
-class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMixins {
+class LoginScreen extends StatelessWidget
+    with BaseContextHelpers, ValidationMixins {
+  LoginScreen({super.key});
 
-   LoginScreen({super.key});
-  
-   final _formKey = GlobalKey<FormState>();
-   TextEditingController phoneNocontroller=TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  TextEditingController phoneNocontroller = TextEditingController();
   @override
   Widget build(BuildContext context) {
   return SafeArea(
@@ -49,84 +49,106 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
                             ],          
                         keyboardType: TextInputType.phone,
                           hintText: StringConstants.enterPhoneNumber.t(context),
-                          
-                          suffixIcon:const Icon(Icons.clear,color: AppColors.app_text_color,),
+                          suffixIcon: const Icon(
+                            Icons.clear,
+                            color: AppColors.app_text_color,
+                          ),
                           prefixIcon: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                             addHorizontal(15),
-                             addVertical(6),
+                              addHorizontal(15),
+                              addVertical(6),
                               Text(
                                 "+91",
                                 style: TextStyles.body2(),
                               ),
-                              VerticalDivider(thickness:2,color:AppColors.profilecolor,endIndent: 6,indent: 6,)
+                              VerticalDivider(
+                                thickness: 2,
+                                color: AppColors.profilecolor,
+                                endIndent: 6,
+                                indent: 6,
+                              )
                             ],
                           ),
-        
+                        ),
                       ),
-
-                ),
-            
-                addVertical(25),
-              Text(StringConstants.loginnScreentext2.t(context),style:TextStyles.body2(fontWeight: FontWeight.w500,fontSize: 15) ,),
-              addVertical(8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  InkWell(
-                    onTap: (){},
-                    child:  Text(StringConstants.privacyPolicy.t(context),style:const TextStyle(decoration: TextDecoration.underline,
-                                decorationThickness:2,
-                                decorationColor: AppColors.sub_title_color,
-                                fontSize: 15,fontWeight: FontWeight.w400,color: AppColors.app_text_color)),
+                      addVertical(25),
+                      Text(
+                        StringConstants.loginnScreentext2.t(context),
+                        style: TextStyles.body2(
+                            fontWeight: FontWeight.w500, fontSize: 15),
+                      ),
+                      addVertical(8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () {},
+                            child: Text(
+                                StringConstants.privacyPolicy.t(context),
+                                style: const TextStyle(
+                                    decoration: TextDecoration.underline,
+                                    decorationThickness: 2,
+                                    decorationColor: AppColors.sub_title_color,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.app_text_color)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(StringConstants.and.t(context),
+                                style: TextStyles.body2(
+                                    fontWeight: FontWeight.w500, fontSize: 15)),
+                          ),
+                          InkWell(
+                            onTap: () {},
+                            child: Text(StringConstants.termsofUse.t(context),
+                                style: TextStyle(
+                                    decoration: TextDecoration.underline,
+                                    decorationThickness: 2,
+                                    decorationColor: AppColors.sub_title_color,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.app_text_color)),
+                          ),
+                        ],
+                      ),
+                      addVertical(30),
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 40),
+                          child: Button(
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                                _formKey.currentState!.save();
+                                context.go(RouteList.otpScreen);
+                              }
+                            },
+                            width: getSize(context).width * 0.6,
+                            buttonHeight: getSize(context).height * 0.06,
+                            text: StringConstants.getOTP.t(context),
+                            style: TextStyles.body1(
+                                fontSize: 18, color: AppColors.white),
+                          ),
+                        ),
+                      ),
+                      addVertical(15),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(StringConstants.needHelpContactUS.t(context),
+                              style: TextStyles.body4()),
+                          Text(
+                            StringConstants.loginScreenMail.t(context),
+                            style: TextStyles.body4(
+                                color: AppColors.app_primary_color),
+                          )
+                        ],
+                      )
+                    ],
                   ),
-                   Padding(
-                     padding:  EdgeInsets.symmetric(horizontal: 10),
-                     child: Text(StringConstants.and.t(context),style:TextStyles.body2(fontWeight: FontWeight.w500,fontSize: 15)),
-                   ),
-                    InkWell(
-                      onTap: (){},
-                      child:Text(StringConstants.termsofUse.t(context),
-                      style: TextStyle(decoration: TextDecoration.underline,
-                      decorationThickness:2,
-                      decorationColor: AppColors.sub_title_color,
-                      fontSize: 15,fontWeight: FontWeight.w400,color: AppColors.app_text_color)),
-                    ) ,       
-                ],
+                ),
               ),
-              addVertical(30),
-               Center(
-                 child: Padding(
-                   padding: const EdgeInsets.only(right: 40),
-                   child: Button(
-                    onPressed: (){
-                      if(_formKey.currentState!.validate()){
-                       
-                        _formKey.currentState!.save();
-                        context.go(RouteList.otpScreen);
-                      }
-                    },
-                     width:getSize(context).width*0.6,
-                     buttonHeight: getSize(context).height*0.06,
-                     text:StringConstants.getOTP.t(context) ,
-                     style: TextStyles.body1(fontSize: 18,color: AppColors.white),),
-                 ),
-               ),
-              addVertical(15),
-              Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(StringConstants.needHelpContactUS.t(context),style:TextStyles.body4()),
-                Text(StringConstants.loginScreenMail.t(context),style: TextStyles.body4(color: AppColors.app_primary_color),)
-              ],
-              )
-            
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );}}
-  
+            )));
+  }
+}

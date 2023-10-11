@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import '../../common/constants/route_constant.dart';
+
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -31,11 +33,10 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 ),
                 margin: EdgeInsets.all(10),
                 child: InkWell(
-                 onTap: () {
-                 context.go("/loginScreen");
-
-                 },
-                  child:  Icon(
+                  onTap: () {
+                    context.go("/loginScreen");
+                  },
+                  child: Icon(
                     Icons.arrow_back,
                     color: AppColors.app_text_color,
                   ),
@@ -72,7 +73,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        keyboardType:  TextInputType.numberWithOptions(
+                        keyboardType: TextInputType.numberWithOptions(
                             signed: true, decimal: true),
                         pinTheme: PinTheme(
                           activeColor: AppColors.border_color,
@@ -127,10 +128,10 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
               addVertical(30),
               Center(
                 child: Button(
-                  width: getSize(context).width*0.68,
+                  width: getSize(context).width * 0.68,
                   text: StringConstants.verifyNow.t(context),
                   onPressed: () {
-                    context.goNamed("/profileScreen");
+                    context.go(RouteList.selectDistricts);
                   },
                 ),
               ),
