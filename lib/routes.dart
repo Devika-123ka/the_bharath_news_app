@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/view/feed_screen/feed_screen.dart';
 import 'package:the_bharat_news_app/view/onboarding_screen/onboarding_screen.dart';
 import 'package:the_bharat_news_app/view/onboarding_screen/pre_login_screen.dart';
 import 'view/dash_board/like_share/feed_screen.dart';
@@ -70,6 +71,11 @@ class Routes {
       path: RouteList.preLoginScreen,
       name: RouteList.preLoginScreen,
       builder: (context, state) => PreLoginScreen(),
+    ),
+     GoRoute(
+      path: RouteList.feedScreens,
+      name: RouteList.feedScreens,
+      builder: (context, state) => FeedScreen(),
     ),
   ]);
 }

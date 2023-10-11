@@ -56,9 +56,14 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                         flex: 2,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 30),
-                          child: Button(
-                            buttonWidth: MediaQuery.of(context).size.width*0.6,
-                            text: e.text??"",style: TextStyles.body2(color: AppColors.white,fontSize: 18),),
+                          child: InkWell(
+                            onTap: () {
+                               context.go(RouteList.preLoginScreen);
+                            },
+                            child: Button(
+                              buttonWidth: MediaQuery.of(context).size.width*0.6,
+                              text: e.text??"",style: TextStyles.body2(color: AppColors.white,fontSize: 18),),
+                          ),
                         )
                       
                        ):  SizedBox()

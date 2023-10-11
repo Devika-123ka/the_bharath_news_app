@@ -15,6 +15,7 @@ import '../../common/constants/string_constants.dart';
 class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMixins {
 
    LoginScreen({super.key});
+  
    final _formKey = GlobalKey<FormState>();
    TextEditingController phoneNocontroller=TextEditingController();
   @override
@@ -26,7 +27,7 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
         key: _formKey,
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.only(left: 40,right: 20),
+            padding: const EdgeInsets.only(left: 30),
             child: Column(
              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -37,17 +38,18 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
                 style: TextStyles.body2(fontWeight: FontWeight.w400,),),
                 addVertical(26),
                 Padding(
-                  padding: EdgeInsets.only(right: 20),
+                  padding: EdgeInsets.only(right: 30),
                   child: InputTextField(
                     validator: validatePhoneNumber,
                             controller: phoneNocontroller,
                             inputFormatters: [
                                LengthLimitingTextInputFormatter(10),
-                             FilteringTextInputFormatter.digitsOnly
-                            ],
+                             FilteringTextInputFormatter.digitsOnly,
+                           
+                            ],          
                         keyboardType: TextInputType.phone,
                           hintText: StringConstants.enterPhoneNumber.t(context),
-                        
+                          
                           suffixIcon:const Icon(Icons.clear,color: AppColors.app_text_color,),
                           prefixIcon: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -58,13 +60,15 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
                                 "+91",
                                 style: TextStyles.body2(),
                               ),
-                              VerticalDivider(thickness:2,color:AppColors.app_bgcolor,endIndent: 6,indent: 6,)
+                              VerticalDivider(thickness:2,color:AppColors.profilecolor,endIndent: 6,indent: 6,)
                             ],
                           ),
-                        
+        
                       ),
+
                 ),
-                addVertical(42),
+            
+                addVertical(25),
               Text(StringConstants.loginnScreentext2.t(context),style:TextStyles.body2(fontWeight: FontWeight.w500,fontSize: 15) ,),
               addVertical(8),
               Row(
@@ -93,17 +97,21 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
               ),
               addVertical(30),
                Center(
-                 child: Button(
-                  onPressed: (){
-                    if(_formKey.currentState!.validate()){
-                      _formKey.currentState!.save();
-                      context.go(RouteList.otpScreen);
-                    }
-                  },
-                   width:getSize(context).width*0.6,
-                   buttonHeight: getSize(context).height*0.06,
-                   text:StringConstants.getOTP.t(context) ,
-                   style: TextStyles.body1(fontSize: 18,color: AppColors.white),),
+                 child: Padding(
+                   padding: const EdgeInsets.only(right: 40),
+                   child: Button(
+                    onPressed: (){
+                      if(_formKey.currentState!.validate()){
+                       
+                        _formKey.currentState!.save();
+                        context.go(RouteList.otpScreen);
+                      }
+                    },
+                     width:getSize(context).width*0.6,
+                     buttonHeight: getSize(context).height*0.06,
+                     text:StringConstants.getOTP.t(context) ,
+                     style: TextStyles.body1(fontSize: 18,color: AppColors.white),),
+                 ),
                ),
               addVertical(15),
               Row(
