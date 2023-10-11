@@ -3,8 +3,9 @@ import '../../common/constants/app_colors.dart';
 import '../../core/api_mixin.dart';
 
 class FeedImage extends StatelessWidget with BaseContextHelpers{
-  const FeedImage({super.key,required this.news_image});
+  FeedImage({super.key,required this.news_image});
   final String news_image;
+   final ValueNotifier<Icon> selecteButtonNotifier = ValueNotifier<Icon>(Icon(Icons.favorite_outline_outlined,color: AppColors.black,));
   @override
   Widget build(BuildContext context) {
   return Stack(
@@ -23,23 +24,24 @@ class FeedImage extends StatelessWidget with BaseContextHelpers{
         ),
         Positioned(
           bottom: -20,
-          left: 330,
+          left: MediaQuery.of(context).size.width*0.8,
           child: Center(
             child: CircleAvatar(
               radius: 22,
               backgroundColor: AppColors.white,
-              child: Center(
-                  child: InkWell(
-                onTap: () {
-                  print("you like that image");
-                },
-                child: Icon(
-                  Icons.favorite,
-                  color: AppColors.app_primary_color,
+              child: ValueListenableBuilder(
+                 valueListenable:selecteButtonNotifier,
+                builder: (BuildContext context, dynamic value, Widget? child){
+                return  Center(
+                    child: InkWell(
+                  onTap: () {
+                    selecteButtonNotifier.value=Icon(Icons.favorite_outline_outlined,color: AppColors.app_primary_color,);
+                  },
+                  child: value==Icon(Icons.favorite_outline_outlined,color: AppColors.black,)?
+                  Icon(Icons.favorite_outline_outlined,color: AppColors.black,):Icon(Icons.favorite,color: AppColors.app_primary_color,)
                   
-
-                ),
-              )),
+                ));}
+              ),
             ),
           ),
         ),

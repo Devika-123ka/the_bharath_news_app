@@ -18,39 +18,31 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers{
       backgroundColor: AppColors.app_bgcolor,
        body: PageView(
         scrollDirection: Axis.vertical,
-         children:[ Column(
-          children: [
-            FeedVideoPlayer(),
-            addVertical(30),
-            FeedContent(feedmaintitle:StringConstants.feedMainContent.t(context),
-            feedsubcontent: StringConstants.feedSubContent.t(context), ),
-            addVertical(60),
-            FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
-           
-          ],
-         ),
-         Column(
-          children: [
-            FeedVideos(),
-            addVertical(30),
-            FeedContent(feedmaintitle:StringConstants.feedMainContent.t(context),
-            feedsubcontent: StringConstants.feedSubContent.t(context), ),
-            addVertical(60),
-            FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
-           
-          ],
-         ),
+         children:[
+        
          Column(
           children: [
             FeedImage(news_image: ImageConstants.thumbnailimage),
             addVertical(30),
             FeedContent(feedmaintitle:StringConstants.feedMainContent.t(context),
             feedsubcontent: StringConstants.feedSubContent.t(context)) ,
-            addVertical(25),
+            addVertical(20),
             FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
            
           ],
-         ),]
+         ),
+          Column(
+          children: [
+            FeedVideos(),
+            addVertical(30),
+            FeedContent(feedmaintitle:StringConstants.feedMainContent.t(context),
+            feedsubcontent: StringConstants.feedSubContent.t(context), ),
+            addVertical(40),
+            FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
+           
+          ],
+         ),
+         ]
        ),
      ),
    );

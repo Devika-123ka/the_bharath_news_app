@@ -1,17 +1,18 @@
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/view/feed_screen/feed_screen.dart';
-import 'package:the_bharat_news_app/view/onboarding_screen/onboarding_screen.dart';
-import 'package:the_bharat_news_app/view/onboarding_screen/pre_login_screen.dart';
-import 'view/dash_board/like_share/feed_screen.dart';
+import 'view/feed_screen/feed_screen.dart';
+import 'view/onboarding_screen/onboarding_screen.dart';
+import 'view/onboarding_screen/pre_login_screen.dart';
+import 'view/select_districts/select_districts.dart';
 
 import 'common/constants/route_constant.dart';
 import 'view/dash_board/bottom_navigation_bar/bottom_navigation_bar_screen.dart';
-
 import 'view/dash_board/feed_screen/success.dart';
+import 'view/dash_board/like_share/feed_screen.dart';
 import 'view/login_screen/login_screen.dart';
 import 'view/otp_screen/otp_screen.dart';
 import 'view/profile_screen/profile_screen.dart';
 import 'view/sample/sample_screen.dart';
+import 'view/select_category/select_category.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
@@ -43,7 +44,8 @@ class Routes {
       name: RouteList.homeScreen,
       builder: (context, state) => BottomNavigationHome(),
     ),
-     GoRoute( path: RouteList.onboardingScreen,
+    GoRoute(
+      path: RouteList.onboardingScreen,
       name: RouteList.onboardingScreen,
       builder: (context, state) => OnBoardingScreen(),
     ),
@@ -67,12 +69,22 @@ class Routes {
       name: RouteList.profileScreen,
       builder: (context, state) => ProfileScreen(),
     ),
-     GoRoute(
+    GoRoute(
       path: RouteList.preLoginScreen,
       name: RouteList.preLoginScreen,
       builder: (context, state) => PreLoginScreen(),
     ),
-     GoRoute(
+    GoRoute(
+      path: RouteList.selectDistricts,
+      name: RouteList.selectDistricts,
+      builder: (context, state) => SelectDistrictsScreen(),
+    ),
+    GoRoute(
+      path: RouteList.selectCategory,
+      name: RouteList.selectCategory,
+      builder: (context, state) => SelectedCategory(),
+    ),
+    GoRoute(
       path: RouteList.feedScreens,
       name: RouteList.feedScreens,
       builder: (context, state) => FeedScreen(),

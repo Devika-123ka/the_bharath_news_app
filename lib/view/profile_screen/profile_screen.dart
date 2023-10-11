@@ -133,7 +133,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                   validator:validateemail ,
                   isfilled: true,
                   fillcolor: AppColors.app_bgcolor,
-                      keyboardType: TextInputType.phone,
+                      keyboardType: TextInputType.emailAddress,
                         hintText: StringConstants.email.t(context),
                         hintstyle: TextStyles.body2(color: AppColors.sub_title_color),
                         prefixIcon: Row(
@@ -257,7 +257,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
       onPressed: () {
         if(_formKey.currentState!.validate()){
            _formKey.currentState!.save();
-                        context.go(RouteList.feedScreens);
+                       context.go(RouteList.feedScreens);
         }
       },
       ),

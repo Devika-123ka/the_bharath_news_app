@@ -49,10 +49,9 @@ class StringConstants {
    static const String aboutUs = "aboutUs";
    static const String fAQ = "fAQ";
   static const String submit = "submit";
-
-
-  // static const String getOTP = 'getOTP';
-  // static const String letsjoinwithusExploreNews = "letsjoinwithusExploreNews";
-  // static const String loginButtonScreenSubTitle = "loginButtonScreenSubTitle";
-  // static const String loginButtonName = "loginButtonName";
+  static const String selectDistricts = "selectDistricts";
+  static const String search = "Search";
+  static const String save = "save";
+  static const String selectCategory = "selectCategory";
+  
 }

@@ -32,11 +32,10 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 ),
                 margin: EdgeInsets.all(10),
                 child: InkWell(
-                 onTap: () {
-                 context.go("/loginScreen");
-
-                 },
-                  child:  Icon(
+                  onTap: () {
+                    context.go("/loginScreen");
+                  },
+                  child: Icon(
                     Icons.arrow_back,
                     color: AppColors.app_text_color,
                   ),
@@ -73,7 +72,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        keyboardType:  TextInputType.numberWithOptions(
+                        keyboardType: TextInputType.numberWithOptions(
                             signed: true, decimal: true),
                         pinTheme: PinTheme(
                           activeColor: AppColors.border_color,
@@ -128,10 +127,10 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
               addVertical(30),
               Center(
                 child: Button(
-                  width: getSize(context).width*0.68,
+                  width: getSize(context).width * 0.68,
                   text: StringConstants.verifyNow.t(context),
                   onPressed: () {
-                    context.goNamed("/profileScreen");
+                    context.go(RouteList.selectDistricts);
                   },
                 ),
               ),
