@@ -53,7 +53,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       this.validator,
       this.borderRadius,
       this.maxLength,
-      this.titleColor})
+      this.titleColor,})
       : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -79,7 +79,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         enabledBorder: enableborder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: BorderSide(color: AppColors.app_text_color),
+              borderSide: BorderSide(color: AppColors.app_text_color) ,
             ),
         labelText: label,
         contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),

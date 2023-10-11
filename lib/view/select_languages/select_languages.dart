@@ -71,6 +71,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         Button(
                           width: getSize(context).width * 0.4,
                           buttonHeight: getSize(context).height * 0.05,
+                          fontSize: 16,
                           text: "తెలుగు",
                           btnTxtColor: AppColors.app_primary_color,
                           primary: value == 1

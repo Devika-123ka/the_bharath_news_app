@@ -31,11 +31,13 @@ class StringConstants {
   static const String bundleid = "bundleid";
   static const String share = "share";
   static const String kebabmenu = "";
- 
-   static const String getOTP = 'getOTP';
-  static const String letsjoinwithusExploreNews="letsjoinwithusExploreNews";
-   static const String loginButtonScreenSubTitle="loginButtonScreenSubTitle";
-   static const String loginButtonName ="loginButtonName";
-
-
+  static const String selectDistricts = "selectDistricts";
+  static const String getOTP = 'getOTP';
+  static const String letsjoinwithusExploreNews = "letsjoinwithusExploreNews";
+  static const String loginButtonScreenSubTitle = "loginButtonScreenSubTitle";
+  static const String loginButtonName = "loginButtonName";
+  static const String search = "Search";
+  static const String save = "save";
+  static const String selectCategory = "selectCategory";
+  static const String submit = "submit";
 }
