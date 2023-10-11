@@ -20,42 +20,34 @@ class LoginScreen extends StatelessWidget
   TextEditingController phoneNocontroller = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-        child: Scaffold(
-            backgroundColor: AppColors.app_bgcolor,
-            body: Form(
-              key: _formKey,
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                    left: 20,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      addVertical(getSize(context).height * 0.1),
-                      Text(
-                        StringConstants.welcomeBack.t(context),
-                        style: TextStyles.subtitle(),
-                      ),
-                      addVertical(16),
-                      Text(
-                        StringConstants.loginnScreentext1.t(context),
-                        style: TextStyles.body2(
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      addVertical(26),
-                      Padding(
-                        padding: EdgeInsets.only(right: 30),
-                        child: InputTextField(
-                          validator: validatePhoneNumber,
-                          controller: phoneNocontroller,
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(10),
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          keyboardType: TextInputType.phone,
+  return SafeArea(
+    child: Scaffold(
+      backgroundColor: AppColors.app_bgcolor,
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(left: 20,),
+            child: Column(
+             crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+              addVertical(getSize(context).height*0.1),
+               Text(StringConstants.welcomeBack.t(context),style: TextStyles.subtitle(),),
+                addVertical(16),
+                Text(StringConstants.loginnScreentext1.t(context),
+                style: TextStyles.body2(fontWeight: FontWeight.w400,),),
+                addVertical(26),
+                Padding(
+                  padding: EdgeInsets.only(right: 30),
+                  child: InputTextField(
+                    validator: validatePhoneNumber,
+                            controller: phoneNocontroller,
+                            inputFormatters: [
+                               LengthLimitingTextInputFormatter(10),
+                             FilteringTextInputFormatter.digitsOnly,
+                           
+                            ],          
+                        keyboardType: TextInputType.phone,
                           hintText: StringConstants.enterPhoneNumber.t(context),
                           suffixIcon: const Icon(
                             Icons.clear,

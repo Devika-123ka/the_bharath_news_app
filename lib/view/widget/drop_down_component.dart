@@ -42,7 +42,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
             child: DropdownButtonHideUnderline(
                 child: DropdownButton(
                 
-                 dropdownColor: AppColors.app_text_color,
+                 dropdownColor: AppColors.white,
               items: widget.items,
               icon: Icon(
                 Icons.keyboard_arrow_down,

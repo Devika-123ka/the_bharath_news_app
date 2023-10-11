@@ -13,9 +13,9 @@ class FeedContent extends StatelessWidget with BaseContextHelpers{
      padding: const EdgeInsets.symmetric(horizontal: 20),
      child: Column(
       children: [
-        Text(feedmaintitle,style: TextStyles.body2(color: AppColors.black,fontWeight: FontWeight.w500),),
+        Text(feedmaintitle,style: TextStyles.body2(fontWeight: FontWeight.bold,color: AppColors.black),),
         addVertical(20),
-        Text(feedsubcontent,style: TextStyles.body2(color: AppColors.black),)
+        Text(feedsubcontent,style: TextStyles.body2(color:Colors.black87,fontWeight: FontWeight.w300),)
       ],
      ),
    );
