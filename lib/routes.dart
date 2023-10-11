@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/view/feed_screen/feed_screen.dart';
 import 'package:the_bharat_news_app/view/onboarding_screen/onboarding_screen.dart';
 import 'package:the_bharat_news_app/view/onboarding_screen/pre_login_screen.dart';
 import 'package:the_bharat_news_app/view/select_districts/select_districts.dart';
@@ -82,6 +83,11 @@ class Routes {
       path: RouteList.selectCategory,
       name: RouteList.selectCategory,
       builder: (context, state) => SelectedCategory(),
+    ),
+    GoRoute(
+      path: RouteList.feedScreens,
+      name: RouteList.feedScreens,
+      builder: (context, state) => FeedScreen(),
     ),
   ]);
 }

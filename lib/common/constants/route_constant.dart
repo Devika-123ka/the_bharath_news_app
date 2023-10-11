@@ -17,4 +17,6 @@ class RouteList {
   static const String preLoginScreen = '/preLoginScreen';
   static const String selectDistricts = '/selectDistricts';
   static const String selectCategory = '/selectCategory';
+  static const String feedScreens = '/feedScreens';
+
 }

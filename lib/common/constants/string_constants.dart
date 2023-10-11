@@ -40,4 +40,13 @@ class StringConstants {
   static const String save = "save";
   static const String selectCategory = "selectCategory";
   static const String submit = "submit";
+
+  static const String myProfile = "myProfile";
+  static const String fullName = "fullName";
+  static const String email = "email";
+  static const String gender = "gender";
+  static const String dateOfBirth = "dateOfBirth";
+  static const String settings = "settings";
+  static const String aboutUs = "aboutUs";
+  static const String fAQ = "fAQ";
 }
