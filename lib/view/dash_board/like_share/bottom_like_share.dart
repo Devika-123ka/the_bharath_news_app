@@ -32,7 +32,7 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      height: getSize(context).height * 0.08,
+      height: getSize(context).height * 0.07,
       width: getSize(context).width * 0.92,
       child: Padding(
         padding: EdgeInsets.all(10),
@@ -57,8 +57,8 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
       ),
       decoration: BoxDecoration(
         color: AppColors.app_bgcolor,
-        border: Border.all(width: 1, color: AppColors.border_color),
-        borderRadius: BorderRadius.circular(25),
+        border: Border.all(width: 0.2, color: AppColors.border_color),
+        borderRadius: BorderRadius.circular(28),
       ),
     );
   }

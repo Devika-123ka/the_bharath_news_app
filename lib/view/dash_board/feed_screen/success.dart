@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
+import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../account_create_successful/account_sucessful.dart';
