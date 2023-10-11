@@ -27,7 +27,7 @@ class LoginScreen extends StatelessWidget with BaseContextHelpers, ValidationMix
         key: _formKey,
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.only(left: 30),
+            padding: const EdgeInsets.only(left: 20,),
             child: Column(
              crossAxisAlignment: CrossAxisAlignment.start,
               children: [

@@ -16,13 +16,13 @@ class FeedWriterName extends StatelessWidget with BaseContextHelpers{
         width: (getSize(context).width*0.1+20),
         height: (getSize(context).height*0.02+3),
         decoration: BoxDecoration(
-          color: AppColors.border_color,
+          color: Color.fromRGBO(0, 0, 0, 0.16),
           borderRadius: BorderRadius.circular(50),
         ),
-        child: Text('Post by',style: TextStyles.caption2(color: AppColors.app_text_color),textAlign: TextAlign.center,),
+        child: Center(child: Text('Post by',style: TextStyles.caption2(color: AppColors.border_color),textAlign: TextAlign.center,)),
        ),
        addHorizontal(10),
-       Text(feedwritername,style: TextStyles.caption2(color: AppColors.app_text_color),)
+       Text(feedwritername,style: TextStyles.caption2(color: AppColors.border_color),)
       
       ],
      ),
