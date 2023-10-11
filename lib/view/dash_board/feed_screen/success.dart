@@ -10,12 +10,12 @@ class SuccessFull extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AccountSuccess(
-        images:ImageConstants.sucessfullimage,
-          title_Success: StringConstants.title_Success.t(context),
-          subtitle_success: StringConstants.subtitle_success.t(context),
-          bottom_help: StringConstants.bottom_help.t(context),
-          need_helps: StringConstants.need_helps.t(context)),
+      // body: AccountSuccess(
+      //   images:ImageConstants.sucessfullimage,
+      //     title_Success: StringConstants.title_Success.t(context),
+      //     subtitle_success: StringConstants.subtitle_success.t(context),
+      //     bottom_help: StringConstants.bottom_help.t(context),
+      //     need_helps: StringConstants.need_helps.t(context)),
     );
   }
 }

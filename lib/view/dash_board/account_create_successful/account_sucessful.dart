@@ -4,7 +4,6 @@ import 'package:flutter_svg/svg.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
-import '../../../core/api_mixin.dart';
 
 Future<void> successAleartBox(
   BuildContext context,
@@ -19,25 +18,24 @@ Future<void> successAleartBox(
     builder: (
       BuildContext context,
     ) {
-      Widget sizedbox(var height) {
-        return SizedBox(height:height);
+      Widget sizedbox({double? height, double? width}) {
+        return SizedBox(height: height, width: width);
       }
 
+      final height = MediaQuery.of(context).size;
       return AlertDialog(
         backgroundColor: AppColors.white,
         actions: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
-                height: 30,
-              ),
+              sizedbox(height: 30),
               SvgPicture.asset(
                 ImageConstants.sucessfullimage,
-                height: getSize(context).height * 0.13,
-                width: getSize(context).width * 0.13,
+                height: height.height * 0.13,
+                width: height.width * 0.13,
               ),
-              addVertical(10),
+              sizedbox(height: 10),
               Text(
                 title_Success,
                 style:
@@ -50,7 +48,7 @@ Future<void> successAleartBox(
                     fontWeight: FontWeight.normal,
                     color: AppColors.sub_title_color),
               ),
-              addVertical(48),
+              sizedbox(height: 48),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
