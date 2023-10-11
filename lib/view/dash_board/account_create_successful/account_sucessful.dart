@@ -1,54 +1,54 @@
 import 'package:flutter/material.dart';
-import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/text_styles.dart';
-import '../../../core/api_mixin.dart';
+import 'package:flutter_svg/svg.dart';
 
-class AccountSuccess extends StatelessWidget with BaseContextHelpers {
-  AccountSuccess({
-    super.key,
-    required this.title_Success,
-    required this.subtitle_scuess,
-    required this.bottom_help,
-    required this.email_help,
-    required this.images,
-  });
-  final String images;
-  final String title_Success;
-  final String subtitle_scuess;
-  final String bottom_help;
-  final String email_help;
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.border_color,
-      body: Center(
-        child: Container(
-          height: getSize(context).height * 0.4,
-          width: getSize(context).width * 0.9,
-          
-          decoration: BoxDecoration(
-              color: AppColors.app_bgcolor,
-              borderRadius: BorderRadius.circular(15)),
-          child: Column(
+import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../common/constants/text_styles.dart';
+
+Future<void> successAleartBox(
+  BuildContext context,
+  String images,
+  String title_Success,
+  String subtitle_success,
+  String bottom_help,
+  String need_helps,
+) {
+  return showDialog(
+    context: context,
+    builder: (
+      BuildContext context,
+    ) {
+      Widget sizedbox({double? height, double? width}) {
+        return SizedBox(height: height, width: width);
+      }
+
+      final height = MediaQuery.of(context).size;
+      return AlertDialog(
+        backgroundColor: AppColors.white,
+        actions: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              addVertical(30),
-              Center(child: Image.asset(images)),
-              SizedBox(
-                height: 10,
+              sizedbox(height: 30),
+              SvgPicture.asset(
+                ImageConstants.sucessfullimage,
+                height: height.height * 0.13,
+                width: height.width * 0.13,
               ),
-              Center(
-                  child: Text(
+              sizedbox(height: 10),
+              Text(
                 title_Success,
                 style:
                     TextStyles.body1(fontWeight: FontWeight.bold, fontSize: 20),
-              )),
-              Center(
-                  child: Text(
-                subtitle_scuess,
+              ),
+              Text(
+                subtitle_success,
                 style: TextStyles.body2(
-                    fontSize: 14, fontWeight: FontWeight.normal,color: AppColors.sub_title_color),
-              )),
-              addVertical(48),
+                    fontSize: 14,
+                    fontWeight: FontWeight.normal,
+                    color: AppColors.sub_title_color),
+              ),
+              sizedbox(height: 48),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -57,7 +57,7 @@ class AccountSuccess extends StatelessWidget with BaseContextHelpers {
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       )),
-                  Text(email_help,
+                  Text(need_helps,
                       style: TextStyles.body1(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
@@ -66,8 +66,8 @@ class AccountSuccess extends StatelessWidget with BaseContextHelpers {
               )
             ],
           ),
-        ),
-      ),
-    );
-  }
+        ],
+      );
+    },
+  );
 }

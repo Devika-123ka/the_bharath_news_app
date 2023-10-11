@@ -28,6 +28,11 @@
     "likes": "10 Likes",
     "bundleid": "com.example.newsapp",
     "share": "Share",
+    "title_Success":"Account created successfully",
+    "subtitle_success":"You can edit anytime if you need.",
+    "bottom_help":"Need help? Email:",
+    "need_helps":" help@thebharat.in",
+
     "save":"Save",
     "getOTP":"Get OTP",
     "letsjoinwithusExploreNews":"Let’s join with us\n Explore News",

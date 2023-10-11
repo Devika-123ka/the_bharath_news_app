@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/dash_board/account_create_successful/account_sucessful.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
+import '../account_create_successful/account_sucessful.dart';
 
 class SuccessFull extends StatelessWidget {
   SuccessFull({super.key});
@@ -7,12 +10,12 @@ class SuccessFull extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AccountSuccess(
-        images:"assets/images/right.jpg",
-          title_Success: "Account created successfully",
-          subtitle_scuess: "You can edit anytime if you need.",
-          bottom_help: "Need help? Email:",
-          email_help: " help@thebharatnews.in"),
+      // body: successAleartBox(
+      //   images:ImageConstants.sucessfullimage,
+      //     title_Success: StringConstants.title_Success.t(context),
+      //     subtitle_success: StringConstants.subtitle_success.t(context),
+      //     bottom_help: StringConstants.bottom_help.t(context),
+      //     need_helps: StringConstants.need_helps.t(context)),
     );
   }
 }
