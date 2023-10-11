@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-import 'package:the_bharat_news_app/view/widget/feed_images.dart';
-import 'package:the_bharat_news_app/view/widget/feed_main_content.dart';
-import 'package:the_bharat_news_app/view/widget/feed_sub_content.dart';
-import 'package:the_bharat_news_app/view/widget/feed_writer_component.dart';
-import 'package:the_bharat_news_app/view/widget/feed_video.dart';
-import 'package:the_bharat_news_app/view/widget/feed_video_component.dart';
+import '../../common/constants/app_colors.dart';
+import '../../common/constants/image_constants.dart';
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
+import '../../core/api_mixin.dart';
+import '../widget/feed_images.dart';
+import '../widget/feed_content.dart';
+import '../widget/feed_writer_component.dart';
+import '../widget/feed_video.dart';
+import '../widget/feed_video_component.dart';
 
 class FeedScreen extends StatelessWidget with BaseContextHelpers{
   @override
@@ -17,17 +16,41 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers{
    return SafeArea(
      child: Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-       body: Column(
-        children: [
-          FeedVideos(),
-          addVertical(30),
-          FeedMainContent(feedmaintitle:StringConstants.feedMainContent.t(context) ),
-          addVertical(16),
-          FeedSubContent(feedsubcontent: StringConstants.feedSubContent.t(context)),
-          addVertical(60),
-          FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
-         
-        ],
+       body: PageView(
+        scrollDirection: Axis.vertical,
+         children:[ Column(
+          children: [
+            FeedVideoPlayer(),
+            addVertical(30),
+            FeedContent(feedmaintitle:StringConstants.feedMainContent.t(context),
+            feedsubcontent: StringConstants.feedSubContent.t(context), ),
+            addVertical(60),
+            FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
+           
+          ],
+         ),
+         Column(
+          children: [
+            FeedVideos(),
+            addVertical(30),
+            FeedContent(feedmaintitle:StringConstants.feedMainContent.t(context),
+            feedsubcontent: StringConstants.feedSubContent.t(context), ),
+            addVertical(60),
+            FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
+           
+          ],
+         ),
+         Column(
+          children: [
+            FeedImage(news_image: ImageConstants.thumbnailimage),
+            addVertical(30),
+            FeedContent(feedmaintitle:StringConstants.feedMainContent.t(context),
+            feedsubcontent: StringConstants.feedSubContent.t(context)) ,
+            addVertical(25),
+            FeedWriterName(feedwritername: 'Venkat Krishna Rao',),
+           
+          ],
+         ),]
        ),
      ),
    );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/common/constants/text_styles.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../common/constants/app_colors.dart';
+import '../../common/constants/text_styles.dart';
+import '../../core/api_mixin.dart';
 
 class FeedWriterName extends StatelessWidget with BaseContextHelpers{
   const FeedWriterName({super.key,required this.feedwritername});
@@ -14,15 +14,15 @@ class FeedWriterName extends StatelessWidget with BaseContextHelpers{
       children: [
        Container(
         width: (getSize(context).width*0.1+20),
-        height: getSize(context).height*0.02,
+        height: (getSize(context).height*0.02+3),
         decoration: BoxDecoration(
-          color: AppColors.profilecolor,
+          color: AppColors.border_color,
           borderRadius: BorderRadius.circular(50),
         ),
-        child: Text('Post by',style: TextStyles.caption2(color: AppColors.border_color),textAlign: TextAlign.center,),
+        child: Text('Post by',style: TextStyles.caption2(color: AppColors.app_text_color),textAlign: TextAlign.center,),
        ),
        addHorizontal(10),
-       Text(feedwritername,style: TextStyles.caption2(color: AppColors.border_color),)
+       Text(feedwritername,style: TextStyles.caption2(color: AppColors.app_text_color),)
       
       ],
      ),

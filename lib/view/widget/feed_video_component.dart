@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../common/constants/app_colors.dart';
+import '../../core/api_mixin.dart';
 import 'package:flick_video_player/flick_video_player.dart';
 import 'package:video_player/video_player.dart';
 class FeedVideoPlayer extends StatelessWidget with BaseContextHelpers{

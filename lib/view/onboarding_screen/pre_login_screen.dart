@@ -19,6 +19,7 @@ class PreLoginScreen extends StatelessWidget with BaseContextHelpers{
        addVertical(getSize(context).height*0.4+20),
         Card(
             color: AppColors.white,
+            surfaceTintColor: AppColors.white,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             margin: EdgeInsets.all(40),
           child: Padding(

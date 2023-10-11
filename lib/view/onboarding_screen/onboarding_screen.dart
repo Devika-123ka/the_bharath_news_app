@@ -13,7 +13,7 @@ class OnBoardingScreen extends StatelessWidget with BaseContextHelpers{
       children: [
               Container(
                 width: getSize(context).width*0.2,
-                height: (getSize(context).height*0.4+40)
+                height: (getSize(context).height*0.4+30)
               ),
             CarousealSliders()
           ],

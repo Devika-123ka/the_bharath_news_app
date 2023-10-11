@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../common/constants/app_colors.dart';
+import '../../core/api_mixin.dart';
 
 class FeedImage extends StatelessWidget with BaseContextHelpers{
   const FeedImage({super.key,required this.news_image});

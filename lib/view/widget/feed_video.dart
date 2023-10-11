@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../common/constants/app_colors.dart';
+import '../../core/api_mixin.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class FeedVideos extends StatefulWidget with BaseContextHelpers{
@@ -19,7 +19,7 @@ class _FeedVideosState extends State<FeedVideos> {
     _controller=YoutubePlayerController(initialVideoId: videoId!,flags: YoutubePlayerFlags(
       autoPlay: false,
       hideControls: false,
-     startAt: 15, 
+     startAt: 0, 
       ));
     super.initState();
   }
@@ -52,7 +52,7 @@ class _FeedVideosState extends State<FeedVideos> {
       ],
     ),
     Positioned(
-       bottom: -20,
+       bottom: -22,
           left: 330,
           child: Center(
             child: CircleAvatar(
