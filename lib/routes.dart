@@ -18,7 +18,7 @@ import 'view/splash/splash_screen.dart';
 
 class Routes {
   static GoRouter router =
-      GoRouter(initialLocation: RouteList.accountsuccess, routes: <GoRoute>[
+      GoRouter(initialLocation: RouteList.splash, routes: <GoRoute>[
     GoRoute(
       path: RouteList.splash,
       name: RouteList.splash,

@@ -257,7 +257,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
       onPressed: () {
         if(_formKey.currentState!.validate()){
            _formKey.currentState!.save();
-                       context.go(RouteList.feedScreens);
+                       context.go(RouteList.accountsuccess);
         }
       },
       ),

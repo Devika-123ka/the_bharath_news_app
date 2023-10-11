@@ -10,7 +10,7 @@ class SuccessFull extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // body: AccountSuccess(
+      // body: successAleartBox(
       //   images:ImageConstants.sucessfullimage,
       //     title_Success: StringConstants.title_Success.t(context),
       //     subtitle_success: StringConstants.subtitle_success.t(context),
