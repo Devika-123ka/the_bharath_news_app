@@ -17,10 +17,12 @@ mixin ValidationMixins {
   } 
    String? validatePhoneNumber(value) {
     if (value!.isEmpty) {
-      return "Please enter phone no";
+      String errortext= "Please enter your Mobile Number";
+      return errortext;
     } 
      else if (!phonenovalid(value)) {
-      return 'Enter vaild number';
+      String errortext ='Enter vaild  mobile number';
+      return errortext;
      }
     return null;
   }

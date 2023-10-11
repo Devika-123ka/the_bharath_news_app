@@ -29,6 +29,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final TextStyle? labelstyle;
   final InputBorder? enableborder;
   final Color? titleColor;
+ 
   const InputTextField(
       {Key? key,
       this.label,
@@ -53,6 +54,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       this.validator,
       this.borderRadius,
       this.maxLength,
+     
       this.titleColor})
       : super(key: key);
   @override
@@ -61,6 +63,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       style: TextStyles.body3(
         color: AppColors.app_text_color,
         fontWeight: FontWeight.w400,
+        fontSize: 16
       ),
       controller: controller,
       inputFormatters: inputFormatters,
@@ -72,14 +75,14 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       keyboardType: keyboardType,
       textAlign: textAlign ?? TextAlign.start,
       decoration: InputDecoration(
-        errorStyle: TextStyles.body3(fontWeight: FontWeight.w400,color: AppColors.error_message_color),
+        errorStyle: TextStyles.body3(fontWeight: FontWeight.w400,color: AppColors.error_message_color,height:0.3),
         labelStyle: labelstyle,
         fillColor: fillcolor,
         filled: isfilled ?? false,
         enabledBorder: enableborder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: BorderSide(color: AppColors.app_text_color),
+              borderSide: BorderSide(color: AppColors.border_color),
             ),
         labelText: label,
         contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),

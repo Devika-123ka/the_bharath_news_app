@@ -1,13 +1,14 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import 'package:the_bharat_news_app/common/constants/text_styles.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../widget/drop_down_component.dart';
 import '../../common/validations/validate_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/string_constants.dart';
-import '../../common/constants/text_styles.dart';
-import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../widget/button.dart';
 import '../widget/text_field.dart';
@@ -24,13 +25,13 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
     backgroundColor: AppColors.app_bgcolor,
    appBar: AppBar(
     backgroundColor: AppColors.white,
-    leading:InkWell(onTap: (){
+     leading:InkWell(onTap: (){
       context.goNamed('/otpScreen');
     },
-      child: Icon(Icons.arrow_back_outlined,color: AppColors.app_text_color,)),
+    child: Icon(Icons.arrow_back_outlined,color: AppColors.app_text_color,)),
     title: Text(StringConstants.myProfile.t(context),style: TextStyles.subtitle(),),
    ),
-   body: Form(
+    body: Form(
     key: _formKey,
      child: Padding(
        padding:  EdgeInsets.symmetric(horizontal: 20,vertical: 20),
@@ -67,7 +68,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                                   child: Image.asset(ImageConstants.camera),
                                    ),
                                  ),
-                               ), 
+                                    ), 
                           addVertical(20),
                          ],),
                          addVertical(60),
@@ -97,7 +98,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                               borderSide: BorderSide(color: AppColors.app_bgcolor)),
                             ),
                           ),
-                  addVertical(20),
+                            addVertical(20),
                    Padding(
                      padding: const EdgeInsets.symmetric(horizontal: 20),
                      child: InputTextField(
@@ -123,8 +124,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                              borderRadius: BorderRadius.circular(30),
                              borderSide: BorderSide(color: AppColors.profilecolor)
                            ),
-                         ),
-                   ),
+                            ),),
               addVertical(20),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -148,9 +148,9 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                         borderRadius: BorderRadius.circular(30),
                         borderSide: BorderSide(color: AppColors.app_bgcolor)
                       ),
-                     
+                         
                     ),
-              ),
+                      ),
             addVertical(20),  
              Padding(
                padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -160,10 +160,12 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                                       value: category,
                                          child: Text(
                                              category,
-                             style: TextStyle(fontSize: 16),
+                             style: TextStyle(fontSize: 14),
+                             
       ),
     );
-  }).toList(), hintText: StringConstants.gender.t(context),)
+  }).toList(), hintText: StringConstants.gender.t(context),
+  hintstyle: TextStyles.body2(color: AppColors.app_text_color,fontSize: 14)),
              ),
             addVertical(20), 
              Padding(
@@ -181,7 +183,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                        borderSide: BorderSide(color: AppColors.app_bgcolor)
                      ),
                    ),
-             ),
+                    ),
             addVertical(20),
             Align(
               alignment: Alignment.centerLeft,
@@ -198,7 +200,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                     color: AppColors.app_bgcolor,
                     borderRadius: BorderRadius.circular(30),
                    ),
-                   child: Padding(
+                     child: Padding(
                      padding: const EdgeInsets.only(left: 20,right: 12),
                      child: InkWell(
                       onTap: (){},
@@ -211,7 +213,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                        ),
                      ),
                    ),
-               )
+                       )
              ),
             addVertical(20),
               Padding(
@@ -235,15 +237,16 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
                        ),
                      ),
                    ),
-               )
+                     )
              ),
             addVertical(20)
              ],
            ),
+               
          ),
        ),
      ),
-   ),
+      ),
    bottomNavigationBar: Container(
     color: AppColors.white,
     width: double.infinity,
@@ -252,10 +255,11 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers,ValidationMi
       child: Button(text: StringConstants.submit.t(context),
       style: TextStyles.body1(fontSize: 18,color: AppColors.white),
       onPressed: () {
-        _formKey.currentState!.validate();
+        if(_formKey.currentState!.validate()){
+           _formKey.currentState!.save();
+                        context.go(RouteList.feedScreens);
+        }
       },
       ),
     ),
-   )
-  );
-}}
+   ));}}
