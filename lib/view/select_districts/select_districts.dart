@@ -10,6 +10,7 @@ import '../widget/text_field.dart';
 
 import '../../common/constants/route_constant.dart';
 
+// ignore: must_be_immutable
 class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
   SelectDistrictsScreen({super.key});
   final ValueNotifier<String> selectedDistrict = ValueNotifier<String>('');
@@ -99,8 +100,8 @@ class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-                    context.go(RouteList.selectCategory);
-                  },
+          context.go(RouteList.selectCategory);
+        },
       ),
     );
   }

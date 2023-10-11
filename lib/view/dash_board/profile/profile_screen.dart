@@ -1,0 +1,256 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../common/extenstions/string_extenstions.dart';
+import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../common/constants/route_constant.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/constants/text_styles.dart';
+import '../../../common/validations/validate_mixin.dart';
+import '../../../core/api_mixin.dart';
+import '../../widget/appbar_widget.dart';
+import '../../widget/bottom_navigation_bar_components.dart';
+import '../../widget/drop_down_component.dart';
+import '../../widget/text_field.dart';
+
+// ignore: must_be_immutable
+class ProfileScreen extends StatelessWidget
+    with BaseContextHelpers, ValidationMixins {
+  ProfileScreen({super.key});
+
+  final _formKey = GlobalKey<FormState>();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: AppColors.app_bgcolor,
+        appBar: AppBarWidget(
+          title: StringConstants.myProfile.t(context),
+        ),
+        body: Form(
+          key: _formKey,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: SingleChildScrollView(
+              child: Container(
+                width: getSize(context).width * 0.9,
+                decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.app_bgcolor)),
+                child: Column(
+                  children: [
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Container(
+                          margin: EdgeInsets.all(6),
+                          width: double.infinity,
+                          height: 140,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: AppColors.app_bgcolor),
+                            color: AppColors.profilecolor,
+                          ),
+                        ),
+                        Positioned(
+                          bottom: -44,
+                          left: 124,
+                          child: Center(
+                            child: CircleAvatar(
+                              radius: 50,
+                              backgroundColor: AppColors.app_bgcolor,
+                              child: Image.asset(ImageConstants.camera),
+                            ),
+                          ),
+                        ),
+                        addVertical(20),
+                      ],
+                    ),
+                    addVertical(60),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        children: [
+                          InputTextField(
+                            controller: nameController,
+                            validator: validateFirstName,
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(30),
+                            ],
+                            isfilled: true,
+                            fillcolor: AppColors.app_bgcolor,
+                            keyboardType: TextInputType.name,
+                            hintText: StringConstants.fullName.t(context),
+                            hintstyle: TextStyles.body2(
+                                color: AppColors.sub_title_color),
+                            prefixIcon: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                addHorizontal(15),
+                                addVertical(6),
+                                Icon(Icons.person_outline_outlined),
+                                VerticalDivider(
+                                  thickness: 2,
+                                  color: AppColors.app_bgcolor,
+                                  endIndent: 6,
+                                  indent: 6,
+                                ),
+                              ],
+                            ),
+                            enableBorderColor: AppColors.app_bgcolor,
+                          ),
+                          addVertical(20),
+                          InputTextField(
+                            keyboardType: TextInputType.phone,
+                            isfilled: true,
+                            fillcolor: AppColors.profilecolor,
+                            hintText: '9121466719',
+                            hintstyle: TextStyles.body2(
+                                color: AppColors.app_text_color),
+                            suffixIcon: const Icon(
+                              Icons.lock_outlined,
+                              color: AppColors.app_text_color,
+                            ),
+                            prefixIcon: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                addHorizontal(15),
+                                addVertical(6),
+                                Text(
+                                  "+91",
+                                  style: TextStyles.body2(),
+                                ),
+                                VerticalDivider(
+                                  thickness: 2,
+                                  color: AppColors.app_bgcolor,
+                                  endIndent: 6,
+                                  indent: 6,
+                                )
+                              ],
+                            ),
+                            enableBorderColor: AppColors.profilecolor,
+                          ),
+                          addVertical(20),
+                          InputTextField(
+                            controller: emailController,
+                            validator: validateemail,
+                            isfilled: true,
+                            fillcolor: AppColors.app_bgcolor,
+                            keyboardType: TextInputType.emailAddress,
+                            hintText: StringConstants.email.t(context),
+                            hintstyle: TextStyles.body2(
+                                color: AppColors.sub_title_color),
+                            prefixIcon: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                addHorizontal(15),
+                                addVertical(6),
+                                Icon(
+                                  Icons.email_outlined,
+                                  color: AppColors.app_text_color,
+                                ),
+                                VerticalDivider(
+                                  thickness: 2,
+                                  color: AppColors.app_bgcolor,
+                                  endIndent: 6,
+                                  indent: 6,
+                                )
+                              ],
+                            ),
+                            enableBorderColor: AppColors.app_bgcolor,
+                          ),
+                          addVertical(20),
+                          CustomDropDown(
+                              items: <String>[
+                                'MALE',
+                                'FEMALE',
+                                'OTHER',
+                              ].map<DropdownMenuItem<String>>(
+                                  (String category) {
+                                return DropdownMenuItem<String>(
+                                  value: category,
+                                  child: Text(
+                                    category,
+                                    style: TextStyle(fontSize: 14),
+                                  ),
+                                );
+                              }).toList(),
+                              hintText: StringConstants.gender.t(context),
+                              hintstyle: TextStyles.body2(
+                                  color: AppColors.app_text_color,
+                                  fontSize: 14)),
+                          addVertical(20),
+                          InputTextField(
+                            isfilled: true,
+                            fillcolor: AppColors.app_bgcolor,
+                            keyboardType: TextInputType.phone,
+                            hintText: StringConstants.dateOfBirth.t(context),
+                            hintstyle: TextStyles.body2(
+                                color: AppColors.sub_title_color),
+                            contentPadding: EdgeInsets.only(left: 20),
+                            suffixIcon: Icon(Icons.calendar_today_outlined),
+                            enableBorderColor: AppColors.app_bgcolor,
+                          ),
+                          addVertical(20),
+                          Align(
+                              alignment: Alignment.centerLeft,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 24),
+                                child: Text(
+                                  StringConstants.settings.t(context),
+                                  style: TextStyles.body2(),
+                                ),
+                              )),
+                          addVertical(20),
+                          _listTile(StringConstants.aboutUs.t(context), () {}),
+                          addVertical(20),
+                          _listTile(StringConstants.fAQ.t(context), () {}),
+                          addVertical(20)
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        bottomNavigationBar: BottomNavigationButton(
+          text: StringConstants.submit.t(context),
+          onPressed: () {
+            if (_formKey.currentState!.validate()) {
+                context.go(RouteList.homeScreen);
+            }
+          },
+        ));
+  }
+
+  Widget _listTile(
+    String title,
+    Function()? onTap,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.app_bgcolor,
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: ListTile(
+        onTap: onTap,
+        title: Text(
+          title,
+          style: TextStyles.body2(),
+        ),
+        trailing: Icon(
+          Icons.keyboard_arrow_right,
+          color: AppColors.app_text_color,
+        ),
+      ),
+    );
+  }
+}

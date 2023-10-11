@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../common/constants/string_constants.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
@@ -44,7 +43,7 @@ class BottomNavigationButton extends StatelessWidget with BaseContextHelpers {
               fontWeight: fontWeight,
               color: btnTxtColor ?? AppColors.white),
           onPressed: onPressed,
-          text: StringConstants.save ?? StringConstants.submit,
+          text: text,
         ),
       ),
     );

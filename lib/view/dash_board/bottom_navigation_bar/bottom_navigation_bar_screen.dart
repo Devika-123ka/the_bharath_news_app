@@ -1,86 +1,97 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
-import 'creator_screen.dart';
-import 'favorite_screen.dart';
-import 'feed_screen.dart';
-import 'notification_screen.dart';
-import 'profile_screen.dart';
-import 'secondindexprovider.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
+import '../feed_screen/feed_screen.dart';
+import '../add_feed/add_feed_screen.dart';
+import '../like/like_screen.dart';
+import '../notifications/notification_screen.dart';
+import '../profile/profile_screen.dart';
 
+// ignore: must_be_immutable
 class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
+  BottomNavigationHome({super.key});
+
   List<dynamic> screens = [
-    FavoriteScreen(),
-    Creator_screen(),
-    FeedScreens(),
+    LikeScreen(),
+    AddFeedScreen(),
+    FeedScreen(),
     NotificationScreen(),
     ProfileScreen(),
   ];
+
   @override
   Widget build(BuildContext context) {
-    //first data provider
-    final _screenindexprovider = Provider.of<screenIndexProvider>(context);
-    int currentScreenIndex = _screenindexprovider.fetchCurrentScreenIndex;
+    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    int currentScreenIndex = _dashBoardViewModel.fetchCurrentScreenIndex;
+
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: Colors.black,
-        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),
-        elevation: 0,
+        selectedItemColor: AppColors.black,
         type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         currentIndex: currentScreenIndex,
-        onTap: (value) => _screenindexprovider.updateScreenIndex(value),
+        onTap: (value) => _dashBoardViewModel.updateScreenIndex(value),
         items: [
           BottomNavigationBarItem(
-              label: '',
-              icon: Image.asset(
-                (currentScreenIndex == 0)
-                    ? ImageConstants.favoriteicons
-                    : ImageConstants.favoriteicon,
-                height: getSize(context).height * 0.05,
-                width: getSize(context).width * 0.05,
-              ),
-              backgroundColor: Colors.green),
-          BottomNavigationBarItem(
             label: '',
-            icon: Image.asset(
-                (currentScreenIndex == 1)
-                    ? ImageConstants.editicon
-                    : ImageConstants.editicon,
-                height: getSize(context).height * 0.05,
-                width: getSize(context).width * 0.05),
+            icon: _iconWidget(
+              context,
+              (currentScreenIndex == 0)
+                  ? ImageConstants.favoriteicons
+                  : ImageConstants.favoriteicon,
+            ),
           ),
           BottomNavigationBarItem(
             label: '',
-            icon: Image.asset(
-                (currentScreenIndex == 2)
-                    ? ImageConstants.feedicon
-                    : ImageConstants.feedicon,
-                height: getSize(context).height * 0.05,
-                width: getSize(context).width * 0.05),
+            icon: _iconWidget(
+              context,
+              (currentScreenIndex == 1)
+                  ? ImageConstants.editicon
+                  : ImageConstants.editicon,
+            ),
           ),
           BottomNavigationBarItem(
             label: '',
-            icon: Image.asset(
-                (currentScreenIndex == 3)
-                    ? ImageConstants.notificationicon
-                    : ImageConstants.notificationicon,
-                height: getSize(context).height * 0.05,
-                width: getSize(context).width * 0.05),
+            icon: _iconWidget(
+              context,
+              (currentScreenIndex == 2)
+                  ? ImageConstants.feedicon
+                  : ImageConstants.feedicon,
+            ),
           ),
           BottomNavigationBarItem(
             label: '',
-            icon: Image.asset(
-                (currentScreenIndex == 4)
-                    ? ImageConstants.person
-                    : ImageConstants.person,
-                height: getSize(context).height * 0.05,
-                width: getSize(context).width * 0.05),
+            icon: _iconWidget(
+              context,
+              (currentScreenIndex == 3)
+                  ? ImageConstants.notificationicon
+                  : ImageConstants.notificationicon,
+            ),
+          ),
+          BottomNavigationBarItem(
+            label: '',
+            icon: _iconWidget(
+              context,
+              (currentScreenIndex == 4)
+                  ? ImageConstants.person
+                  : ImageConstants.person,
+            ),
           ),
         ],
       ),
       body: screens[currentScreenIndex],
+    );
+  }
+
+  Widget _iconWidget(BuildContext context, String img) {
+    return Image.asset(
+      img,
+      height: getSize(context).height * 0.05,
+      width: getSize(context).width * 0.05,
     );
   }
 }
