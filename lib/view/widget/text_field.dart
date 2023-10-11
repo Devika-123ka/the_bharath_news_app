@@ -29,43 +29,41 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final TextStyle? labelstyle;
   final InputBorder? enableborder;
   final Color? titleColor;
- 
-  const InputTextField(
-      {Key? key,
-      this.label,
-      this.controller,
-      this.textAlign,
-      this.maxLines,
-      this.isfilled = false,
-      this.width,
-      this.contentPadding,
-      this.onTap,
-      this.border,
-      this.enableborder,
-      this.labelstyle,
-      this.fillcolor,
-      this.inputFormatters,
-      this.keyboardType,
-      this.hintText,
-      this.obsecureText = false,
-      this.suffixIcon,
-      this.hintstyle,
-      this.prefixIcon,
-      this.validator,
-      this.borderRadius,
-      this.maxLength,
-      this.titleColor,})
-     
-      this.titleColor})
-      : super(key: key);
+
+  const InputTextField({
+    Key? key,
+    this.label,
+    this.controller,
+    this.textAlign,
+    this.maxLines,
+    this.isfilled = false,
+    this.width,
+    this.contentPadding,
+    this.onTap,
+    this.border,
+    this.enableborder,
+    this.labelstyle,
+    this.fillcolor,
+    this.inputFormatters,
+    this.keyboardType,
+    this.hintText,
+    this.obsecureText = false,
+    this.suffixIcon,
+    this.hintstyle,
+    this.prefixIcon,
+    this.validator,
+    this.borderRadius,
+    this.maxLength,
+    this.titleColor,
+  });
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       style: TextStyles.body3(
-        color: AppColors.app_text_color,
-        fontWeight: FontWeight.w400,
-        fontSize: 16
-      ),
+          color: AppColors.app_text_color,
+          fontWeight: FontWeight.w400,
+          fontSize: 16),
       controller: controller,
       inputFormatters: inputFormatters,
       maxLines: maxLines ?? 1,
@@ -76,15 +74,17 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       keyboardType: keyboardType,
       textAlign: textAlign ?? TextAlign.start,
       decoration: InputDecoration(
-        errorStyle: TextStyles.body3(fontWeight: FontWeight.w400,color: AppColors.error_message_color,height:0.3),
+        errorStyle: TextStyles.body3(
+            fontWeight: FontWeight.w400,
+            color: AppColors.error_message_color,
+            height: 0.3),
         labelStyle: labelstyle,
         fillColor: fillcolor,
         filled: isfilled ?? false,
         enabledBorder: enableborder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: BorderSide(color: AppColors.app_text_color) ,
-              borderSide: BorderSide(color: AppColors.border_color),
+              borderSide: BorderSide(color: AppColors.app_text_color),
             ),
         labelText: label,
         contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),
@@ -98,7 +98,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         prefixIcon: prefixIcon,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
-          borderSide:  BorderSide(
+          borderSide: BorderSide(
             color: AppColors.app_text_color,
           ),
         ),
