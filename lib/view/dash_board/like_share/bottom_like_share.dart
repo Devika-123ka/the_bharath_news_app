@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
@@ -55,9 +56,9 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
         ),
       ),
       decoration: BoxDecoration(
-        border: Border.all(width: 1, color: AppColors.white),
-        borderRadius: BorderRadius.circular(20),
-      
+        color: AppColors.app_bgcolor,
+        border: Border.all(width: 1, color: AppColors.border_color),
+        borderRadius: BorderRadius.circular(25),
       ),
     );
   }
@@ -66,8 +67,8 @@ class BottomShareLike extends StatelessWidget with BaseContextHelpers {
     return Row(
       children: [
         Image.asset(iconimage,
-            height: getSize(context).height * 0.05,
-            width: getSize(context).width * 0.05),
+            height: getSize(context).height * 0.04,
+            width: getSize(context).width * 0.04),
         addHorizontal(5),
         Text(
           iconname,

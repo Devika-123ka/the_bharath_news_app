@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/dash_board/bottom_navigation_bar/secondindexprovider.dart';
 
 import 'data/language.dart';
 import 'routes.dart';
@@ -19,6 +20,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => SampleViewModel()),
+        ChangeNotifierProvider(create: (context) => screenIndexProvider())
       ],
       child: MaterialApp.router(
         title: "The Bharat News App",
