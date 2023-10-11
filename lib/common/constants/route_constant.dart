@@ -15,6 +15,6 @@ static const String homeScreen= '/homeScreen';
   static const String loginScreen = '/loginScreen';
   static const String profileScreen = '/profileScreen';
   static const String preLoginScreen = '/preLoginScreen';
-  
+  static const String feedScreens = '/feedScreens';
 
 }
