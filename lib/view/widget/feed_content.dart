@@ -94,7 +94,9 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
             derscription,
+            maxLines: 13,
             style: TextStyles.body2(
+              fontSize: 14,
                 color: AppColors.black, fontWeight: FontWeight.w300),
           ),
         ),
@@ -104,18 +106,19 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           child: Row(
             children: [
               Container(
-                width: (getSize(context).width * 0.1 + 20),
-                height: (getSize(context).height * 0.02 + 3),
                 decoration: BoxDecoration(
                   color: Color.fromRGBO(0, 0, 0, 0.16),
                   borderRadius: BorderRadius.circular(50),
                 ),
                 child: Center(
-                    child: Text(
-                  StringConstants.postBy.t(context),
-                  style: TextStyles.caption2(color: AppColors.border_color),
-                  textAlign: TextAlign.center,
-                )),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 9,vertical: 1.5),
+                      child: Text(
+                                      StringConstants.postBy.t(context),
+                                      style: TextStyles.caption2(color: AppColors.border_color),
+                                      textAlign: TextAlign.center,
+                                    ),
+                    )),
               ),
               addHorizontal(10),
               Text(
