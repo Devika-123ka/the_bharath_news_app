@@ -12,6 +12,7 @@ class CustomDropDown extends StatefulWidget with BaseContextHelpers {
 final String hintText;
   final TextStyle? style;
   final TextStyle? hintstyle;
+ final BoxDecoration?decoration;
  var initialvalue;
    CustomDropDown(
       {super.key,
@@ -19,7 +20,7 @@ final String hintText;
      // required this.dropDownList,
       this.hintstyle,
       required this.items,
-      
+      this.decoration,
       required this.hintText,
       });
 
@@ -31,7 +32,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: widget.decoration?? BoxDecoration(
        color: AppColors.app_bgcolor,
          
           borderRadius: BorderRadius.circular(30),
@@ -45,6 +46,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
                 child: DropdownButton(
                 
                  dropdownColor: AppColors.white,
+               
               items: widget.items,
               icon: Icon(
                 Icons.keyboard_arrow_down,
@@ -53,8 +55,9 @@ class _CustomDropDownState extends State<CustomDropDown> {
               value: widget.initialvalue,
               hint: Text(
                 widget.hintText,
-                style: TextStyles.subtitle(color: Color(0xff8A90A2),fontSize: 16),
+                style:widget.hintstyle?? TextStyles.subtitle(color: Color(0xff8A90A2),fontSize: 16),
               ),
+            
               onChanged:(newvalue){
                 setState(() {
                   widget.initialvalue=newvalue;

@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../common/constants/route_constant.dart';
+import '../../../common/constants/text_styles.dart';
+import '../../../core/api_mixin.dart';
+import '../../widget/button.dart';
+
+class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers{
+  const CreatingFeedLoginScreen ({super.key});@override
+  Widget build(BuildContext context) {
+   return SafeArea(
+     child: Scaffold(
+      backgroundColor: AppColors.app_primary_color,
+      body: Align(
+        alignment: Alignment.center,
+        child: Column(
+          children: [
+            Spacer(),
+            Image.asset(ImageConstants.createfeedlogo),
+            addVertical(10),
+            Text("The Bharat NEWS offers you a great\n opportunity to be the VOICE OF BHARAT.",
+            style:TextStyles.body4(color: AppColors.app_bgcolor) ,textAlign:TextAlign.center,),
+            SvgPicture.asset(ImageConstants.createSvg),
+            Spacer(),
+            Button(text: "Join Now",
+            primary: AppColors.app_secondary_color,
+            width: (getSize(context).width*0.6+20),
+            onPressed: (){
+              context.go(RouteList.kycScreen);
+            },),
+            addVertical(10),
+          ],
+        ),
+      ),
+     ),
+   );
+  }
+}

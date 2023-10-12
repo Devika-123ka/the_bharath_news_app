@@ -16,3 +16,7 @@ bool phonenovalid(String phoneno) {
     return RegExp('^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}\$')
         .hasMatch(phoneno);
   }
+ bool namevalidation(String name) {
+    return  RegExp('[a-zA-Z]')
+        .hasMatch(name);
+  } 
