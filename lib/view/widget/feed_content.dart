@@ -1,23 +1,132 @@
 import 'package:flutter/material.dart';
+
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
 
-class FeedContent extends StatelessWidget with BaseContextHelpers{
-  const FeedContent({super.key,required this.feedmaintitle,required this.feedsubcontent});
-  final String feedmaintitle;
-  final String feedsubcontent;
+class FeedContent extends StatelessWidget with BaseContextHelpers {
+  FeedContent(
+      {super.key,
+      required this.title,
+      required this.derscription,
+      required this.news_image,
+      required this.feedWriterName});
+  final String title;
+  final String derscription;
+  final String news_image;
+  final String feedWriterName;
+
+  final ValueNotifier<Icon> selecteButtonNotifier = ValueNotifier<Icon>(Icon(
+    Icons.favorite_outline_outlined,
+    color: AppColors.black,
+  ));
+  
   @override
   Widget build(BuildContext context) {
-   return Padding(
-     padding: const EdgeInsets.symmetric(horizontal: 20),
-     child: Column(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(feedmaintitle,style: TextStyles.body2(fontWeight: FontWeight.bold,color: AppColors.black),),
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: double.infinity,
+              height: getSize(context).height * 0.30,
+              child: Image.asset(
+                news_image,
+                fit: BoxFit.fill,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.app_primary_color,
+              ),
+            ),
+            Positioned(
+              bottom: -20,
+              left: MediaQuery.of(context).size.width * 0.8,
+              child: Center(
+                child: CircleAvatar(
+                  radius: 22,
+                  backgroundColor: AppColors.white,
+                  child: ValueListenableBuilder(
+                      valueListenable: selecteButtonNotifier,
+                      builder:
+                          (BuildContext context, dynamic value, Widget? child) {
+                        return Center(
+                            child: InkWell(
+                                onTap: () {
+                                  selecteButtonNotifier.value = Icon(
+                                    Icons.favorite_outline_outlined,
+                                    color: AppColors.app_primary_color,
+                                  );
+                                },
+                                child: value ==
+                                        Icon(
+                                          Icons.favorite_outline_outlined,
+                                          color: AppColors.black,
+                                        )
+                                    ? Icon(
+                                        Icons.favorite_outline_outlined,
+                                        color: AppColors.black,
+                                      )
+                                    : Icon(
+                                        Icons.favorite,
+                                        color: AppColors.app_primary_color,
+                                      )));
+                      }),
+                ),
+              ),
+            ),
+          ],
+        ),
+        addVertical(30),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            title,
+            style: TextStyles.body2(
+                fontWeight: FontWeight.bold, color: AppColors.black),
+          ),
+        ),
         addVertical(20),
-        Text(feedsubcontent,style: TextStyles.body2(color:Colors.black87,fontWeight: FontWeight.w300),)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            derscription,
+            style: TextStyles.body2(
+                color: AppColors.black, fontWeight: FontWeight.w300),
+          ),
+        ),
+        Spacer(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              Container(
+                width: (getSize(context).width * 0.1 + 20),
+                height: (getSize(context).height * 0.02 + 3),
+                decoration: BoxDecoration(
+                  color: Color.fromRGBO(0, 0, 0, 0.16),
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: Center(
+                    child: Text(
+                  StringConstants.postBy.t(context),
+                  style: TextStyles.caption2(color: AppColors.border_color),
+                  textAlign: TextAlign.center,
+                )),
+              ),
+              addHorizontal(10),
+              Text(
+                feedWriterName,
+                style: TextStyles.caption2(color: AppColors.border_color),
+              )
+            ],
+          ),
+        ),
+        addVertical(10),
       ],
-     ),
-   );
+    );
   }
 }

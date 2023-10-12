@@ -35,23 +35,22 @@ class StringConstants {
   static const String subtitle_success = "subtitle_success";
   static const String bottom_help = "bottom_help";
   static const String need_helps = "need_helps";
- 
-   static const String getOTP = 'getOTP';
-   static const String letsjoinwithusExploreNews="letsjoinwithusExploreNews";
-   static const String loginButtonScreenSubTitle="loginButtonScreenSubTitle";
-   static const String loginButtonName ="loginButtonName";
-   static const String myProfile = "myProfile";
-   static const String fullName = "fullName";
-   static const String email = "email";
-   static const String gender = "gender";
-   static const String dateOfBirth = "dateOfBirth";
-   static const String settings = "settings";
-   static const String aboutUs = "aboutUs";
-   static const String fAQ = "fAQ";
+  static const String getOTP = 'getOTP';
+  static const String letsjoinwithusExploreNews = "letsjoinwithusExploreNews";
+  static const String loginButtonScreenSubTitle = "loginButtonScreenSubTitle";
+  static const String loginButtonName = "loginButtonName";
+  static const String myProfile = "myProfile";
+  static const String fullName = "fullName";
+  static const String email = "email";
+  static const String gender = "gender";
+  static const String dateOfBirth = "dateOfBirth";
+  static const String settings = "settings";
+  static const String aboutUs = "aboutUs";
+  static const String fAQ = "fAQ";
   static const String submit = "submit";
   static const String selectDistricts = "selectDistricts";
   static const String search = "Search";
   static const String save = "save";
   static const String selectCategory = "selectCategory";
-  
+  static const String postBy = "postBy";
 }
