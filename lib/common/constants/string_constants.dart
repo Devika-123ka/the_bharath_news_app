@@ -67,4 +67,5 @@ class StringConstants {
   static const String selectRegional = "selectRegional";
   static const String formore = "formore";
   static const String hanamkondahyderabad = "hanamkondahyderabad";
+  static const String postBy = "postBy";
 }

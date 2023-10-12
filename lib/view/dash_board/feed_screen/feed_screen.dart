@@ -1,51 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/image_constants.dart';
-import '../../../common/constants/string_constants.dart';
-import '../../../common/extenstions/string_extenstions.dart';
 import '../../../core/api_mixin.dart';
-import '../../widget/feed_images.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 import '../../widget/feed_content.dart';
-import '../../widget/feed_writer_component.dart';
-import '../../widget/feed_video.dart';
 
 class FeedScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
+    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
-        body: PageView(scrollDirection: Axis.vertical, children: [
-          Column(
-            children: [
-              FeedImage(news_image: ImageConstants.thumbnailimage),
-              addVertical(30),
-              FeedContent(
-                  feedmaintitle: StringConstants.feedMainContent.t(context),
-                  feedsubcontent: StringConstants.feedSubContent.t(context)),
-              Spacer(),
-              FeedWriterName(
-                feedwritername: 'Venkat Krishna Rao',
-              ),
-              addVertical(10)
-            ],
-          ),
-          Column(
-            children: [
-              FeedVideos(),
-              addVertical(30),
-              FeedContent(
-                feedmaintitle: StringConstants.feedMainContent.t(context),
-                feedsubcontent: StringConstants.feedSubContent.t(context),
-              ),
-              Spacer(),
-              FeedWriterName(
-                feedwritername: 'Venkat Krishna Rao',
-              ),
-              addVertical(10),
-            ],
-          ),
-        ]),
+        body: PageView(
+          scrollDirection: Axis.vertical,
+          children: _dashBoardViewModel.feedData!
+              .map((e) => FeedContent(
+                  title: e.title ?? '',
+                  derscription: e.description ?? '',
+                  news_image: e.url ?? '',
+                  feedWriterName: e.source ?? ''))
+              .toList(),
+        ),
       ),
     );
   }
