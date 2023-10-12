@@ -5,6 +5,7 @@ import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
+import '../add_feed/create_feed_poll.dart';
 import '../feed_screen/feed_screen.dart';
 import '../add_feed/add_feed_screen.dart';
 import '../like/like_screen.dart';
@@ -17,7 +18,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
 
   List<dynamic> screens = [
     LikeScreen(),
-    AddFeedScreen(),
+    CreateFeedPoll(),
     FeedScreen(),
     NotificationScreen(),
     ProfileScreen(),

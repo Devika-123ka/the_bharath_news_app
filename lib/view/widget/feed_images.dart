@@ -13,7 +13,7 @@ class FeedImage extends StatelessWidget with BaseContextHelpers{
       children: [
         Container(
           width: double.infinity,
-          height: getSize(context).height * 0.35,
+          height: getSize(context).height * 0.25,
           child: Image.asset(
             news_image,
             fit: BoxFit.fill,

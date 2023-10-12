@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import '../../common/constants/route_constant.dart';
+
 import '../../common/constants/app_colors.dart';
+import '../../common/constants/route_constant.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
@@ -11,7 +12,8 @@ import '../../core/api_mixin.dart';
 import '../widget/button.dart';
 
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
-  const OTPScreen({super.key});
+  OTPScreen({super.key});
+  String expectedOTP = "1234";
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +87,11 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                           fieldWidth: 60,
                         ),
                         length: 4,
-                        onCompleted: (v) {},
+                        onCompleted: (v) {
+                          if (v == expectedOTP) {
+                            context.go(RouteList.profileScreen);
+                          } else {}
+                        },
                         onChanged: (value) {},
                       ),
                       addVertical(10),

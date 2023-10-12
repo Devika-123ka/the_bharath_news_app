@@ -23,10 +23,11 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
               FeedContent(
                   feedmaintitle: StringConstants.feedMainContent.t(context),
                   feedsubcontent: StringConstants.feedSubContent.t(context)),
-              addVertical(20),
+              Spacer(),
               FeedWriterName(
                 feedwritername: 'Venkat Krishna Rao',
               ),
+              addVertical(10)
             ],
           ),
           Column(
@@ -37,10 +38,11 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                 feedmaintitle: StringConstants.feedMainContent.t(context),
                 feedsubcontent: StringConstants.feedSubContent.t(context),
               ),
-              addVertical(40),
+              Spacer(),
               FeedWriterName(
                 feedwritername: 'Venkat Krishna Rao',
               ),
+              addVertical(10),
             ],
           ),
         ]),
