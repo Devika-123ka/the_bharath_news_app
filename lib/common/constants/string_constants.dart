@@ -63,7 +63,8 @@ class StringConstants {
   static const String hyderabad = "hyderabad";
   static const String politicsSports = "politicsSports";
   static const String next = "next";
-
-
-
+  static const String selectNewsPreference = "selectNewsPreference";
+  static const String selectRegional = "selectRegional";
+  static const String formore = "formore";
+  static const String hanamkondahyderabad = "hanamkondahyderabad";
 }
