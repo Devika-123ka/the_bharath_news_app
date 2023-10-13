@@ -47,12 +47,13 @@ class _CarousealSlidersState extends State<CarousealSliders> {
               child: Align(
                 alignment: Alignment.center,
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SizedBox(height: MediaQuery.of(context).size.height * 0.05),
+                   
                     Text(
                       e.title,
                       textAlign: TextAlign.center,
-                      style: TextStyles.subtitle(fontSize: 30),
+                      style: TextStyles.subtitle(fontSize: 30,fontWeight: FontWeight.bold),
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.003,
