@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
@@ -122,7 +123,10 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   Widget titleHeading(String title) {
     return Padding(
       padding: const EdgeInsets.only(left: 8),
-      child: Text(title, style: TextStyles.body2()),
+      child: Text(title, style: TextStyles.body2(),
+      
+      ),
+      
     );
   }
 }

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../common/constants/route_constant.dart';
-import '../../../core/api_mixin.dart';
+
 import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
+import '../../../core/api_mixin.dart';
 import '../../widget/appbar_widget.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
@@ -19,7 +20,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
-        title: StringConstants.createFeedPoll.t(context),
+        title: StringConstants.createFeedOrPoll.t(context),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -44,12 +45,11 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                     child: Text(
                       category,
                       style: TextStyle(fontSize: 14),
-                      textAlign: TextAlign.left,
                     ),
                   );
                 }).toList(),
                 hintText: StringConstants.newFeedorpol.t(context),
-                hintstyle: TextStyles.body2(
+                hintstyle: TextStyles.body4(
                     color: AppColors.app_text_color, fontSize: 14)),
             addVertical(10),
             titleHeading(
@@ -70,8 +70,8 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.telanganaOrAndhraPradesh.t(context),
-                hintstyle: TextStyles.body2(
-                    color: AppColors.app_text_color, fontSize: 14)),
+                hintstyle: TextStyles.body4(
+                    color: AppColors.app_text_color, fontSize: 14,)),
             addVertical(10),
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
@@ -89,7 +89,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.hyderabad.t(context),
-                hintstyle: TextStyles.body2(
+                hintstyle: TextStyles.body4(
                     color: AppColors.app_text_color, fontSize: 14)),
             addVertical(10),
             titleHeading(
@@ -113,7 +113,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.politicsSports.t(context),
-                hintstyle: TextStyles.body2(
+                hintstyle: TextStyles.body4(
                     color: AppColors.app_text_color, fontSize: 14)),
             Spacer(),
           ],
