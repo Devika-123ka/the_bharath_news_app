@@ -57,7 +57,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
                 child: Text(
                   widget.hintText,
                   style:widget.hintstyle??
-                      TextStyles.body3(fontWeight: FontWeight.w500),
+                      TextStyles.body3(fontWeight: FontWeight.w400),
                 ),
               ),
               onChanged: (newvalue) {

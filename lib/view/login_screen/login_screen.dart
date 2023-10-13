@@ -149,6 +149,7 @@ class LoginScreen extends StatelessWidget
                           Text(
                             StringConstants.loginScreenMail.t(context),
                             style: TextStyles.body4(
+                              fontSize: 12,
                                 color: AppColors.app_primary_color),
                           )
                         ],

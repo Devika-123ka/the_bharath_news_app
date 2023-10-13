@@ -46,8 +46,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.selectDistricts.t(context),
-                hintstyle: TextStyles.body2(
-                    color: AppColors.app_text_color, fontSize: 14)),
+               ),
             addVertical(10),
             titleHeading(
               StringConstants.selectDistricts.t(context),
@@ -67,8 +66,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.hanamkondahyderabad.t(context),
-                hintstyle: TextStyles.body2(
-                    color: AppColors.app_text_color, fontSize: 14)),
+                ),
             addVertical(10),
             titleHeading(
               StringConstants.selectCategory.t(context),
@@ -91,8 +89,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.politicsSports.t(context),
-                hintstyle: TextStyles.body2(
-                    color: AppColors.app_text_color, fontSize: 14)),
+                ),
             Spacer(),
             Center(
               child: Button(

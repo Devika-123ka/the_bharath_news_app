@@ -25,22 +25,29 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               addVertical(20),
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.white,
-                ),
-                margin: EdgeInsets.all(10),
-                child: InkWell(
-                  onTap: () {
-                    context.go(RouteList.loginScreen);
-                  },
-                  child: Icon(
+              CircleAvatar(
+                backgroundColor: AppColors.white,
+                radius: 20,
+                child: Icon(
                     Icons.arrow_back,
                     color: AppColors.app_text_color,
-                  ),
-                ),
-              ),
+                  ),),
+              // Container(
+              //   decoration: BoxDecoration(
+              //     shape: BoxShape.circle,
+              //     color: AppColors.white,
+              //   ),
+              //   margin: EdgeInsets.all(10),
+              //   child: InkWell(
+              //     onTap: () {
+              //       context.go(RouteList.loginScreen);
+              //     },
+              //     child: Icon(
+              //       Icons.arrow_back,
+              //       color: AppColors.app_text_color,
+              //     ),
+              //   ),
+              // ),
               addVertical(25),
               Padding(
                 padding: const EdgeInsets.only(left: 20),
@@ -77,8 +84,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        keyboardType: TextInputType.numberWithOptions(
-                            signed: true, decimal: true),
+                        keyboardType: TextInputType.number,
                         pinTheme: PinTheme(
                           activeBorderWidth: 0.5,
                           inactiveBorderWidth: 0.5,

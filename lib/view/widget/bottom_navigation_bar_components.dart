@@ -33,10 +33,14 @@ class BottomNavigationButton extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.white,
+      decoration: BoxDecoration(
+        
+       color: AppColors.white,
+        boxShadow: [BoxShadow(blurRadius: 6,)]),
+     
       width: double.infinity,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 70, vertical: 30),
+        padding: EdgeInsets.symmetric(horizontal: 70, vertical: 10),
         child: Button(
           style: TextStyles.body1(
               fontSize: fontSize,
