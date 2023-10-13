@@ -37,4 +37,8 @@ class ImageConstants {
   static const String feedUnSelectIcon="assets/svg/feed_unselect.svg";
   static const String heartSelectIcon="assets/svg/heart_select.svg";
   static const String userSelectIcon = "assets/svg/user_select.svg";
+  static const String bellUnSelectIcon = "/assets/svg/bell_unselect.svg";
+  static const String editUnSelectIcon="assets/svg/edit_unselect.svg";
+  static const String heartUnSelectIcon="assets/svg/heart_unselect.svg";
+  static const String userUnSelectIcon = "assets/svg/user_unselect.svg";
 }
