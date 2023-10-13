@@ -19,6 +19,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectNewsPreference.t(context),
+        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
