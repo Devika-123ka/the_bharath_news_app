@@ -18,7 +18,10 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
   Widget build(BuildContext context) {
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
-    appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context)),
+    appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context),
+    onTap: (){
+      context.go(RouteList.feedStepOne);
+    },),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: SingleChildScrollView(
@@ -96,7 +99,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
             InputTextField(
                             isfilled: true,
                              fillcolor: AppColors.white,
-                                keyboardType: TextInputType.emailAddress,
+                                keyboardType: TextInputType.url,
                                 hintText: 'https://www.youtube.com/videolink',
                                contentPadding: EdgeInsets.symmetric(horizontal: 16),
                                 hintstyle: TextStyles.body2(

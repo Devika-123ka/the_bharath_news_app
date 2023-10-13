@@ -15,9 +15,19 @@ class AppLocalizations {
 
   late Map<String, String> _localizedStrings;
   var en = 'assets/languages/en.json';
+  var te='assets/languages/te.json';
 
   Future<bool> load() async {
     final jsonString = await rootBundle.loadString(en);
+    final Map<String, dynamic> jsonMap = json.decode(jsonString);
+
+    _localizedStrings =
+        jsonMap.map((key, value) => MapEntry(key, value.toString()));
+
+    return true;
+  }
+   Future<bool> teluguload() async {
+    final jsonString = await rootBundle.loadString(te);
     final Map<String, dynamic> jsonMap = json.decode(jsonString);
 
     _localizedStrings =
@@ -49,6 +59,12 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
   Future<AppLocalizations> load(Locale locale) async {
     AppLocalizations localizations = AppLocalizations(locale);
     await localizations.load();
+    return localizations;
+  }
+   @override
+  Future<AppLocalizations> teluguload(Locale locale) async {
+    AppLocalizations localizations = AppLocalizations(locale);
+    await localizations.teluguload();
     return localizations;
   }
 

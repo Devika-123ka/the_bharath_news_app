@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
@@ -14,7 +16,10 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(title:StringConstants.createFeedOrPoll.t(context)),
+      appBar: AppBarWidget(title:StringConstants.createFeedOrPoll.t(context),
+      onTap: (){
+        context.go(RouteList.feedStepTwo);
+      },),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
         child: SingleChildScrollView(
@@ -77,9 +82,11 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Button(text: StringConstants.save.t(context),width: getSize(context).width*0.4,),
+            Button(text: StringConstants.save.t(context),width: getSize(context).width*0.4,
+            onPressed: (){},),
             addHorizontal(10),
             Button(text: StringConstants.preview.t(context),
+            onPressed: (){},
            width: getSize(context).width*0.4,
             style: TextStyles.body1(
               fontSize: 18,color: AppColors.app_primary_color)

@@ -31,11 +31,11 @@ class _CustomDropDownState extends State<CustomDropDown> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: widget.decoration ??
-          BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: AppColors.white)),
+      decoration: widget.decoration?? BoxDecoration(
+       color: AppColors.white,
+         
+          borderRadius: BorderRadius.circular(30),
+          border: Border.all(color: AppColors.white)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
