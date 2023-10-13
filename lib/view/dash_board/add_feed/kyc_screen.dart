@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import '../../widget/drop_down_component.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/route_constant.dart';
@@ -18,6 +19,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
    KycScreen({super.key});
    final _formKey = GlobalKey<FormState>();
    TextEditingController nameController = TextEditingController();
+   TextEditingController aadhaarNumberController = TextEditingController();
   @override
   Widget build(BuildContext context) {
    return Scaffold(
@@ -81,9 +83,15 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                 ),
               ),
             InputTextField(
+              controller:aadhaarNumberController ,
+              validator: isValidAadharNumber,
                           isfilled: true,
                            fillcolor: AppColors.white,
-                              keyboardType: TextInputType.emailAddress,
+                           inputFormatters: [
+                            LengthLimitingTextInputFormatter(12),
+                            FilteringTextInputFormatter.digitsOnly
+                           ],
+                              keyboardType: TextInputType.number,
                               hintText: StringConstants.aadharHintText.t(context),
                              contentPadding: EdgeInsets.symmetric(horizontal: 16),
                               hintstyle: TextStyles.body2(
@@ -100,6 +108,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                               validator: validateFirstName,
                               inputFormatters: [
                                 LengthLimitingTextInputFormatter(30),
+                                
                               ],
                               
                               isfilled: true,
@@ -141,24 +150,35 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                              addVertical(15),
                title(StringConstants.gender.t(context)), 
                addVertical(8),
-                InputTextField(
-                              isfilled: true,
-                              fillcolor: AppColors.white,
-                              keyboardType: TextInputType.phone,
-                              hintText: StringConstants.select.t(context),
-                              hintstyle: TextStyles.body2(
-                                  color: AppColors.sub_title_color.withOpacity(0.4)),
-                              contentPadding: EdgeInsets.only(left: 20),
-                              suffixIcon: Icon(Icons.keyboard_arrow_down),
-                              enableBorderColor: AppColors.white,
-                            ), 
+                CustomDropDown(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: AppColors.app_bgcolor)
+          ),
+                items: <String>[
+                  "Male",
+                  'Female',
+                  'Other'
+                ].map<DropdownMenuItem<String>>((String category) {
+                  return DropdownMenuItem<String>(
+                    value: category,
+                    child: Text(
+                      category,
+                      style: TextStyle(fontSize: 14),
+                    ),
+                  );
+                }).toList(),
+                hintText: StringConstants.video.t(context),
+                hintstyle: TextStyles.body2(
+                    color: AppColors.sub_title_color.withOpacity(0.4), fontSize: 14)),
                              addVertical(15),
                    title(StringConstants.addressasperAadhaarcard.t(context)),
                addVertical(8),
                InputTextField(
                           isfilled: true,
                            fillcolor: AppColors.white,
-                              keyboardType: TextInputType.emailAddress,
+                              keyboardType: TextInputType.name,
                               hintText: StringConstants.enterAddressHere.t(context),
                               maxLines: 6,
                               contentPadding: EdgeInsets.all(20),
