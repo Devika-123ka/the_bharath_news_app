@@ -1,4 +1,12 @@
 import 'package:go_router/go_router.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_feed_login_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_step2.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_step3_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/created_feed_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_creating_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/kyc_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/poll_creating_screen.dart';
+import 'view/dash_board/add_feed/create_step1.dart';
 import 'view/dash_board/feed_screen/feed_screen.dart';
 import 'view/dash_board/profile/profile_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
@@ -75,6 +83,46 @@ class Routes {
       path: RouteList.feedScreens,
       name: RouteList.feedScreens,
       builder: (context, state) => FeedScreen(),
+    ),
+    GoRoute(
+      path: RouteList.kycScreen,
+      name: RouteList.kycScreen,
+      builder: (context, state) => KycScreen(),
+    ),
+    GoRoute(
+      path: RouteList.creatingFeedLoginScreen,
+      name: RouteList.creatingFeedLoginScreen,
+      builder: (context, state) => CreatingFeedLoginScreen(),
+    ),
+    GoRoute(
+      path: RouteList.feedCreatingScreen,
+      name: RouteList.feedCreatingScreen,
+      builder: (context, state) => FeedCreatingScreen(),
+    ),
+    GoRoute(
+      path: RouteList.createdFeed,
+      name: RouteList.createdFeed,
+      builder: (context, state) => CreatedFeed(),
+    ),
+    GoRoute(
+      path: RouteList.createdPoll,
+      name: RouteList.createdPoll,
+      builder: (context, state) => CreatedPoll(),
+    ),
+    GoRoute(
+      path: RouteList.feedStepTwo,
+      name: RouteList.feedStepTwo,
+      builder: (context, state) => FeedStepTwo(),
+    ),
+    GoRoute(
+      path: RouteList.feedStepThree,
+      name: RouteList.feedStepThree,
+      builder: (context, state) => FeedStepThree(),
+    ),
+    GoRoute(
+      path: RouteList.feedStepOne,
+      name: RouteList.feedStepOne,
+      builder: (context, state) => FeedStepOne(),
     ),
   ]);
 }
