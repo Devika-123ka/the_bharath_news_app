@@ -52,5 +52,20 @@ class StringConstants {
   static const String search = "Search";
   static const String save = "save";
   static const String selectCategory = "selectCategory";
+  static const String createFeedPoll = "createFeedPoll";
+  static const String step1 = "step1";
+  static const String step2 = "step2";
+  static const String step3 = "step3";
+  static const String selectFeedType = "selectFeedType";
+  static const String newFeedorpol = "newFeedorpol";
+  static const String selectStage = "selectStage";
+  static const String telanganaOrAndhraPradesh = "telanganaOrAndhraPradesh";
+  static const String hyderabad = "hyderabad";
+  static const String politicsSports = "politicsSports";
+  static const String next = "next";
+  static const String selectNewsPreference = "selectNewsPreference";
+  static const String selectRegional = "selectRegional";
+  static const String formore = "formore";
+  static const String hanamkondahyderabad = "hanamkondahyderabad";
   static const String postBy = "postBy";
 }
