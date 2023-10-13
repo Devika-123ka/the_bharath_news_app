@@ -24,4 +24,15 @@ class ImageConstants {
   static const String sucessfullimage = "assets/svg/accountsuccessimage.svg";
   static const String searchicon = "/assets/svg/searchicon.svg";
   static const String info = "assets/svg/info.svg";
+  static const String like="assets/svg/heart.svg";
+  static const String colorlike="assets/svg/colorheart.svg";
+  static const String edit="assets/svg/edit.svg";
+  static const String coloredit="assets/svg/coloredit.svg";
+  static const String feed="assets/svg/feed.svg";
+  static const String colorfeed="assets/svg/colorfeed.svg";
+  static const String bell="assets/svg/bell.svg";
+  static const String colorbell="assets/svg/colorbell.svg";
+  static const String user="assets/svg/user.svg";
+  static const String coloruser="assets/svg/coloruser.svg";
+
 }

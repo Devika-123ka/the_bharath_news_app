@@ -15,17 +15,21 @@ class PreLoginScreen extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
-        body: Column(children: [
-          addVertical(getSize(context).height * 0.4 + 40),
-          Card(
-              color: AppColors.white,
-              elevation: 0,
-              surfaceTintColor: AppColors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20)),
-              margin: EdgeInsets.only(left: 40, right: 24),
+        body: Column(
+         
+          children: [
+          Container(
+               // width: getSize(context).width*0.2,
+                height: (getSize(context).height*0.4)
+              ),
+          Container(
+              
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: AppColors.white),
+             
               child: Padding(
-                padding: const EdgeInsets.all(15),
+                padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 40),
                 child: Column(
                   children: [
                     addVertical(24),
@@ -38,21 +42,24 @@ class PreLoginScreen extends StatelessWidget with BaseContextHelpers {
                     Text(
                       StringConstants.loginButtonScreenSubTitle.t(context),
                       style: TextStyles.body2(
-                        fontSize: 18,
+                       
                         fontWeight: FontWeight.w400,
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    addVertical(37),
-                    Button(
-                      onPressed: () {
-                        context.go(RouteList.loginScreen);
-                      },
-                      width: getSize(context).width * 0.6,
-                      buttonHeight: getSize(context).height * 0.06,
-                      text: StringConstants.loginButtonName.t(context),
-                      style: TextStyles.body3(
-                          fontSize: 18, color: AppColors.white),
+                    addVertical(28),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Button(
+                        onPressed: () {
+                          context.go(RouteList.loginScreen);
+                        },
+                        width: getSize(context).width * 0.6,
+                       
+                        text: StringConstants.loginButtonName.t(context),
+                        style: TextStyles.body3(
+                            fontSize: 18, color: AppColors.white),
+                      ),
                     ),
                   ],
                 ),

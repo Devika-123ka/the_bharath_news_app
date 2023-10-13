@@ -30,7 +30,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                   addVertical(getSize(context).width*0.2),
+                   addVertical(getSize(context).height*0.1),
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
                       child: Text(

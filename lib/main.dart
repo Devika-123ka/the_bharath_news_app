@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         supportedLocales:
             Languages.languages.map((e) => Locale(e.code)).toList(),
-        locale: const Locale('en', 'US'),
+        locale: const Locale('en','te'),
         localizationsDelegates: const [
           AppLocalizations.delegate,
         ],
