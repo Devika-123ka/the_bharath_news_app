@@ -26,14 +26,14 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
             children: [
               addVertical(20),
               Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.white,
                 ),
                 margin: EdgeInsets.all(10),
                 child: InkWell(
                   onTap: () {
-                    context.go("/loginScreen");
+                    context.go(RouteList.loginScreen);
                   },
                   child: Icon(
                     Icons.arrow_back,
@@ -43,19 +43,20 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
               ),
               addVertical(25),
               Padding(
-                padding: const EdgeInsets.only(left: 10),
+                padding: const EdgeInsets.only(left: 20),
                 child: Text(
                   StringConstants.verifyotp.t(context),
                   style: TextStyles.subtitle(),
                 ),
               ),
               Card(
+                elevation: 0,
                 color: AppColors.white,
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadiusDirectional.circular(12)),
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                       EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -66,6 +67,10 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                       ),
                       addVertical(20),
                       PinCodeTextField(
+                        
+                        cursorColor: AppColors.border_color,
+                        pastedTextStyle:TextStyles.body4(color: AppColors.border_color,fontSize: 32) ,
+                        textStyle: TextStyles.body4(color: AppColors.border_color,fontSize: 30),
                         enablePinAutofill: false,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         appContext: context,
@@ -75,14 +80,18 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         keyboardType: TextInputType.numberWithOptions(
                             signed: true, decimal: true),
                         pinTheme: PinTheme(
-                          activeColor: AppColors.border_color,
+                          activeBorderWidth: 0.5,
+                          inactiveBorderWidth: 0.5,
+                          selectedFillColor: AppColors.app_primary_color,
+                          inactiveFillColor: AppColors.blue,
+                           activeColor: AppColors.border_color,
                           disabledColor: AppColors.border_color,
                           selectedColor: AppColors.border_color,
                           inactiveColor: AppColors.border_color,
                           shape: PinCodeFieldShape.circle,
                           borderRadius: BorderRadius.circular(33),
-                          fieldHeight: 60,
-                          fieldWidth: 60,
+                          fieldHeight: 65,
+                          fieldWidth: 65,
                         ),
                         length: 4,
                         onCompleted: (v) {},

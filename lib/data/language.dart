@@ -5,5 +5,6 @@ class Languages {
 
 static const languages = [
     LanguageEntity(code: 'en', value: 'English'),
+    LanguageEntity(code: "te", value: "Telugu")
   ];
 }

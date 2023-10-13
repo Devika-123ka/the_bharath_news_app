@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/link.dart';
 import '../../common/constants/route_constant.dart';
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
@@ -27,7 +28,7 @@ class LoginScreen extends StatelessWidget
         key: _formKey,
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.only(left: 20,),
+            padding:  EdgeInsets.only(left: 40,),
             child: Column(
              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -49,7 +50,7 @@ class LoginScreen extends StatelessWidget
                             ],          
                         keyboardType: TextInputType.phone,
                           hintText: StringConstants.enterPhoneNumber.t(context),
-                          suffixIcon: const Icon(
+                          suffixIcon:  Icon(
                             Icons.clear,
                             color: AppColors.app_text_color,
                           ),
@@ -82,11 +83,16 @@ class LoginScreen extends StatelessWidget
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          InkWell(
-                            onTap: () {},
-                            child: Text(
+                          Link(
+                    target: LinkTarget.self,
+                    uri: Uri.parse("https://apps.google.com/meet/"),
+                    builder: (BuildContext context,
+                            Future<void> Function()? followLink) =>
+                        InkWell(
+                          onTap: followLink,
+                          child: Text(
                                 StringConstants.privacyPolicy.t(context),
-                                style: const TextStyle(
+                                style:  TextStyle(
                                     decoration: TextDecoration.underline,
                                     decorationThickness: 2,
                                     decorationColor: AppColors.sub_title_color,
@@ -94,6 +100,8 @@ class LoginScreen extends StatelessWidget
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.app_text_color)),
                           ),
+                        ),
+                          
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 10),
                             child: Text(StringConstants.and.t(context),
@@ -125,10 +133,10 @@ class LoginScreen extends StatelessWidget
                               }
                             },
                             width: getSize(context).width * 0.6,
-                            buttonHeight: getSize(context).height * 0.06,
+                            
                             text: StringConstants.getOTP.t(context),
                             style: TextStyles.body1(
-                                fontSize: 18, color: AppColors.white),
+                                fontSize: 18, color: AppColors.button_text_color),
                           ),
                         ),
                       ),

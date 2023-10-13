@@ -21,28 +21,34 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.white,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          child: ValueListenableBuilder(
-              valueListenable: selecteButtonNotifier,
-              builder: (context, value, child) {
-                return Column(
+        body: ValueListenableBuilder(
+            valueListenable: selecteButtonNotifier,
+            builder: (context, value, child) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    addVertical(40),
-                    Text(
-                      value == 0
-                          ? StringConstants.selectLanguage.t(context)
-                          : "భాషను ఎంచుకోండి",
-                      style: TextStyles.subtitle(),
+                   addVertical(getSize(context).height*0.1),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 20),
+                      child: Text(
+                        value == 0
+                            ? StringConstants.selectLanguage.t(context)
+                            : "భాషను ఎంచుకోండి",
+                        style: TextStyles.subtitle(fontWeight: FontWeight.bold),
+                      ),
                     ),
-                    addVertical(20),
-                    Text(
-                      value == 0
-                          ? StringConstants.pleaseSelectyour.t(context)
-                          : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
-                      style: TextStyles.body2(),
+                    addVertical(16),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 20),
+                      child: Text(
+                        value == 0
+                            ? StringConstants.pleaseSelectyour.t(context)
+                            : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
+                        style: TextStyles.body2(),
+                      ),
                     ),
                     addVertical(getSize(context).height * 0.12),
                     Center(
@@ -55,6 +61,8 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Button(
+                          
+                          fontWeight: FontWeight.bold,
                           width: getSize(context).width * 0.4,
                           buttonHeight: getSize(context).height * 0.05,
                           text: "English",
@@ -71,7 +79,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         Button(
                           width: getSize(context).width * 0.4,
                           buttonHeight: getSize(context).height * 0.05,
-                          fontSize: 16,
+                         
                           text: "తెలుగు",
                           btnTxtColor: AppColors.app_primary_color,
                           primary: value == 1
@@ -96,9 +104,9 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                       ),
                     ),
                   ],
-                );
-              }),
-        ),
+                ),
+              );
+            }),
       ),
     );
   }

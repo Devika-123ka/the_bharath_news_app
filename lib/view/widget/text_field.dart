@@ -30,7 +30,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final InputBorder? enableborder;
   final Color? titleColor;
   final Color? enableBorderColor;
-
+final Color? borderColor;
   const InputTextField({
     Key? key,
     this.label,
@@ -56,7 +56,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
     this.borderRadius,
     this.maxLength,
     this.titleColor,
-    this.enableBorderColor
+    this.enableBorderColor, this.borderColor
   });
 
   @override
@@ -101,7 +101,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(
-            color: AppColors.app_text_color,
+            color:borderColor ?? AppColors.border_color,
           ),
         ),
       ),

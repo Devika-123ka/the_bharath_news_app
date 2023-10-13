@@ -1,0 +1,19 @@
+<svg id="heart" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="22.903" height="20.232" viewBox="0 0 22.903 20.232">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Shape" d="M11.451,20.232a.993.993,0,0,1-.707-.293L1.9,11.1A6.5,6.5,0,0,1,11.1,1.9l.353.353.353-.352A6.5,6.5,0,0,1,22.9,6.5,6.456,6.456,0,0,1,21,11.1l-8.841,8.84A.993.993,0,0,1,11.451,20.232ZM6.5,2A4.5,4.5,0,0,0,3.318,9.685l8.133,8.132,7.072-7.072,1.06-1.06a4.5,4.5,0,1,0-6.366-6.366l-1.06,1.059a1,1,0,0,1-1.414,0L9.684,3.319A4.472,4.472,0,0,0,6.5,2Z" transform="translate(1 2)" fill="#15294b"/>
+    </clipPath>
+    <filter id="_Icon_Color" x="-61" y="-44" width="144" height="144" filterUnits="userSpaceOnUse">
+      <feOffset dy="18" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feFlood flood-color="#6b67d2" flood-opacity="0.349"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Mask_Group_38" data-name="Mask Group 38" transform="translate(-1 -2)" clip-path="url(#clip-path)">
+    <g transform="matrix(1, 0, 0, 1, 1, 2)" filter="url(#_Icon_Color)">
+      <rect id="_Icon_Color-2" data-name="↳ Icon Color" width="24" height="24" transform="translate(-1 -2)" fill="#15294b"/>
+    </g>
+  </g>
+</svg>
