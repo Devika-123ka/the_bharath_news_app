@@ -24,4 +24,5 @@ class RouteList {
     static const String createdPoll ='/createdPoll';
    static const String feedStepTwo = '/feedStepTwo';
    static const String feedStepThree = '/feedStepThree';
+   static const String feedStepOne = '/feedStepOne';
 }

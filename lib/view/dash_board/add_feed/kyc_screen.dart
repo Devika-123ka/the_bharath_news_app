@@ -196,7 +196,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
           text: StringConstants.submit.t(context),
           onPressed: () {
          if(_formKey.currentState!.validate()){
-          context.go(RouteList.feedStepTwo);
+          context.go(RouteList.feedStepOne);
          }
           },
         )
