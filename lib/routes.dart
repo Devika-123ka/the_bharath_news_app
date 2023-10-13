@@ -6,6 +6,7 @@ import 'package:the_bharat_news_app/view/dash_board/add_feed/created_feed_screen
 import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_creating_screen.dart';
 import 'package:the_bharat_news_app/view/dash_board/add_feed/kyc_screen.dart';
 import 'package:the_bharat_news_app/view/dash_board/add_feed/poll_creating_screen.dart';
+import 'view/dash_board/add_feed/create_step1.dart';
 import 'view/dash_board/feed_screen/feed_screen.dart';
 import 'view/dash_board/profile/profile_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
@@ -83,7 +84,7 @@ class Routes {
       name: RouteList.feedScreens,
       builder: (context, state) => FeedScreen(),
     ),
-     GoRoute(
+    GoRoute(
       path: RouteList.kycScreen,
       name: RouteList.kycScreen,
       builder: (context, state) => KycScreen(),
@@ -118,6 +119,10 @@ class Routes {
       name: RouteList.feedStepThree,
       builder: (context, state) => FeedStepThree(),
     ),
-   
+    GoRoute(
+      path: RouteList.feedStepOne,
+      name: RouteList.feedStepOne,
+      builder: (context, state) => FeedStepOne(),
+    ),
   ]);
 }

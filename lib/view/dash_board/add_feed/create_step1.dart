@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../core/api_mixin.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
@@ -9,8 +11,8 @@ import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 
 // ignore: must_be_immutable
-class CreateFeedPoll extends StatelessWidget with BaseContextHelpers {
-  CreateFeedPoll({super.key});
+class FeedStepOne extends StatelessWidget with BaseContextHelpers {
+  FeedStepOne({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -119,7 +121,9 @@ class CreateFeedPoll extends StatelessWidget with BaseContextHelpers {
       ),
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.next.t(context),
-        onPressed: () {},
+        onPressed: () {
+          context.go(RouteList.feedStepTwo);
+        },
       ),
     );
   }
@@ -130,5 +134,4 @@ class CreateFeedPoll extends StatelessWidget with BaseContextHelpers {
       child: Text(title, style: TextStyles.body2()),
     );
   }
-  }
-
+}
