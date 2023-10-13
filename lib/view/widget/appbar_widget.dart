@@ -16,7 +16,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
       ),
       leading: InkWell(
           onTap:onTap ?? () {
-            //  Navigator.pop(context);
+             Navigator.pop(context);
           },
           child: Icon(
             Icons.arrow_back,

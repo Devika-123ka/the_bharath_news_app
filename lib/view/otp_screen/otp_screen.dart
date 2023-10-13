@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:pin_code_fields/pin_code_fields.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
@@ -28,10 +28,16 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
               CircleAvatar(
                 backgroundColor: AppColors.white,
                 radius: 20,
-                child: Icon(
-                    Icons.arrow_back,
-                    color: AppColors.app_text_color,
-                  ),),
+                child: InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                    
+                  },
+                  child: Icon(
+                      Icons.arrow_back,
+                      color: AppColors.app_text_color,
+                    ),
+                ),),
               // Container(
               //   decoration: BoxDecoration(
               //     shape: BoxShape.circle,
@@ -145,7 +151,8 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                   width: getSize(context).width * 0.68,
                   text: StringConstants.verifyNow.t(context),
                   onPressed: () {
-                    context.go(RouteList.homeScreen);
+                    
+                    Navigator.pushNamed(context, RouteList.homeScreen);
                   },
                 ),
               ),

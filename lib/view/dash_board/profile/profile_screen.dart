@@ -7,7 +7,6 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
-import '../../widget/appbar_widget.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -26,7 +25,8 @@ class ProfileScreen extends StatelessWidget
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
-          title: Text( StringConstants.myProfile.t(context), style: TextStyles.subtitle(),),),
+          centerTitle: true,
+          title: Text(StringConstants.myProfile.t(context), style: TextStyles.subtitle(),),),
       
         body: Form(
           key: _formKey,

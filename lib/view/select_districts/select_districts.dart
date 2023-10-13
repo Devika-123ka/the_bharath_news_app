@@ -103,7 +103,7 @@ class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          context.go(RouteList.selectCategory);
+          Navigator.pushNamed(context, RouteList.selectCategory);
         },
       ),
     );

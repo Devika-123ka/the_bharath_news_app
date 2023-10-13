@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 import 'package:url_launcher/link.dart';
 import '../../common/constants/route_constant.dart';
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
@@ -129,7 +128,8 @@ class LoginScreen extends StatelessWidget
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
-                                context.go(RouteList.otpScreen);
+                               
+                                Navigator.pushNamed(context, RouteList.otpScreen);
                               }
                             },
                             width: getSize(context).width * 0.6,
