@@ -1,0 +1,44 @@
+{
+    "news_feed": [
+      {
+        "id": 1,
+        "title": "Breaking News: Major Event",
+        "description": "A major event has just occurred, impacting the world in a significant way.News Aggregator Apps: Use news aggregator apps like Google News or Flipboard to customize your news feed and receive breaking news alerts.Emergency Alerts: In many countries, you can sign up for government or local emergency alert systems that provide critical information during emergencies.Remember that the availability of breaking news can vary based on your location and the nature of the event. Always rely on reputable sources for accurate and verified information.",
+        "source": "News Network A",
+        "timestamp": "2023-10-12T09:30:00Z",
+        "url": "assets/png/breakingnews.jpg"
+      },
+      {
+        "id": 2,
+        "title": "Tech News: New Smartphone Released",
+        "description": "A leading tech company has launched its latest smartphone model.Remember that the smartphone market is continuously evolving, with new models and features being introduced regularly. Keeping up with reliable news sources and reviews is the best way to stay informed about the latest developments in the smartphone industry.",
+        "source": "Tech Gazette",
+        "timestamp": "2023-10-11T15:45:00Z",
+        "url": "assets/png/smartphn.jpg"
+      },
+      {
+        "id": 3,
+        "title": "Sports Update: Championship Match Results",
+        "description": "In an exciting championship match, the underdogs emerged as the winners.If you prefer to watch live coverage, dedicated sports networks like ESPN and Fox Sports on television provide extensive sports news and events. Social media, especially Twitter, is a quick way to stay updated with real-time news from sports journalists, teams, and leagues.Exploring sports blogs, forums, and podcasts can provide fan perspectives and additional insights. Finally, don't forget to check your local or national newspapers for sports news in print or online. To stay current with your favorite sports, a combination of these sources will keep you well-informed.",
+        "source": "Sports Weekly",
+        "timestamp": "2023-10-10T21:15:00Z",
+        "url": "assets/png/sports.jpg"
+      },
+      {
+        "id": 4,
+        "title": "Tech News: New IPhone Released",
+        "description": "A leading tech company has launched its latest smartphone model.Remember that the smartphone market is continuously evolving, with new models and features being introduced regularly. Keeping up with reliable news sources and reviews is the best way to stay informed about the latest developments in the smartphone industry.",
+        "source": "Tech Gazette",
+        "timestamp": "2023-10-11T15:45:00Z",
+        "url": "assets/png/iphone.jpg"
+      },
+      {
+        "id": 5,
+        "title": "TDP chief Chandrababu Naidu claims jail ‘threat’, moves court and Setback for Chandrababu House custody petition denied…",
+        "description": "Moving his plea before the special ACB court, Chandrababu Naidu, currently lodged in Rajahmundry central prison after his arrest two days ago in an alleged skill development scam, cited his Z+ NSG cover and an earlier attack by Maoists when he was the chief minister. The court will pass orders on his plea Tuesday. The CID also filed a petition seeking his custody, which is yet to be heard.",
+        "source": "News Network A",
+        "timestamp": "2023-10-12T09:30:00Z",
+        "url": "assets/png/Chandrababu.jpg"
+      }
+    ]
+  }

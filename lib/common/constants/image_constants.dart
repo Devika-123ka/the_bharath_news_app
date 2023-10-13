@@ -31,4 +31,5 @@ class ImageConstants {
   static const String createSvg="assets/svg/Component 304 – 1.svg";
   static const String aadharlogo="assets/svg/aadhaar.svg";
   
+  static const String info = "assets/svg/info.svg";
 }

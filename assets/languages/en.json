@@ -32,7 +32,6 @@
     "subtitle_success":"You can edit anytime if you need.",
     "bottom_help":"Need help? Email:",
     "need_helps":" help@thebharat.in",
-
     "save":"Save",
     "getOTP":"Get OTP",
     "letsjoinwithusExploreNews":"Let’s join with us\n Explore News",
@@ -86,5 +85,21 @@
   "widthheight":"Width: 1136 x height: 800",
   "note":"Note: Make sure the image quality must\n be good otherwise feed will be rejected.",
   "youtubeVideoLink":"Youtube Video Link",
-  "next":"Next"    
+    "step1":"Step1",
+    "step2":"Step2",
+    "step3":"Step3",
+    "selectFeedType":"Select Feed type",
+    "newFeedorpol":"New Feed or Poll",
+    "selectStage":"Select Stage",
+    "telanganaOrAndhraPradesh":"Telangana or Andhra Pradesh",
+    "hyderabad":"Hyderabad",
+    "politicsSports":"Politics | Sports | Film | Technology",
+    "next":"Next",
+    "selectNewsPreference":"Select NEWS preference",
+    "selectRegional":"Select Regional",
+    "formore":"For more",
+    "hanamkondahyderabad":"Hanumakonda | Hyderabad Jagtial",
+
+    "postBy": "Post by"
+    
 }
