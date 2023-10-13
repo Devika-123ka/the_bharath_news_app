@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
@@ -24,8 +26,8 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers{
                     labelColor:AppColors.app_text_color,
                     labelStyle: TextStyles.body3(),
                     tabs:[
-                      Tab(text: 'Created News',),
-                      Tab(text: 'Created Polls',),
+                      Tab(text: StringConstants.createdNews.t(context),),
+                      Tab(text: StringConstants.createdPolls.t(context),),
                         
                     ],
                     dividerColor: AppColors.app_bgcolor,

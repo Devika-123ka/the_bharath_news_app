@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../core/api_mixin.dart';
 import '../../widget/button.dart';
@@ -19,7 +21,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers{
                        Button(
                      width: getSize(context).width * 0.4,
                     buttonHeight: getSize(context).height * 0.05,
-                    text: "Active",
+                    text: StringConstants.active.t(context),
                     btnTxtColor:value==0? AppColors.white:AppColors.app_primary_color,
                     primary: value == 0
                       ? AppColors.app_primary_color
@@ -34,7 +36,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers{
                                 width: getSize(context).width * 0.4,
                                 buttonHeight: getSize(context).height * 0.05,
                                 fontSize: 16,
-                                text: "In-Active",
+                                text:StringConstants.inActive.t(context),
                                 btnTxtColor:value==1? AppColors.white:AppColors.app_primary_color,
                                 primary: value == 1
                                     ? AppColors.app_primary_color

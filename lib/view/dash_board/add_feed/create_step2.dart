@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/route_constant.dart';
@@ -16,14 +18,14 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
   Widget build(BuildContext context) {
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
-    appBar: AppBarWidget(title: 'Create Feed/Poll'),
+    appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context)),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           addVertical(100),
-         title('Select Image or Video'),
+         title(StringConstants.selectImageorVideo.t(context)),
           addVertical(7),
         CustomDropDown(
           decoration: BoxDecoration(
@@ -32,8 +34,8 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
             border: Border.all(color: AppColors.app_bgcolor)
           ),
                 items: <String>[
-                  'Image',
-                  'Video',
+                  StringConstants.image.t(context),
+                  StringConstants.video.t(context),
                 ].map<DropdownMenuItem<String>>((String category) {
                   return DropdownMenuItem<String>(
                     value: category,
@@ -43,7 +45,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                     ),
                   );
                 }).toList(),
-                hintText: 'Video with Thumbnail',
+                hintText: StringConstants.video.t(context),
                 hintstyle: TextStyles.body2(
                     color: AppColors.sub_title_color.withOpacity(0.4), fontSize: 14)),
             addVertical(15),
@@ -63,16 +65,16 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text('png and jpeg',style:TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
+                          Text(StringConstants.pngandjpeg.t(context),style:TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
                           addVertical(10),
                           Image.asset(ImageConstants.gallerylogo),
                           addVertical(6),
-                          Text('Placeholder image',style: TextStyles.body4(fontSize: 10,color: AppColors.border_color),),
+                          Text(StringConstants.placeholderimage.t(context),style: TextStyles.body4(fontSize: 10,color: AppColors.border_color),),
                           addVertical(20),
-                          Text('Width: 1136 x height: 800',
+                          Text(StringConstants.widthheight.t(context),
                           style: TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
                           addVertical(12),
-                          Text('Note: Make sure the image quality must\n be good otherwise feed will be rejected.',
+                          Text(StringConstants.note.t(context),
                           style: TextStyles.caption2(color: AppColors.border_color,fontWeight: FontWeight.w500),)
                                     
                         ],
@@ -88,7 +90,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
               ),
             ),
           addVertical(14) ,
-          title('Youtube Video Link'),
+          title(StringConstants.youtubeVideoLink.t(context)),
           addVertical(8),
           InputTextField(
                           isfilled: true,
@@ -105,7 +107,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
       ),
     ),
     bottomNavigationBar: BottomNavigationButton(
-          text: 'Next',
+          text: StringConstants.next.t(context),
           onPressed: () {
             context.go(RouteList.feedStepThree);
            },

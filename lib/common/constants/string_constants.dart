@@ -80,5 +80,16 @@ class StringConstants {
   static const String select ='select';
   static const String addressasperAadhaarcard ='addressasperAadhaarcard';
   static const String enterAddressHere ='enterAddressHere';
+  static const String selectImageorVideo ='selectImageorVideo';
+  static const String image ='image';
+  static const String video ='video';
+  static const String videowithThumbnail ='videowithThumbnail';
+  static const String pngandjpeg ='pngandjpeg';
+  static const String placeholderimage ='placeholderimage';
+  static const String widthheight ='widthheight';
+  static const String note ='note';
+  static const String youtubeVideoLink ='youtubeVideoLink';
+  static const String next ='next';
+
   
 }

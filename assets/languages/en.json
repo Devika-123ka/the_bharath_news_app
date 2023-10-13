@@ -76,7 +76,15 @@
    "genderasperAadhaarcard":"*Gender (as per Aadhaar card)",
    "select":"Select",
    "addressasperAadhaarcard":"*Address (as per Aadhaar card)",
-   "enterAddressHere":"Enter address here"
-   
-    
+   "enterAddressHere":"Enter address here",
+  "selectImageorVideo":"Select Image or Video" ,
+  "image":"Image",
+  "video":"Video",
+  "videowithThumbnail":"Video with Thumbnail",
+  "pngandjpeg":"png and jpeg",
+  "placeholderimage":"Placeholder image",
+  "widthheight":"Width: 1136 x height: 800",
+  "note":"Note: Make sure the image quality must\n be good otherwise feed will be rejected.",
+  "youtubeVideoLink":"Youtube Video Link",
+  "next":"Next"    
 }

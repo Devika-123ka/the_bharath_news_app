@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
@@ -12,21 +14,21 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(title:'Create Feed/Poll'),
+      appBar: AppBarWidget(title:StringConstants.createFeedOrPoll.t(context)),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             addVertical(80),
-            title('Content - Title / Poll'),
+            title(StringConstants.contentFeedOrPoll.t(context)),
             addVertical(8),
             Stack(
               children:[ InputTextField(
                               isfilled: true,
                                fillcolor: AppColors.white,
                                   keyboardType: TextInputType.emailAddress,
-                                  hintText: 'Enter your feed title here',
+                                  hintText:StringConstants.enterYourFeedTilte.t(context),
                                   maxLines: 5,
                                   contentPadding: EdgeInsets.all(20),
                                   hintstyle: TextStyles.body2(
@@ -37,18 +39,18 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
                                 Positioned(
                                   left:MediaQuery.of(context).size.width*0.68,
                                  bottom: MediaQuery.of(context).size.width*0.04,
-                                  child: Text('12 Words'))
+                                  child: Text(StringConstants.twelvewords.t(context)))
                                 ]
             ), 
             addVertical(20),
-            title('Feed Content - News Post / Poll'),
+            title(StringConstants.feedContentNewsOrPost),
             addVertical(8),
              Stack(
               children:[ InputTextField(
                               isfilled: true,
                                fillcolor: AppColors.white,
                                   keyboardType: TextInputType.emailAddress,
-                                  hintText: 'Enter your feed content here',
+                                  hintText:StringConstants.enterYourFeedContentHere.t(context),
                                   maxLines: 9,
                                   contentPadding: EdgeInsets.all(20),
                                   hintstyle: TextStyles.body2(
@@ -59,7 +61,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
                                 Positioned(
                                   left:MediaQuery.of(context).size.width*0.68,
                                  bottom: MediaQuery.of(context).size.width*0.04,
-                                  child: Text('60 Words'))
+                                  child: Text(StringConstants.sixtyWords.t(context)))
                                 ]
             ), 
           ],
@@ -73,9 +75,9 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Button(text: 'Save',width: getSize(context).width*0.4,),
+            Button(text: StringConstants.save.t(context),width: getSize(context).width*0.4,),
             addHorizontal(10),
-            Button(text: 'Preview',
+            Button(text: StringConstants.preview.t(context),
            width: getSize(context).width*0.4,
             style: TextStyles.body1(
               fontSize: 18,color: AppColors.app_primary_color)

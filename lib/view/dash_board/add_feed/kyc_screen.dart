@@ -22,7 +22,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
   Widget build(BuildContext context) {
    return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
-    appBar: AppBarWidget(title: "KYC Check"),
+    appBar: AppBarWidget(title: StringConstants.kYCCheck.t(context)),
     body: Form(
       key: _formKey,
       child: SingleChildScrollView(
@@ -47,7 +47,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                         children: [
                           SvgPicture.asset(ImageConstants.aadharlogo),
                           addVertical(12),
-                          Text('KYC check is the mandatory process for verifying your\n information. Please fill all mandatory fields below.',
+                          Text(StringConstants.aboutKYC.t(context),
                           style: TextStyles.body4(fontSize: 13),textAlign: TextAlign.center,)
                         ],
                       ),
@@ -57,7 +57,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                 Positioned(
                  left:MediaQuery.of(context).size.width*0.05,
                 top: MediaQuery.of(context).size.width*0.02,
-                  child: Text('KYC',
+                  child: Text(StringConstants.kYC.t(context),
                 style: TextStyles.subtitle(
                   fontSize: 27,
                   color: AppColors.sub_title_color.withOpacity(0.2)),))
@@ -70,7 +70,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('*Aadhaar Number',style: TextStyles.body4(),),
+                    Text(StringConstants.aadhaarNumber.t(context),style: TextStyles.body4(),),
                     Text(StringConstants.privacyPolicy.t(context),style:TextStyles.body4(
                                     decoration: TextDecoration.underline,
                                     decorationColor: AppColors.blue,
@@ -84,7 +84,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                           isfilled: true,
                            fillcolor: AppColors.white,
                               keyboardType: TextInputType.emailAddress,
-                              hintText: '0  0   0   0    |    0   0   0   0    |    0  0  0  0    ',
+                              hintText: StringConstants.aadharHintText.t(context),
                              contentPadding: EdgeInsets.symmetric(horizontal: 16),
                               hintstyle: TextStyles.body2(
                                   color: AppColors.sub_title_color.withOpacity(0.4)),
@@ -92,7 +92,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                               enableBorderColor: AppColors.white,
                             ),
                 addVertical(15),
-               title('Full name (as per Aadhaar card)'),
+               title(StringConstants.fullNameasperAadhaarcard.t(context)),
                 addVertical(8),
                InputTextField(
                  controller:
@@ -125,13 +125,13 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                               enableBorderColor: AppColors.white,
                             ),
                             addVertical(15),
-               title('*Date of Birth (as per Aadhaar card)'),
+               title(StringConstants.dateOfBirth.t(context)),
                 addVertical(8), 
               InputTextField(
                               isfilled: true,
                               fillcolor: AppColors.white,
                               keyboardType: TextInputType.phone,
-                              hintText: ' D D - M M - Y Y Y Y ',
+                              hintText:StringConstants.dateOfBirthHintText.t(context),
                               hintstyle: TextStyles.body2(
                                   color: AppColors.sub_title_color.withOpacity(0.4)),
                               contentPadding: EdgeInsets.only(left: 20),
@@ -139,13 +139,13 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                               enableBorderColor: AppColors.white,
                             ), 
                              addVertical(15),
-               title('*Gender (as per Aadhaar card)'), 
+               title(StringConstants.gender.t(context)), 
                addVertical(8),
                 InputTextField(
                               isfilled: true,
                               fillcolor: AppColors.white,
                               keyboardType: TextInputType.phone,
-                              hintText: 'Select',
+                              hintText: StringConstants.select.t(context),
                               hintstyle: TextStyles.body2(
                                   color: AppColors.sub_title_color.withOpacity(0.4)),
                               contentPadding: EdgeInsets.only(left: 20),
@@ -153,13 +153,13 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                               enableBorderColor: AppColors.white,
                             ), 
                              addVertical(15),
-                   title('*Address (as per Aadhaar card)'),
+                   title(StringConstants.addressasperAadhaarcard.t(context)),
                addVertical(8),
                InputTextField(
                           isfilled: true,
                            fillcolor: AppColors.white,
                               keyboardType: TextInputType.emailAddress,
-                              hintText: 'Enter address here',
+                              hintText: StringConstants.enterAddressHere.t(context),
                               maxLines: 6,
                               contentPadding: EdgeInsets.all(20),
                               hintstyle: TextStyles.body2(
