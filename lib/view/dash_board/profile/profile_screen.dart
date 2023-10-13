@@ -30,6 +30,7 @@ class ProfileScreen extends StatelessWidget
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBarWidget(
           title: StringConstants.myProfile.t(context),
+          onTap: (){},
         ),
         body: Form(
           key: _formKey,

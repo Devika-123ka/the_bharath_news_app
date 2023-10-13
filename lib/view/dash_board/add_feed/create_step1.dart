@@ -20,6 +20,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.createFeedPoll.t(context),
+        onTap: (){
+          context.go(RouteList.kycScreen);
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
