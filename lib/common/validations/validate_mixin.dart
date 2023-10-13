@@ -35,5 +35,16 @@ mixin ValidationMixins {
      }
     return null;
   }
+  String? isValidAadharNumber(value) {
+    if (value!.isEmpty) {
+      String errortext= "Please enter your Aadhar Number";
+      return errortext;
+    } 
+     else if (!phonenovalid(value)) {
+      String errortext ='Enter vaild  aadhar number';
+      return errortext;
+     }
+    return null;
+  }
   
 }

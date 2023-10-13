@@ -30,6 +30,7 @@ class ProfileScreen extends StatelessWidget
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBarWidget(
           title: StringConstants.myProfile.t(context),
+          onTap: (){},
         ),
         body: Form(
           key: _formKey,
@@ -225,7 +226,7 @@ class ProfileScreen extends StatelessWidget
           text: StringConstants.submit.t(context),
           onPressed: () {
             if (_formKey.currentState!.validate()) {
-                context.go(RouteList.homeScreen);
+             //   context.go(RouteList.homeScreen);
             }
           },
         ));

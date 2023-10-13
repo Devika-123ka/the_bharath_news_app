@@ -38,13 +38,15 @@ class Button extends StatelessWidget with BaseContextHelpers {
         border: Border.all(color: AppColors.app_primary_color),
         color: primary ?? AppColors.app_primary_color,
         borderRadius: borderRadius ?? BorderRadius.circular(30),
+        
       ),
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
             backgroundColor: primary ?? AppColors.app_primary_color,
             shape: RoundedRectangleBorder(
-                borderRadius: borderRadius ?? BorderRadius.circular(30))),
+                borderRadius: borderRadius ?? BorderRadius.circular(30),
+                )),
         child: Text(
           text,
           style: style ??

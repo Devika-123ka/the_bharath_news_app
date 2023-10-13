@@ -16,6 +16,11 @@ class ImageConstants {
   static const String userimage = "assets/png/elon.png";
   static const String thumbnailimage = "assets/png/cbn2.png";
   static const String favoriteicons = "assets/png/heart.png";
+  static const String createfeedlogo = "assets/png/creating_feed.png";
+  static const String calender='assets/png/calendar.png';
+  static const String pendinglogo='assets/png/Group 1631.png';
+  static const String trashlogo='assets/png/trash.png';
+  static const String gallerylogo='assets/png/Component 306 – 1.png';
 
   // SVGS
   static const String englishlang = "assets/svg/englishlang.svg";
@@ -23,6 +28,8 @@ class ImageConstants {
   static const String languageSvg = 'assets/svg/language.svg';
   static const String sucessfullimage = "assets/svg/accountsuccessimage.svg";
   static const String searchicon = "/assets/svg/searchicon.svg";
+  static const String createSvg="assets/svg/Component 304 – 1.svg";
+  static const String aadharlogo="assets/svg/aadhaar.svg";
   static const String info = "assets/svg/info.svg";
   static const String like="assets/svg/heart.svg";
   static const String colorlike="assets/svg/colorheart.svg";

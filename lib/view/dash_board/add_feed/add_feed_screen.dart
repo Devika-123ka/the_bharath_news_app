@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'create_feed_login_screen.dart';
+
 
 class AddFeedScreen extends StatelessWidget {
   const AddFeedScreen({super.key});
@@ -7,7 +9,7 @@ class AddFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Text('Notification'),
+        child: CreatingFeedLoginScreen(),
       ),
     );
   }

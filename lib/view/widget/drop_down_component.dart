@@ -11,15 +11,17 @@ class CustomDropDown extends StatefulWidget with BaseContextHelpers {
   final String hintText;
   final TextStyle? style;
   final TextStyle? hintstyle;
-  var initialvalue;
-  CustomDropDown({
-    super.key,
-    this.style,
-    // required this.dropDownList,
-    this.hintstyle,
-    required this.items,
-    required this.hintText,
-  });
+ final BoxDecoration?decoration;
+ var initialvalue;
+   CustomDropDown(
+      {super.key,
+      this.style,
+     // required this.dropDownList,
+      this.hintstyle,
+      required this.items,
+      this.decoration,
+      required this.hintText,
+      });
 
   @override
   State<CustomDropDown> createState() => _CustomDropDownState();
@@ -29,8 +31,9 @@ class _CustomDropDownState extends State<CustomDropDown> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-          color: AppColors.white,
+      decoration: widget.decoration?? BoxDecoration(
+       color: AppColors.white,
+         
           borderRadius: BorderRadius.circular(30),
           border: Border.all(color: AppColors.white)),
       child: Row(
@@ -53,9 +56,8 @@ class _CustomDropDownState extends State<CustomDropDown> {
                 padding: const EdgeInsets.only(left: 8),
                 child: Text(
                   widget.hintText,
-                  style:
-                      TextStyles.subtitle(color: Color(0xff8A90A2), fontSize: 16),
-              
+                  style:widget.hintstyle??
+                      TextStyles.body3(fontWeight: FontWeight.w500),
                 ),
               ),
               onChanged: (newvalue) {

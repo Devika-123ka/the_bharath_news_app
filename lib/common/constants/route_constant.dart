@@ -17,5 +17,12 @@ class RouteList {
   static const String selectDistricts = '/selectDistricts';
   static const String selectCategory = '/selectCategory';
   static const String feedScreens = '/feedScreens';
-
+   static const String kycScreen = '/kycScreen';
+   static const String creatingFeedLoginScreen = '/creatingFeedLoginScreen';
+   static const String feedCreatingScreen = '/feedCreatingScreen';
+   static const String createdFeed ='/createdFeed';
+    static const String createdPoll ='/createdPoll';
+   static const String feedStepTwo = '/feedStepTwo';
+   static const String feedStepThree = '/feedStepThree';
+   static const String feedStepOne = '/feedStepOne';
 }
