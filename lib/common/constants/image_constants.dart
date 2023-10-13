@@ -30,6 +30,11 @@ class ImageConstants {
   static const String searchicon = "/assets/svg/searchicon.svg";
   static const String createSvg="assets/svg/Component 304 – 1.svg";
   static const String aadharlogo="assets/svg/aadhaar.svg";
-  
   static const String info = "assets/svg/info.svg";
+  static const String bellSelectIcon = 'assets/svg/bell_select.svg';
+  static const String addFeedSelectIcon = "assets/svg/edit_select.svg";
+  static const String feedSelectIcon = "/assets/svg/feed_select.svg";
+  static const String feedUnSelectIcon="assets/svg/feed_unselect.svg";
+  static const String heartSelectIcon="assets/svg/heart_select.svg";
+  static const String userSelectIcon = "assets/svg/user_select.svg";
 }

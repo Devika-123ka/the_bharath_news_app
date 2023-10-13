@@ -32,7 +32,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
   Widget build(BuildContext context) {
     return Container(
       decoration: widget.decoration?? BoxDecoration(
-       color: AppColors.app_bgcolor,
+       color: AppColors.white,
          
           borderRadius: BorderRadius.circular(30),
           border: Border.all(color: AppColors.white)),
@@ -57,8 +57,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
                 child: Text(
                   widget.hintText,
                   style:widget.hintstyle??
-                      TextStyles.subtitle(color: Color(0xff8A90A2), fontSize: 16),
-              
+                      TextStyles.body3(fontWeight: FontWeight.w500),
                 ),
               ),
               onChanged: (newvalue) {

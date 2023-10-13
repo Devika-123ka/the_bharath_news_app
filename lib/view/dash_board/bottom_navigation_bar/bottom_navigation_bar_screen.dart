@@ -41,7 +41,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 0)
-                  ? ImageConstants.favoriteicons
+                  ? ImageConstants.heartSelectIcon
                   : ImageConstants.favoriteicon,
             ),
           ),
@@ -50,7 +50,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 1)
-                  ? ImageConstants.editicon
+                  ? ImageConstants.addFeedSelectIcon
                   : ImageConstants.editicon,
             ),
           ),
@@ -59,8 +59,8 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 2)
-                  ? ImageConstants.feedicon
-                  : ImageConstants.feedicon,
+                  ? ImageConstants.feedSelectIcon
+                  : ImageConstants.feedUnSelectIcon,
             ),
           ),
           BottomNavigationBarItem(
@@ -68,7 +68,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 3)
-                  ? ImageConstants.notificationicon
+                  ? ImageConstants.bellSelectIcon
                   : ImageConstants.notificationicon,
             ),
           ),
@@ -77,7 +77,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 4)
-                  ? ImageConstants.person
+                  ? ImageConstants.userSelectIcon
                   : ImageConstants.person,
             ),
           ),
