@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/link.dart';
 import '../../widget/drop_down_component.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -76,12 +77,25 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(StringConstants.aadhaarNumber.t(context),style: TextStyles.body4(),),
-                    Text(StringConstants.privacyPolicy.t(context),style:TextStyles.body4(
+                    Link(
+                    target: LinkTarget.self,
+                    uri: Uri.parse("https://apps.google.com/meet/"),
+                    builder: (BuildContext context,
+                            Future<void> Function()? followLink) =>
+                        InkWell(
+                          onTap: followLink,
+                          child: Text(
+                                StringConstants.privacyPolicy.t(context),
+                                style:TextStyles.body4(
                                     decoration: TextDecoration.underline,
                                     decorationColor: AppColors.blue,
                                     color: AppColors.blue,
                                     fontSize: 14
                                   ), )
+                                
+                          ),
+                        ),
+                  
                   ],
                 ),
               ),
@@ -125,7 +139,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                                 children: [
                                   addHorizontal(15),
                                   addVertical(6),
-                                  Image.asset(ImageConstants.person,width: 18,height: 18,),
+                                 Icon(Icons.person_outline_outlined),
                                   VerticalDivider(
                                     thickness: 3,
                                     color: AppColors.app_text_color.withOpacity(0.5),

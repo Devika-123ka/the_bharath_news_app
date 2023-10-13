@@ -31,6 +31,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
 
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
+        
         selectedItemColor: AppColors.black,
         type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
@@ -42,8 +43,8 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 0)
-                  ? ImageConstants.heartSelectIcon
-                  : ImageConstants.heartUnSelectIcon,
+                  ? ImageConstants.colorlike
+                  : ImageConstants.like,
             ),
           ),
           BottomNavigationBarItem(
@@ -51,8 +52,8 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 1)
-                  ? ImageConstants.addFeedSelectIcon
-                  : ImageConstants.editUnSelectIcon,
+                  ? ImageConstants.coloredit
+                  : ImageConstants.edit,
             ),
           ),
           BottomNavigationBarItem(
@@ -60,8 +61,8 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 2)
-                  ? ImageConstants.feedSelectIcon
-                  : ImageConstants.feedUnSelectIcon,
+                  ? ImageConstants.colorfeed
+                  : ImageConstants.feed,
             ),
           ),
           BottomNavigationBarItem(
@@ -69,8 +70,8 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 3)
-                  ? ImageConstants.bellSelectIcon
-                  : ImageConstants.bellUnSelectIcon,
+                  ? ImageConstants.colorbell
+                  : ImageConstants.bell,
             ),
           ),
           BottomNavigationBarItem(
@@ -78,8 +79,8 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             icon: _iconWidget(
               context,
               (currentScreenIndex == 4)
-                  ? ImageConstants.userSelectIcon
-                  : ImageConstants.userUnSelectIcon,
+                  ? ImageConstants.coloruser
+                  : ImageConstants.user,
             ),
           ),
         ],
@@ -90,9 +91,6 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
 
   Widget _iconWidget(BuildContext context, String img) {
     return SvgPicture.asset(
-      img,
-      height: getSize(context).height * 0.05,
-      width: getSize(context).width * 0.05,
-    );
+      img);
   }
 }
