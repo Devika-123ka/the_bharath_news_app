@@ -28,8 +28,6 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20)),
             addVertical(10),
             titleHeading(
               StringConstants.selectFeedType.t(context),
@@ -49,8 +47,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.newFeedorpol.t(context),
-                hintstyle: TextStyles.body4(
-                    color: AppColors.app_text_color, fontSize: 14)),
+                hintstyle: TextStyles.body2(
+                    color: AppColors.app_text_color.withOpacity(0.5),
+                    fontSize: 14)),
             addVertical(10),
             titleHeading(
               StringConstants.selectStage.t(context),
@@ -70,8 +69,10 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.telanganaOrAndhraPradesh.t(context),
-                hintstyle: TextStyles.body4(
-                    color: AppColors.app_text_color, fontSize: 14,)),
+                hintstyle: TextStyles.body2(
+                  color: AppColors.app_text_color.withOpacity(0.5),
+                  fontSize: 14,
+                )),
             addVertical(10),
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
@@ -89,8 +90,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.hyderabad.t(context),
-                hintstyle: TextStyles.body4(
-                    color: AppColors.app_text_color, fontSize: 14)),
+                hintstyle: TextStyles.body2(
+                    color: AppColors.app_text_color.withOpacity(0.5),
+                    fontSize: 14)),
             addVertical(10),
             titleHeading(
               StringConstants.selectCategory.t(context),
@@ -113,8 +115,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                   );
                 }).toList(),
                 hintText: StringConstants.politicsSports.t(context),
-                hintstyle: TextStyles.body4(
-                    color: AppColors.app_text_color, fontSize: 14)),
+                hintstyle: TextStyles.body2(
+                    color: AppColors.app_text_color.withOpacity(0.5),
+                    fontSize: 14)),
             Spacer(),
           ],
         ),

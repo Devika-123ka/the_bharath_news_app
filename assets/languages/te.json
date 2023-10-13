@@ -51,9 +51,9 @@
         "fAQ": "ప్రశ్నలు",
         "submit": "సమర్పించండి",
         "createFeedPoll": "ఫీడ్/పోల్ సృజించండి",
-        "step1": "పటిక-1",
-        "step2": "పటిక-2",
-        "step3": "పటిక-3",
+        "step1": "దశ-1",
+        "step2": "దశ-2",
+        "step3": "దశ-3",
         "selectFeedType": "ఫీడ్ రకం ఎంచుకోండి",
         "newFeedorpol": "కొత్త ఫీడ్ లేదా పోల్",
         "selectStage": "దశ ఎంచుకోండి",
@@ -64,7 +64,7 @@
         "selectNewsPreference": "న్యూస్ ఇష్టపడుతున్నది ఎంచుకోండి",
         "selectRegional": "ప్రాంతం ఎంచుకోండి",
         "formore": "మరింతకోసం",
-        "hanamkondahyderabad": "హనుమాకొండ | హైదరాబాద్ జగితియాల్",
+        "hanamkondahyderabad": "హనుమాకొండ | హైదరాబాద్ జగిత్యాల",
         "postBy": "ద్వారా పోస్ట్"
     }
     
