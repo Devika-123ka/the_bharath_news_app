@@ -49,6 +49,22 @@
     "aboutUs":"About Us",
     "fAQ":"FAQ",
     "submit":"Submit",
+    "createFeedPoll":"Create Feed/Poll",
+    "step1":"Step1",
+    "step2":"Step2",
+    "step3":"Step3",
+    "selectFeedType":"Select Feed type",
+    "newFeedorpol":"New Feed or Poll",
+    "selectStage":"Select Stage",
+    "telanganaOrAndhraPradesh":"Telangana or Andhra Pradesh",
+    "hyderabad":"Hyderabad",
+    "politicsSports":"Politics | Sports | Film | Technology",
+    "next":"Next",
+    "selectNewsPreference":"Select NEWS preference",
+    "selectRegional":"Select Regional",
+    "formore":"For more",
+    "hanamkondahyderabad":"Hanumakonda | Hyderabad Jagtial",
+
     "postBy": "Post by"
     
 }

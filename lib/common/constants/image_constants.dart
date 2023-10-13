@@ -23,4 +23,5 @@ class ImageConstants {
   static const String languageSvg = 'assets/svg/language.svg';
   static const String sucessfullimage = "assets/svg/accountsuccessimage.svg";
   static const String searchicon = "/assets/svg/searchicon.svg";
+  static const String info = "assets/svg/info.svg";
 }
