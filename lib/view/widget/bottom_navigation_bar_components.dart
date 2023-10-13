@@ -36,7 +36,7 @@ class BottomNavigationButton extends StatelessWidget with BaseContextHelpers {
       color: AppColors.white,
       width: double.infinity,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 70, vertical: 30),
+        padding: EdgeInsets.only(left: 70,right: 70,top: 15,bottom: 20),
         child: Button(
           style: TextStyles.body1(
               fontSize: fontSize,

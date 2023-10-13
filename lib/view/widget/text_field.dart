@@ -30,6 +30,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final InputBorder? enableborder;
   final Color? titleColor;
   final Color? enableBorderColor;
+  final bool? readOnly;
 
   const InputTextField({
     Key? key,
@@ -56,7 +57,8 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
     this.borderRadius,
     this.maxLength,
     this.titleColor,
-    this.enableBorderColor
+    this.enableBorderColor,
+    this.readOnly
   });
 
   @override
@@ -69,6 +71,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       controller: controller,
       inputFormatters: inputFormatters,
       maxLines: maxLines ?? 1,
+      readOnly: readOnly??false,
       obscureText: obsecureText,
       validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
