@@ -28,10 +28,9 @@ class ProfileScreen extends StatelessWidget
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
-        appBar: AppBarWidget(
-          title: StringConstants.myProfile.t(context),
-          onTap: (){},
-        ),
+        appBar: AppBar(
+          title: Text( StringConstants.myProfile.t(context), style: TextStyles.subtitle(),),),
+      
         body: Form(
           key: _formKey,
           child: Padding(
