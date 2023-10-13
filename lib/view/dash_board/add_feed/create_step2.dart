@@ -32,6 +32,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
            title(StringConstants.selectImageorVideo.t(context)),
             addVertical(7),
           CustomDropDown(
+            
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(30),

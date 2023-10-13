@@ -21,6 +21,7 @@ class ImageConstants {
   static const String pendinglogo='assets/png/Group 1631.png';
   static const String trashlogo='assets/png/trash.png';
   static const String gallerylogo='assets/png/Component 306 – 1.png';
+  static const String profilegallerylogo='assets/png/gallerylogo.png';
 
   // SVGS
   static const String englishlang = "assets/svg/englishlang.svg";

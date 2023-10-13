@@ -89,8 +89,6 @@ class StringConstants {
   static const String note ='note';
   static const String youtubeVideoLink ='youtubeVideoLink';
   static const String next ='next';
-
-  
   static const String createFeedPoll = "createFeedPoll";
   static const String step1 = "step1";
   static const String step2 = "step2";
