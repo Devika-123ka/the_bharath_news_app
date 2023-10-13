@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
-
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
-import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/validations/validate_mixin.dart';
@@ -68,6 +65,17 @@ class ProfileScreen extends StatelessWidget
                             ),
                           ),
                         ),
+                        Positioned(
+                          left:MediaQuery.of(context).size.width*0.07,
+                          top: MediaQuery.of(context).size.width*0.06,
+                          child: Text('Set backgroung image',
+                          style: TextStyles.caption2(
+                            color: AppColors.app_text_color.withOpacity(0.5)),)
+                          ),
+                          Positioned(
+                            left:MediaQuery.of(context).size.width*0.8 ,
+                       bottom: MediaQuery.of(context).size.width*0.05,
+                            child: Image.asset(ImageConstants.profilegallerylogo)),
                         addVertical(20),
                       ],
                     ),
@@ -110,6 +118,7 @@ class ProfileScreen extends StatelessWidget
                             isfilled: true,
                             fillcolor: AppColors.profilecolor,
                             hintText: '9121466719',
+                            readOnly: true,
                             hintstyle: TextStyles.body2(
                                 color: AppColors.app_text_color),
                             suffixIcon: const Icon(
@@ -166,6 +175,10 @@ class ProfileScreen extends StatelessWidget
                           ),
                           addVertical(20),
                           CustomDropDown(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(30),
+                              color: AppColors.app_bgcolor
+                            ),
                               items: <String>[
                                 'MALE',
                                 'FEMALE',
@@ -187,6 +200,10 @@ class ProfileScreen extends StatelessWidget
                           addVertical(20),
                           InputTextField(
                             isfilled: true,
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(10),
+                              FilteringTextInputFormatter.singleLineFormatter
+                            ],
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.phone,
                             hintText: StringConstants.dateOfBirth.t(context),

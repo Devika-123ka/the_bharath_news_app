@@ -156,6 +156,10 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
               InputTextField(
                               isfilled: true,
                               fillcolor: AppColors.white,
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(10),
+                                FilteringTextInputFormatter.singleLineFormatter
+                              ],
                               keyboardType: TextInputType.phone,
                               hintText:StringConstants.dateOfBirthHintText.t(context),
                               hintstyle: TextStyles.body2(
@@ -186,7 +190,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
                     ),
                   );
                 }).toList(),
-                hintText: StringConstants.video.t(context),
+                hintText: StringConstants.gender.t(context),
                 hintstyle: TextStyles.body2(
                     color: AppColors.sub_title_color.withOpacity(0.4), fontSize: 14)),
                              addVertical(15),
