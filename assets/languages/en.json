@@ -49,6 +49,17 @@
     "settings":"Settings",
     "aboutUs":"About Us",
     "fAQ":"FAQ",
-    "submit":"Submit"
+    "submit":"Submit",
+    "Notifications":"Notifications",
+    "Followed":"Followed",
+    "Liked":"Liked",
+    "Polls":"Polls",
+    "All Notifications":"All Notifications",
+    "notificationTitle":"The countdown to the final battle of\n 2023 has begun with Prime Minister ",
+    "imageLikes":"15 Likes",
+    "newsUploadtime":"16 hrs ago",
+    "writerName":"Mamtha Murthi",
+    "PlaceholderImage":"Placeholder Image"
+    
     
 }
