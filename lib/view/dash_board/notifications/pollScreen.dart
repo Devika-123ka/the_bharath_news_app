@@ -14,7 +14,7 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-        itemCount: 30,
+        itemCount: constantData.NotificationTitle.length, 
         itemBuilder: (context, index) {
           return pollsComponents(
               NotificationTitle: constantData.NotificationTitle[index],
