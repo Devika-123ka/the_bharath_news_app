@@ -89,62 +89,64 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
                   ),
                 ),
                 addHorizontal(10),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text(
-                      NotificationTitle,
-                      style: TextStyles.body1(
-                          fontWeight: FontWeight.normal,
-                          color: AppColors.black,
-                          fontSize: 16),
-                    ),
-                    Row(
-                      children: [
-                        Text("By",
-                            style: TextStyles.body1(
-                                fontWeight: FontWeight.normal,
-                                color: AppColors.black,
-                                fontSize: 16)),
-                        addHorizontal(5),
-                        Text(writername,
-                            style: TextStyles.body1(
-                                fontWeight: FontWeight.normal,
-                                color: AppColors.error_message_color,
-                                fontSize: 16)),
-                        addHorizontal(120)
-                      ],
-                    ),
-                    addVertical(20),
-                    Container(
-                      color: AppColors.white,
-                      height: 20,
-                      width: 270,
-                      child: Row(
+                Flexible(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        NotificationTitle,
+                        style: TextStyles.body1(
+                            fontWeight: FontWeight.normal,
+                            color: AppColors.black,
+                            fontSize: 16),
+                      ),
+                      Row(
                         children: [
-                          Image.asset(
-                            favoriteImage,
-                            height: 20,
-                            width: 20,
-                          ),
+                          Text("By",
+                              style: TextStyles.body1(
+                                  fontWeight: FontWeight.normal,
+                                  color: AppColors.black,
+                                  fontSize: 16)),
                           addHorizontal(5),
-                          Text(
-                            likes,
-                            style: TextStyles.body1(),
-                          ),
-                          addHorizontal(80),
-                          Image.asset(
-                            timeImage,
-                            height: 20,
-                            width: 20,
-                          ),
-                          addHorizontal(5),
-                          Text(Notification_update_time,
-                              style: TextStyles.body1())
+                          Text(writername,
+                              style: TextStyles.body1(
+                                  fontWeight: FontWeight.normal,
+                                  color: AppColors.error_message_color,
+                                  fontSize: 16)),
+                          addHorizontal(120)
                         ],
                       ),
-                    ),
-                  ],
+                      addVertical(20),
+                      Container(
+                        color: AppColors.white,
+                        height: 20,
+                        width: 270,
+                        child: Row(
+                          children: [
+                            Image.asset(
+                              favoriteImage,
+                              height: 20,
+                              width: 20,
+                            ),
+                            addHorizontal(5),
+                            Text(
+                              likes,
+                              style: TextStyles.body1(),
+                            ),
+                            addHorizontal(80),
+                            Image.asset(
+                              timeImage,
+                              height: 20,
+                              width: 20,
+                            ),
+                            addHorizontal(5),
+                            Text(Notification_update_time,
+                                style: TextStyles.body1())
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
