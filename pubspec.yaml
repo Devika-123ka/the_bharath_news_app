@@ -48,6 +48,7 @@ dependencies:
   flick_video_player: ^0.5.0
   video_player: ^2.7.2
   url_launcher: ^6.1.14
+  easy_localization: ^3.0.3
 flutter_native_splash:
   android_gravity: fill
   android: true

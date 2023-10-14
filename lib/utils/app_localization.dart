@@ -1,9 +1,9 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/language.dart';
-
 
 class AppLocalizations {
   final Locale locale;
@@ -15,7 +15,7 @@ class AppLocalizations {
 
   late Map<String, String> _localizedStrings;
   var en = 'assets/languages/en.json';
-  var te='assets/languages/te.json';
+  var te = 'assets/languages/te.json';
 
   Future<bool> load() async {
     final jsonString = await rootBundle.loadString(en);
@@ -26,7 +26,8 @@ class AppLocalizations {
 
     return true;
   }
-   Future<bool> teluguload() async {
+
+  Future<bool> teluguload() async {
     final jsonString = await rootBundle.loadString(te);
     final Map<String, dynamic> jsonMap = json.decode(jsonString);
 
@@ -58,10 +59,10 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
   @override
   Future<AppLocalizations> load(Locale locale) async {
     AppLocalizations localizations = AppLocalizations(locale);
-    await localizations.load();
+    await localizations.teluguload();
     return localizations;
   }
-   @override
+
   Future<AppLocalizations> teluguload(Locale locale) async {
     AppLocalizations localizations = AppLocalizations(locale);
     await localizations.teluguload();
