@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/link.dart';
 import '../../common/constants/route_constant.dart';
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
+import '../../view_model/auth_view_model.dart';
 import '../widget/button.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
@@ -17,9 +19,10 @@ class LoginScreen extends StatelessWidget
   LoginScreen({super.key});
 
   final _formKey = GlobalKey<FormState>();
-  TextEditingController phoneNocontroller = TextEditingController();
+  
   @override
   Widget build(BuildContext context) {
+   final viewModel = Provider.of<AuthViewModel>(context);
   return SafeArea(
     child: Scaffold(
       backgroundColor: AppColors.app_bgcolor,
@@ -41,7 +44,7 @@ class LoginScreen extends StatelessWidget
                   padding: EdgeInsets.only(right: 30),
                   child: InputTextField(
                     validator: validatePhoneNumber,
-                            controller: phoneNocontroller,
+                            controller: viewModel.phonenoController,
                             inputFormatters: [
                                LengthLimitingTextInputFormatter(10),
                              FilteringTextInputFormatter.digitsOnly,
@@ -129,7 +132,7 @@ class LoginScreen extends StatelessWidget
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
                                
-                                Navigator.pushNamed(context, RouteList.otpScreen);
+                               viewModel.otpSent(context);
                               }
                             },
                             width: getSize(context).width * 0.6,

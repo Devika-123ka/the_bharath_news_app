@@ -38,22 +38,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                       color: AppColors.app_text_color,
                     ),
                 ),),
-              // Container(
-              //   decoration: BoxDecoration(
-              //     shape: BoxShape.circle,
-              //     color: AppColors.white,
-              //   ),
-              //   margin: EdgeInsets.all(10),
-              //   child: InkWell(
-              //     onTap: () {
-              //       context.go(RouteList.loginScreen);
-              //     },
-              //     child: Icon(
-              //       Icons.arrow_back,
-              //       color: AppColors.app_text_color,
-              //     ),
-              //   ),
-              // ),
+            
               addVertical(25),
               Padding(
                 padding: const EdgeInsets.only(left: 20),
@@ -113,10 +98,6 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          // Text(
-                          //   StringConstants.idintreceivecode.t(context),
-                          //   style: TextStyles.body2(),
-                          // ),
                           InkWell(
                             onTap: () {},
                             child: Text(

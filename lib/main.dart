@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import 'package:the_bharat_news_app/view_model/auth_view_model.dart';
 
 import 'data/language.dart';
 import 'routes.dart';
@@ -18,14 +19,19 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => DashBoardViewModel())
+        ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
+         ChangeNotifierProvider(create: (context) => AuthViewModel())
       ],
       child: MaterialApp(
         title: "The Bharat News App",
         debugShowCheckedModeBanner: false,
-        supportedLocales:
-            Languages.languages.map((e) => Locale(e.code)).toList(),
-        locale: const Locale('en','te'),
+        supportedLocales:[
+          const Locale('en','US'),
+         const Locale('te','IN'),
+        ],
+        //     Languages.languages.map((e) => Locale(e.code)).toList(),
+        // locale: const Locale('en','US'),
+        // locale: const Locale('te','IN'),
         localizationsDelegates: const [
           AppLocalizations.delegate,
         ],
