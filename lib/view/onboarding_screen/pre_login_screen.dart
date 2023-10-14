@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
@@ -52,7 +52,8 @@ class PreLoginScreen extends StatelessWidget with BaseContextHelpers {
                       padding: const EdgeInsets.only(bottom: 16),
                       child: Button(
                         onPressed: () {
-                          context.go(RouteList.loginScreen);
+                          
+                          Navigator.pushNamed(context, RouteList.loginScreen);
                         },
                         width: getSize(context).width * 0.6,
                        

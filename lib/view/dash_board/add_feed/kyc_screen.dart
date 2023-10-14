@@ -27,7 +27,8 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
     backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: StringConstants.kYCCheck.t(context),
     onTap: (){
-      context.go(RouteList.homeScreen);
+      
+      Navigator.pushNamed(context, RouteList.homeScreen);
     },),
     body: Form(
       key: _formKey,
@@ -217,7 +218,8 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
           text: StringConstants.submit.t(context),
           onPressed: () {
          if(_formKey.currentState!.validate()){
-          context.go(RouteList.feedStepOne);
+          
+          Navigator.pushNamed(context, RouteList.feedStepOne);
          }
           },
         )

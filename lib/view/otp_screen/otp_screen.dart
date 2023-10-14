@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:pin_code_fields/pin_code_fields.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
@@ -25,22 +25,35 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               addVertical(20),
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.white,
-                ),
-                margin: EdgeInsets.all(10),
+              CircleAvatar(
+                backgroundColor: AppColors.white,
+                radius: 20,
                 child: InkWell(
                   onTap: () {
-                    context.go(RouteList.loginScreen);
+                    Navigator.pop(context);
+                    
                   },
                   child: Icon(
-                    Icons.arrow_back,
-                    color: AppColors.app_text_color,
-                  ),
-                ),
-              ),
+                      Icons.arrow_back,
+                      color: AppColors.app_text_color,
+                    ),
+                ),),
+              // Container(
+              //   decoration: BoxDecoration(
+              //     shape: BoxShape.circle,
+              //     color: AppColors.white,
+              //   ),
+              //   margin: EdgeInsets.all(10),
+              //   child: InkWell(
+              //     onTap: () {
+              //       context.go(RouteList.loginScreen);
+              //     },
+              //     child: Icon(
+              //       Icons.arrow_back,
+              //       color: AppColors.app_text_color,
+              //     ),
+              //   ),
+              // ),
               addVertical(25),
               Padding(
                 padding: const EdgeInsets.only(left: 20),
@@ -77,8 +90,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        keyboardType: TextInputType.numberWithOptions(
-                            signed: true, decimal: true),
+                        keyboardType: TextInputType.number,
                         pinTheme: PinTheme(
                           activeBorderWidth: 0.5,
                           inactiveBorderWidth: 0.5,
@@ -139,7 +151,8 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                   width: getSize(context).width * 0.68,
                   text: StringConstants.verifyNow.t(context),
                   onPressed: () {
-                    context.go(RouteList.homeScreen);
+                    
+                    Navigator.pushNamed(context, RouteList.homeScreen);
                   },
                 ),
               ),
