@@ -214,7 +214,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
           onPressed: () {
          if(_formKey.currentState!.validate()){
           
-          Navigator.pushNamed(context, RouteList.feedStepOne);
+          Navigator.pushNamed(context, RouteList.feedCreatingScreen);
          }
           },
         )
