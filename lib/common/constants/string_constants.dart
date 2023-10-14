@@ -114,10 +114,5 @@ class StringConstants {
   static const String formore = "formore";
   static const String hanamkondahyderabad = "hanamkondahyderabad";
   static const String postBy = "postBy";
-  static const String Yes = "Yes";
-  static const String agreeedCount = "agreeedCount";
-  static const String Maybe = "Maybe";
-  static const String MaybeCount = "MaybeCount";
-  static const String No = "No";
-  static const String DisAgreeCount = "DisAgreeCount";
+  
 }

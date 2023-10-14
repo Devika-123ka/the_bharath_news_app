@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
@@ -29,31 +27,12 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        addVertical(40),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-      ],
-    );
+    return ListView.builder(
+        itemCount: 30,
+        itemBuilder: (context, index) {
+          return cards(NotificationTitle, Writername, FavoriteImage, likes,
+              timeimage, times, Gallery, context);
+        });
   }
 
   Widget cards(
@@ -67,7 +46,7 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
       BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 15,),
         child: Card(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
@@ -76,13 +55,11 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
               addVertical(15),
               Row(
                 children: [
-                  //addHorizontal(15),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Card(
-                        margin: EdgeInsets.only(right: 5,left: 20),
-                        
+                        margin: EdgeInsets.only(right: 5, left: 20),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(20)),
                         child: Image.asset(

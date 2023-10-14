@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -47,9 +48,11 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
               ),
             ),
             backgroundColor: AppColors.app_bgcolor,
-          ), // AppBar
+          ), 
           body: TabBarView(
+            
             children: [
+             
               AllNotificationScreen(
                 NotificationTitle: StringConstants.notificationTitle.t(context),
                 Writername: StringConstants.writerName.t(context),

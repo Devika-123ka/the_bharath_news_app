@@ -29,31 +29,15 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
   final String placeholder;
 
   @override
-  Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        addVertical(40),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-        addVertical(15),
-        cards(NotificationTitle, Writername, FavoriteImage, likes, timeimage,
-            times, Gallery, context),
-      ],
+  Widget build(
+    BuildContext context,
+  ) {
+    return ListView.builder(
+      itemCount: 30,
+      itemBuilder: ((context, index) {
+        return cards(NotificationTitle, Writername, FavoriteImage, likes,
+            timeimage, times, Gallery, context);
+      }),
     );
   }
 
@@ -80,9 +64,9 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                   children: [
                     addHorizontal(15),
                     Card(
-                      margin: EdgeInsets.only(left: 4,right: 10),
-                       shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      margin: EdgeInsets.only(left: 4, right: 10),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15)),
                       color: AppColors.slidercolor,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -102,14 +86,12 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                         ),
                       ),
                     ),
-                  //  addHorizontal(10),
                     
+
                     Flexible(
-                      
                       child: Padding(
-                        padding: const EdgeInsets.only(top:15),
+                        padding: const EdgeInsets.only(top: 15),
                         child: Column(
-                      
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -120,10 +102,10 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                                   color: AppColors.app_text_color,
                                   fontSize: 16),
                             ),
-                           // addHorizontal(30),
+
                             Row(
                               children: [
-                                 addHorizontal(5),
+                                addHorizontal(5),
                                 Text("By",
                                     style: TextStyles.body1(
                                         fontWeight: FontWeight.normal,
@@ -135,7 +117,7 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                                         fontWeight: FontWeight.normal,
                                         color: AppColors.error_message_color,
                                         fontSize: 16)),
-                                //addHorizontal(50)
+                               
                               ],
                             ),
                             addVertical(10),
