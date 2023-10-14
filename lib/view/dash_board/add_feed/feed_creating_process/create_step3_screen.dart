@@ -19,7 +19,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(title:StringConstants.createFeedOrPoll.t(context),
       onTap: (){
-        context.go(RouteList.feedStepTwo);
+          Navigator.pop(context, RouteList.feedStepTwo);
       },),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -46,7 +46,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
                                   Positioned(
                                     left:MediaQuery.of(context).size.width*0.68,
                                    bottom: MediaQuery.of(context).size.width*0.04,
-                                    child: Text(StringConstants.twelvewords.t(context)))
+                                    child: Text(StringConstants.twentywords.t(context)))
                                   ]
               ), 
               addVertical(20),
@@ -65,6 +65,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
                                     
                                     enableBorderColor: AppColors.white,
                                   ),
+                                  addVertical(14),
                                   Positioned(
                                     left:MediaQuery.of(context).size.width*0.68,
                                    bottom: MediaQuery.of(context).size.width*0.04,
@@ -76,8 +77,11 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
         ),
       ),
       bottomNavigationBar: Container(
-         color: AppColors.white,
       width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        boxShadow: [BoxShadow(blurRadius: 6)]
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 20,horizontal: 26),
         child: Row(

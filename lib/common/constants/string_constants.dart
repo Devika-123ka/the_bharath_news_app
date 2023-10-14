@@ -57,7 +57,7 @@ class StringConstants {
   static const String createFeedOrPoll = 'createFeedOrPoll';
   static const String contentFeedOrPoll ='contentFeedOrPoll';
   static const String enterYourFeedTilte ='enterYourFeedTilte';
-  static const String twelvewords ='twelvewords';
+  static const String twentywords ='twentywords';
   static const String feedContentNewsOrPost ='feedContentNewsOrPost';
   static const String enterYourFeedContentHere ='enterYourFeedContentHere';
   static const String sixtyWords ='sixtyWords';

@@ -31,8 +31,8 @@ class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers{
             width: (getSize(context).width*0.6+20),
             onPressed: (){
               
-           //   Navigator.pushNamed(context, RouteList.kycScreen);
-            Navigator.pushNamed(context, RouteList.feedCreatingScreen);
+              Navigator.pushNamed(context, RouteList.kycScreen);
+         
             },),
             addVertical(10),
           ],

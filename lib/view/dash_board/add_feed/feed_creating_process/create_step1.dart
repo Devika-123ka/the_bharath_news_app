@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/string_constants.dart';
@@ -23,7 +22,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
         title: StringConstants.createFeedOrPoll.t(context),
         onTap: (){
           
-          Navigator.pushNamed(context, RouteList.kycScreen);
+            Navigator.pop(context, RouteList.feedCreatingScreen);
         },
       ),
       body: Padding(

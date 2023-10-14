@@ -21,7 +21,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
     backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context),
     onTap: (){
-      context.go(RouteList.feedStepOne);
+    Navigator.pop(context, RouteList.feedStepOne);
     },),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -109,6 +109,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                                 
                                 enableBorderColor: AppColors.white,
                               ),
+                              addVertical(14),
           ],
         ),
       ),
@@ -116,7 +117,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
     bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.next.t(context),
           onPressed: () {
-            context.go(RouteList.feedStepThree);
+            Navigator.pushNamed(context, RouteList.feedStepThree);
            },
         )
   );
