@@ -79,7 +79,8 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                                   const EdgeInsets.symmetric(horizontal: 30),
                               child: InkWell(
                                 onTap: () {
-                                  context.go(RouteList.preLoginScreen);
+                                  
+                                  Navigator.pushNamed(context, RouteList.preLoginScreen);
                                 },
                                 child: Button(
                                   text: e.text ?? "",
@@ -138,7 +139,8 @@ class _CarousealSlidersState extends State<CarousealSliders> {
         ),
         InkWell(
             onTap: () {
-              context.go(RouteList.preLoginScreen);
+             
+          Navigator.pushNamed(context, RouteList.preLoginScreen);
             },
             child: Text(
               "Skip",

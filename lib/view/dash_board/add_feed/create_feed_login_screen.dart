@@ -31,7 +31,8 @@ class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers{
             primary: AppColors.app_secondary_color,
             width: (getSize(context).width*0.6+20),
             onPressed: (){
-              context.go(RouteList.kycScreen);
+              
+              Navigator.pushNamed(context, RouteList.kycScreen);
             },),
             addVertical(10),
           ],

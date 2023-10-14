@@ -32,6 +32,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
            title(StringConstants.selectImageorVideo.t(context)),
             addVertical(7),
           CustomDropDown(
+            
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(30),
@@ -49,7 +50,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                       ),
                     );
                   }).toList(),
-                  hintText: StringConstants.video.t(context),
+                  hintText: StringConstants.videowithThumbnail.t(context),
                   hintstyle: TextStyles.body2(
                       color: AppColors.sub_title_color.withOpacity(0.4), fontSize: 14)),
               addVertical(15),

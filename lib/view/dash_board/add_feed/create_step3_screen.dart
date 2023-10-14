@@ -49,7 +49,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
                                   ]
               ), 
               addVertical(20),
-              title(StringConstants.feedContentNewsOrPost),
+              title(StringConstants.feedContentNewsOrPost.t(context)),
               addVertical(8),
                Stack(
                 children:[ InputTextField(

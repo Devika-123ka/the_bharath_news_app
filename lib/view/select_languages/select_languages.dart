@@ -98,7 +98,8 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         buttonHeight: getSize(context).height * 0.06,
                         text: StringConstants.getStarted.t(context),
                         onPressed: () {
-                          context.go(RouteList.onboardingScreen);
+                 
+                          Navigator.pushNamed(context, RouteList.onboardingScreen);
                         },
                       ),
                     ),
