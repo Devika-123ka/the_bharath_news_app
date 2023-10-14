@@ -54,12 +54,19 @@
     "Liked":"Liked",
     "Polls":"Polls",
     "All Notifications":"All Notifications",
-    "notificationTitle":"The countdown to the final battle of\n 2023 has begun with Prime Minister ",
+    "notificationTitle":"The countdown to the final \n battle of 2023 has begun with ",
     "imageLikes":"15 Likes",
     "newsUploadtime":"16 hrs ago",
     "writerName":"Mamtha Murthi",
-    "PlaceholderImage":"Placeholder Image"
+    "PlaceholderImage":"Placeholder Image",
     
-    "postBy": "Post by"
+    "postBy": "Post by",
+   
+    "Yes":"Yes",
+    "agreeedCount":"125",
+    "Maybe":"Maybe",
+    "MaybeCount":"28",
+    "No":"No!",
+    "DisAgreeCount":"34"
     
 }
