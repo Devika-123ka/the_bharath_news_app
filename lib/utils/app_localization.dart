@@ -63,7 +63,6 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
     return localizations;
   }
 
-  @override
   Future<AppLocalizations> teluguload(Locale locale) async {
     AppLocalizations localizations = AppLocalizations(locale);
     await localizations.teluguload();

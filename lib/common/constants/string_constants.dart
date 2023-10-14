@@ -93,14 +93,23 @@ class StringConstants {
   static const String pleaseEnterYourMobileNumber =
       "pleaseEnterYourMobileNumber";
   static const String enterVaildMobileNumber = "enterVaildMobileNumber";
-
+  static const String newFeed = "newFeed";
+  static const String politics = "politics";
+  static const String sports = "sports";
+  static const String film = "film";
+  static const String technology = "technology";
+  static const String health = "health";
+  static const String vijayawada = "vijayawada";
   static const String createFeedPoll = "createFeedPoll";
+  static const String poll = "poll";
   static const String step1 = "step1";
   static const String step2 = "step2";
   static const String step3 = "step3";
   static const String selectFeedType = "selectFeedType";
   static const String newFeedorpol = "newFeedorpol";
   static const String selectStage = "selectStage";
+  static const String andhraPradesh = "andhraPradesh";
+  static const String telangana = "telangana";
   static const String telanganaOrAndhraPradesh = "telanganaOrAndhraPradesh";
   static const String hyderabad = "hyderabad";
   static const String politicsSports = "politicsSports";

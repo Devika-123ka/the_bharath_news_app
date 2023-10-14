@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/route_constant.dart';
@@ -21,10 +20,6 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.createFeedOrPoll.t(context),
-        onTap: (){
-          
-          Navigator.pushNamed(context, RouteList.kycScreen);
-        },
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -38,87 +33,89 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             CustomDropDown(
-                items: <String>[
-                  'New Feed',
-                  'Poll',
-                ].map<DropdownMenuItem<String>>((String category) {
-                  return DropdownMenuItem<String>(
-                    value: category,
-                    child: Text(
-                      category,
-                      style: TextStyle(fontSize: 14),
-                     
-                    ),
-                  );
-                }).toList(),
-                hintText: StringConstants.newFeedorpol.t(context),
-                 hintstyle: TextStyles.body2(color: AppColors.app_text_color.withOpacity(0.5)),
-               ),
+              items: <String>[
+                StringConstants.newFeed.t(context),
+                StringConstants.poll.t(context),
+              ].map<DropdownMenuItem<String>>((String category) {
+                return DropdownMenuItem<String>(
+                  value: category,
+                  child: Text(
+                    category,
+                    style: TextStyle(fontSize: 14),
+                  ),
+                );
+              }).toList(),
+              hintText: StringConstants.newFeedorpol.t(context),
+              hintstyle: TextStyles.body2(
+                  color: AppColors.app_text_color.withOpacity(0.5)),
+            ),
             addVertical(10),
             titleHeading(
               StringConstants.selectStage.t(context),
             ),
             addVertical(8),
             CustomDropDown(
-                items: <String>[
-                  'Telangana',
-                  'Andhra Pradesh',
-                ].map<DropdownMenuItem<String>>((String category) {
-                  return DropdownMenuItem<String>(
-                    value: category,
-                    child: Text(
-                      category,
-                      style: TextStyle(fontSize: 14),
-                    ),
-                  );
-                }).toList(),
-                hintText: StringConstants.telanganaOrAndhraPradesh.t(context),
-                 hintstyle: TextStyles.body2(color: AppColors.app_text_color.withOpacity(0.5)),
-                ),
+              items: <String>[
+                StringConstants.telangana.t(context),
+                StringConstants.andhraPradesh.t(context),
+              ].map<DropdownMenuItem<String>>((String category) {
+                return DropdownMenuItem<String>(
+                  value: category,
+                  child: Text(
+                    category,
+                    style: TextStyle(fontSize: 14),
+                  ),
+                );
+              }).toList(),
+              hintText: StringConstants.telanganaOrAndhraPradesh.t(context),
+              hintstyle: TextStyles.body2(
+                  color: AppColors.app_text_color.withOpacity(0.5)),
+            ),
             addVertical(10),
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
             CustomDropDown(
-                items: <String>[
-                  'Hyderabad',
-                  'Vijayawada',
-                ].map<DropdownMenuItem<String>>((String category) {
-                  return DropdownMenuItem<String>(
-                    value: category,
-                    child: Text(
-                      category,
-                      style: TextStyle(fontSize: 14),
-                    ),
-                  );
-                }).toList(),
-                hintText: StringConstants.hyderabad.t(context),
-                 hintstyle: TextStyles.body2(color: AppColors.app_text_color.withOpacity(0.5)),
-               ),
+              items: <String>[
+                StringConstants.hyderabad.t(context),
+                StringConstants.vijayawada.t(context),
+              ].map<DropdownMenuItem<String>>((String category) {
+                return DropdownMenuItem<String>(
+                  value: category,
+                  child: Text(
+                    category,
+                    style: TextStyle(fontSize: 14),
+                  ),
+                );
+              }).toList(),
+              hintText: StringConstants.hyderabad.t(context),
+              hintstyle: TextStyles.body2(
+                  color: AppColors.app_text_color.withOpacity(0.5)),
+            ),
             addVertical(10),
             titleHeading(
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
             CustomDropDown(
-                items: <String>[
-                  'Politics',
-                  'Sports',
-                  'Film',
-                  'Technology',
-                  'Health',
-                ].map<DropdownMenuItem<String>>((String category) {
-                  return DropdownMenuItem<String>(
-                    value: category,
-                    child: Text(
-                      category,
-                      style: TextStyle(fontSize: 14),
-                    ),
-                  );
-                }).toList(),
-                hintText: StringConstants.politicsSports.t(context),
-                hintstyle: TextStyles.body2(color: AppColors.app_text_color.withOpacity(0.5)),
-             
-                ),
+              items: <String>[
+                StringConstants.politics.t(context),
+                StringConstants.sports.t(context),
+                StringConstants.film.t(context),
+                StringConstants.technology.t(context),
+                StringConstants.health.t(context),
+              ].map<DropdownMenuItem<String>>((String category) {
+                return DropdownMenuItem<String>(
+                  value: category,
+                  child: Text(
+                    category,
+                    style: TextStyle(fontSize: 14),
+                  ),
+                );
+              }).toList(),
+              hintText: StringConstants.politicsSports.t(context),
+              hintstyle: TextStyles.body2(
+                  color: AppColors.app_text_color.withOpacity(0.5)),
+            ),
             Spacer(),
           ],
         ),
@@ -126,7 +123,6 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.next.t(context),
         onPressed: () {
-          
           Navigator.pushNamed(context, RouteList.feedStepTwo);
         },
       ),
