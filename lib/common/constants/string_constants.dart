@@ -35,7 +35,6 @@ class StringConstants {
   static const String subtitle_success = "subtitle_success";
   static const String bottom_help = "bottom_help";
   static const String need_helps = "need_helps";
-
   static const String getOTP = 'getOTP';
   static const String letsjoinwithusExploreNews = "letsjoinwithusExploreNews";
   static const String loginButtonScreenSubTitle = "loginButtonScreenSubTitle";
@@ -63,4 +62,5 @@ class StringConstants {
   static const String newsUploadtime = "newsUploadtime";
   static const String writerName = "writerName";
   static const String PlaceholderImage = "Placeholder Image";
+  static const String postBy = "postBy";
 }
