@@ -11,7 +11,7 @@ import '../../../widget/button.dart';
 import '../../../widget/text_field.dart';
 
 
-class FeedStepThree extends StatelessWidget with BaseContextHelpers{
+class FeedStepThree extends StatelessWidget with BaseContextHelpers {
   const FeedStepThree({super.key});
   @override
   Widget build(BuildContext context) {
@@ -19,7 +19,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(title:StringConstants.createFeedOrPoll.t(context),
       onTap: (){
-          Navigator.pop(context, RouteList.feedStepTwo);
+        
       },),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -99,13 +99,16 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
           ],
         ),
       ),
+    ));
+  }
+
+  Widget title(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 10),
+      child: Text(
+        text,
+        style: TextStyles.body4(),
       ),
     );
-  }
-  Widget title(String text){
-     return Padding(
-       padding: const EdgeInsets.only(left: 10),
-       child: Text(text,style: TextStyles.body4(),),
-     );
   }
 }

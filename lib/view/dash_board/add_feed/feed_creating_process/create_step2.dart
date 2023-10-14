@@ -13,15 +13,15 @@ import '../../../widget/drop_down_component.dart';
 import '../../../widget/text_field.dart';
 
 
-class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
-  const FeedStepTwo ({super.key});
-  @override 
+class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
+  const FeedStepTwo({super.key});
+  @override
   Widget build(BuildContext context) {
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context),
     onTap: (){
-    Navigator.pop(context, RouteList.feedStepOne);
+    
     },),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -86,15 +86,14 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                           ],
                         ),
                       ),
-                    ),
-                  ),
-                  Positioned(
-                    left:MediaQuery.of(context).size.width*0.8 ,
-                    bottom: MediaQuery.of(context).size.width*0.06,
-                    child:Image.asset(ImageConstants.trashlogo) )
-                  ]
+                    ),),
+                    Positioned(
+                        left: MediaQuery.of(context).size.width * 0.8,
+                        bottom: MediaQuery.of(context).size.width * 0.06,
+                        child: Image.asset(ImageConstants.trashlogo))
+              ]),
                 ),
-              ),
+              
             addVertical(14) ,
             title(StringConstants.youtubeVideoLink.t(context)),
             addVertical(8),
@@ -111,10 +110,8 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                               ),
                               addVertical(14),
           ],
-        ),
-      ),
-    ),
-    bottomNavigationBar: BottomNavigationButton(
+        ),)),
+        bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.next.t(context),
           onPressed: () {
             Navigator.pushNamed(context, RouteList.feedStepThree);
@@ -122,10 +119,14 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
         )
   );
   }
-  Widget title(String text){
-     return Padding(
-       padding: const EdgeInsets.only(left: 8),
-       child: Text(text,style: TextStyles.body4(),),
-     );
+
+  Widget title(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8),
+      child: Text(
+        text,
+        style: TextStyles.body4(),
+      ),
+    );
   }
 }
