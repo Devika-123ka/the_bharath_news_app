@@ -99,7 +99,21 @@
     "selectRegional":"Select Regional",
     "formore":"For more",
     "hanamkondahyderabad":"Hanumakonda | Hyderabad Jagtial",
+    "postBy": "Post by",
+    "pleaseEnterYourMobileNumber":"Please enter your Mobile Number",
+    "enterVaildMobileNumber":"Enter vaild  mobile number",
+    "newFeed": "New Feed",
+    "politics":"Politics",
+    "sports":"Sports",
+    "film":"Film",
+    "technology":"Technology",
+    "health":"Health",
+    "vijayawada":"Vijayawada",
+    "poll":"Poll",
+    "telangana":"Telangana",
+    "andhraPradesh":"Andhra Pradesh"
 
-    "postBy": "Post by"
+  
+    
     
 }

@@ -1,7 +1,6 @@
 import 'reg_exp.dart';
 
 mixin ValidationMixins {
- 
   String? validateFirstName(value) {
     if (value!.isEmpty) {
       return "Please enter your name";
@@ -14,37 +13,36 @@ mixin ValidationMixins {
       return "";
     }
     return null;
-  } 
-   String? validatePhoneNumber(value) {
+  }
+
+  String? validatePhoneNumber(value) {
     if (value!.isEmpty) {
-      String errortext= "Please enter your Mobile Number";
+      String errortext = "Please enter your Mobile Number";
       return errortext;
-    } 
-     else if (!phonenovalid(value)) {
-      String errortext ='Enter vaild  mobile number';
+    } else if (!phonenovalid(value)) {
+      String errortext = 'Enter vaild  mobile number';
       return errortext;
-     }
+    }
     return null;
   }
-   String? validateemail(value) {
+
+  String? validateemail(value) {
     if (value!.isEmpty) {
       return "Please enter your email";
-    } 
-     else if (!checkEmailValidation(value)) {
+    } else if (!checkEmailValidation(value)) {
       return 'Enter vaild email adress';
-     }
+    }
     return null;
   }
+
   String? isValidAadharNumber(value) {
     if (value!.isEmpty) {
-      String errortext= "Please enter your Aadhar Number";
+      String errortext = "Please enter your Aadhar Number";
       return errortext;
-    } 
-     else if (!phonenovalid(value)) {
-      String errortext ='Enter vaild  aadhar number';
+    } else if (!phonenovalid(value)) {
+      String errortext = 'Enter vaild  aadhar number';
       return errortext;
-     }
+    }
     return null;
   }
-  
 }

@@ -55,9 +55,6 @@ class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectDistricts.t(context),
-        onTap: () {
-          
-        },
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
