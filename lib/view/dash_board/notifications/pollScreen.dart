@@ -77,28 +77,24 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
               Row(
                 children: [
                   //addHorizontal(15),
-                  Card(
-                    margin: EdgeInsets.all(10),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20)),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Card(
-                          
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20)),
-                          child: Image.asset(
-                            gallery,
-                            fit: BoxFit.fill,
-                            width: getSize(context).width * 0.22,
-                            height: getSize(context).height * 0.13,
-                          ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Card(
+                        margin: EdgeInsets.only(right: 5,left: 20),
+                        
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20)),
+                        child: Image.asset(
+                          gallery,
+                          fit: BoxFit.cover,
+                          width: getSize(context).width * 0.22,
+                          height: getSize(context).height * 0.13,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                 // addHorizontal(10),
+                  addHorizontal(5),
                   Flexible(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -113,6 +109,7 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
                         ),
                         Row(
                           children: [
+                            addHorizontal(5),
                             Text("By",
                                 style: TextStyles.body1(
                                     fontWeight: FontWeight.normal,
@@ -124,10 +121,10 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
                                     fontWeight: FontWeight.normal,
                                     color: AppColors.error_message_color,
                                     fontSize: 16)),
-                            addHorizontal(40)
+                            addHorizontal(35)
                           ],
                         ),
-                        addVertical(20),
+                        addVertical(35),
                         Card(
                           color: AppColors.white,
                           elevation: 0,
@@ -169,8 +166,8 @@ class PollScreen extends StatelessWidget with BaseContextHelpers {
                 decoration: BoxDecoration(
                     color: AppColors.slidercolor.withOpacity(0.5),
                     borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(20),
-                        bottomRight: Radius.circular(20))),
+                        bottomLeft: Radius.circular(17),
+                        bottomRight: Radius.circular(17))),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Row(

@@ -20,10 +20,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
         length: 4,
         child: Scaffold(
           appBar: AppBar(
-            leading: Icon(
-              Icons.arrow_back,
-              color: AppColors.black,
-            ),
+            
             bottom: const TabBar(
               indicatorColor: AppColors.app_primary_color,
               labelColor: AppColors.black,
@@ -43,9 +40,11 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
                 ),
               ],
             ), // TabBar
-            title: Text(
-              StringConstants.AllNotifications,
-              style: TextStyles.subtitle(),
+            title: Center(
+              child: Text(
+                StringConstants.AllNotifications,
+                style: TextStyles.subtitle(),
+              ),
             ),
             backgroundColor: AppColors.app_bgcolor,
           ), // AppBar

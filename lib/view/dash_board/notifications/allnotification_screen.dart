@@ -80,13 +80,13 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                   children: [
                     addHorizontal(15),
                     Card(
-                      margin: EdgeInsets.all(10),
+                      margin: EdgeInsets.only(left: 4,right: 10),
                        shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                       color: AppColors.slidercolor,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 12),
+                            horizontal: 16, vertical: 16),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -102,7 +102,7 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                         ),
                       ),
                     ),
-                    addHorizontal(10),
+                  //  addHorizontal(10),
                     
                     Flexible(
                       
@@ -120,8 +120,10 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                                   color: AppColors.app_text_color,
                                   fontSize: 16),
                             ),
+                           // addHorizontal(30),
                             Row(
                               children: [
+                                 addHorizontal(5),
                                 Text("By",
                                     style: TextStyles.body1(
                                         fontWeight: FontWeight.normal,
@@ -136,7 +138,7 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
                                 //addHorizontal(50)
                               ],
                             ),
-                            addVertical(20),
+                            addVertical(10),
                             Card(
                               color: AppColors.white,
                               elevation: 0,
