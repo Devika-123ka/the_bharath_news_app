@@ -54,44 +54,18 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
             children: [
              
               AllNotificationScreen(
-                NotificationTitle: StringConstants.notificationTitle.t(context),
-                Writername: StringConstants.writerName.t(context),
-                FavoriteImage: ImageConstants.favoriteicon,
-                likes: StringConstants.imageLikes.t(context),
-                timeimage: ImageConstants.clockpng,
-                times: StringConstants.newsUploadtime.t(context),
-                Gallery: ImageConstants.gallery,
-                placeholder: StringConstants.PlaceholderImage,
+          
               ),
               AllNotificationScreen(
-                NotificationTitle: StringConstants.notificationTitle.t(context),
-                Writername: StringConstants.writerName.t(context),
-                FavoriteImage: ImageConstants.favoriteicon,
-                likes: StringConstants.imageLikes.t(context),
-                timeimage: ImageConstants.clockpng,
-                times: StringConstants.newsUploadtime.t(context),
-                Gallery: ImageConstants.gallery,
-                placeholder: StringConstants.PlaceholderImage,
+            
               ),
               AllNotificationScreen(
-                NotificationTitle: StringConstants.notificationTitle.t(context),
-                Writername: StringConstants.writerName.t(context),
-                FavoriteImage: ImageConstants.redheart,
-                likes: StringConstants.imageLikes.t(context),
-                timeimage: ImageConstants.clockpng,
-                times: StringConstants.newsUploadtime.t(context),
-                Gallery: ImageConstants.gallery,
-                placeholder: StringConstants.PlaceholderImage,
+            
               ),
               PollScreen(
-                NotificationTitle: StringConstants.notificationTitle.t(context),
-                Writername: StringConstants.writerName.t(context),
-                FavoriteImage: ImageConstants.favoriteicon,
-                likes: StringConstants.imageLikes.t(context),
-                timeimage: ImageConstants.clockpng,
-                times: StringConstants.newsUploadtime.t(context),
-                Gallery: ImageConstants.modi,
+              
               ),
+              
             ],
           ),
           backgroundColor: AppColors.app_bgcolor,
