@@ -1,0 +1,21 @@
+<svg id="slash" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="93" height="93" viewBox="0 0 93 93">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Combined_Shape" data-name="Combined Shape" d="M13.621,79.379A46.5,46.5,0,1,1,79.379,13.621,46.5,46.5,0,1,1,13.621,79.379ZM8.454,46.5A38.027,38.027,0,0,0,70.236,76.213l-53.45-53.45A37.868,37.868,0,0,0,8.454,46.5Zm67.76,23.736a38.027,38.027,0,0,0-53.45-53.45Z" fill="#f65a5a"/>
+    </clipPath>
+    <filter id="_Icon_Color" x="-66" y="-48" width="224" height="224" filterUnits="userSpaceOnUse">
+      <feOffset dy="18" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feFlood flood-color="#6b67d2" flood-opacity="0.349"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <path id="Combined_Shape-2" data-name="Combined Shape" d="M47.358,56.381a2.805,2.805,0,0,1-2.785-2.819V47.925a8.418,8.418,0,0,0-8.359-8.456H13.93a8.418,8.418,0,0,0-8.359,8.456v5.638a2.805,2.805,0,0,1-2.785,2.819A2.805,2.805,0,0,1,0,53.562V47.925a14.03,14.03,0,0,1,13.93-14.1H36.213a14.03,14.03,0,0,1,13.93,14.1v5.638A2.805,2.805,0,0,1,47.358,56.381ZM25.072,28.191A14.1,14.1,0,1,1,39,14.1,14.029,14.029,0,0,1,25.072,28.191Zm0-22.553A8.458,8.458,0,1,0,33.428,14.1,8.418,8.418,0,0,0,25.072,5.638Z" transform="translate(21.428 18.309)" fill="#15294b"/>
+  <path id="Combined_Shape-3" data-name="Combined Shape" d="M13.621,79.379A46.5,46.5,0,1,1,79.379,13.621,46.5,46.5,0,1,1,13.621,79.379ZM8.454,46.5A38.027,38.027,0,0,0,70.236,76.213l-53.45-53.45A37.868,37.868,0,0,0,8.454,46.5Zm67.76,23.736a38.027,38.027,0,0,0-53.45-53.45Z" fill="#f65a5a"/>
+  <g id="Mask_Group_79" data-name="Mask Group 79" clip-path="url(#clip-path)">
+    <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#_Icon_Color)">
+      <rect id="_Icon_Color-2" data-name="↳ Icon Color" width="104" height="104" transform="translate(-6 -6)" fill="#f65a5a"/>
+    </g>
+  </g>
+</svg>

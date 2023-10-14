@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/text_styles.dart';
+import '../../../../core/api_mixin.dart';
+import 'feed_and_polls_screen.dart';
+import '../../../widget/appbar_widget.dart';
+
+
+
+class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers{
+  const FeedCreatingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+  return Scaffold(
+    appBar: AppBarWidget(title: 'All Feeds'),
+    body:FeedAndPollCreateScreen(),
+    floatingActionButton: SizedBox(
+      width: getSize(context).width*0.3,
+      height: getSize(context).height*0.06,
+      child: FloatingActionButton.extended(
+        onPressed: (){},
+        icon: Icon(Icons.edit_outlined,color: AppColors.app_secondary_color.withOpacity(0.6),),
+        label: Text('Create',style: TextStyles.body1(color: AppColors.app_secondary_color.withOpacity(0.6)),),
+        backgroundColor: AppColors.app_primary_color,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        
+       ),
+    ),
+  );
+  }
+}
