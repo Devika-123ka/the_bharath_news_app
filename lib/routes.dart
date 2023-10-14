@@ -1,4 +1,14 @@
-import 'package:go_router/go_router.dart';
+
+
+import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_feed_login_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_step2.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_step3_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/created_feed_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_creating_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/kyc_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/poll_creating_screen.dart';
+import 'view/dash_board/add_feed/create_step1.dart';
 import 'view/dash_board/feed_screen/feed_screen.dart';
 import 'view/dash_board/profile/profile_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
@@ -12,69 +22,30 @@ import 'view/otp_screen/otp_screen.dart';
 import 'view/select_category/select_category.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
-
-class Routes {
-  static GoRouter router =
-      GoRouter(initialLocation: RouteList.splash, routes: <GoRoute>[
-    GoRoute(
-      path: RouteList.splash,
-      name: RouteList.splash,
-      builder: (contex, state) => SplashScreen(),
-    ),
-    GoRoute(
-      path: RouteList.feedScreen,
-      name: RouteList.feedScreen,
-      builder: (context, state) => LikeAndShareButton(),
-    ),
-    GoRoute(
-      path: RouteList.homeScreen,
-      name: RouteList.homeScreen,
-      builder: (context, state) => BottomNavigationHome(),
-    ),
-    GoRoute(
-      path: RouteList.onboardingScreen,
-      name: RouteList.onboardingScreen,
-      builder: (context, state) => OnBoardingScreen(),
-    ),
-    GoRoute(
-      path: RouteList.otpScreen,
-      name: RouteList.otpScreen,
-      builder: (context, state) => OTPScreen(),
-    ),
-    GoRoute(
-      path: RouteList.selectlanguagesScreen,
-      name: RouteList.selectlanguagesScreen,
-      builder: (context, state) => SelectlanguagesScreen(),
-    ),
-    GoRoute(
-      path: RouteList.loginScreen,
-      name: RouteList.loginScreen,
-      builder: (context, state) => LoginScreen(),
-    ),
-    GoRoute(
-      path: RouteList.profileScreen,
-      name: RouteList.profileScreen,
-      builder: (context, state) => ProfileScreen(),
-    ),
-    GoRoute(
-      path: RouteList.preLoginScreen,
-      name: RouteList.preLoginScreen,
-      builder: (context, state) => PreLoginScreen(),
-    ),
-    GoRoute(
-      path: RouteList.selectDistricts,
-      name: RouteList.selectDistricts,
-      builder: (context, state) => SelectDistrictsScreen(),
-    ),
-    GoRoute(
-      path: RouteList.selectCategory,
-      name: RouteList.selectCategory,
-      builder: (context, state) => SelectedCategory(),
-    ),
-    GoRoute(
-      path: RouteList.feedScreens,
-      name: RouteList.feedScreens,
-      builder: (context, state) => FeedScreen(),
-    ),
-  ]);
+   
+class Routes{
+  static Map<String,WidgetBuilder> get routes{
+    return {RouteList.splash:(context)=>SplashScreen(),
+    RouteList.loginScreen:(context)=>LoginScreen(),
+    RouteList.otpScreen:(context)=>OTPScreen(),
+    RouteList.onboardingScreen:(context)=>OnBoardingScreen(),
+    RouteList.preLoginScreen:(context)=>PreLoginScreen(),
+    RouteList.homeScreen:(context)=>BottomNavigationHome(),
+    RouteList.creatingFeedLoginScreen:(context)=>CreatingFeedLoginScreen(),
+    RouteList.profileScreen:(context)=>ProfileScreen(),
+    RouteList.feedCreatingScreen:(context)=>FeedCreatingScreen(),
+    RouteList.feedStepOne:(context)=>FeedStepOne(),
+    RouteList.feedStepThree:(context)=>FeedStepThree(),
+    RouteList.feedStepTwo:(context)=>FeedStepTwo(),
+    RouteList.createdPoll:(context)=>CreatedPoll(),
+    RouteList.createdFeed:(context)=>CreatedFeed(),
+    RouteList.kycScreen:(context)=>KycScreen(),
+    RouteList.feedScreens:(context)=>FeedScreen(),
+    RouteList.selectCategory:(context)=>SelectedCategory(),
+    RouteList.selectDistricts:(context)=>SelectDistrictsScreen(),
+    RouteList.selectlanguagesScreen:(context)=>SelectlanguagesScreen(),
+    RouteList.feedScreen:(context)=>LikeAndShareButton(),
+    };
+  }
 }
+

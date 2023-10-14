@@ -27,7 +27,7 @@ class _CarousealSlidersState extends State<CarousealSliders> {
             'Deliver your Order around the world without hesitation'),
     IntroductionScreenData(
         title: "Unlimited\n News Short",
-        description: 'Posted Feed will have expiry In 48 hrs.',
+        description: 'Posted Feed will have\nexpiry In 48 hrs.',
         text: "Get Started"),
   ];
 
@@ -47,12 +47,13 @@ class _CarousealSlidersState extends State<CarousealSliders> {
               child: Align(
                 alignment: Alignment.center,
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SizedBox(height: MediaQuery.of(context).size.height * 0.05),
+                   
                     Text(
                       e.title,
                       textAlign: TextAlign.center,
-                      style: TextStyles.subtitle(fontSize: 30),
+                      style: TextStyles.subtitle(fontSize: 30,fontWeight: FontWeight.bold),
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.003,
@@ -62,11 +63,12 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                       textAlign: TextAlign.center,
                       style: TextStyles.body2(),
                     ),
-                    SizedBox(height: MediaQuery.of(context).size.height * 0.01),
+                    SizedBox(height: MediaQuery.of(context).size.height * 0.01
+                    ),
                     Text(
                       e.description,
                       textAlign: TextAlign.center,
-                      style: TextStyles.body2(fontSize: 18),
+                      style: TextStyles.body2(),
                     ),
                     SizedBox(height: MediaQuery.of(context).size.height * 0.02),
                     currentIndex == introductionScreenlist.length - 1
@@ -77,11 +79,10 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                                   const EdgeInsets.symmetric(horizontal: 30),
                               child: InkWell(
                                 onTap: () {
-                                  context.go(RouteList.preLoginScreen);
+                                  
+                                  Navigator.pushNamed(context, RouteList.preLoginScreen);
                                 },
                                 child: Button(
-                                  buttonWidth:
-                                      MediaQuery.of(context).size.width * 0.6,
                                   text: e.text ?? "",
                                   style: TextStyles.body2(
                                       color: AppColors.white, fontSize: 18),
@@ -113,7 +114,7 @@ class _CarousealSlidersState extends State<CarousealSliders> {
             },
           ),
         ),
-        const SizedBox(
+         SizedBox(
           height: 18,
         ),
         Row(
@@ -138,7 +139,8 @@ class _CarousealSlidersState extends State<CarousealSliders> {
         ),
         InkWell(
             onTap: () {
-              context.go(RouteList.preLoginScreen);
+             
+          Navigator.pushNamed(context, RouteList.preLoginScreen);
             },
             child: Text(
               "Skip",

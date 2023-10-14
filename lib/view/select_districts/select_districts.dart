@@ -55,6 +55,9 @@ class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectDistricts.t(context),
+        onTap: () {
+          
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -100,7 +103,7 @@ class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          context.go(RouteList.selectCategory);
+          Navigator.pushNamed(context, RouteList.selectCategory);
         },
       ),
     );

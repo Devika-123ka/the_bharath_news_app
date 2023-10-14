@@ -86,7 +86,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           child: Text(
             title,
             style: TextStyles.body2(
-                fontWeight: FontWeight.bold, color: AppColors.black),
+                fontWeight: FontWeight.w600, color: AppColors.black),
           ),
         ),
         addVertical(20),
@@ -96,8 +96,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
             derscription,
             maxLines: 13,
             style: TextStyles.body2(
-              fontSize: 14,
-                color: AppColors.black, fontWeight: FontWeight.w300),
+              fontSize: 16,
+                color: AppColors.black, fontWeight: FontWeight.w400),
           ),
         ),
         Spacer(),
