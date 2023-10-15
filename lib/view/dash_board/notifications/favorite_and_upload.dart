@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+
+import '../../../core/api_mixin.dart';
 
 class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
-  const FavoriteAndTime({super.key,
-  required this.FavoriteImage,
-    required this.likes,
-    required this.timeimage,
-    required this.notification_update_time
-  });
- final String FavoriteImage;
+  const FavoriteAndTime(
+      {super.key,
+      required this.FavoriteImage,
+      required this.likes,
+      required this.timeimage,
+      required this.notification_update_time});
+  final String FavoriteImage;
   final String likes;
   final String timeimage;
-   final String notification_update_time;
+  final String notification_update_time;
   @override
   Widget build(BuildContext context) {
     return Row(

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/api_mixin.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
+import '../../../core/api_mixin.dart';
 
 class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
   const BottomUsersJudge({super.key});
@@ -24,8 +24,8 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              pollsoptions(
-                  "Yes", "25", AppColors.border_color, AppColors.app_text_color),
+              pollsoptions("Yes", "25", AppColors.border_color,
+                  AppColors.app_text_color),
               pollsoptions("Matbe!", "28", AppColors.border_color,
                   AppColors.app_text_color),
               pollsoptions("No!", '34', AppColors.app_primary_color,
