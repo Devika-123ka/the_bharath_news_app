@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
