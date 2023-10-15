@@ -17,13 +17,13 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
       itemCount: constantData.NotificationTitle.length,
       itemBuilder: ((context, index) {
         return NotificationCard(
-            NotificationTitle: constantData.NotificationTitle[index],
-            Writername: constantData.WriterName[index],
-            FavoriteImage: constantData.FavoriteImage[index],
+            notificationTitle: constantData.NotificationTitle[index],
+            writerName: constantData.WriterName[index],
+            favoriteImage: constantData.FavoriteImage[index],
             likes: constantData.Likes[index],
-            timeimage: constantData.TimeImage[index],
-            Gallery: constantData.gallery[index],
-            placeholder: constantData.PlaceHolder[index],
+            timeImage: constantData.TimeImage[index],
+            gallery: constantData.gallery[index],
+            placeHolder: constantData.PlaceHolder[index],
             notification_update_time: constantData.UpdateTime[index]);
       }),
     );

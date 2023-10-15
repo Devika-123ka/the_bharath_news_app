@@ -18,13 +18,13 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
           return Column(
             children: [
               NotificationCard(
-                  NotificationTitle: constantData.NotificationTitle[index],
-                  Writername: constantData.WriterName[index],
-                  FavoriteImage: constantData.FavoriteImage[index],
+                  notificationTitle: constantData.NotificationTitle[index],
+                  writerName: constantData.WriterName[index],
+                  favoriteImage: constantData.FavoriteImage[index],
                   likes: constantData.Likes[index],
-                  timeimage: constantData.TimeImage[index],
-                  Gallery: constantData.newsimage[index],
-                  placeholder: "",
+                  timeImage: constantData.TimeImage[index],
+                  gallery: constantData.newsimage[index],
+                  placeHolder: "",
                   notification_update_time: constantData.UpdateTime[index]),
               BottomUsersJudge(),
               addVertical(15),

@@ -5,28 +5,28 @@ import '../../../core/api_mixin.dart';
 class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
   const FavoriteAndTime(
       {super.key,
-      required this.FavoriteImage,
+      required this.favoriteImage,
       required this.likes,
-      required this.timeimage,
+      required this.timeImage,
       required this.notification_update_time});
-  final String FavoriteImage;
+  final String favoriteImage;
   final String likes;
-  final String timeimage;
+  final String timeImage;
   final String notification_update_time;
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Image.asset(
-          FavoriteImage,
+          favoriteImage,
           height: getSize(context).height * 0.02,
           width: getSize(context).height * 0.02,
         ),
         addHorizontal(5),
         Text(likes),
-        addHorizontal(10),
+        addHorizontal(30),
         Image.asset(
-          timeimage,
+          timeImage,
           height: getSize(context).height * 0.02,
           width: getSize(context).height * 0.02,
         ),

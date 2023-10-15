@@ -13,7 +13,7 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
       padding: const EdgeInsets.symmetric(horizontal: 15),
       child: Container(
         height: getSize(context).height * 0.08,
-        width: double.infinity,
+        width: getSize(context).width * 0.9,
         decoration: BoxDecoration(
             color: AppColors.slidercolor.withOpacity(0.5),
             borderRadius: BorderRadius.only(
@@ -49,7 +49,7 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
         addHorizontal(10),
         Text(number,
             style: TextStyles.caption2(
-                fontWeight: FontWeight.bold, color: numbercolors, fontSize: 16))
+                fontWeight: FontWeight.bold, color: numbercolors, fontSize: 16)),
       ],
     );
   }
