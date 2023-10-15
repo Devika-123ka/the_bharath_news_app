@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
 import '../common/constants/app_colors.dart';
-import '../common/constants/image_constants.dart';
 import '../common/constants/text_styles.dart';
-
-
 
 void showSnackBarMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -43,8 +39,7 @@ Future<void> successAlertDialogBox(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               sizedbox(height: 30),
-              SvgPicture.asset(
-                ImageConstants.sucessfullimage,
+              SvgPicture.asset(images,
                 height: height.height * 0.13,
                 width: height.width * 0.13,
               ),
@@ -60,6 +55,7 @@ Future<void> successAlertDialogBox(
                     fontSize: 14,
                     fontWeight: FontWeight.normal,
                     color: AppColors.sub_title_color),
+                    textAlign: TextAlign.center,
               ),
               sizedbox(height: 48),
               Row(

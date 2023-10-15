@@ -1,26 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../common/constants/string_constants.dart';
-import '../../../common/extenstions/string_extenstions.dart';
-import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/image_constants.dart';
-import '../../../common/constants/route_constant.dart';
-import '../../../common/constants/text_styles.dart';
-import '../../../core/api_mixin.dart';
-import '../../widget/appbar_widget.dart';
-import '../../widget/bottom_navigation_bar_components.dart';
-import '../../widget/drop_down_component.dart';
-import '../../widget/text_field.dart';
+import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/image_constants.dart';
+import '../../../../common/constants/route_constant.dart';
+import '../../../../common/constants/string_constants.dart';
+import '../../../../common/constants/text_styles.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
+import '../../../../core/api_mixin.dart';
+import '../../../widget/appbar_widget.dart';
+import '../../../widget/bottom_navigation_bar_components.dart';
+import '../../../widget/drop_down_component.dart';
+import '../../../widget/text_field.dart';
 
-class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
-  const FeedStepTwo ({super.key});
-  @override 
+
+class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
+  const FeedStepTwo({super.key});
+  @override
   Widget build(BuildContext context) {
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context),
     onTap: (){
-      context.go(RouteList.feedStepOne);
+    
     },),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -85,15 +86,14 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                           ],
                         ),
                       ),
-                    ),
-                  ),
-                  Positioned(
-                    left:MediaQuery.of(context).size.width*0.8 ,
-                    bottom: MediaQuery.of(context).size.width*0.06,
-                    child:Image.asset(ImageConstants.trashlogo) )
-                  ]
+                    ),),
+                    Positioned(
+                        left: MediaQuery.of(context).size.width * 0.8,
+                        bottom: MediaQuery.of(context).size.width * 0.06,
+                        child: Image.asset(ImageConstants.trashlogo))
+              ]),
                 ),
-              ),
+              
             addVertical(14) ,
             title(StringConstants.youtubeVideoLink.t(context)),
             addVertical(8),
@@ -108,22 +108,25 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers{
                                 
                                 enableBorderColor: AppColors.white,
                               ),
+                              addVertical(14),
           ],
-        ),
-      ),
-    ),
-    bottomNavigationBar: BottomNavigationButton(
+        ),)),
+        bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.next.t(context),
           onPressed: () {
-            context.go(RouteList.feedStepThree);
+            Navigator.pushNamed(context, RouteList.feedStepThree);
            },
         )
   );
   }
-  Widget title(String text){
-     return Padding(
-       padding: const EdgeInsets.only(left: 8),
-       child: Text(text,style: TextStyles.body4(),),
-     );
+
+  Widget title(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8),
+      child: Text(
+        text,
+        style: TextStyles.body4(),
+      ),
+    );
   }
 }

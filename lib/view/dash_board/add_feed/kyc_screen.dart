@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:url_launcher/link.dart';
 import '../../widget/drop_down_component.dart';
 import '../../../common/constants/app_colors.dart';
@@ -25,11 +24,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
   Widget build(BuildContext context) {
    return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
-    appBar: AppBarWidget(title: StringConstants.kYCCheck.t(context),
-    onTap: (){
-      
-      Navigator.pushNamed(context, RouteList.homeScreen);
-    },),
+    appBar: AppBarWidget(title: StringConstants.kYCCheck.t(context),),
     body: Form(
       key: _formKey,
       child: SingleChildScrollView(
@@ -219,7 +214,7 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
           onPressed: () {
          if(_formKey.currentState!.validate()){
           
-          Navigator.pushNamed(context, RouteList.feedStepOne);
+          Navigator.pushNamed(context, RouteList.feedCreatingScreen);
          }
           },
         )

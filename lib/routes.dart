@@ -1,14 +1,12 @@
-
-
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/create_feed_login_screen.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/create_step2.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/create_step3_screen.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/created_feed_screen.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_creating_screen.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/kyc_screen.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/poll_creating_screen.dart';
-import 'view/dash_board/add_feed/create_step1.dart';
+import 'view/dash_board/add_feed/all_notification/created_feed_screen.dart';
+import 'view/dash_board/add_feed/all_notification/feed_creating_screen.dart';
+import 'view/dash_board/add_feed/all_notification/poll_creating_screen.dart';
+import 'view/dash_board/add_feed/create_feed_login_screen.dart';
+import 'view/dash_board/add_feed/feed_creating_process/create_step1.dart';
+import 'view/dash_board/add_feed/feed_creating_process/create_step2.dart';
+import 'view/dash_board/add_feed/feed_creating_process/create_step3_screen.dart';
+import 'view/dash_board/add_feed/kyc_screen.dart';
 import 'view/dash_board/feed_screen/feed_screen.dart';
 import 'view/dash_board/profile/profile_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';

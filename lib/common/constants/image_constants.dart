@@ -45,5 +45,6 @@ class ImageConstants {
   static const String colorbell="assets/svg/colorbell.svg";
   static const String user="assets/svg/user.svg";
   static const String coloruser="assets/svg/coloruser.svg";
-
+  static const String kycpendinglogo='assets/svg/kycpending.svg';
+  static const String accountblockedlogo='assets/svg/accountblocked.svg';
 }

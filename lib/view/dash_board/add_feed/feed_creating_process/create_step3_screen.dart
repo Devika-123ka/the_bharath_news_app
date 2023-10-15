@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
-import '../../../common/constants/string_constants.dart';
-import '../../../common/extenstions/string_extenstions.dart';
-import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/text_styles.dart';
-import '../../../core/api_mixin.dart';
-import '../../widget/appbar_widget.dart';
-import '../../widget/button.dart';
-import '../../widget/text_field.dart';
+import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/route_constant.dart';
+import '../../../../common/constants/string_constants.dart';
+import '../../../../common/constants/text_styles.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
+import '../../../../core/api_mixin.dart';
+import '../../../widget/appbar_widget.dart';
+import '../../../widget/button.dart';
+import '../../../widget/text_field.dart';
 
-class FeedStepThree extends StatelessWidget with BaseContextHelpers{
+
+class FeedStepThree extends StatelessWidget with BaseContextHelpers {
   const FeedStepThree({super.key});
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(title:StringConstants.createFeedOrPoll.t(context),
       onTap: (){
-        context.go(RouteList.feedStepTwo);
+        
       },),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -45,7 +46,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
                                   Positioned(
                                     left:MediaQuery.of(context).size.width*0.68,
                                    bottom: MediaQuery.of(context).size.width*0.04,
-                                    child: Text(StringConstants.twelvewords.t(context)))
+                                    child: Text(StringConstants.twentywords.t(context)))
                                   ]
               ), 
               addVertical(20),
@@ -64,6 +65,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
                                     
                                     enableBorderColor: AppColors.white,
                                   ),
+                                  addVertical(14),
                                   Positioned(
                                     left:MediaQuery.of(context).size.width*0.68,
                                    bottom: MediaQuery.of(context).size.width*0.04,
@@ -75,8 +77,11 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
         ),
       ),
       bottomNavigationBar: Container(
-         color: AppColors.white,
       width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        boxShadow: [BoxShadow(blurRadius: 6)]
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 20,horizontal: 26),
         child: Row(
@@ -94,13 +99,16 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers{
           ],
         ),
       ),
+    ));
+  }
+
+  Widget title(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 10),
+      child: Text(
+        text,
+        style: TextStyles.body4(),
       ),
     );
-  }
-  Widget title(String text){
-     return Padding(
-       padding: const EdgeInsets.only(left: 10),
-       child: Text(text,style: TextStyles.body4(),),
-     );
   }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
@@ -33,6 +32,7 @@ class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers{
             onPressed: (){
               
               Navigator.pushNamed(context, RouteList.kycScreen);
+         
             },),
             addVertical(10),
           ],

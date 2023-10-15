@@ -1,0 +1,19 @@
+<svg id="Group_1631" data-name="Group 1631" xmlns="http://www.w3.org/2000/svg" width="78.929" height="92.963" viewBox="0 0 78.929 92.963">
+  <g id="Group_1630" data-name="Group 1630" transform="translate(0 8.74)">
+    <path id="Vector" d="M66.677,84.223H3.509A3.509,3.509,0,0,1,0,80.714V3.509A3.509,3.509,0,0,1,3.509,0H45.622L70.186,24.565V80.714a3.509,3.509,0,0,1-3.509,3.509Z" transform="translate(0)" fill="#f65a5a"/>
+    <path id="Vector-2" data-name="Vector" d="M0,0V24.565H24.568" transform="translate(45.621)" fill="#d4d9e4"/>
+    <path id="Vector-3" data-name="Vector" d="M0,0,24.568,24.565" transform="translate(45.621)" fill="#d4d9e4"/>
+  </g>
+  <g id="Group_1629" data-name="Group 1629" transform="translate(8.74)">
+    <path id="Vector-4" data-name="Vector" d="M66.677,84.223H3.509A3.509,3.509,0,0,1,0,80.714V3.509A3.509,3.509,0,0,1,3.509,0H45.622L70.186,24.565V80.714a3.509,3.509,0,0,1-3.509,3.509Z" transform="translate(0)" fill="#f8f8f8"/>
+    <path id="Vector-5" data-name="Vector" d="M0,0V24.565H24.568" transform="translate(45.621)" fill="#f65a5a"/>
+    <path id="Vector-6" data-name="Vector" d="M0,0,24.568,24.565" transform="translate(45.621)" fill="#4d6efd"/>
+  </g>
+  <g id="Group_1633" data-name="Group 1633" transform="translate(31.5 38.653)">
+    <g id="Group_1632" data-name="Group 1632" transform="translate(0 0)">
+      <circle id="Ellipse_53" data-name="Ellipse 53" cx="2.5" cy="2.5" r="2.5" transform="translate(0.5 0.31)" fill="#15294b"/>
+      <circle id="Ellipse_54" data-name="Ellipse 54" cx="2.5" cy="2.5" r="2.5" transform="translate(19.5 0.31)" fill="#15294b"/>
+    </g>
+    <path id="Vector_10" data-name="Vector 10" d="M0,5.967c3.443-4.5,12.792-10.806,22.645,0" transform="translate(1.077 11)" fill="none" stroke="#15294b" stroke-linecap="round" stroke-width="4"/>
+  </g>
+</svg>

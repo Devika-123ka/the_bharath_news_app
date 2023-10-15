@@ -66,10 +66,10 @@
     "joinNow":"Join Now",
     "createFeedOrPoll":"Create Feed/Poll",
     "contentFeedOrPoll":"Content - Title / Poll",
-    "enterYourFeedTilte":"Enter your feed title here",
-    "twelvewords":"12 Words",
+    "enterYourFeedTilte":"Please submit a maximum of 20 words",
+    "twentywords":"20 Words",
     "feedContentNewsOrPost":"Feed Content - News Post / Poll",
-    "enterYourFeedContentHere":"Enter your feed content here",
+    "enterYourFeedContentHere":"Please submit a maximum of 60 words",
     "sixtyWords":"60 Words",
    "preview":"Preview",
    "active":"Active",
@@ -112,7 +112,21 @@
     "selectRegional":"Select Regional",
     "formore":"For more",
     "hanamkondahyderabad":"Hanumakonda | Hyderabad Jagtial",
+    "postBy": "Post by",
+    "pleaseEnterYourMobileNumber":"Please enter your Mobile Number",
+    "enterVaildMobileNumber":"Enter vaild  mobile number",
+    "newFeed": "New Feed",
+    "politics":"Politics",
+    "sports":"Sports",
+    "film":"Film",
+    "technology":"Technology",
+    "health":"Health",
+    "vijayawada":"Vijayawada",
+    "poll":"Poll",
+    "telangana":"Telangana",
+    "andhraPradesh":"Andhra Pradesh"
 
-    "postBy": "Post by"
+  
+    
     
 }

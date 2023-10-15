@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
@@ -25,12 +23,13 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
             valueListenable: selecteButtonNotifier,
             builder: (context, value, child) {
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                   addVertical(getSize(context).height*0.1),
+                    addVertical(getSize(context).height * 0.1),
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
                       child: Text(
@@ -47,7 +46,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         value == 0
                             ? StringConstants.pleaseSelectyour.t(context)
                             : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
-                        style: TextStyles.body2(),
+                        style: TextStyles.body2(color: AppColors.app_text_color),
                       ),
                     ),
                     addVertical(getSize(context).height * 0.12),
@@ -61,7 +60,6 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Button(
-                          
                           fontWeight: FontWeight.bold,
                           width: getSize(context).width * 0.4,
                           buttonHeight: getSize(context).height * 0.05,
@@ -79,7 +77,6 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         Button(
                           width: getSize(context).width * 0.4,
                           buttonHeight: getSize(context).height * 0.05,
-                         
                           text: "తెలుగు",
                           btnTxtColor: AppColors.app_primary_color,
                           primary: value == 1
