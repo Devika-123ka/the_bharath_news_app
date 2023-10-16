@@ -19,4 +19,5 @@ class AppColors {
   static const Color profilecolor = Color(0xffEAEAEA);
   static const Color searchcolor = Color(0xff333333);
   static const Color button_text_color=Color(0xffF6F7F8);
+  static const Color circular_avatar_color=Color(0xff696666);
 }
