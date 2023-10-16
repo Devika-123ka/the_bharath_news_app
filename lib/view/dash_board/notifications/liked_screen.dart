@@ -16,17 +16,20 @@ class LikedFeedScreen extends StatelessWidget with BaseContextHelpers {
     return ListView.builder(
       itemCount: constantData.NotificationTitle.length,
       itemBuilder: ((context, index) {
-        return NotificationCard(
-            notificationTitle: constantData.NotificationTitle[index],
-            writerName: constantData.WriterName[index],
-            favoriteImage: constantData.redFavoriteIcon[index],
-            likes: constantData.Likes[index],
-            timeImage: constantData.TimeImage[index],
-            gallery: constantData.gallery[index],
-            placeHolder: constantData.PlaceHolder[index],
-            bottomLiftRadius: Radius.circular(20),
-            bottomRightRadius: Radius.circular(20),
-            notification_update_time: constantData.UpdateTime[index]);
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          child: NotificationCard(
+              notificationTitle: constantData.NotificationTitle[index],
+              writerName: constantData.WriterName[index],
+              favoriteImage: constantData.redFavoriteIcon[index],
+              likes: constantData.Likes[index],
+              timeImage: constantData.TimeImage[index],
+              gallery: constantData.gallery[index],
+              placeHolder: constantData.PlaceHolder[index],
+              bottomLiftRadius: Radius.circular(20),
+              bottomRightRadius: Radius.circular(20),
+              notification_update_time: constantData.UpdateTime[index]),
+        );
       }),
     );
   }
