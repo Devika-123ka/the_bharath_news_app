@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 
-class ImagePicker extends  ChangeNotifier {
+class ImageSelector extends  ChangeNotifier {
 XFile? _image;
 
   XFile? get image => _image;
@@ -9,4 +9,4 @@ XFile? _image;
     _image = image;
     notifyListeners();
   }
-}
+}*/

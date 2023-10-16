@@ -3,8 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
 import 'common/constants/route_constant.dart';
 import 'view_model/create_feed_viewmodel.dart';
-
-import 'common/constants/route_constant.dart';
 import 'view_model/auth_view_model.dart';
 import 'routes.dart';
 import 'utils/app_localization.dart';
@@ -23,7 +21,6 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
-        ChangeNotifierProvider(create: (context) => ImagePicker()),
          ChangeNotifierProvider(create: (context) => AuthViewModel())
       ],
       child: MaterialApp(

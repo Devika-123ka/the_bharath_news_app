@@ -90,7 +90,49 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                   
                   children: [InkWell(
                     onTap: (){
-
+                    showModalBottomSheet(
+                      context: context, 
+                      builder: (context) {
+                        return Container(
+                          height: getSize(context).height*0.3,
+                          color: AppColors.white,
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Text('Please select an option from below to get the image',
+                                  style:TextStyles.subtitle(),textAlign: TextAlign.center ,),
+                                   addVertical(20),
+                                   Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      IconButton(onPressed:(){},
+                                       icon: CircleAvatar(child: Icon(Icons.photo_camera))),
+                                      addHorizontal(50),
+                                      IconButton(onPressed: (){},
+                                       icon:CircleAvatar(
+                                        foregroundColor: AppColors.white,
+                                        child: Image.asset(ImageConstants.gallerylogo,width: 20,height: 20,
+                                        )) )
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text('Camera',style: TextStyles.body1(),),
+                                      addHorizontal(50),
+                                      Text('Gallery',style: TextStyles.body1(),)
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },);
                     },
                     child: Card(
                       color: AppColors.border_color.withOpacity(0.2),
