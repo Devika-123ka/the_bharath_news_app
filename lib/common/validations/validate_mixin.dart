@@ -45,4 +45,14 @@ mixin ValidationMixins {
     }
     return null;
   }
+   String? isvalidNumberOfWords(value) {
+    if (value!.isEmpty) {
+      return "please enter text";
+    }else if(!validNumberOfWords(value)){
+    String errortext = 'Enter only 20 words';
+      return errortext;
+    }
+    return null;
+  }
+
 }
