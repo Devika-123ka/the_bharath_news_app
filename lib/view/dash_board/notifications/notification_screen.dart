@@ -18,6 +18,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
         child: Scaffold(
           appBar: AppBar(
             bottom:  TabBar(
+              labelPadding: EdgeInsets.all(8),
               indicatorColor: AppColors.app_primary_color,
               labelColor: AppColors.black,
               dividerColor: AppColors.app_bgcolor,
