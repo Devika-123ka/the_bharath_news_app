@@ -44,4 +44,5 @@ class ImageConstants {
   static const String coloruser="assets/svg/coloruser.svg";
   static const String kycpendinglogo='assets/svg/kycpending.svg';
   static const String accountblockedlogo='assets/svg/accountblocked.svg';
+  static const String kycVerified='assets/svg/kyc_verified.svg';
 }

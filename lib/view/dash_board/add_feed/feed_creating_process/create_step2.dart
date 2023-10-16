@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
+import '../../../widget/button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/route_constant.dart';
@@ -8,20 +11,21 @@ import '../../../../common/constants/text_styles.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../widget/appbar_widget.dart';
-import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/drop_down_component.dart';
 import '../../../widget/text_field.dart';
 
 
 class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
   const FeedStepTwo({super.key});
+   
   @override
   Widget build(BuildContext context) {
+    final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context),
     onTap: (){
-    
+    Navigator.pushNamed(context, RouteList.feedStepOne);
     },),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -29,7 +33,35 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            addVertical(100),
+            addVertical(15),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+             stepper(AppColors.white,
+              AppColors.app_primary_color,
+               AppColors.app_primary_color,
+                '1', AppColors.app_primary_color,'Step 1'),
+                  stepper(AppColors.white,
+              AppColors.app_primary_color,
+               AppColors.app_primary_color,
+                '2', AppColors.app_primary_color,'Step 2'),
+                     stepper(AppColors.border_color.withOpacity(0.3),
+                 AppColors.circular_avatar_color, 
+                 AppColors.border_color.withOpacity(0.3),
+                  '3',
+                   AppColors.circular_avatar_color,
+                    'Step 3'),                  
+              ],
+            ),
+            addVertical(15),
+          LinearProgressIndicator(
+            minHeight: getSize(context).height*0.003,
+            borderRadius: BorderRadius.circular(100),
+            backgroundColor: AppColors.profilecolor,
+            value: 0.7,
+            valueColor: AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
+          ),
+           addVertical(20),
            title(StringConstants.selectImageorVideo.t(context)),
             addVertical(7),
           CustomDropDown(
@@ -59,34 +91,39 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                 alignment: Alignment.center,
                 child: Stack(
                   
-                  children: [Card(
-                    color: AppColors.border_color.withOpacity(0.2),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    elevation: 0,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 60,bottom: 20),
-                      child: Align(
-                        alignment: Alignment.center,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(StringConstants.pngandjpeg.t(context),style:TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
-                            addVertical(10),
-                            Image.asset(ImageConstants.gallerylogo),
-                            addVertical(6),
-                            Text(StringConstants.placeholderimage.t(context),style: TextStyles.body4(fontSize: 10,color: AppColors.border_color),),
-                            addVertical(20),
-                            Text(StringConstants.widthheight.t(context),
-                            style: TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
-                            addVertical(12),
-                            Text(StringConstants.note.t(context),
-                            style: TextStyles.caption2(color: AppColors.border_color,fontWeight: FontWeight.w500),)
-                                      
-                          ],
+                  children: [InkWell(
+                    onTap: (){
+
+                    },
+                    child: Card(
+                      color: AppColors.border_color.withOpacity(0.2),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                      elevation: 0,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 60,bottom: 20),
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(StringConstants.pngandjpeg.t(context),style:TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
+                              addVertical(10),
+                              Image.asset(ImageConstants.gallerylogo),
+                              addVertical(6),
+                              Text(StringConstants.placeholderimage.t(context),style: TextStyles.body4(fontSize: 10,color: AppColors.border_color),),
+                              addVertical(20),
+                              Text(StringConstants.widthheight.t(context),
+                              style: TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
+                              addVertical(12),
+                              Text(StringConstants.note.t(context),
+                              style: TextStyles.caption2(color: AppColors.border_color,fontWeight: FontWeight.w500),)
+                                        
+                            ],
+                          ),
                         ),
-                      ),
-                    ),),
+                      ),),
+                  ),
                     Positioned(
                         left: MediaQuery.of(context).size.width * 0.8,
                         bottom: MediaQuery.of(context).size.width * 0.06,
@@ -111,12 +148,56 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                               addVertical(14),
           ],
         ),)),
-        bottomNavigationBar: BottomNavigationButton(
-          text: StringConstants.next.t(context),
-          onPressed: () {
-            Navigator.pushNamed(context, RouteList.feedStepThree);
-           },
-        )
+        bottomNavigationBar:Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        boxShadow: [BoxShadow(blurRadius: 6)]
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 20,horizontal: 26),
+        child: ValueListenableBuilder(
+          valueListenable:selecteButtonNotifier,
+              builder: (context, value, child) 
+         { return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                         Button(
+                       width: (getSize(context).width * 0.4),
+                      buttonHeight: (getSize(context).height * 0.06),
+                      text: 'Back',
+                      btnTxtColor:value==0? AppColors.white:AppColors.app_primary_color,
+                      primary: value == 0
+                        ? AppColors.app_primary_color
+                         : AppColors.white,
+                         borderRadius: BorderRadius.circular(30),
+                           onPressed: () {
+                          selecteButtonNotifier.value = 0;
+                       Navigator.pop(context);
+                              },
+                                ),
+                                addHorizontal(5),
+                                Button(
+                                  width: (getSize(context).width * 0.4),
+                                  buttonHeight:( getSize(context).height * 0.06),
+                                  fontSize: 16,
+                                  text: 'Next',
+                                  btnTxtColor:value==1? AppColors.white:AppColors.app_primary_color,
+                                  primary: value == 1
+                                      ? AppColors.app_primary_color
+                                      : AppColors.white,
+                                  borderRadius: BorderRadius.circular(30),
+                                  onPressed: () {
+                                    selecteButtonNotifier.value = 1;
+                                    Navigator.pushNamed(context, RouteList.feedStepThree);
+                                  },
+                                ),
+                      ],
+                     
+                      );}
+        ),
+        ),
+      ),
   );
   }
 
@@ -127,6 +208,23 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
         text,
         style: TextStyles.body4(),
       ),
+    );
+  }
+   Widget stepper(Color insidebackgroundcolor,Color numbercolor,Color bordercolor,String stepnumber,Color textcolor,String stepnumbertext){
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 14,
+          backgroundColor: bordercolor,
+          child: CircleAvatar(
+            radius: 12,
+            backgroundColor: insidebackgroundcolor,
+            child: Text(stepnumber,style: TextStyles.body4(fontWeight: FontWeight.w500,color: numbercolor),),
+          ),
+        ),
+        addHorizontal(10),
+        Text(stepnumbertext,style: TextStyles.caption2(fontWeight: FontWeight.w500,color: textcolor),)
+      ],
     );
   }
 }

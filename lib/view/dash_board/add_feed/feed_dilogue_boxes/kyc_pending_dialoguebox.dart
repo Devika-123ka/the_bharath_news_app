@@ -20,11 +20,19 @@ accountBlocked(BuildContext context){
       'help@thebharatnews.in');
 }
 
-kycSuccess(BuildContext context){
+kycUpdated(BuildContext context){
   return successAlertDialogBox(context,
    ImageConstants.sucessfullimage,
     'KYC updated Successfully',
      "We will verify your Aadhaar card and\n we will update you soon to active\n your journalist profile.",
+      'Need help? Email:',
+      'help@thebharatnews.in');
+}
+kycSuccess(BuildContext context){
+  return successAlertDialogBox(context,
+   ImageConstants.kycVerified,
+    'KYC Verified Successfully',
+     "Your Aadhaar card verify, Now your\n journalist profile is active now you\n can start posting the NEWS and Poll.",
       'Need help? Email:',
       'help@thebharatnews.in');
 }

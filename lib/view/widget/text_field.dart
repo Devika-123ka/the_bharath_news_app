@@ -65,6 +65,7 @@ final bool? readOnly;
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: onTap,
       style: TextStyles.body3(
           color: AppColors.app_text_color,
           fontWeight: FontWeight.w400,

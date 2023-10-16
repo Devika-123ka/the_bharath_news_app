@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
+import 'common/constants/route_constant.dart';
+import 'view_model/create_feed_viewmodel.dart';
 
 import 'data/language.dart';
 import 'routes.dart';
@@ -18,7 +20,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => DashBoardViewModel())
+        ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
+        ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
+        ChangeNotifierProvider(create: (context) => ImagePicker())
       ],
       child: MaterialApp(
         title: "The Bharat News App",
