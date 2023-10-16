@@ -24,7 +24,21 @@ class KycScreen extends StatelessWidget with BaseContextHelpers,ValidationMixins
   Widget build(BuildContext context) {
    return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
-    appBar: AppBarWidget(title: StringConstants.kYCCheck.t(context),),
+    appBar:
+       AppBar(title: Padding(
+        padding: const EdgeInsets.all(30),
+        child: Text(StringConstants.kYCCheck.t(context),
+        style: TextStyles.subtitle(),),
+      ),
+leading: InkWell(
+  onTap: () {
+    Navigator.pushNamed(context, RouteList.homeScreen);
+  },
+  child: Icon(Icons.arrow_back)),
+      backgroundColor: AppColors.white,
+      ),
+    // appBar: 
+    // AppBarWidget(title: StringConstants.kYCCheck.t(context),),
     body: Form(
       key: _formKey,
       child: SingleChildScrollView(

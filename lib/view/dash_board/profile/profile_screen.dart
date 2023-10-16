@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import 'package:the_bharat_news_app/view_model/dash_board_viewmodel.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -8,6 +10,7 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
+import '../../../view_model/auth_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -23,6 +26,8 @@ class ProfileScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<AuthViewModel>(context);
+     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -239,9 +244,10 @@ class ProfileScreen extends StatelessWidget
                             actions: [
                               TextButton(
                                   onPressed: () {
-                                  
-                                    Navigator.pushNamedAndRemoveUntil(context,
+                                  Navigator.pushNamedAndRemoveUntil(context,
                                         RouteList.loginScreen, (route) => false);
+                                        dashBoardviewModel.screenIndex = 2;
+                                         viewModel.phonenoController.clear();
                                   },
                                   child: Text('OK')),
                               TextButton(
