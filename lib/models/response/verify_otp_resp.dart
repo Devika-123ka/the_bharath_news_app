@@ -35,15 +35,15 @@ class Response {
   String? phoneNumber;
   String? gender;
   String? dateOfBirth;
-  Null? profileImage;
-  Null? displayName;
+  dynamic profileImage;
+  dynamic displayName;
   String? status;
-  Null? roleType;
+  dynamic roleType;
   String? kycStatus;
-  Null? password;
+  dynamic password;
   String? createdAt;
   String? updatedAt;
-  Null? deletedAt;
+  dynamic deletedAt;
 
   Response(
       {this.id,

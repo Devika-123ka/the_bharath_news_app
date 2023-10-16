@@ -3,8 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/otp_screen/resend_otp_timer.dart';
-import '../../common/constants/route_constant.dart';
+import 'resend_otp_timer.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -14,12 +13,13 @@ import '../../view_model/auth_view_model.dart';
 import '../widget/button.dart';
 
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
-  
-  const OTPScreen({super.key, });
+  const OTPScreen({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-     final viewModel = Provider.of<AuthViewModel>(context);
+    final viewModel = Provider.of<AuthViewModel>(context);
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
@@ -36,14 +36,13 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 child: InkWell(
                   onTap: () {
                     Navigator.pop(context);
-                    
                   },
                   child: Icon(
-                      Icons.arrow_back,
-                      color: AppColors.app_text_color,
-                    ),
-                ),),
-            
+                    Icons.arrow_back,
+                    color: AppColors.app_text_color,
+                  ),
+                ),
+              ),
               addVertical(25),
               Padding(
                 padding: const EdgeInsets.only(left: 20),
@@ -58,22 +57,22 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadiusDirectional.circular(12)),
                 child: Padding(
-                  padding:
-                       EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       addVertical(20),
                       Text(
-                        StringConstants.enterotptitle.t(context),
+                        '${StringConstants.enterotptitle.t(context)} ${viewModel.phonenoController.text}',
                         style: TextStyles.body2(fontWeight: FontWeight.w500),
                       ),
                       addVertical(20),
                       PinCodeTextField(
-                       
                         cursorColor: AppColors.border_color,
-                        pastedTextStyle:TextStyles.body4(color: AppColors.border_color,fontSize: 32) ,
-                        textStyle: TextStyles.body4(color: AppColors.border_color,fontSize: 30),
+                        pastedTextStyle: TextStyles.body4(
+                            color: AppColors.border_color, fontSize: 32),
+                        textStyle: TextStyles.body4(
+                            color: AppColors.border_color, fontSize: 30),
                         enablePinAutofill: false,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         appContext: context,
@@ -86,7 +85,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                           inactiveBorderWidth: 0.5,
                           selectedFillColor: AppColors.app_primary_color,
                           inactiveFillColor: AppColors.blue,
-                           activeColor: AppColors.border_color,
+                          activeColor: AppColors.border_color,
                           disabledColor: AppColors.border_color,
                           selectedColor: AppColors.border_color,
                           inactiveColor: AppColors.border_color,
@@ -97,28 +96,15 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         ),
                         length: 4,
                         onCompleted: (v) {
-                          viewModel.otpValue=v;
+                          viewModel.otpValue = v;
                         },
                         onChanged: (value) {},
                       ),
                       addVertical(10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          InkWell(
-                            onTap: () {},
-                            child: ResendOtpTimer(
-)
-                            // Text(
-                            //   StringConstants.resendCode.t(context),
-                            //   style: TextStyles.body4(
-                            //     decoration: TextDecoration.underline,
-                            //     decorationColor: AppColors.blue,
-                            //     color: AppColors.blue,
-                            //   ),
-                            // ),
-                          ),
-                        ],
+                      ResendOtpTimer(
+                        onPressed: () {
+                          viewModel.otpSent(context);
+                        },
                       ),
                     ],
                   ),
@@ -141,8 +127,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                   width: getSize(context).width * 0.68,
                   text: StringConstants.verifyNow.t(context),
                   onPressed: () {
-                    
-                  viewModel.verifyOtpSent(context);
+                    viewModel.verifyOtpSent(context);
                   },
                 ),
               ),

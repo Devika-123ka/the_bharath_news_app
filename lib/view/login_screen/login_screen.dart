@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/link.dart';
-import '../../common/constants/route_constant.dart';
+
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
@@ -19,40 +19,48 @@ class LoginScreen extends StatelessWidget
   LoginScreen({super.key});
 
   final _formKey = GlobalKey<FormState>();
-  
+
   @override
   Widget build(BuildContext context) {
-   final viewModel = Provider.of<AuthViewModel>(context);
-  return SafeArea(
-    child: Scaffold(
-      backgroundColor: AppColors.app_bgcolor,
-      body: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding:  EdgeInsets.only(left: 40,),
-            child: Column(
-             crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-              addVertical(getSize(context).height*0.1),
-               Text(StringConstants.welcomeBack.t(context),style: TextStyles.subtitle(),),
-                addVertical(16),
-                Text(StringConstants.loginnScreentext1.t(context),
-                style: TextStyles.body2(fontWeight: FontWeight.w400,),),
-                addVertical(26),
-                Padding(
-                  padding: EdgeInsets.only(right: 30),
-                  child: InputTextField(
-                    validator: validatePhoneNumber,
-                            controller: viewModel.phonenoController,
-                            inputFormatters: [
-                               LengthLimitingTextInputFormatter(10),
-                             FilteringTextInputFormatter.digitsOnly,
-                           
-                            ],          
-                        keyboardType: TextInputType.phone,
+    final viewModel = Provider.of<AuthViewModel>(context);
+    return SafeArea(
+        child: Scaffold(
+            backgroundColor: AppColors.app_bgcolor,
+            body: Form(
+              key: _formKey,
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    left: 40,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      addVertical(getSize(context).height * 0.1),
+                      Text(
+                        StringConstants.welcomeBack.t(context),
+                        style: TextStyles.subtitle(),
+                      ),
+                      addVertical(16),
+                      Text(
+                        StringConstants.loginnScreentext1.t(context),
+                        style: TextStyles.body2(
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      addVertical(26),
+                      Padding(
+                        padding: EdgeInsets.only(right: 30),
+                        child: InputTextField(
+                          validator: validatePhoneNumber,
+                          controller: viewModel.phonenoController,
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(10),
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          keyboardType: TextInputType.phone,
                           hintText: StringConstants.enterPhoneNumber.t(context),
-                          suffixIcon:  Icon(
+                          suffixIcon: Icon(
                             Icons.clear,
                             color: AppColors.app_text_color,
                           ),
@@ -86,24 +94,24 @@ class LoginScreen extends StatelessWidget
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Link(
-                    target: LinkTarget.self,
-                    uri: Uri.parse("https://apps.google.com/meet/"),
-                    builder: (BuildContext context,
-                            Future<void> Function()? followLink) =>
-                        InkWell(
-                          onTap: followLink,
-                          child: Text(
-                                StringConstants.privacyPolicy.t(context),
-                                style:  TextStyle(
-                                    decoration: TextDecoration.underline,
-                                    decorationThickness: 2,
-                                    decorationColor: AppColors.sub_title_color,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.app_text_color)),
+                            target: LinkTarget.self,
+                            uri: Uri.parse("https://apps.google.com/meet/"),
+                            builder: (BuildContext context,
+                                    Future<void> Function()? followLink) =>
+                                InkWell(
+                              onTap: followLink,
+                              child: Text(
+                                  StringConstants.privacyPolicy.t(context),
+                                  style: TextStyle(
+                                      decoration: TextDecoration.underline,
+                                      decorationThickness: 2,
+                                      decorationColor:
+                                          AppColors.sub_title_color,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.app_text_color)),
+                            ),
                           ),
-                        ),
-                          
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 10),
                             child: Text(StringConstants.and.t(context),
@@ -131,15 +139,14 @@ class LoginScreen extends StatelessWidget
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
-                               
-                               viewModel.otpSent(context);
+                                viewModel.otpSent(context);
                               }
                             },
                             width: getSize(context).width * 0.6,
-                            
                             text: StringConstants.getOTP.t(context),
                             style: TextStyles.body1(
-                                fontSize: 18, color: AppColors.button_text_color),
+                                fontSize: 18,
+                                color: AppColors.button_text_color),
                           ),
                         ),
                       ),
@@ -152,7 +159,7 @@ class LoginScreen extends StatelessWidget
                           Text(
                             StringConstants.loginScreenMail.t(context),
                             style: TextStyles.body4(
-                              fontSize: 12,
+                                fontSize: 12,
                                 color: AppColors.app_primary_color),
                           )
                         ],

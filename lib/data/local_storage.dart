@@ -29,24 +29,16 @@ class LocalStorage {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString("id") ?? "";
   }
-   static Future setFirstName(String firstname) async {
+   static Future setUserName(String firstname) async {
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString("firstName",firstname);
+    prefs.setString("userName",firstname);
   }
 
-  static Future<String?> getFirstName() async {
+  static Future<String?> getUserName() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString("firstName") ?? "";
+    return prefs.getString("userName") ?? "";
   }
-   static Future setLastName(String lastname) async {
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setString("lastName",lastname);
-  }
-
-  static Future<String?> getLastName() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString("lastName") ?? "";
-  }
+ 
   static Future setEmail(String email) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setString("email",email);

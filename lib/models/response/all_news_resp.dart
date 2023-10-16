@@ -1,7 +1,7 @@
 class AllNewsResp {
   int? status;
   String? message;
-  List<Response>? response;
+  List<NewsResponse>? response;
   int? count;
 
   AllNewsResp({this.status, this.message, this.response, this.count});
@@ -10,9 +10,9 @@ class AllNewsResp {
     status = json['status'];
     message = json['message'];
     if (json['response'] != null) {
-      response = <Response>[];
+      response = <NewsResponse>[];
       json['response'].forEach((v) {
-        response!.add(new Response.fromJson(v));
+        response!.add(new NewsResponse.fromJson(v));
       });
     }
     count = json['count'];
@@ -30,27 +30,90 @@ class AllNewsResp {
   }
 }
 
-class Response {
+class  NewsResponse {
+  String? id;
   String? title;
   String? content;
   String? contentType;
   String? thumbNail;
+  String? youTubeUrl;
+  String? status;
+  String? category;
+  String? feedType;
+  String? stage;
+  String? createdAt;
+  User? user;
 
-  Response({this.title, this.content, this.contentType, this.thumbNail});
+  NewsResponse(
+      {this.id,
+      this.title,
+      this.content,
+      this.contentType,
+      this.thumbNail,
+      this.youTubeUrl,
+      this.status,
+      this.category,
+      this.feedType,
+      this.stage,
+      this.createdAt,
+      this.user});
 
-  Response.fromJson(Map<String, dynamic> json) {
+  NewsResponse.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
     title = json['title'];
     content = json['content'];
     contentType = json['contentType'];
     thumbNail = json['thumbNail'];
+    youTubeUrl = json['youTubeUrl'];
+    status = json['status'];
+    category = json['category'];
+    feedType = json['feedType'];
+    stage = json['stage'];
+    createdAt = json['createdAt'];
+    user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
     data['title'] = this.title;
     data['content'] = this.content;
     data['contentType'] = this.contentType;
     data['thumbNail'] = this.thumbNail;
+    data['youTubeUrl'] = this.youTubeUrl;
+    data['status'] = this.status;
+    data['category'] = this.category;
+    data['feedType'] = this.feedType;
+    data['stage'] = this.stage;
+    data['createdAt'] = this.createdAt;
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
+    }
+    return data;
+  }
+}
+
+class User {
+  String? email;
+  String? firstName;
+  String? lastName;
+  String? id;
+
+  User({this.email, this.firstName, this.lastName, this.id});
+
+  User.fromJson(Map<String, dynamic> json) {
+    email = json['email'];
+    firstName = json['firstName'];
+    lastName = json['LastName'];
+    id = json['id'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['email'] = this.email;
+    data['firstName'] = this.firstName;
+    data['LastName'] = this.lastName;
+    data['id'] = this.id;
     return data;
   }
 }
