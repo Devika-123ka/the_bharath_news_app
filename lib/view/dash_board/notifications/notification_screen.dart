@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/dash_board/notifications/followed_screen.dart';
+import 'package:the_bharat_news_app/view/dash_board/notifications/liked_screen.dart';
+
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
@@ -17,7 +20,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
         length: 4,
         child: Scaffold(
           appBar: AppBar(
-            bottom:  TabBar(
+            bottom: TabBar(
               indicatorColor: AppColors.app_primary_color,
               labelColor: AppColors.black,
               dividerColor: AppColors.app_bgcolor,
@@ -35,7 +38,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
                   text: (StringConstants.Polls),
                 ),
               ],
-            ), // TabBar
+            ),
             title: Center(
               child: Text(
                 StringConstants.AllNotifications,
@@ -47,8 +50,8 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
           body: TabBarView(
             children: [
               AllNotificationScreen(),
-              AllNotificationScreen(),
-              AllNotificationScreen(),
+              FollowedScreen(),
+              LikedFeedScreen(),
               PollScreens(),
             ],
           ),

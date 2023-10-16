@@ -16,7 +16,9 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
       required this.timeImage,
       required this.gallery,
       this.placeHolder,
-      required this.notification_update_time});
+      required this.notification_update_time,
+      required this.bottomLiftRadius,
+      required this.bottomRightRadius});
   final String notificationTitle;
   final String writerName;
   final String favoriteImage;
@@ -25,6 +27,8 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
   final String gallery;
   final String? placeHolder;
   final String notification_update_time;
+  final Radius bottomRightRadius;
+  final Radius bottomLiftRadius;
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -33,7 +37,10 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
         child: Card(
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(15), topRight: Radius.circular(15))),
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
+                  bottomLeft: bottomLiftRadius,
+                  bottomRight: bottomRightRadius)),
           child: Column(
             children: [
               Padding(

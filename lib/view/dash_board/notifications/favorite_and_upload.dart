@@ -8,7 +8,8 @@ class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
       required this.favoriteImage,
       required this.likes,
       required this.timeImage,
-      required this.notification_update_time});
+      required this.notification_update_time,
+      });
   final String favoriteImage;
   final String likes;
   final String timeImage;

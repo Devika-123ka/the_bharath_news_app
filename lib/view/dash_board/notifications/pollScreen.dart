@@ -24,10 +24,13 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
                   likes: constantData.Likes[index],
                   timeImage: constantData.TimeImage[index],
                   gallery: constantData.newsimage[index],
+                  bottomLiftRadius: Radius.circular(0),
+                  bottomRightRadius: Radius.circular(0),
                   placeHolder: "",
                   notification_update_time: constantData.UpdateTime[index]),
               BottomUsersJudge(),
-              addVertical(15),
+              addVertical(15)
+        
             ],
           );
         });

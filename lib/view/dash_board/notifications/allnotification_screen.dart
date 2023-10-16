@@ -24,6 +24,8 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
             timeImage: constantData.TimeImage[index],
             gallery: constantData.gallery[index],
             placeHolder: constantData.PlaceHolder[index],
+            bottomLiftRadius: Radius.circular(20),
+            bottomRightRadius: Radius.circular(20),
             notification_update_time: constantData.UpdateTime[index]);
       }),
     );
