@@ -34,7 +34,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
             Container(
               width: double.infinity,
               height: getSize(context).height * 0.30,
-              child: Image.asset(
+              child: Image.network(
                 news_image,
                 fit: BoxFit.fill,
               ),

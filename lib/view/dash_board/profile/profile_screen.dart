@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -225,10 +226,34 @@ class ProfileScreen extends StatelessWidget
                                 ),
                               )),
                           addVertical(20),
-                          _listTile(StringConstants.aboutUs.t(context), () {}),
+                          _listTile(StringConstants.aboutUs.t(context),(){},Icons.keyboard_arrow_right),
                           addVertical(20),
-                          _listTile(StringConstants.fAQ.t(context), () {}),
-                          addVertical(20)
+                          _listTile(StringConstants.fAQ.t(context), () {},Icons.keyboard_arrow_right),
+                          addVertical(20),
+                          _listTile("Log Out", () {
+                             showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: Text('Are your sure you want to logout?'),
+                            actions: [
+                              TextButton(
+                                  onPressed: () {
+                                  
+                                    Navigator.pushNamedAndRemoveUntil(context,
+                                        RouteList.loginScreen, (route) => false);
+                                  },
+                                  child: Text('OK')),
+                              TextButton(
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                  },
+                                  child: Text('Cancel'))
+                            ],
+                          );
+                        });
+                          },Icons.logout),
+                          addVertical(20),
                         ],
                       ),
                     ),
@@ -251,6 +276,7 @@ class ProfileScreen extends StatelessWidget
   Widget _listTile(
     String title,
     Function()? onTap,
+    IconData? icon,
   ) {
     return Container(
       decoration: BoxDecoration(
@@ -263,10 +289,11 @@ class ProfileScreen extends StatelessWidget
           title,
           style: TextStyles.body2(),
         ),
-        trailing: Icon(
-          Icons.keyboard_arrow_right,
-          color: AppColors.app_text_color,
-        ),
+        trailing: Icon(icon?? Icons.keyboard_arrow_right,)
+        // trailing: Icon(
+        //   Icons.keyboard_arrow_right,
+        //   color: AppColors.app_text_color,
+        // ),
       ),
     );
   }
