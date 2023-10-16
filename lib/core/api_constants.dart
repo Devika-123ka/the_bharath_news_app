@@ -6,5 +6,6 @@ class ApiConstants {
   static const String endPoint = 'users?page=2';
   static const String sentOtpEndpoint="user/sendOtp";
   static const String verifyOtpEndpoint="user/verifyOtp";
+  static const String allNewsEndPoint="news/getAllNewsList";
 
 }
