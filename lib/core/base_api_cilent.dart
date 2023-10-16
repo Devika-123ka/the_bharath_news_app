@@ -33,7 +33,7 @@ class BaseApiClient {
     final accessToken = "";
     var headersPayload = {
       'Content-Type': ApiConstants.contentType,
-      'x-access-token': '$accessToken',
+       'x-access-token': '$accessToken',
     };
     if (accessToken.isEmpty) {
       headersPayload.remove("x-access-token");

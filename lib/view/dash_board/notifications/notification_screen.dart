@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/dash_board/notifications/followed_screen.dart';
-import 'package:the_bharat_news_app/view/dash_board/notifications/liked_screen.dart';
+import 'followed_screen.dart';
+import 'liked_screen.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
@@ -20,7 +20,8 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
         length: 4,
         child: Scaffold(
           appBar: AppBar(
-            bottom: TabBar(
+            bottom:  TabBar(
+              labelPadding: EdgeInsets.all(8),
               indicatorColor: AppColors.app_primary_color,
               labelColor: AppColors.black,
               dividerColor: AppColors.app_bgcolor,

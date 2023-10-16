@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:the_bharat_news_app/data/local_storage.dart';
+import '../../common/constants/route_constant.dart';
 import '../select_languages/select_languages.dart';
 
 import '../../common/constants/app_colors.dart';
@@ -20,9 +22,12 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
-    Future.delayed(Duration(seconds: 5), () {
-      Navigator.of(context)
-          .push(MaterialPageRoute(builder: (Contex) => SelectlanguagesScreen()));
+    Future.delayed(Duration(seconds: 5), () async {
+      await LocalStorage.getAuthenticate() == false
+          ? Navigator.of(context).push(
+              MaterialPageRoute(builder: (Contex) => SelectlanguagesScreen()))
+          : Navigator.pushNamedAndRemoveUntil(
+              context, RouteList.homeScreen, (route) => false);
     });
   }
 

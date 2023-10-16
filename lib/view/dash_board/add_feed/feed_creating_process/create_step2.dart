@@ -20,9 +20,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context),
-    onTap: (){
-    
-    },),
+   ),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: SingleChildScrollView(

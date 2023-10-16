@@ -52,8 +52,16 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                     addVertical(getSize(context).height * 0.12),
                     Center(
                       child: value == 0
-                          ? SvgPicture.asset(ImageConstants.englishlang)
-                          : SvgPicture.asset(ImageConstants.telugulang),
+                          ? Visibility(
+                             visible: value == 0,
+                        maintainState: true,
+                        maintainAnimation: true,
+                            child: SvgPicture.asset(ImageConstants.englishlang))
+                          : Visibility(
+                             visible: value == 1,
+                        maintainState: true,
+                        maintainAnimation: true,
+                            child: SvgPicture.asset(ImageConstants.telugulang)),
                     ),
                     addVertical(getSize(context).height * 0.12),
                     Row(
