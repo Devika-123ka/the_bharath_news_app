@@ -20,6 +20,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.createFeedOrPoll.t(context),
+        onTap: () {
+          Navigator.pushNamed(context, RouteList.feedCreatingScreen);
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -28,6 +31,36 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             addVertical(10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+             stepper(AppColors.white,
+              AppColors.app_primary_color,
+               AppColors.app_primary_color,
+                '1', AppColors.app_primary_color,'Step 1'),
+                stepper(AppColors.border_color.withOpacity(0.3),
+                 AppColors.circular_avatar_color, 
+                 AppColors.border_color.withOpacity(0.3),
+                  '2',
+                   AppColors.circular_avatar_color,
+                    'Step 2'),
+                     stepper(AppColors.border_color.withOpacity(0.3),
+                 AppColors.circular_avatar_color, 
+                 AppColors.border_color.withOpacity(0.3),
+                  '3',
+                   AppColors.circular_avatar_color,
+                    'Step 3'),                  
+              ],
+            ),
+            addVertical(15),
+          LinearProgressIndicator(
+            minHeight: getSize(context).height*0.003,
+            borderRadius: BorderRadius.circular(100),
+            backgroundColor: AppColors.profilecolor,
+            value: 0.3,
+            valueColor: AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
+          ),
+           addVertical(20),
             titleHeading(
               StringConstants.selectFeedType.t(context),
             ),
@@ -133,6 +166,23 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
     return Padding(
       padding: const EdgeInsets.only(left: 8),
       child: Text(title, style: TextStyles.body2()),
+    );
+  }
+  Widget stepper(Color insidebackgroundcolor,Color numbercolor,Color bordercolor,String stepnumber,Color textcolor,String stepnumbertext){
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 14,
+          backgroundColor: bordercolor,
+          child: CircleAvatar(
+            radius: 12,
+            backgroundColor: insidebackgroundcolor,
+            child: Text(stepnumber,style: TextStyles.body4(fontWeight: FontWeight.w500,color: numbercolor),),
+          ),
+        ),
+        addHorizontal(10),
+        Text(stepnumbertext,style: TextStyles.caption2(fontWeight: FontWeight.w500,color: textcolor),)
+      ],
     );
   }
 }
