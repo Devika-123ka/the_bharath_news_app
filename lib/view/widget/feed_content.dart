@@ -33,13 +33,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           children: [
             Container(
               width: double.infinity,
-              height: getSize(context).height * 0.30,
+              height: getSize(context).height * 0.32,
               child: Image.network(
                 news_image,
-                fit: BoxFit.fill,
+                fit: BoxFit.fitHeight,
               ),
               decoration: BoxDecoration(
-                color: AppColors.app_primary_color,
+                color: Colors.grey,
               ),
             ),
             Positioned(
@@ -92,12 +92,15 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
         addVertical(20),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            derscription,
-            maxLines: 13,
-            style: TextStyles.body2(
-              fontSize: 16,
-                color: AppColors.black, fontWeight: FontWeight.w400),
+          child: Flexible(
+            flex: 2,
+            child: Text(
+              derscription,
+              maxLines: 8,
+              style: TextStyles.body2(
+                fontSize: 16,
+                  color: AppColors.black, fontWeight: FontWeight.w400),
+            ),
           ),
         ),
         Spacer(),
