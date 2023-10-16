@@ -16,6 +16,9 @@ class ImageConstants {
   static const String userimage = "assets/png/elon.png";
   static const String thumbnailimage = "assets/png/cbn2.png";
   static const String favoriteicons = "assets/png/heart.png";
+  static const String gallery = "assets/png/galleryimage.png";
+  static const redheart = "assets/png/redheart.png";
+  static const modi = "assets/png/modi.png";
   static const String createfeedlogo = "assets/png/creating_feed.png";
   static const String calender='assets/png/calendar.png';
   static const String pendinglogo='assets/png/Group 1631.png';

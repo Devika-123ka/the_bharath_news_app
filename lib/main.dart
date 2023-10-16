@@ -4,7 +4,8 @@ import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
 import 'common/constants/route_constant.dart';
 import 'view_model/create_feed_viewmodel.dart';
 
-import 'data/language.dart';
+import 'common/constants/route_constant.dart';
+import 'view_model/auth_view_model.dart';
 import 'routes.dart';
 import 'utils/app_localization.dart';
 import 'view_model/dash_board_viewmodel.dart';
@@ -22,14 +23,16 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
-        ChangeNotifierProvider(create: (context) => ImagePicker())
+        ChangeNotifierProvider(create: (context) => ImagePicker()),
+         ChangeNotifierProvider(create: (context) => AuthViewModel())
       ],
       child: MaterialApp(
         title: "The Bharat News App",
         debugShowCheckedModeBanner: false,
-        supportedLocales:
-            Languages.languages.map((e) => Locale(e.code)).toList(),
-        locale: const Locale('en','te'),
+        supportedLocales:[
+          const Locale('en','US'),
+         const Locale('te','IN'),
+        ],
         localizationsDelegates: const [
           AppLocalizations.delegate,
         ],
