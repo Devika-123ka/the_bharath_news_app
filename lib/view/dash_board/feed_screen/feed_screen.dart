@@ -13,16 +13,17 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       body: SafeArea(
-        child: PageView(
-          scrollDirection: Axis.vertical,
-          children: _dashBoardViewModel.newsData!
-              .map((e) => FeedContent(
-                  title: e.title ?? '',
-                  derscription: e.content ?? '',
-                  news_image: e.thumbNail ?? '',
-                  feedWriterName: '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}'))
-              .toList(),
-        ),
+        child:  PageView(
+            scrollDirection: Axis.vertical,
+            children: _dashBoardViewModel.newsData!
+                .map((e) => FeedContent(
+                    title: e.title ?? '',
+                    derscription: e.content ?? '',
+                    news_image: e.thumbNail ?? '',
+                    feedWriterName: '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}'))
+                .toList(),
+          ),
+      
       ),
     );
   }
