@@ -30,23 +30,29 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     addVertical(getSize(context).height * 0.1),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20),
-                      child: Text(
-                        value == 0
-                            ? StringConstants.selectLanguage.t(context)
-                            : "భాషను ఎంచుకోండి",
-                        style: TextStyles.subtitle(fontWeight: FontWeight.bold),
+                    SizedBox(
+                      height: 10,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: Text(
+                          value == 0
+                              ? StringConstants.selectLanguage.t(context)
+                              : "భాషను ఎంచుకోండి",
+                          style: TextStyles.subtitle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ),
                     addVertical(16),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20),
-                      child: Text(
-                        value == 0
-                            ? StringConstants.pleaseSelectyour.t(context)
-                            : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
-                        style: TextStyles.body2(color: AppColors.app_text_color),
+                    SizedBox(
+                      height: 10,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: Text(
+                          value == 0
+                              ? StringConstants.pleaseSelectyour.t(context)
+                              : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
+                          style: TextStyles.body2(color: AppColors.app_text_color),
+                        ),
                       ),
                     ),
                     addVertical(getSize(context).height * 0.12),
@@ -56,12 +62,12 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                              visible: value == 0,
                         maintainState: true,
                         maintainAnimation: true,
-                            child: SvgPicture.asset(ImageConstants.englishlang))
+                            child: SvgPicture.asset(ImageConstants.englishlang,fit: BoxFit.fitHeight,))
                           : Visibility(
                              visible: value == 1,
                         maintainState: true,
                         maintainAnimation: true,
-                            child: SvgPicture.asset(ImageConstants.telugulang)),
+                            child: SvgPicture.asset(ImageConstants.telugulang,fit: BoxFit.fitHeight,)),
                     ),
                     addVertical(getSize(context).height * 0.12),
                     Row(
