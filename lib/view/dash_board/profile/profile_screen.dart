@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import 'package:the_bharat_news_app/view_model/dash_board_viewmodel.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -7,6 +10,7 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
+import '../../../view_model/auth_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -22,6 +26,8 @@ class ProfileScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<AuthViewModel>(context);
+     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -225,10 +231,35 @@ class ProfileScreen extends StatelessWidget
                                 ),
                               )),
                           addVertical(20),
-                          _listTile(StringConstants.aboutUs.t(context), () {}),
+                          _listTile(StringConstants.aboutUs.t(context),(){},Icons.keyboard_arrow_right),
                           addVertical(20),
-                          _listTile(StringConstants.fAQ.t(context), () {}),
-                          addVertical(20)
+                          _listTile(StringConstants.fAQ.t(context), () {},Icons.keyboard_arrow_right),
+                          addVertical(20),
+                          _listTile("Log Out", () {
+                             showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: Text('Are your sure you want to logout?'),
+                            actions: [
+                              TextButton(
+                                  onPressed: () {
+                                  Navigator.pushNamedAndRemoveUntil(context,
+                                        RouteList.loginScreen, (route) => false);
+                                        dashBoardviewModel.screenIndex = 2;
+                                         viewModel.phonenoController.clear();
+                                  },
+                                  child: Text('OK')),
+                              TextButton(
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                  },
+                                  child: Text('Cancel'))
+                            ],
+                          );
+                        });
+                          },Icons.logout),
+                          addVertical(20),
                         ],
                       ),
                     ),
@@ -251,6 +282,7 @@ class ProfileScreen extends StatelessWidget
   Widget _listTile(
     String title,
     Function()? onTap,
+    IconData? icon,
   ) {
     return Container(
       decoration: BoxDecoration(
@@ -263,10 +295,11 @@ class ProfileScreen extends StatelessWidget
           title,
           style: TextStyles.body2(),
         ),
-        trailing: Icon(
-          Icons.keyboard_arrow_right,
-          color: AppColors.app_text_color,
-        ),
+        trailing: Icon(icon?? Icons.keyboard_arrow_right,)
+        // trailing: Icon(
+        //   Icons.keyboard_arrow_right,
+        //   color: AppColors.app_text_color,
+        // ),
       ),
     );
   }
