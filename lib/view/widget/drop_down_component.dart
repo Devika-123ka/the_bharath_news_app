@@ -1,76 +1,57 @@
+
 import 'package:flutter/material.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
 
-// ignore: must_be_immutable
-class CustomDropDown extends StatefulWidget with BaseContextHelpers {
+class CustomDropDown extends StatelessWidget with BaseContextHelpers {
   final List<DropdownMenuItem<Object>> items;
-
+  final Function(Object?) onChanged;
   final String hintText;
   final TextStyle? style;
   final TextStyle? hintstyle;
-  final BoxDecoration? decoration;
-  var initialvalue;
-  CustomDropDown({
-    super.key,
-    this.style,
-    // required this.dropDownList,
-    this.hintstyle,
-    required this.items,
-    this.decoration,
-    required this.hintText,
-  });
+  final Object? value;
+  const CustomDropDown(
+      {super.key,
+      this.style,
+      //required this.dropDownList,
+      this.hintstyle,
+      required this.items,
+      required this.onChanged,
+      required this.hintText,
+      this.value});
 
-  @override
-  State<CustomDropDown> createState() => _CustomDropDownState();
-}
-
-class _CustomDropDownState extends State<CustomDropDown> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: widget.decoration?? BoxDecoration(
+      decoration: BoxDecoration(
        color: AppColors.white,
-         
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(color: AppColors.white)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SizedBox(
-            width: 10,
-          ),
+          addHorizontal(10),
           Expanded(
             child: DropdownButtonHideUnderline(
                 child: DropdownButton(
-              dropdownColor: AppColors.white,
-              items: widget.items,
+               
+                 dropdownColor: AppColors.app_text_color,
+              items: items,
               icon: Icon(
                 Icons.keyboard_arrow_down,
                 color: AppColors.sub_title_color,
               ),
-              value: widget.initialvalue,
-              hint: Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: Text(
-                  widget.hintText,
-                  style: widget.hintstyle ??
-                      TextStyles.subtitle(
-                          color: Color(0xff8A90A2), fontSize: 16),
-                ),
+              value: value,
+              hint: Text(
+                hintText,
+                style: TextStyles.body4(color: Color(0xff8A90A2)),
               ),
-              onChanged: (newvalue) {
-                setState(() {
-                  widget.initialvalue = newvalue;
-                });
-              },
+              onChanged: onChanged,
             )),
           ),
-          SizedBox(
-            width: 5,
-          )
+          addHorizontal(5)
         ],
       ),
     );

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import 'package:the_bharat_news_app/view_model/dash_board_viewmodel.dart';
+import 'package:the_bharat_news_app/view_model/dropdown_view_model.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -24,10 +25,12 @@ class ProfileScreen extends StatelessWidget
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
 
+
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<AuthViewModel>(context);
      final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
+      final dropdownviewModel = Provider.of<DropDownViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -180,29 +183,22 @@ class ProfileScreen extends StatelessWidget
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
                           addVertical(20),
-                          CustomDropDown(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(30),
-                              color: AppColors.app_bgcolor
-                            ),
-                              items: <String>[
-                                'MALE',
-                                'FEMALE',
-                                'OTHER',
-                              ].map<DropdownMenuItem<String>>(
-                                  (String category) {
-                                return DropdownMenuItem<String>(
-                                  value: category,
-                                  child: Text(
-                                    category,
-                                    style: TextStyle(fontSize: 14),
-                                  ),
-                                );
-                              }).toList(),
-                              hintText: StringConstants.gender.t(context),
-                              hintstyle: TextStyles.body2(
+                        ValueListenableBuilder(valueListenable:dropdownviewModel.gendervalueNotifier ,
+                         builder: (context,value,child)=>
+                         
+                        CustomDropDown(
+                          value:value,
+                          items: dropdownviewModel.gender.map((e) =>
+                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
+                         hintText: StringConstants.gender.t(context),
+                         hintstyle: TextStyles.body2(
                                   color: AppColors.app_text_color,
-                                  fontSize: 14)),
+                                  fontSize: 14), 
+                                  onChanged: (v) { 
+                                    dropdownviewModel.gendervalueNotifier.value=v as String?;
+                                   },
+                        )
+                        ),
                           addVertical(20),
                           InputTextField(
                             isfilled: true,
