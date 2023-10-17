@@ -9,36 +9,40 @@ import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import '../../widget/button.dart';
 
-class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers{
-  const CreatingFeedLoginScreen ({super.key});@override
+class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers {
+  const CreatingFeedLoginScreen({super.key});
+  @override
   Widget build(BuildContext context) {
-   return SafeArea(
-     child: Scaffold(
-      backgroundColor: AppColors.app_primary_color,
-      body: Align(
-        alignment: Alignment.center,
-        child: Column(
-          children: [
-            Spacer(),
-            Image.asset(ImageConstants.createfeedlogo),
-            addVertical(10),
-            Text(StringConstants.createFeedCaption.t(context),
-            style:TextStyles.body4(color: AppColors.app_bgcolor) ,textAlign:TextAlign.center,),
-            SvgPicture.asset(ImageConstants.createSvg),
-            Spacer(),
-            Button(text: StringConstants.joinNow.t(context),
-            primary: AppColors.app_secondary_color,
-            width: (getSize(context).width*0.6+20),
-            onPressed: (){
-              
-              Navigator.pushNamed(context, RouteList.kycScreen);
-         
-            },),
-            addVertical(10),
-          ],
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.app_primary_color,
+        body: Align(
+          alignment: Alignment.center,
+          child: Column(
+            children: [
+              Spacer(),
+              Image.asset(ImageConstants.createfeedlogo),
+              addVertical(10),
+              Text(
+                StringConstants.createFeedCaption.t(context),
+                style: TextStyles.body4(color: AppColors.app_bgcolor),
+                textAlign: TextAlign.center,
+              ),
+              SvgPicture.asset(ImageConstants.createSvg),
+              Spacer(),
+              Button(
+                text: StringConstants.joinNow.t(context),
+                primary: AppColors.app_secondary_color,
+                width: (getSize(context).width * 0.6 + 20),
+                onPressed: () {
+                  Navigator.pushNamed(context, RouteList.kycScreen);
+                },
+              ),
+              addVertical(10),
+            ],
+          ),
         ),
       ),
-     ),
-   );
+    );
   }
 }

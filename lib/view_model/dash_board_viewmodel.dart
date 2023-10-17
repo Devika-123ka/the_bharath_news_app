@@ -10,6 +10,9 @@ import '../repository/feed_repository.dart';
 
 class DashBoardViewModel extends ChangeNotifier {
   final feedRepository= FeedRepository();
+
+  bool isBottomNavigationBarVisible = true;
+
   int screenIndex = 2;
   int get fetchCurrentScreenIndex => screenIndex;
   List<NewsFeed>? feedData = [];
@@ -17,7 +20,12 @@ class DashBoardViewModel extends ChangeNotifier {
 
   DashBoardViewModel() {
     getAllFeeds();
-    loadFeedData();
+    //loadFeedData();
+  }
+  void toggleBottomNavigationBar() {
+   isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
+    notifyListeners();
+    print(isBottomNavigationBarVisible);
   }
   
   void updateScreenIndex(int newIndex) {
@@ -37,7 +45,7 @@ class DashBoardViewModel extends ChangeNotifier {
   Future<void> getAllFeeds()async{
     final result = await feedRepository.allNewsList(AllNewsEntity(
       page: '1',
-      size: '20'
+      size: '100'
     ));
     if (result.status == 200) {
       newsData = result.response;

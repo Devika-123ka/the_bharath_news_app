@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../common/constants/route_constant.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import 'package:the_bharat_news_app/view/widget/appbar_widget.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/api_mixin.dart';
@@ -14,13 +15,17 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers{
   Widget build(BuildContext context) {
   return SafeArea(
     child: Scaffold(
-      appBar: AppBar(toolbarHeight: getSize(context).height*0.1,
-        title: Padding(
-        padding: const EdgeInsets.only(top: 30,bottom: 6,left: 20),
+      appBar:
+       AppBar(title: Padding(
+        padding: const EdgeInsets.all(30),
         child: Text("All Feeds",
         style: TextStyles.subtitle(),),
       ),
-      automaticallyImplyLeading: false,
+leading: InkWell(
+  onTap: () {
+    Navigator.pushNamed(context, RouteList.kycScreen);
+  },
+  child: Icon(Icons.arrow_back)),
       backgroundColor: AppColors.white,
       ),
       body:FeedAndPollCreateScreen(),

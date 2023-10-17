@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import 'resend_otp_timer.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
@@ -113,11 +114,16 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
               addVertical(20),
               Padding(
                 padding: const EdgeInsets.only(left: 10),
-                child: Text(
-                  StringConstants.editPhoneNumber.t(context),
-                  style: TextStyles.body4(
-                    color: AppColors.border_color,
-                    decoration: TextDecoration.underline,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.pushNamed(context, RouteList.loginScreen);
+                  },
+                  child: Text(
+                    StringConstants.editPhoneNumber.t(context),
+                    style: TextStyles.body4(
+                      color: AppColors.border_color,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ),
               ),
