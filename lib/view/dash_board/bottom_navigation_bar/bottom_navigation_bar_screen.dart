@@ -30,7 +30,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
     int currentScreenIndex = _dashBoardViewModel.fetchCurrentScreenIndex;
 
     return Scaffold(
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible ? BottomNavigationBar(
         
         selectedItemColor: AppColors.black,
         type: BottomNavigationBarType.fixed,
@@ -84,7 +84,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
             ),
           ),
         ],
-      ),
+      ) : SizedBox(),
       body: screens[currentScreenIndex],
     );
   }

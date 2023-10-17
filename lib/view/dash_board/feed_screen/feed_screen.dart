@@ -10,20 +10,25 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-    return Scaffold(
-      backgroundColor: AppColors.app_bgcolor,
-      body: SafeArea(
-        child:  PageView(
-            scrollDirection: Axis.vertical,
-            children: _dashBoardViewModel.newsData!
-                .map((e) => FeedContent(
-                    title: e.title ?? '',
-                    derscription: e.content ?? '',
-                    news_image: e.thumbNail ?? '',
-                    feedWriterName: '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}'))
-                .toList(),
-          ),
-      
+    return InkWell(
+      onTap: _dashBoardViewModel.toggleBottomNavigationBar,
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: AppColors.app_bgcolor,
+          body: PageView(
+              scrollDirection: Axis.vertical,
+              children: _dashBoardViewModel.newsData!
+                  .map((e) => InkWell(
+                    onTap: _dashBoardViewModel.toggleBottomNavigationBar,
+                    child: FeedContent(
+                        title: e.title ?? '',
+                        derscription: e.content ?? '',
+                        news_image: e.thumbNail ?? '',
+                        feedWriterName: '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}'),
+                  ))
+                  .toList(),
+            ),
+        ),
       ),
     );
   }
