@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/link.dart';
+
 
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
+import 'package:url_launcher/link.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
 import '../../view_model/auth_view_model.dart';
