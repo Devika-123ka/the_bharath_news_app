@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-
-
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
 import 'package:url_launcher/link.dart';
+
+import '../../common/constants/app_colors.dart';
+import '../../common/constants/string_constants.dart';
+import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
+import '../../core/api_mixin.dart';
 import '../../view_model/auth_view_model.dart';
 import '../widget/button.dart';
-import '../../common/constants/app_colors.dart';
-import '../../common/constants/text_styles.dart';
-import '../../core/api_mixin.dart';
-import '../../common/constants/string_constants.dart';
 
 // ignore: must_be_immutable
 class LoginScreen extends StatelessWidget
@@ -25,9 +24,9 @@ class LoginScreen extends StatelessWidget
   Widget build(BuildContext context) {
     final viewModel = Provider.of<AuthViewModel>(context);
     return SafeArea(
-        child: Scaffold(
-            backgroundColor: AppColors.app_bgcolor,
-            body: Form(
+      child: Scaffold(
+          backgroundColor: AppColors.app_bgcolor,
+          body: Form(
               key: _formKey,
               child: SingleChildScrollView(
                 child: Padding(
@@ -37,7 +36,7 @@ class LoginScreen extends StatelessWidget
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      addVertical(getSize(context).height * 0.1),
+                      addVertical(getSize(context).height * 0.12),
                       Text(
                         StringConstants.welcomeBack.t(context),
                         style: TextStyles.subtitle(),
@@ -49,10 +48,11 @@ class LoginScreen extends StatelessWidget
                           fontWeight: FontWeight.w400,
                         ),
                       ),
-                      addVertical(26),
+                      addVertical(32),
                       Padding(
                         padding: EdgeInsets.only(right: 30),
                         child: InputTextField(
+                          fillcolor: AppColors.white,
                           validator: validatePhoneNumber,
                           controller: viewModel.phonenoController,
                           inputFormatters: [
@@ -85,10 +85,20 @@ class LoginScreen extends StatelessWidget
                         ),
                       ),
                       addVertical(25),
-                      Text(
-                        StringConstants.loginnScreentext2.t(context),
-                        style: TextStyles.body2(
-                            fontWeight: FontWeight.w500, fontSize: 15),
+                      RichText(
+                        text: TextSpan(
+                          style: DefaultTextStyle.of(context).style,
+                          children: <TextSpan>[
+                            TextSpan(
+                              text:
+                                  StringConstants.loginnScreentext2.t(context),
+                              style: TextStyles.body2(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       addVertical(8),
                       Row(
@@ -151,24 +161,38 @@ class LoginScreen extends StatelessWidget
                           ),
                         ),
                       ),
-                      addVertical(15),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Text(StringConstants.needHelpContactUS.t(context),
-                              style: TextStyles.body4()),
-                          Text(
-                            StringConstants.loginScreenMail.t(context),
-                            style: TextStyles.body4(
-                                fontSize: 12,
-                                color: AppColors.app_primary_color),
-                          )
-                        ],
-                      )
+                      addVertical(27),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                        ),
+                        child: Row(
+                          //  mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            RichText(
+                              text: TextSpan(
+                                text: StringConstants.needHelpContactUS
+                                    .t(context),
+                                style: TextStyles.body4(),
+                                children: <TextSpan>[
+                                  TextSpan(
+                                    text: StringConstants.loginScreenMail
+                                        .t(context),
+                                    style: TextStyles.body4(
+                                        fontSize: 12,
+                                        color: AppColors.app_primary_color),
+                                  ),
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              ),
-            )));
+              ))),
+    );
   }
 }

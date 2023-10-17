@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/route_constant.dart';
-import 'resend_otp_timer.dart';
+
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -12,15 +11,18 @@ import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/auth_view_model.dart';
 import '../widget/button.dart';
+import 'resend_otp_timer.dart';
 
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
-  const OTPScreen({
+  final FocusNode _otpFocusNode = FocusNode();
+  OTPScreen({
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<AuthViewModel>(context);
+    FocusScope.of(context).requestFocus(_otpFocusNode);
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
@@ -75,6 +77,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         textStyle: TextStyles.body4(
                             color: AppColors.border_color, fontSize: 30),
                         enablePinAutofill: false,
+                        focusNode: _otpFocusNode,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         appContext: context,
                         inputFormatters: [
@@ -116,6 +119,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 padding: const EdgeInsets.only(left: 10),
                 child: InkWell(
                   onTap: () {
+                    FocusScope.of(context).unfocus();
                     Navigator.pushNamed(context, RouteList.loginScreen);
                   },
                   child: Text(
