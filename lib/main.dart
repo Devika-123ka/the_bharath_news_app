@@ -21,7 +21,8 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
-         ChangeNotifierProvider(create: (context) => AuthViewModel())
+         ChangeNotifierProvider(create: (context) => AuthViewModel()),
+          ChangeNotifierProvider(create: (context) => ImageSelector())
       ],
       child: MaterialApp(
         title: "The Bharat News App",

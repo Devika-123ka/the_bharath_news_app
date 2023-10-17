@@ -1,4 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
 import '../../../widget/button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/image_constants.dart';
@@ -14,7 +18,45 @@ import '../../../widget/text_field.dart';
 
 class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
   const FeedStepTwo({super.key});
-   
+   Future<void> _pickImage(BuildContext context, ImageSource source) async {
+    final imagePicker = ImagePicker();
+    final XFile? image = await imagePicker.pickImage(source: source);
+
+    if (image != null) {
+      Provider.of<ImageSelector>(context, listen: false).setImage(image);
+    }
+  }
+   Future<void> _deleteImage(BuildContext context) async {
+    final imageModel = Provider.of<ImageSelector>(context, listen: false);
+    
+   if (imageModel.image != null){
+    return  showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Confirm Delete"),
+          content: Text("Are you sure you want to delete the selected image?"),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+              imageModel.deleteImage();
+                Navigator.of(context).pop(); 
+              },
+              child: Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+      }
+    
+  }
   @override
   Widget build(BuildContext context) {
     final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
@@ -90,7 +132,10 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                   
                   children: [InkWell(
                     onTap: (){
-                    showModalBottomSheet(
+             final imageModel = Provider.of<ImageSelector>(context, listen: false);
+    
+                   if (imageModel.image == null)  {
+                       showModalBottomSheet(
                       context: context, 
                       builder: (context) {
                         return Container(
@@ -109,10 +154,16 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                                    Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      IconButton(onPressed:(){},
+                                      IconButton(onPressed:(){
+                                         _pickImage(context, ImageSource.camera);
+                                       
+                                      },
                                        icon: CircleAvatar(child: Icon(Icons.photo_camera))),
                                       addHorizontal(50),
-                                      IconButton(onPressed: (){},
+                                      IconButton(onPressed: (){
+                                        _pickImage(context, ImageSource.gallery);
+                                         
+                                      },
                                        icon:CircleAvatar(
                                         foregroundColor: AppColors.white,
                                         child: Image.asset(ImageConstants.gallerylogo,width: 20,height: 20,
@@ -132,7 +183,11 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                             ),
                           ),
                         );
-                      },);
+                      },); 
+                                  
+                              }
+                
+                   
                     },
                     child: Card(
                       color: AppColors.border_color.withOpacity(0.2),
@@ -146,7 +201,17 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(StringConstants.pngandjpeg.t(context),style:TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
+                              Consumer<ImageSelector>(
+                                       builder: (context, imageModel, child) { 
+                                                final selectedImage = imageModel.image;
+                                                      if (selectedImage != null)   
+                                                     {    
+                                                      return  Image.file(File(selectedImage.path),
+                                                                    fit: BoxFit.cover,
+                                                                    height: getSize(context).height * 0.30,
+                                                                    width: double.infinity,);
+                                                              }else{
+                       return  Column ( children:  [Text(StringConstants.pngandjpeg.t(context),style:TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
                               addVertical(10),
                               Image.asset(ImageConstants.gallerylogo),
                               addVertical(6),
@@ -156,7 +221,10 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                               style: TextStyles.body4(fontWeight: FontWeight.w500,color: AppColors.border_color),),
                               addVertical(12),
                               Text(StringConstants.note.t(context),
-                              style: TextStyles.caption2(color: AppColors.border_color,fontWeight: FontWeight.w500),)
+                              style: TextStyles.caption2(color: AppColors.border_color,fontWeight: FontWeight.w500),)]);
+                                                              }
+                                                      },
+                                               ),
                                         
                             ],
                           ),
@@ -166,7 +234,11 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                     Positioned(
                         left: MediaQuery.of(context).size.width * 0.8,
                         bottom: MediaQuery.of(context).size.width * 0.06,
-                        child: Image.asset(ImageConstants.trashlogo))
+                        child: InkWell(
+                          onTap: (){
+                          _deleteImage(context);
+                          },
+                          child: Image.asset(ImageConstants.trashlogo)))
               ]),
                 ),
               
@@ -249,20 +321,20 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
       ),
     );
   }
-   Widget stepper(Color insidebackgroundcolor,Color numbercolor,Color bordercolor,String stepnumber,Color textcolor,String stepnumbertext){
+   Widget stepper(Color? insidebackgroundcolor,Color ?numbercolor,Color ?bordercolor,String stepnumber,Color? textcolor,String stepnumbertext){
     return Row(
       children: [
         CircleAvatar(
           radius: 14,
-          backgroundColor: bordercolor,
+          backgroundColor: bordercolor??AppColors.white,
           child: CircleAvatar(
             radius: 12,
-            backgroundColor: insidebackgroundcolor,
-            child: Text(stepnumber,style: TextStyles.body4(fontWeight: FontWeight.w500,color: numbercolor),),
+            backgroundColor: insidebackgroundcolor??AppColors.app_primary_color,
+            child: Text(stepnumber,style: TextStyles.body4(fontWeight: FontWeight.w500,color:textcolor?? AppColors.app_primary_color),),
           ),
         ),
         addHorizontal(10),
-        Text(stepnumbertext,style: TextStyles.caption2(fontWeight: FontWeight.w500,color: textcolor),)
+        Text(stepnumbertext,style: TextStyles.caption2(fontWeight: FontWeight.w500,color: textcolor??AppColors.app_primary_color),)
       ],
     );
   }
