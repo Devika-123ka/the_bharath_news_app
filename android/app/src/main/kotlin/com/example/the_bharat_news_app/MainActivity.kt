@@ -1,4 +1,4 @@
-package com.example.the_bharat_news_app
+package com.thebharatapp
 
 import io.flutter.embedding.android.FlutterActivity
 
