@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
-import 'package:the_bharat_news_app/view_model/dash_board_viewmodel.dart';
+
+import '../../../common/constants/route_constant.dart';
+import '../../../data/local_storage.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -10,7 +12,6 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
-import '../../../view_model/auth_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -26,14 +27,16 @@ class ProfileScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = Provider.of<AuthViewModel>(context);
-     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
+    final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
           centerTitle: true,
-          title: Text(StringConstants.myProfile.t(context), style: TextStyles.subtitle(),),),
-      
+          title: Text(
+            StringConstants.myProfile.t(context),
+            style: TextStyles.subtitle(),
+          ),
+        ),
         body: Form(
           key: _formKey,
           child: Padding(
@@ -72,16 +75,19 @@ class ProfileScreen extends StatelessWidget
                           ),
                         ),
                         Positioned(
-                          left:MediaQuery.of(context).size.width*0.07,
-                          top: MediaQuery.of(context).size.width*0.06,
-                          child: Text('Set backgroung image',
-                          style: TextStyles.caption2(
-                            color: AppColors.app_text_color.withOpacity(0.5)),)
-                          ),
-                          Positioned(
-                            left:MediaQuery.of(context).size.width*0.8 ,
-                       bottom: MediaQuery.of(context).size.width*0.05,
-                            child: Image.asset(ImageConstants.profilegallerylogo)),
+                            left: MediaQuery.of(context).size.width * 0.07,
+                            top: MediaQuery.of(context).size.width * 0.06,
+                            child: Text(
+                              'Set backgroung image',
+                              style: TextStyles.caption2(
+                                  color: AppColors.app_text_color
+                                      .withOpacity(0.5)),
+                            )),
+                        Positioned(
+                            left: MediaQuery.of(context).size.width * 0.8,
+                            bottom: MediaQuery.of(context).size.width * 0.05,
+                            child:
+                                Image.asset(ImageConstants.profilegallerylogo)),
                         addVertical(20),
                       ],
                     ),
@@ -123,7 +129,7 @@ class ProfileScreen extends StatelessWidget
                             keyboardType: TextInputType.phone,
                             isfilled: true,
                             fillcolor: AppColors.profilecolor,
-                            hintText: '9121466719',
+                            hintText: 'Enter phone number',
                             readOnly: true,
                             hintstyle: TextStyles.body2(
                                 color: AppColors.app_text_color),
@@ -181,10 +187,9 @@ class ProfileScreen extends StatelessWidget
                           ),
                           addVertical(20),
                           CustomDropDown(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(30),
-                              color: AppColors.app_bgcolor
-                            ),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(30),
+                                  color: AppColors.app_bgcolor),
                               items: <String>[
                                 'MALE',
                                 'FEMALE',
@@ -231,34 +236,40 @@ class ProfileScreen extends StatelessWidget
                                 ),
                               )),
                           addVertical(20),
-                          _listTile(StringConstants.aboutUs.t(context),(){},Icons.keyboard_arrow_right),
+                          _listTile(StringConstants.aboutUs.t(context), () {},
+                              Icons.keyboard_arrow_right),
                           addVertical(20),
-                          _listTile(StringConstants.fAQ.t(context), () {},Icons.keyboard_arrow_right),
+                          _listTile(StringConstants.fAQ.t(context), () {},
+                              Icons.keyboard_arrow_right),
                           addVertical(20),
                           _listTile("Log Out", () {
-                             showDialog(
-                        context: context,
-                        builder: (context) {
-                          return AlertDialog(
-                            title: Text('Are your sure you want to logout?'),
-                            actions: [
-                              TextButton(
-                                  onPressed: () {
-                                  Navigator.pushNamedAndRemoveUntil(context,
-                                        RouteList.loginScreen, (route) => false);
-                                        dashBoardviewModel.screenIndex = 2;
-                                         viewModel.phonenoController.clear();
-                                  },
-                                  child: Text('OK')),
-                              TextButton(
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                  },
-                                  child: Text('Cancel'))
-                            ],
-                          );
-                        });
-                          },Icons.logout),
+                            showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return AlertDialog(
+                                    title: Text(
+                                        'Are your sure you want to logout?'),
+                                    actions: [
+                                      TextButton(
+                                          onPressed: () async {
+                                            await LocalStorage.setAuthenticate(
+                                                false);
+                                            Navigator.pushNamedAndRemoveUntil(
+                                                context,
+                                                RouteList.loginScreen,
+                                                (route) => false);
+                                            dashBoardviewModel.screenIndex = 2;
+                                          },
+                                          child: Text('OK')),
+                                      TextButton(
+                                          onPressed: () {
+                                            Navigator.pop(context);
+                                          },
+                                          child: Text('Cancel'))
+                                    ],
+                                  );
+                                });
+                          }, Icons.logout),
                           addVertical(20),
                         ],
                       ),
@@ -273,7 +284,7 @@ class ProfileScreen extends StatelessWidget
           text: StringConstants.submit.t(context),
           onPressed: () {
             if (_formKey.currentState!.validate()) {
-             //   context.go(RouteList.homeScreen);
+              //   context.go(RouteList.homeScreen);
             }
           },
         ));
@@ -290,17 +301,19 @@ class ProfileScreen extends StatelessWidget
         borderRadius: BorderRadius.circular(30),
       ),
       child: ListTile(
-        onTap: onTap,
-        title: Text(
-          title,
-          style: TextStyles.body2(),
-        ),
-        trailing: Icon(icon?? Icons.keyboard_arrow_right,)
-        // trailing: Icon(
-        //   Icons.keyboard_arrow_right,
-        //   color: AppColors.app_text_color,
-        // ),
-      ),
+          onTap: onTap,
+          title: Text(
+            title,
+            style: TextStyles.body2(),
+          ),
+          trailing: Icon(
+            icon ?? Icons.keyboard_arrow_right,
+          )
+          // trailing: Icon(
+          //   Icons.keyboard_arrow_right,
+          //   color: AppColors.app_text_color,
+          // ),
+          ),
     );
   }
 }
