@@ -16,7 +16,7 @@ class DashBoardViewModel extends ChangeNotifier {
   int screenIndex = 2;
   int get fetchCurrentScreenIndex => screenIndex;
   List<NewsFeed>? feedData = [];
-  List<NewsResponse>? newsData = [];
+  List<NewsResponse> newsData = [];
 
   DashBoardViewModel() {
     getAllFeeds();
@@ -45,10 +45,10 @@ class DashBoardViewModel extends ChangeNotifier {
   Future<void> getAllFeeds()async{
     final result = await feedRepository.allNewsList(AllNewsEntity(
       page: '1',
-      size: '100'
+      size: '150'
     ));
     if (result.status == 200) {
-      newsData = result.response;
+      newsData = result.response ?? [];
     }
     notifyListeners();
   }

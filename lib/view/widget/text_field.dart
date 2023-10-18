@@ -30,8 +30,9 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final InputBorder? enableborder;
   final Color? titleColor;
   final Color? enableBorderColor;
-final Color? borderColor;
-final bool? readOnly;
+  final Color? borderColor;
+  final bool? readOnly;
+  final String? initialValue;
   const InputTextField({
     Key? key,
     this.label,
@@ -58,20 +59,22 @@ final bool? readOnly;
     this.maxLength,
     this.titleColor,
     this.enableBorderColor,
-     this.borderColor,
-     this.readOnly,
+    this.borderColor,
+    this.readOnly,
+    this.initialValue
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      initialValue: initialValue,
       onChanged: onTap,
       style: TextStyles.body3(
           color: AppColors.app_text_color,
           fontWeight: FontWeight.w400,
           fontSize: 16),
       controller: controller,
-      readOnly:readOnly??false,
+      readOnly: readOnly ?? false,
       inputFormatters: inputFormatters,
       maxLines: maxLines ?? 1,
       obscureText: obsecureText,
@@ -91,7 +94,8 @@ final bool? readOnly;
         enabledBorder: enableborder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: BorderSide(color: enableBorderColor ?? AppColors.app_text_color),
+              borderSide: BorderSide(
+                  color: enableBorderColor ?? AppColors.app_text_color),
             ),
         labelText: label,
         contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),
@@ -106,7 +110,7 @@ final bool? readOnly;
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(
-            color:borderColor ?? AppColors.border_color,
+            color: borderColor ?? AppColors.border_color,
           ),
         ),
       ),

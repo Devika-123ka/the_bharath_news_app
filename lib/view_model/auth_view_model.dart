@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/data/local_storage.dart';
 
+import '../data/local_storage.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/sent_otp_entity.dart';
 import '../models/Entity/verify_otp_entity.dart';
@@ -33,6 +33,7 @@ class AuthViewModel with ChangeNotifier {
         VerifyOtpEntity(phoneNumber: phonenoController.text, otp: otpValue));
     hideLoader(context);
     if (result.status == 200) {
+      phonenoController.clear();
       showSnackBarMessage(context, result.message ?? "");
       Navigator.pushNamedAndRemoveUntil(
           context, RouteList.homeScreen, (route) => false);
