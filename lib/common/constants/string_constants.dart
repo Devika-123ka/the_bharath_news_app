@@ -19,6 +19,9 @@ class StringConstants {
   static const String loginnScreentext2 = 'loginnScreentext2';
   static const String privacyPolicy = 'privacyPolicy';
   static const String and = 'and';
+  static const String welcometobharatnews = "welcometobharatnews";
+
+  
   static const String termsofUse = 'termsofUse';
   static const String needHelpContactUS = 'needHelpContactUS';
   static const String loginScreenMail = 'loginScreenMail';

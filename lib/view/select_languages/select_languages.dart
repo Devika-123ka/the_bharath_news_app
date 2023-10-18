@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
@@ -31,43 +32,54 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                   children: [
                     addVertical(getSize(context).height * 0.1),
                     SizedBox(
-                      height: 10,
+                      height: 30,
                       child: Padding(
                         padding: const EdgeInsets.only(left: 20),
                         child: Text(
                           value == 0
                               ? StringConstants.selectLanguage.t(context)
                               : "భాషను ఎంచుకోండి",
-                          style: TextStyles.subtitle(fontWeight: FontWeight.bold),
+                          style:
+                              TextStyles.subtitle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
                     addVertical(16),
                     SizedBox(
-                      height: 10,
+                      height: 30,
                       child: Padding(
                         padding: const EdgeInsets.only(left: 20),
                         child: Text(
                           value == 0
                               ? StringConstants.pleaseSelectyour.t(context)
                               : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
-                          style: TextStyles.body2(color: AppColors.app_text_color),
+                          style:
+                              TextStyles.body2(color: AppColors.app_text_color),
                         ),
                       ),
                     ),
                     addVertical(getSize(context).height * 0.12),
-                    Center(
-                      child: value == 0
-                          ? Visibility(
-                             visible: value == 0,
-                        maintainState: true,
-                        maintainAnimation: true,
-                            child: SvgPicture.asset(ImageConstants.englishlang,fit: BoxFit.fitHeight,))
-                          : Visibility(
-                             visible: value == 1,
-                        maintainState: true,
-                        maintainAnimation: true,
-                            child: SvgPicture.asset(ImageConstants.telugulang,fit: BoxFit.fitHeight,)),
+                    SizedBox(
+                      height: getSize(context).height*0.16,
+                      child: Center(
+                        child: value == 0
+                            ? Visibility(
+                                visible: value == 0,
+                                maintainState: true,
+                                maintainAnimation: true,
+                                child: SvgPicture.asset(
+                                  ImageConstants.englishlang,
+                                  fit: BoxFit.fitHeight,
+                                ))
+                            : Visibility(
+                                visible: value == 1,
+                                maintainState: true,
+                                maintainAnimation: true,
+                                child: SvgPicture.asset(
+                                  ImageConstants.telugulang,
+                                  fit: BoxFit.fitHeight,
+                                )),
+                      ),
                     ),
                     addVertical(getSize(context).height * 0.12),
                     Row(
@@ -110,8 +122,8 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         buttonHeight: getSize(context).height * 0.06,
                         text: StringConstants.getStarted.t(context),
                         onPressed: () {
-                 
-                          Navigator.pushNamed(context, RouteList.onboardingScreen);
+                          Navigator.pushNamed(
+                              context, RouteList.onboardingScreen);
                         },
                       ),
                     ),

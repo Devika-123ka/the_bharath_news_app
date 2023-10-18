@@ -2,16 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
-import 'package:url_launcher/link.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
-
-import '../../core/api_constants.dart';
-import '../widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
+import '../../core/api_constants.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/auth_view_model.dart';
 import '../dash_board/web_view_screen/web_view_screen.dart';
@@ -91,7 +88,6 @@ class LoginScreen extends StatelessWidget
                       addVertical(25),
                       RichText(
                         text: TextSpan(
-                          style: DefaultTextStyle.of(context).style,
                           children: <TextSpan>[
                             TextSpan(
                               text:
@@ -113,7 +109,7 @@ class LoginScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: 'Privacy Policy',
+                                          title:StringConstants.privacyPolicy.t(context),
                                           uri: ApiConstants.privacyPolicy,
                                         ))),
                             child: Text(
@@ -121,6 +117,7 @@ class LoginScreen extends StatelessWidget
                                 style: TextStyle(
                                     decoration: TextDecoration.underline,
                                     decorationThickness: 2,
+                                    
                                     decorationColor: AppColors.sub_title_color,
                                     fontSize: 15,
                                     fontWeight: FontWeight.w400,
