@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/dash_board/like/followed_screens.dart';
-import 'package:the_bharat_news_app/view/dash_board/like/liked-screens.dart';
-import 'package:the_bharat_news_app/view/dash_board/like/polls_screens.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
+import 'followed_screens.dart';
+import 'like_screens.dart';
+import 'polls_screens.dart';
 
 class LikeScreen extends StatelessWidget with BaseContextHelpers {
   const LikeScreen({Key? key}) : super(key: key);
@@ -18,11 +18,9 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
       home: DefaultTabController(
         length: 3,
         child: Scaffold(
-        
-          
           appBar: AppBar(
             elevation: 0,
-            bottom:  TabBar(
+            bottom: TabBar(
               labelPadding: EdgeInsets.all(8),
               indicatorColor: AppColors.app_primary_color,
               labelColor: AppColors.black,
@@ -31,13 +29,11 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
               unselectedLabelColor: AppColors.app_text_color,
               unselectedLabelStyle: TextStyles.body1(),
               labelStyle: TextStyles.body1(),
-              tabs: [ 
-                          
+              tabs: [
                 Tab(
                   text: (StringConstants.Liked),
-                  
                 ),
-                 Tab(
+                Tab(
                   text: (StringConstants.Followed),
                 ),
                 Tab(
@@ -45,7 +41,6 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
                 ),
               ],
             ),
-            
             title: Padding(
               padding: const EdgeInsets.only(left: 15),
               child: Text(
@@ -56,9 +51,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
             backgroundColor: AppColors.slidercolor.withOpacity(0.3),
           ),
           body: TabBarView(
-            
             children: [
-              
               Column(
                 children: [
                   addVertical(20),
@@ -71,15 +64,15 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
                   Expanded(child: FollowedScreens()),
                 ],
               ),
-               Column(
-                 children: [
+              Column(
+                children: [
                   addVertical(20),
-                   Expanded(child: PollScreens()),
-                 ],
-               ),
+                  Expanded(child: PollScreens()),
+                ],
+              ),
             ],
           ),
-           backgroundColor: AppColors.slidercolor.withOpacity(0.3),
+          backgroundColor: AppColors.slidercolor.withOpacity(0.3),
         ), // Scaffold
       ), // DefaultTabController
     ); // MaterialApp

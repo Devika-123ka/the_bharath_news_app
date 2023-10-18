@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/dash_board/notifications/notificationcardcomponents.dart';
-import 'package:the_bharat_news_app/view/dash_board/like/usersjudgescreen.dart';
-//import 'notificationcardcomponents.dart';
-//import 'usersjudgescreen.dart';
-
+import '../notifications/notificationcardcomponents.dart';
+import 'usersjudgescreen.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../core/api_mixin.dart';
 
