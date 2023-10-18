@@ -8,7 +8,8 @@ class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
       required this.favoriteImage,
       required this.likes,
       required this.timeImage,
-      required this.notification_update_time});
+      required this.notification_update_time,
+      });
   final String favoriteImage;
   final String likes;
   final String timeImage;
@@ -22,15 +23,15 @@ class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
           height: getSize(context).height * 0.02,
           width: getSize(context).height * 0.02,
         ),
-        addHorizontal(5),
+        addHorizontal(8),
         Text(likes),
-        addHorizontal(30),
+        addHorizontal(45),
         Image.asset(
           timeImage,
           height: getSize(context).height * 0.02,
           width: getSize(context).height * 0.02,
         ),
-        addHorizontal(5),
+        addHorizontal(8),
         Text(notification_update_time)
       ],
     );

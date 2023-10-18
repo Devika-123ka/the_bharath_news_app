@@ -16,7 +16,9 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
     return ListView.builder(
       itemCount: constantData.NotificationTitle.length,
       itemBuilder: ((context, index) {
-        return NotificationCard(
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          child: NotificationCard(
             notificationTitle: constantData.NotificationTitle[index],
             writerName: constantData.WriterName[index],
             favoriteImage: constantData.FavoriteImage[index],
@@ -24,7 +26,11 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
             timeImage: constantData.TimeImage[index],
             gallery: constantData.gallery[index],
             placeHolder: constantData.PlaceHolder[index],
-            notification_update_time: constantData.UpdateTime[index]);
+            bottomLiftRadius: Radius.circular(20),
+            bottomRightRadius: Radius.circular(20),
+            notification_update_time: constantData.UpdateTime[index],
+          ),
+        );
       }),
     );
   }

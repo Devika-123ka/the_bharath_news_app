@@ -66,4 +66,11 @@ class constantData {
     ImageConstants.modi,
     ImageConstants.modi,
   ];
+  static const List<dynamic> redFavoriteIcon = [
+  ImageConstants.redheart,
+    ImageConstants.redheart,
+      ImageConstants.redheart,
+        ImageConstants.redheart,
+          ImageConstants.redheart,
+  ];
 }

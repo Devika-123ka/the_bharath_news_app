@@ -127,9 +127,11 @@ class StringConstants {
   static const String hanamkondahyderabad = "hanamkondahyderabad";
   static const String postBy = "postBy";
   static const String PlaceholderImage = "PlaceholderImage";
-  static const String Notifications = "Notifications";
-  static const String Followed = "Followed";
-  static const String Liked = "Liked";
-  static const String Polls = "Polls";
-  static const String AllNotifications = "All Notifications";
+  static const String notifications = "notifications";
+  static const String followed = "followed";
+  static const String liked = "liked";
+  static const String polls = "polls";
+  static const String allNotification = "allNotification";
+  static const String allLiked = "allLiked";
+
 }
