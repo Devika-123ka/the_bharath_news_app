@@ -24,6 +24,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
 
     if (image != null) {
       Provider.of<ImageSelector>(context, listen: false).setImage(image);
+      Navigator.of(context).pop();
     }
   }
    Future<void> _deleteImage(BuildContext context) async {

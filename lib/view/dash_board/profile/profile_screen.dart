@@ -1,6 +1,11 @@
+import 'dart:io';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
 
 import '../../../common/constants/route_constant.dart';
 import '../../../data/local_storage.dart';
@@ -17,13 +22,62 @@ import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
 
 // ignore: must_be_immutable
-class ProfileScreen extends StatelessWidget
-    with BaseContextHelpers, ValidationMixins {
+class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationMixins {
   ProfileScreen({super.key});
+ Future<void> _pickedImage(BuildContext context, ImageSource source) async {
+    final imagePickerr = ImagePicker();
+    final XFile? image = await imagePickerr.pickImage(source: source);
 
+    if (image != null) {
+      Provider.of<ImageprofileSelector>(context, listen: false).setImage(image);
+       Navigator.of(context).pop();
+              
+    }
+  }
+   Future<void> _pickdpImage(BuildContext context, ImageSource source) async {
+    final imagePicked= ImagePicker();
+    final XFile? image = await imagePicked.pickImage(source: source);
+
+    if (image != null) {
+      Provider.of<ImagedpSelector>(context, listen: false).setImage(image);
+      Navigator.of(context).pop();
+    }
+  }
+   Future<void> _deleteImage(BuildContext context) async {
+    final imageSelectedModel = Provider.of<ImageprofileSelector>(context, listen: false);
+    
+   if (imageSelectedModel.image != null){
+    return  showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Confirm Delete"),
+          content: Text("Are you sure you want to delete the selected image?"),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+              imageSelectedModel.deleteImage();
+                Navigator.of(context).pop(); 
+              },
+              child: Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+      }
+    
+  }
   final _formKey = GlobalKey<FormState>();
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
+  TextEditingController dateOfBirthController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -53,16 +107,95 @@ class ProfileScreen extends StatelessWidget
                     Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        Container(
-                          margin: EdgeInsets.all(6),
-                          width: double.infinity,
-                          height: 140,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: AppColors.app_bgcolor),
-                            color: AppColors.profilecolor,
+                        InkWell(
+                          onTap: (){
+                             final imageSelectorModel = Provider.of<ImageprofileSelector>(context, listen: false);
+    
+                   if (imageSelectorModel.image == null)  {
+                       showModalBottomSheet(
+                      context: context, 
+                      builder: (context) {
+                        return Container(
+                          height: getSize(context).height*0.3,
+                          color: AppColors.white,
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Text('Please select an option from below to get the image',
+                                  style:TextStyles.subtitle(),textAlign: TextAlign.center ,),
+                                   addVertical(20),
+                                   Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      IconButton(onPressed:(){
+                                         _pickedImage(context, ImageSource.camera);
+                                       
+                                      },
+                                       icon: CircleAvatar(child: Icon(Icons.photo_camera))),
+                                      addHorizontal(50),
+                                      IconButton(onPressed: (){
+                                        _pickedImage(context, ImageSource.gallery);
+                                         
+                                      },
+                                       icon:CircleAvatar(
+                                        foregroundColor: AppColors.white,
+                                        child: Image.asset(ImageConstants.gallerylogo,width: 20,height: 20,
+                                        )) )
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text('Camera',style: TextStyles.body1(),),
+                                      addHorizontal(50),
+                                      Text('Gallery',style: TextStyles.body1(),)
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
+                        );
+                      },); 
+                                  
+                              } 
+                          },
+                          child: Container(
+                            margin: EdgeInsets.all(6),
+                            width: double.infinity,
+                            height: 140,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: AppColors.app_bgcolor),
+                              color: AppColors.profilecolor,
+                            ),
+                            child: Consumer<ImageprofileSelector>(
+                                       builder: (context, imageSelectedModel, child)
+                           {  final selectedImage = imageSelectedModel.image;
+                             if (selectedImage != null)   
+                                                     {    
+                                                      return  ClipRRect(
+                                                         borderRadius: BorderRadius.circular(16.0),
+                                                        child: Image.file(File(selectedImage.path),
+                                                                      fit: BoxFit.cover,
+                                                                      height: getSize(context).height * 0.30,
+                                                                      width: double.infinity,),
+                                                      );
+                                                              }else
+                            {return  Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Align(
+                                alignment: Alignment.topLeft,
+                                child: Text('Set background image',
+                                style: TextStyles.caption2(color: AppColors.app_text_color.withOpacity(0.5)),),
+                              ),
+                            );}}
+                          ),
+                        ),),
                         Positioned(
                           bottom: -44,
                           left: 124,
@@ -70,24 +203,90 @@ class ProfileScreen extends StatelessWidget
                             child: CircleAvatar(
                               radius: 50,
                               backgroundColor: AppColors.app_bgcolor,
-                              child: Image.asset(ImageConstants.camera),
+                              child: InkWell(
+                                onTap: (){
+                                   final imagedpSelectorModel = Provider.of<ImagedpSelector>(context, listen: false);
+    
+                   if (imagedpSelectorModel.image == null)  {
+                       showModalBottomSheet(
+                      context: context, 
+                      builder: (context) {
+                        return Container(
+                          height: getSize(context).height*0.3,
+                          color: AppColors.white,
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Text('Please select an option from below to get the image',
+                                  style:TextStyles.subtitle(),textAlign: TextAlign.center ,),
+                                   addVertical(20),
+                                   Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      IconButton(onPressed:(){
+                                         _pickdpImage(context, ImageSource.camera);
+                                       
+                                      },
+                                       icon: CircleAvatar(child: Icon(Icons.photo_camera))),
+                                      addHorizontal(50),
+                                      IconButton(onPressed: (){
+                                        _pickdpImage(context, ImageSource.gallery);
+                                         
+                                      },
+                                       icon:CircleAvatar(
+                                        foregroundColor: AppColors.white,
+                                        child: Image.asset(ImageConstants.gallerylogo,width: 20,height: 20,
+                                        )) )
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text('Camera',style: TextStyles.body1(),),
+                                      addHorizontal(50),
+                                      Text('Gallery',style: TextStyles.body1(),)
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },); 
+                                  
+                              }
+                                },
+                                child: Consumer<ImagedpSelector>(
+                                       builder: (context, imagedpSelectedModel, child)
+                                 {final selectedImage = imagedpSelectedModel.image;
+                                                      if (selectedImage != null)   
+                                                     {    
+                                                      return  ClipOval(
+                                                        child: Image.file(File(selectedImage.path),
+                                                                 width: 100,
+                                                                    height: 100,
+                                                                     fit: BoxFit.cover,     
+                                                                     ),
+                                                      );
+                                                              }else
+                                 { return
+                                  Image.asset(ImageConstants.camera);}})),
                             ),
                           ),
                         ),
                         Positioned(
-                            left: MediaQuery.of(context).size.width * 0.07,
-                            top: MediaQuery.of(context).size.width * 0.06,
-                            child: Text(
-                              'Set backgroung image',
-                              style: TextStyles.caption2(
-                                  color: AppColors.app_text_color
-                                      .withOpacity(0.5)),
-                            )),
-                        Positioned(
                             left: MediaQuery.of(context).size.width * 0.8,
                             bottom: MediaQuery.of(context).size.width * 0.05,
                             child:
-                                Image.asset(ImageConstants.profilegallerylogo)),
+                                InkWell(
+                                  onTap: (){
+                                   _deleteImage(context);  
+                                  },
+                                  child: Image.asset(ImageConstants.trashlogo))),
                         addVertical(20),
                       ],
                     ),
@@ -210,6 +409,7 @@ class ProfileScreen extends StatelessWidget
                                   fontSize: 14)),
                           addVertical(20),
                           InputTextField(
+                            controller: dateOfBirthController,
                             isfilled: true,
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(10),
@@ -221,7 +421,11 @@ class ProfileScreen extends StatelessWidget
                             hintstyle: TextStyles.body2(
                                 color: AppColors.sub_title_color),
                             contentPadding: EdgeInsets.only(left: 20),
-                            suffixIcon: Icon(Icons.calendar_today_outlined),
+                            suffixIcon: InkWell(
+                              onTap: (){
+                                _selectDate(context, dateOfBirthController.text);
+                              },
+                              child: Icon(Icons.calendar_today_outlined)),
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
                           addVertical(20),
@@ -316,4 +520,26 @@ class ProfileScreen extends StatelessWidget
           ),
     );
   }
+  Future<void> _selectDate(BuildContext context, String initialDate) async {
+    DateTime currentDate = DateTime.now();
+    if (initialDate.isNotEmpty) {
+      final initial = DateTime.parse(initialDate);
+      if (currentDate.isAfter(initial)) {
+        currentDate = initial;
+      }
+    }
+
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: currentDate,
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+    );
+
+    if (picked != null) {
+      final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
+      dateOfBirthController.text = formattedDate;
+    }
+  }
 }
+ 
