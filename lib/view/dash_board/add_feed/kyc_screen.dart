@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:url_launcher/link.dart';
+
+import '../../../core/api_constants.dart';
 import '../../widget/drop_down_component.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -13,7 +14,9 @@ import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/text_field.dart';
+import '../web_view_screen/web_view_screen.dart';
 
+// ignore: must_be_immutable
 class KycScreen extends StatelessWidget
     with BaseContextHelpers, ValidationMixins {
   KycScreen({super.key});
@@ -96,22 +99,22 @@ class KycScreen extends StatelessWidget
                         StringConstants.aadhaarNumber.t(context),
                         style: TextStyles.body4(),
                       ),
-                      Link(
-                        target: LinkTarget.self,
-                        uri: Uri.parse("https://apps.google.com/meet/"),
-                        builder: (BuildContext context,
-                                Future<void> Function()? followLink) =>
-                            InkWell(
-                                onTap: followLink,
-                                child: Text(
-                                  StringConstants.privacyPolicy.t(context),
-                                  style: TextStyles.body4(
-                                      decoration: TextDecoration.underline,
-                                      decorationColor: AppColors.blue,
-                                      color: AppColors.blue,
-                                      fontSize: 14),
-                                )),
-                      ),
+                      InkWell(
+                          onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => WedViewScreen(
+                                        title: 'Privacy Policy',
+                                        uri: ApiConstants.privacyPolicy,
+                                      ))),
+                          child: Text(
+                            StringConstants.privacyPolicy.t(context),
+                            style: TextStyles.body4(
+                                decoration: TextDecoration.underline,
+                                decorationColor: AppColors.blue,
+                                color: AppColors.blue,
+                                fontSize: 14),
+                          )),
                     ],
                   ),
                 ),

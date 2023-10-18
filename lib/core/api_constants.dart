@@ -1,9 +1,12 @@
 class ApiConstants {
   ApiConstants._();
-
-  static const String BaseUrl = "http://15.207.216.16:3200/api/v1/";
+static const String domin = 'http://3.109.145.116:3200/';
+  static const String BaseUrl = "${domin}api/v1/";
+   
+  static const String privacyPolicy = "${domin}privacy/policy";
+  static const String termsandconditions = "${domin}termsandconditions";
+  
   static const String contentType = 'application/json';
-  static const String endPoint = 'users?page=2';
   static const String sentOtpEndpoint = "user/sendOtp";
   static const String verifyOtpEndpoint = "user/verifyOtp";
   static const String allNewsEndPoint = "news/getAllNewsBYUser";

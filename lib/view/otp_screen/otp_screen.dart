@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
-
+import '../../common/constants/route_constant.dart';
+import 'resend_otp_timer.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -14,13 +14,14 @@ import '../widget/button.dart';
 import 'resend_otp_timer.dart';
 
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
-  final FocusNode _otpFocusNode = FocusNode();
-  OTPScreen({
+   OTPScreen({
     super.key,
   });
+  final FocusNode _otpFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
+    FocusScope.of(context).requestFocus(_otpFocusNode);
     final viewModel = Provider.of<AuthViewModel>(context);
     FocusScope.of(context).requestFocus(_otpFocusNode);
     return SafeArea(
@@ -71,6 +72,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                       ),
                       addVertical(20),
                       PinCodeTextField(
+                        focusNode: _otpFocusNode,
                         cursorColor: AppColors.border_color,
                         pastedTextStyle: TextStyles.body4(
                             color: AppColors.border_color, fontSize: 32),

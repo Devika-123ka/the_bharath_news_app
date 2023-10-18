@@ -7,10 +7,14 @@ import 'package:url_launcher/link.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
+
+import '../../core/api_constants.dart';
+import '../widget/text_field.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/auth_view_model.dart';
+import '../dash_board/web_view_screen/web_view_screen.dart';
 import '../widget/button.dart';
 
 // ignore: must_be_immutable
@@ -104,24 +108,23 @@ class LoginScreen extends StatelessWidget
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Link(
-                            target: LinkTarget.self,
-                            uri: Uri.parse("https://apps.google.com/meet/"),
-                            builder: (BuildContext context,
-                                    Future<void> Function()? followLink) =>
-                                InkWell(
-                              onTap: followLink,
-                              child: Text(
-                                  StringConstants.privacyPolicy.t(context),
-                                  style: TextStyle(
-                                      decoration: TextDecoration.underline,
-                                      decorationThickness: 2,
-                                      decorationColor:
-                                          AppColors.sub_title_color,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.app_text_color)),
-                            ),
+                          InkWell(
+                            onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => WedViewScreen(
+                                          title: 'Privacy Policy',
+                                          uri: ApiConstants.privacyPolicy,
+                                        ))),
+                            child: Text(
+                                StringConstants.privacyPolicy.t(context),
+                                style: TextStyle(
+                                    decoration: TextDecoration.underline,
+                                    decorationThickness: 2,
+                                    decorationColor: AppColors.sub_title_color,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.app_text_color)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 10),
@@ -130,7 +133,16 @@ class LoginScreen extends StatelessWidget
                                     fontWeight: FontWeight.w500, fontSize: 15)),
                           ),
                           InkWell(
-                            onTap: () {},
+                            onTap: () {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => WedViewScreen(
+                                            title: 'Terms And Conditions',
+                                            uri:
+                                                ApiConstants.termsandconditions,
+                                          )));
+                            },
                             child: Text(StringConstants.termsofUse.t(context),
                                 style: TextStyle(
                                     decoration: TextDecoration.underline,

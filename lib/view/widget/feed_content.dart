@@ -18,67 +18,26 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   final String news_image;
   final String feedWriterName;
 
-  final ValueNotifier<Icon> selecteButtonNotifier = ValueNotifier<Icon>(Icon(
-    Icons.favorite_outline_outlined,
-    color: AppColors.black,
-  ));
-  
+  // final ValueNotifier<Icon> selecteButtonNotifier = ValueNotifier<Icon>(Icon(
+  //   Icons.favorite_outline_outlined,
+  //   color: AppColors.black,
+  // ));
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              width: double.infinity,
-              height: getSize(context).height * 0.32,
-              child: Image.network(
-                news_image,
-                fit: BoxFit.fitHeight,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.grey,
-              ),
-            ),
-            Positioned(
-              bottom: -20,
-              left: MediaQuery.of(context).size.width * 0.8,
-              child: Center(
-                child: CircleAvatar(
-                  radius: 22,
-                  backgroundColor: AppColors.white,
-                  child: ValueListenableBuilder(
-                      valueListenable: selecteButtonNotifier,
-                      builder:
-                          (BuildContext context, dynamic value, Widget? child) {
-                        return Center(
-                            child: InkWell(
-                                onTap: () {
-                                  selecteButtonNotifier.value = Icon(
-                                    Icons.favorite_outline_outlined,
-                                    color: AppColors.app_primary_color,
-                                  );
-                                },
-                                child: value ==
-                                        Icon(
-                                          Icons.favorite_outline_outlined,
-                                          color: AppColors.black,
-                                        )
-                                    ? Icon(
-                                        Icons.favorite_outline_outlined,
-                                        color: AppColors.black,
-                                      )
-                                    : Icon(
-                                        Icons.favorite,
-                                        color: AppColors.app_primary_color,
-                                      )));
-                      }),
-                ),
-              ),
-            ),
-          ],
+        Container(
+          width: double.infinity,
+          height: getSize(context).height * 0.32,
+          child: Image.network(
+            news_image,
+            fit: BoxFit.fitHeight,
+          ),
+          decoration: BoxDecoration(
+            color: Colors.grey,
+          ),
         ),
         addVertical(30),
         Padding(
@@ -92,15 +51,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
         addVertical(20),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Flexible(
-            flex: 2,
-            child: Text(
-              derscription,
-              maxLines: 8,
-              style: TextStyles.body2(
+          child: Text(
+            derscription,
+            maxLines: 8,
+            style: TextStyles.body2(
                 fontSize: 16,
-                  color: AppColors.black, fontWeight: FontWeight.w400),
-            ),
+                color: AppColors.black,
+                fontWeight: FontWeight.w400),
           ),
         ),
         Spacer(),
@@ -115,13 +72,14 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                 ),
                 child: Center(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 9,vertical: 1.5),
-                      child: Text(
-                                      StringConstants.postBy.t(context),
-                                      style: TextStyles.caption2(color: AppColors.border_color),
-                                      textAlign: TextAlign.center,
-                                    ),
-                    )),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 1.5),
+                  child: Text(
+                    StringConstants.postBy.t(context),
+                    style: TextStyles.caption2(color: AppColors.border_color),
+                    textAlign: TextAlign.center,
+                  ),
+                )),
               ),
               addHorizontal(10),
               Text(
