@@ -48,7 +48,7 @@ class KycScreen extends StatelessWidget
           key: _formKey,
           child: SingleChildScrollView(
               child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -166,7 +166,7 @@ class KycScreen extends StatelessWidget
                   enableBorderColor: AppColors.white,
                 ),
                 addVertical(15),
-                title(StringConstants.dateOfBirth.t(context)),
+                title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
                   isfilled: true,
@@ -184,7 +184,7 @@ class KycScreen extends StatelessWidget
                   enableBorderColor: AppColors.white,
                 ),
                 addVertical(15),
-                title(StringConstants.gender.t(context)),
+                title(StringConstants.genderasperAadhaarcard.t(context)),
                 addVertical(8),
                 CustomDropDown(
                     decoration: BoxDecoration(
