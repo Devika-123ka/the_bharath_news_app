@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/dash_board/notifications/notificationcardcomponents.dart';
 
 import '../../../common/constants/constantdata.dart';
 import '../../../core/api_mixin.dart';
-import 'notificationcardcomponents.dart';
+//import 'notificationcardcomponents.dart';
 
-class LikedFeedScreen extends StatelessWidget with BaseContextHelpers {
-  LikedFeedScreen({
+class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
+  LikedFeedScreens({
     super.key,
   });
 

@@ -33,8 +33,10 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 15,),
         child: Card(
+          elevation: 0,
+          color: AppColors.white,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(20),
@@ -53,26 +55,29 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15)),
                       color: AppColors.slidercolor,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            gallery,
-                            height: getSize(context).height * 0.09,
-                            width: getSize(context).width * 0.21,
-                          ),
-                          Text(
-                            placeHolder ?? StringConstants.PlaceholderImage,
-                            style: TextStyles.body1(
-                                fontSize: 7, color: AppColors.black),
-                          ),
-                          addVertical(10)
-                        ],
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset(
+                              gallery,
+                              height: getSize(context).height * 0.04,
+                              width: getSize(context).width * 0.12,
+                            ),
+                            Text(
+                              placeHolder ?? StringConstants.PlaceholderImage,
+                              style: TextStyles.body1(
+                                  fontSize: 4, color: AppColors.black),
+                            ),
+                            addVertical(10)
+                          ],
+                        ),
                       ),
                     ),
                     Flexible(
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 15),
+                        padding: const EdgeInsets.only(top: 15,left: 10),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,

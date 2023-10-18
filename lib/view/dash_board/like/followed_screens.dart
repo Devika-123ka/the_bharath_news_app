@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-
+import 'package:the_bharat_news_app/view/dash_board/notifications/notificationcardcomponents.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../core/api_mixin.dart';
-import 'notificationcardcomponents.dart';
 
-class FollowedScreen extends StatelessWidget with BaseContextHelpers {
-  FollowedScreen({
+class FollowedScreens extends StatelessWidget with BaseContextHelpers {
+  FollowedScreens({
     super.key,
   });
 
@@ -21,7 +20,7 @@ class FollowedScreen extends StatelessWidget with BaseContextHelpers {
           child: NotificationCard(
               notificationTitle: constantData.NotificationTitle[index],
               writerName: constantData.WriterName[index],
-              favoriteImage: constantData.FavoriteImage[index],
+              favoriteImage: constantData.redFavoriteIcon[index],
               likes: constantData.Likes[index],
               timeImage: constantData.TimeImage[index],
               gallery: constantData.gallery[index],
@@ -34,3 +33,4 @@ class FollowedScreen extends StatelessWidget with BaseContextHelpers {
     );
   }
 }
+

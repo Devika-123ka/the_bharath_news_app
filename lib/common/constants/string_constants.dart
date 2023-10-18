@@ -124,4 +124,5 @@ class StringConstants {
   static const String Liked = "Liked";
   static const String Polls = "Polls";
   static const String AllNotifications = "All Notifications";
+  static const String AllLiked = "All Liked";
 }

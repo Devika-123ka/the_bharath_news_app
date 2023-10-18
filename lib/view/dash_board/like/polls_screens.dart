@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'notificationcardcomponents.dart';
-import 'usersjudgescreen.dart';
+import 'package:the_bharat_news_app/view/dash_board/notifications/notificationcardcomponents.dart';
+import 'package:the_bharat_news_app/view/dash_board/like/usersjudgescreen.dart';
+//import 'notificationcardcomponents.dart';
+//import 'usersjudgescreen.dart';
 
 import '../../../common/constants/constantdata.dart';
 import '../../../core/api_mixin.dart';
@@ -17,7 +19,7 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
         itemBuilder: (context, index) {
           return Column(
             children: [
-              addVertical(11),
+              
               NotificationCard(
                   notificationTitle: constantData.NotificationTitle[index],
                   writerName: constantData.WriterName[index],

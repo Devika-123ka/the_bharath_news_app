@@ -23,15 +23,15 @@ class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
           height: getSize(context).height * 0.02,
           width: getSize(context).height * 0.02,
         ),
-        addHorizontal(5),
+        addHorizontal(8),
         Text(likes),
-        addHorizontal(30),
+        addHorizontal(45),
         Image.asset(
           timeImage,
           height: getSize(context).height * 0.02,
           width: getSize(context).height * 0.02,
         ),
-        addHorizontal(5),
+        addHorizontal(8),
         Text(notification_update_time)
       ],
     );
