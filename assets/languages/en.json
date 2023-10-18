@@ -52,12 +52,11 @@
     "aboutUs":"About Us",
     "fAQ":"FAQ",
     "submit":"Submit",
-    "Notifications":"Notifications",
-    "Followed":"Followed",
-    "Liked":"Liked",
+    "notifications":"Notifications",
+    "followed":"Followed",
+    "liked":"Liked",
     "setBackGround":"Set backgroung image",
-    "Polls":"Polls",
-    "All Notifications":"All Notifications",
+    "polls":"Polls",
     "notificationTitle":"The countdown to the final  battle of 2023 has begun with ",
     "imageLikes":"15 Likes",
     "newsUploadtime":"16 hrs ago",
@@ -129,7 +128,9 @@
     "poll":"Poll",
     "telangana":"Telangana",
     "andhraPradesh":"Andhra Pradesh",
-    "AllLiked":"All Liked"
+    "allLiked":"All Liked",
+    "allNotification":"All Notifications"
+    
 
   
     

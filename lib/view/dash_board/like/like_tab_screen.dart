@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
@@ -31,20 +32,20 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
               labelStyle: TextStyles.body1(),
               tabs: [
                 Tab(
-                  text: (StringConstants.Liked),
+                  text: (StringConstants.liked.t(context)),
                 ),
                 Tab(
-                  text: (StringConstants.Followed),
+                  text: (StringConstants.followed.t(context)),
                 ),
                 Tab(
-                  text: (StringConstants.Polls),
+                  text: (StringConstants.polls.t(context)),
                 ),
               ],
             ),
             title: Padding(
               padding: const EdgeInsets.only(left: 15),
               child: Text(
-                StringConstants.AllLiked,
+                StringConstants.allLiked.t(context),
                 style: TextStyles.subtitle(),
               ),
             ),
