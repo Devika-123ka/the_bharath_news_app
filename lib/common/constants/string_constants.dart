@@ -19,6 +19,8 @@ class StringConstants {
   static const String loginnScreentext2 = 'loginnScreentext2';
   static const String privacyPolicy = 'privacyPolicy';
   static const String and = 'and';
+  static const String welcometobharatnews = "welcometobharatnews";
+
   static const String termsofUse = 'termsofUse';
   static const String needHelpContactUS = 'needHelpContactUS';
   static const String loginScreenMail = 'loginScreenMail';
@@ -46,6 +48,12 @@ class StringConstants {
   static const String dateOfBirth = "dateOfBirth";
   static const String settings = "settings";
   static const String aboutUs = "aboutUs";
+  static const String mobile = "mobile";
+  static const String dob = "dob";
+  static const String changeLanguage = "changeLanguage";
+  static const String english = "english";
+  static const String selectGender ="selectGender";
+  static const String setBackGround = "setBackGround";
   static const String fAQ = "fAQ";
   static const String submit = "submit";
   static const String selectDistricts = "selectDistricts";
@@ -119,9 +127,11 @@ class StringConstants {
   static const String hanamkondahyderabad = "hanamkondahyderabad";
   static const String postBy = "postBy";
   static const String PlaceholderImage = "PlaceholderImage";
-  static const String Notifications = "Notifications";
-  static const String Followed = "Followed";
-  static const String Liked = "Liked";
-  static const String Polls = "Polls";
-  static const String AllNotifications = "All Notifications";
+  static const String notifications = "notifications";
+  static const String followed = "followed";
+  static const String liked = "liked";
+  static const String polls = "polls";
+  static const String allNotification = "allNotification";
+  static const String allLiked = "allLiked";
+
 }

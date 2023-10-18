@@ -16,7 +16,9 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
       required this.timeImage,
       required this.gallery,
       this.placeHolder,
-      required this.notification_update_time});
+      required this.notification_update_time,
+      required this.bottomLiftRadius,
+      required this.bottomRightRadius});
   final String notificationTitle;
   final String writerName;
   final String favoriteImage;
@@ -25,15 +27,22 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
   final String gallery;
   final String? placeHolder;
   final String notification_update_time;
+  final Radius bottomRightRadius;
+  final Radius bottomLiftRadius;
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 15,),
         child: Card(
+          elevation: 0,
+          color: AppColors.white,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(15), topRight: Radius.circular(15))),
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
+                  bottomLeft: bottomLiftRadius,
+                  bottomRight: bottomRightRadius)),
           child: Column(
             children: [
               Padding(
@@ -46,26 +55,29 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15)),
                       color: AppColors.slidercolor,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            gallery,
-                            height: getSize(context).height * 0.09,
-                            width: getSize(context).width * 0.21,
-                          ),
-                          Text(
-                            placeHolder ?? StringConstants.PlaceholderImage,
-                            style: TextStyles.body1(
-                                fontSize: 7, color: AppColors.black),
-                          ),
-                          addVertical(10)
-                        ],
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset(
+                              gallery,
+                              height: getSize(context).height * 0.04,
+                              width: getSize(context).width * 0.12,
+                            ),
+                            Text(
+                              placeHolder ?? StringConstants.PlaceholderImage,
+                              style: TextStyles.body1(
+                                  fontSize: 4, color: AppColors.black),
+                            ),
+                            addVertical(10)
+                          ],
+                        ),
                       ),
                     ),
                     Flexible(
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 15),
+                        padding: const EdgeInsets.only(top: 15,left: 10),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
