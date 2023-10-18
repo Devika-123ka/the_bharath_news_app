@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/text_styles.dart';
@@ -21,8 +22,7 @@ class _CarousealSlidersState extends State<CarousealSliders> {
         description: 'Bharat Ki Aawaz Aap Tak'),
     IntroductionScreenData(
         title: "Explore more news Faster then Tv News",
-        description:
-            'Deliver your Order around the world without hesitation'),
+        description: 'Deliver your Order around the world without hesitation'),
     IntroductionScreenData(
         title: "Unlimited\n News Short",
         description: 'Posted Feed will have\nexpiry In 48 hrs.',
@@ -47,11 +47,11 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                   
                     Text(
                       e.title,
                       textAlign: TextAlign.center,
-                      style: TextStyles.subtitle(fontSize: 30,fontWeight: FontWeight.bold),
+                      style: TextStyles.subtitle(
+                          fontSize: 30, fontWeight: FontWeight.bold),
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.003,
@@ -61,8 +61,7 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                       textAlign: TextAlign.center,
                       style: TextStyles.body2(),
                     ),
-                    SizedBox(height: MediaQuery.of(context).size.height * 0.01
-                    ),
+                    SizedBox(height: MediaQuery.of(context).size.height * 0.01),
                     Text(
                       e.description,
                       textAlign: TextAlign.center,
@@ -77,8 +76,8 @@ class _CarousealSlidersState extends State<CarousealSliders> {
                                   const EdgeInsets.symmetric(horizontal: 30),
                               child: InkWell(
                                 onTap: () {
-                                  
-                                  Navigator.pushNamed(context, RouteList.preLoginScreen);
+                                  Navigator.pushNamed(
+                                      context, RouteList.preLoginScreen);
                                 },
                                 child: Button(
                                   text: e.text ?? "",
@@ -112,7 +111,7 @@ class _CarousealSlidersState extends State<CarousealSliders> {
             },
           ),
         ),
-         SizedBox(
+        SizedBox(
           height: 18,
         ),
         Row(
@@ -137,8 +136,7 @@ class _CarousealSlidersState extends State<CarousealSliders> {
         ),
         InkWell(
             onTap: () {
-             
-          Navigator.pushNamed(context, RouteList.preLoginScreen);
+              Navigator.pushNamed(context, RouteList.preLoginScreen);
             },
             child: Text(
               "Skip",

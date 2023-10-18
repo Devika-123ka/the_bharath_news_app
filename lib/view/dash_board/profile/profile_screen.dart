@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../../common/constants/route_constant.dart';
-import '../../../data/local_storage.dart';
-import '../../../view_model/dash_board_viewmodel.dart';
-import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
+import '../../../data/local_storage.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -78,7 +78,7 @@ class ProfileScreen extends StatelessWidget
                             left: MediaQuery.of(context).size.width * 0.07,
                             top: MediaQuery.of(context).size.width * 0.06,
                             child: Text(
-                              'Set backgroung image',
+                              StringConstants.setBackGround.t(context),
                               style: TextStyles.caption2(
                                   color: AppColors.app_text_color
                                       .withOpacity(0.5)),
@@ -95,7 +95,10 @@ class ProfileScreen extends StatelessWidget
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          titleHeading(StringConstants.fullName.t(context),),
+                          addVertical(10),
                           InputTextField(
                             controller: nameController,
                             validator: validateFirstName,
@@ -116,7 +119,7 @@ class ProfileScreen extends StatelessWidget
                                 Icon(Icons.person_outline_outlined),
                                 VerticalDivider(
                                   thickness: 2,
-                                  color: AppColors.app_bgcolor,
+                                color: AppColors.border_color,
                                   endIndent: 6,
                                   indent: 6,
                                 ),
@@ -125,17 +128,21 @@ class ProfileScreen extends StatelessWidget
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
                           addVertical(20),
+                          titleHeading(
+                            StringConstants.mobile.t(context),
+                          ),
+                          addVertical(10),
                           InputTextField(
                             keyboardType: TextInputType.phone,
                             isfilled: true,
                             fillcolor: AppColors.profilecolor,
-                            hintText: 'Enter phone number',
+                            hintText: StringConstants.enterPhoneNumber.t(context),
                             readOnly: true,
                             hintstyle: TextStyles.body2(
                                 color: AppColors.app_text_color),
                             suffixIcon: const Icon(
                               Icons.lock_outlined,
-                              color: AppColors.app_text_color,
+                            color: AppColors.border_color,
                             ),
                             prefixIcon: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -148,7 +155,7 @@ class ProfileScreen extends StatelessWidget
                                 ),
                                 VerticalDivider(
                                   thickness: 2,
-                                  color: AppColors.app_bgcolor,
+                                  color: AppColors.border_color,
                                   endIndent: 6,
                                   indent: 6,
                                 )
@@ -156,7 +163,9 @@ class ProfileScreen extends StatelessWidget
                             ),
                             enableBorderColor: AppColors.profilecolor,
                           ),
-                          addVertical(20),
+                          addVertical(10),
+                          titleHeading(StringConstants.email.t(context)),
+                          addVertical(10),
                           InputTextField(
                             controller: emailController,
                             validator: validateemail,
@@ -173,11 +182,11 @@ class ProfileScreen extends StatelessWidget
                                 addVertical(6),
                                 Icon(
                                   Icons.email_outlined,
-                                  color: AppColors.app_text_color,
+                                  color: AppColors.border_color,
                                 ),
                                 VerticalDivider(
                                   thickness: 2,
-                                  color: AppColors.app_bgcolor,
+                                color: AppColors.border_color,
                                   endIndent: 6,
                                   indent: 6,
                                 )
@@ -185,7 +194,9 @@ class ProfileScreen extends StatelessWidget
                             ),
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
-                          addVertical(20),
+                          addVertical(10),
+                          titleHeading(StringConstants.gender.t(context)),
+                          addVertical(10),
                           CustomDropDown(
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(30),
@@ -204,10 +215,12 @@ class ProfileScreen extends StatelessWidget
                                   ),
                                 );
                               }).toList(),
-                              hintText: StringConstants.gender.t(context),
+                              hintText: StringConstants.selectGender.t(context),
                               hintstyle: TextStyles.body2(
                                   color: AppColors.app_text_color,
                                   fontSize: 14)),
+                          addVertical(10),
+                          titleHeading(StringConstants.dob.t(context)),
                           addVertical(20),
                           InputTextField(
                             isfilled: true,
@@ -225,22 +238,32 @@ class ProfileScreen extends StatelessWidget
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
                           addVertical(20),
-                          Align(
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                            child: Align(
                               alignment: Alignment.centerLeft,
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 24),
-                                child: Text(
-                                  StringConstants.settings.t(context),
-                                  style: TextStyles.body2(),
-                                ),
-                              )),
+                              child: Text(
+                                StringConstants.settings.t(context),
+                                style: TextStyles.body2(),
+                                textAlign: TextAlign.start,
+                              ),
+                            ),
+                          ),
+                          addVertical(20),
+                          titleHeading(
+                            StringConstants.changeLanguage.t(context),
+                          ),
+                          addVertical(10),
+                          _listTile(StringConstants.english.t(context), () {
+                            Navigator.pushNamed(
+                                context, RouteList.selectlanguagesScreen);
+                          }, Icons.keyboard_arrow_right),
                           addVertical(20),
                           _listTile(StringConstants.aboutUs.t(context), () {},
                               Icons.keyboard_arrow_right),
-                          addVertical(20),
-                          _listTile(StringConstants.fAQ.t(context), () {},
-                              Icons.keyboard_arrow_right),
+                          // addVertical(20),
+                          // _listTile(StringConstants.fAQ.t(context), () {},
+                          //     Icons.keyboard_arrow_right),
                           addVertical(20),
                           _listTile("Log Out", () {
                             showDialog(
@@ -316,4 +339,14 @@ class ProfileScreen extends StatelessWidget
           ),
     );
   }
+
+  Widget titleHeading(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15),
+      child: Text(title,
+          textAlign: TextAlign.start,
+          style: TextStyles.caption2(fontWeight: FontWeight.w500)),
+    );
+  }
+  
 }
