@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
-import '../../common/constants/route_constant.dart';
-import 'resend_otp_timer.dart';
+
 import '../../common/constants/app_colors.dart';
+import '../../common/constants/route_constant.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
@@ -14,7 +14,7 @@ import '../widget/button.dart';
 import 'resend_otp_timer.dart';
 
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
-   OTPScreen({
+  OTPScreen({
     super.key,
   });
   final FocusNode _otpFocusNode = FocusNode();
@@ -79,7 +79,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         textStyle: TextStyles.body4(
                             color: AppColors.border_color, fontSize: 30),
                         enablePinAutofill: false,
-                        focusNode: _otpFocusNode,
+                        
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         appContext: context,
                         inputFormatters: [
