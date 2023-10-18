@@ -4,7 +4,7 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
-import '../../../common/constants/route_constant.dart';
+
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import '../../widget/button.dart';
@@ -30,15 +30,17 @@ class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers {
               ),
               SvgPicture.asset(ImageConstants.createSvg),
               Spacer(),
-              Button(
+              Text('Coming Soon',style: TextStyles.subtitle(color: AppColors.white),),
+              addVertical(15),
+             /* Button(
                 text: StringConstants.joinNow.t(context),
                 primary: AppColors.app_secondary_color,
                 width: (getSize(context).width * 0.6 + 20),
                 onPressed: () {
                   Navigator.pushNamed(context, RouteList.kycScreen);
                 },
-              ),
-              addVertical(10),
+              ),*/
+              addVertical(60),
             ],
           ),
         ),

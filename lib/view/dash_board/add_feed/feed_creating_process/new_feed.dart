@@ -1,7 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/api_mixin.dart';
@@ -14,6 +15,7 @@ class NewFeed extends StatelessWidget with BaseContextHelpers{
   @override
   Widget build(BuildContext context) {
   final viewmodel=Provider.of<CreateFeedViewModel>(context);  
+  final imageModel=Provider.of<ImageSelector>(context);
  return SafeArea(
    child: Scaffold(
     backgroundColor: AppColors.app_bgcolor,
@@ -23,10 +25,10 @@ class NewFeed extends StatelessWidget with BaseContextHelpers{
           Container(
             width: double.infinity,
             height: getSize(context).height * 0.30,
-            child: Image.asset(
-              ImageConstants.thumbnailimage,
-              fit: BoxFit.fill,
-            ),
+            child:  Image.file(File(imageModel.image!.path),
+            height: getSize(context).height*0.30,
+            width: getSize(context).width*0.8,
+            fit: BoxFit.cover,)
           ),
            addVertical(30),
           Padding(
