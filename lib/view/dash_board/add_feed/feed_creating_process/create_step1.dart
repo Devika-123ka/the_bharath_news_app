@@ -11,13 +11,12 @@ import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/drop_down_component.dart';
 
-
 // ignore: must_be_immutable
 class FeedStepOne extends StatelessWidget with BaseContextHelpers {
   FeedStepOne({super.key});
   @override
   Widget build(BuildContext context) {
-    final addStatesViewmodel=Provider.of<CreateFeedViewModel>(context);  
+    final addStatesViewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.app_bgcolor,
@@ -37,33 +36,39 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-             stepper(AppColors.white,
-              AppColors.app_primary_color,
-               AppColors.app_primary_color,
-                '1', AppColors.app_primary_color,'Step 1'),
-                stepper(AppColors.border_color.withOpacity(0.3),
-                 AppColors.circular_avatar_color, 
-                 AppColors.border_color.withOpacity(0.3),
-                  '2',
-                   AppColors.circular_avatar_color,
+                stepper(
+                    AppColors.white,
+                    AppColors.app_primary_color,
+                    AppColors.app_primary_color,
+                    '1',
+                    AppColors.app_primary_color,
+                    'Step 1'),
+                stepper(
+                    AppColors.border_color.withOpacity(0.3),
+                    AppColors.circular_avatar_color,
+                    AppColors.border_color.withOpacity(0.3),
+                    '2',
+                    AppColors.circular_avatar_color,
                     'Step 2'),
-                     stepper(AppColors.border_color.withOpacity(0.3),
-                 AppColors.circular_avatar_color, 
-                 AppColors.border_color.withOpacity(0.3),
-                  '3',
-                   AppColors.circular_avatar_color,
-                    'Step 3'),                  
+                stepper(
+                    AppColors.border_color.withOpacity(0.3),
+                    AppColors.circular_avatar_color,
+                    AppColors.border_color.withOpacity(0.3),
+                    '3',
+                    AppColors.circular_avatar_color,
+                    'Step 3'),
               ],
             ),
             addVertical(15),
-          LinearProgressIndicator(
-            minHeight: getSize(context).height*0.003,
-            borderRadius: BorderRadius.circular(100),
-            backgroundColor: AppColors.profilecolor,
-            value: 0.3,
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
-          ),
-           addVertical(20),
+            LinearProgressIndicator(
+              minHeight: getSize(context).height * 0.003,
+              borderRadius: BorderRadius.circular(100),
+              backgroundColor: AppColors.profilecolor,
+              value: 0.3,
+              valueColor:
+                  AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
+            ),
+            addVertical(20),
             titleHeading(
               StringConstants.selectFeedType.t(context),
             ),
@@ -91,13 +96,12 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             CustomDropDown(
-              items: 
-               addStatesViewmodel.statesData
-              .map<DropdownMenuItem<String>>((e) {
+              items: addStatesViewmodel.statesData
+                  .map<DropdownMenuItem<String>>((e) {
                 return DropdownMenuItem<String>(
-                value: e.state,
+                  value: e.state,
                   child: Text(
-                    e.state?? "",
+                    e.state ?? "",
                     style: TextStyle(fontSize: 14),
                   ),
                 );
@@ -110,14 +114,12 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
             CustomDropDown(
-              items: <String>[
-                StringConstants.hyderabad.t(context),
-                StringConstants.vijayawada.t(context),
-              ].map<DropdownMenuItem<String>>((String category) {
+              items: addStatesViewmodel.districtdata
+                  .map<DropdownMenuItem<String>>((e) {
                 return DropdownMenuItem<String>(
-                  value: category,
+                  value: e,
                   child: Text(
-                    category,
+                    e,
                     style: TextStyle(fontSize: 14),
                   ),
                 );
@@ -170,7 +172,14 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       child: Text(title, style: TextStyles.body2()),
     );
   }
-  Widget stepper(Color insidebackgroundcolor,Color numbercolor,Color bordercolor,String stepnumber,Color textcolor,String stepnumbertext){
+
+  Widget stepper(
+      Color insidebackgroundcolor,
+      Color numbercolor,
+      Color bordercolor,
+      String stepnumber,
+      Color textcolor,
+      String stepnumbertext) {
     return Row(
       children: [
         CircleAvatar(
@@ -179,11 +188,19 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
           child: CircleAvatar(
             radius: 12,
             backgroundColor: insidebackgroundcolor,
-            child: Text(stepnumber,style: TextStyles.body4(fontWeight: FontWeight.w500,color: numbercolor),),
+            child: Text(
+              stepnumber,
+              style: TextStyles.body4(
+                  fontWeight: FontWeight.w500, color: numbercolor),
+            ),
           ),
         ),
         addHorizontal(10),
-        Text(stepnumbertext,style: TextStyles.caption2(fontWeight: FontWeight.w500,color: textcolor),)
+        Text(
+          stepnumbertext,
+          style: TextStyles.caption2(
+              fontWeight: FontWeight.w500, color: textcolor),
+        )
       ],
     );
   }

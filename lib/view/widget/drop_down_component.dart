@@ -67,7 +67,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
               onChanged: (newvalue) {
                 setState(() {
                   widget.initialvalue = newvalue;
-                districtsviewmodel.selectedState=newvalue as String?;
+                districtsviewmodel.selectedState=newvalue.toString() as String?;
                 districtsviewmodel.filterDistricts();
                 });
               },
