@@ -85,7 +85,8 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
-          centerTitle: true,
+          automaticallyImplyLeading: false,
+      
           title: Text(
             StringConstants.myProfile.t(context),
             style: TextStyles.subtitle(),

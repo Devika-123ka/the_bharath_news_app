@@ -13,6 +13,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
     return Scaffold(
       backgroundColor: AppColors.slidercolor.withOpacity(0.3),
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: AppColors.white,
         elevation: 0.5,
         title: Padding(
