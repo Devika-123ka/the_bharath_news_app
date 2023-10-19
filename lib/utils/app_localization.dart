@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/language.dart';
+import '../data/local_storage.dart';
 
 class AppLocalizations {
   final Locale locale;
@@ -17,7 +18,7 @@ class AppLocalizations {
   var en = 'assets/languages/en.json';
   var te = 'assets/languages/te.json';
 
-  Future<bool> load() async {
+  Future<bool> englishJson() async {
     final jsonString = await rootBundle.loadString(en);
     final Map<String, dynamic> jsonMap = json.decode(jsonString);
 
@@ -27,7 +28,7 @@ class AppLocalizations {
     return true;
   }
 
-  Future<bool> teluguload() async {
+  Future<bool> teluguJson() async {
     final jsonString = await rootBundle.loadString(te);
     final Map<String, dynamic> jsonMap = json.decode(jsonString);
 
@@ -58,16 +59,17 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   Future<AppLocalizations> load(Locale locale) async {
+    final getLanguage = await LocalStorage.getLanguage();
     AppLocalizations localizations = AppLocalizations(locale);
-    await localizations.load();
+    await getLanguage == 'te' ? localizations.teluguJson() : localizations.englishJson();
     return localizations;
-  }
+}
 
-  Future<AppLocalizations> teluguload(Locale locale) async {
-    AppLocalizations localizations = AppLocalizations(locale);
-    await localizations.teluguload();
-    return localizations;
-  }
+  // Future<AppLocalizations> teluguload(Locale locale) async {
+  //   AppLocalizations localizations = AppLocalizations(locale);
+  //   await localizations.teluguload();
+  //   return localizations;
+  // }
 
   @override
   bool shouldReload(covariant LocalizationsDelegate<AppLocalizations> old) =>

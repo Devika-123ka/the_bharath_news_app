@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'notificationcardcomponents.dart';
+import '../notifications/notificationcardcomponents.dart';
 import 'usersjudgescreen.dart';
-
 import '../../../common/constants/constantdata.dart';
 import '../../../core/api_mixin.dart';
 
@@ -17,6 +16,7 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
         itemBuilder: (context, index) {
           return Column(
             children: [
+              
               NotificationCard(
                   notificationTitle: constantData.NotificationTitle[index],
                   writerName: constantData.WriterName[index],
@@ -24,10 +24,14 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
                   likes: constantData.Likes[index],
                   timeImage: constantData.TimeImage[index],
                   gallery: constantData.newsimage[index],
+                  bottomLiftRadius: Radius.circular(0),
+                  bottomRightRadius: Radius.circular(0),
                   placeHolder: "",
-                  notification_update_time: constantData.UpdateTime[index]),
+                  notification_update_time: constantData.UpdateTime[index]
+                  ),
               BottomUsersJudge(),
-              addVertical(15),
+              addVertical(15)
+        
             ],
           );
         });

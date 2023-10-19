@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
@@ -30,38 +32,55 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     addVertical(getSize(context).height * 0.1),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20),
-                      child: Text(
-                        value == 0
-                            ? StringConstants.selectLanguage.t(context)
-                            : "భాషను ఎంచుకోండి",
-                        style: TextStyles.subtitle(fontWeight: FontWeight.bold),
+                    SizedBox(
+                      height: 30,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: Text(
+                          value == 0
+                              ? StringConstants.selectLanguage.t(context)
+                              : "భాషను ఎంచుకోండి",
+                          style:
+                              TextStyles.subtitle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ),
                     addVertical(16),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20),
-                      child: Text(
-                        value == 0
-                            ? StringConstants.pleaseSelectyour.t(context)
-                            : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
-                        style: TextStyles.body2(color: AppColors.app_text_color),
+                    SizedBox(
+                      height: 30,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: Text(
+                          value == 0
+                              ? StringConstants.pleaseSelectyour.t(context)
+                              : "దయచేసి మీ ప్రాధాన్య భాషను ఎంచుకోండి",
+                          style:
+                              TextStyles.body2(color: AppColors.app_text_color),
+                        ),
                       ),
                     ),
                     addVertical(getSize(context).height * 0.12),
-                    Center(
-                      child: value == 0
-                          ? Visibility(
-                             visible: value == 0,
-                        maintainState: true,
-                        maintainAnimation: true,
-                            child: SvgPicture.asset(ImageConstants.englishlang))
-                          : Visibility(
-                             visible: value == 1,
-                        maintainState: true,
-                        maintainAnimation: true,
-                            child: SvgPicture.asset(ImageConstants.telugulang)),
+                    SizedBox(
+                      height: getSize(context).height * 0.16,
+                      child: Center(
+                        child: value == 0
+                            ? Visibility(
+                                visible: value == 0,
+                                maintainState: true,
+                                maintainAnimation: true,
+                                child: SvgPicture.asset(
+                                  ImageConstants.englishlang,
+                                  fit: BoxFit.fitHeight,
+                                ))
+                            : Visibility(
+                                visible: value == 1,
+                                maintainState: true,
+                                maintainAnimation: true,
+                                child: SvgPicture.asset(
+                                  ImageConstants.telugulang,
+                                  fit: BoxFit.fitHeight,
+                                )),
+                      ),
                     ),
                     addVertical(getSize(context).height * 0.12),
                     Row(
@@ -77,8 +96,9 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               ? AppColors.app_secondary_color
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
-                          onPressed: () {
-                            selecteButtonNotifier.value = 0;
+                          onPressed: () async {
+                            // await LocalStorage.setLanguage('en');
+                            // selecteButtonNotifier.value = 0;
                           },
                         ),
                         addHorizontal(5),
@@ -91,8 +111,9 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               ? AppColors.app_secondary_color
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
-                          onPressed: () {
-                            selecteButtonNotifier.value = 1;
+                          onPressed: ()async {
+                            // await LocalStorage.setLanguage('te');
+                            // selecteButtonNotifier.value = 1;
                           },
                         ),
                       ],
@@ -104,8 +125,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         buttonHeight: getSize(context).height * 0.06,
                         text: StringConstants.getStarted.t(context),
                         onPressed: () {
-                 
-                          Navigator.pushNamed(context, RouteList.onboardingScreen);
+                          Navigator.pushNamed(context, RouteList.homeScreen);
                         },
                       ),
                     ),
