@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-;
 
 import '../../../common/constants/route_constant.dart';
 import '../../../data/local_storage.dart';
-import '../../../view_model/auth_view_model.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
@@ -28,13 +26,12 @@ class ProfileScreen extends StatelessWidget
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
 
-
   @override
   Widget build(BuildContext context) {
-    final viewModel = Provider.of<AuthViewModel>(context);
-     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
-      final dropdownviewModel = Provider.of<DropDownViewModel>(context);
-  
+   
+    final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
+    final dropdownviewModel = Provider.of<DropDownViewModel>(context);
+
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -193,22 +190,26 @@ class ProfileScreen extends StatelessWidget
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
                           addVertical(20),
-                        ValueListenableBuilder(valueListenable:dropdownviewModel.gendervalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.gender.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.gender.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
-                                  onChanged: (v) { 
-                                    dropdownviewModel.gendervalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
+                          ValueListenableBuilder(
+                              valueListenable:
+                                  dropdownviewModel.gendervalueNotifier,
+                              builder: (context, value, child) =>
+                                  CustomDropDown(
+                                    bgcolor: AppColors.app_bgcolor,
+                                    value: value,
+                                    items: dropdownviewModel.gender
+                                        .map((e) => DropdownMenuItem<String>(
+                                              child: Text(e,style: TextStyles.body2(),),
+                                              value: e,
+                                            ))
+                                        .toList(),
+                                    hintText: "Select Gender",
+                                  
+                                    onChanged: (v) {
+                                      dropdownviewModel.gendervalueNotifier
+                                          .value = v as String?;
+                                    },
+                                  )),
                           addVertical(20),
                           InputTextField(
                             isfilled: true,

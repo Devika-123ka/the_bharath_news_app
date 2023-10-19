@@ -75,10 +75,8 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                           value:value,
                           items: dropdownviewModel.newfeed.map((e) =>
                          DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.newFeedorpol.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
+                         hintText:"Select Feed Type",
+                        
                                   onChanged: (v) { 
                                     dropdownviewModel.newfeedvalueNotifier.value=v as String?;
                                    },
@@ -87,7 +85,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
           
             addVertical(10),
             titleHeading(
-              StringConstants.selectStage.t(context),
+             "Select State"
             ),
             addVertical(8),
            
@@ -97,11 +95,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                         CustomDropDown(
                           value:value,
                           items: dropdownviewModel.state.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.selectDistricts.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
+                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                         hintText: "Select State",
+                         
                                   onChanged: (v) { 
                                     dropdownviewModel.statevalueNotifier.value=v as String?;
                                    },
@@ -116,11 +112,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                         CustomDropDown(
                           value:value,
                           items: dropdownviewModel.district.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.hanamkondahyderabad.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
+                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                         hintText: "Select district",
+                        
                                   onChanged: (v) { 
                                     dropdownviewModel.distvalueNotifier.value=v as String?;
                                    },
@@ -137,11 +131,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                         CustomDropDown(
                           value:value,
                           items: dropdownviewModel.categotyList.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.politicsSports.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
+                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                         hintText: "Select Catgory",
+                        
                                   onChanged: (v) { 
                                     dropdownviewModel.categoryvalueNotifier.value=v as String?;
                                    },

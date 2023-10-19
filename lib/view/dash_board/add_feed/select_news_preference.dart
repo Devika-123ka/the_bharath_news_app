@@ -85,11 +85,9 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                         CustomDropDown(
                           value:value,
                           items: dropdownviewModel.categotyList.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.politicsSports.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
+                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                         hintText: "Select Category",
+                        
                                   onChanged: (v) { 
                                     dropdownviewModel.categoryvalueNotifier.value=v as String?;
                                    },

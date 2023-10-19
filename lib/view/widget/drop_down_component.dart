@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../common/constants/app_colors.dart';
@@ -9,6 +8,8 @@ class CustomDropDown extends StatelessWidget with BaseContextHelpers {
   final List<DropdownMenuItem<Object>> items;
   final Function(Object?) onChanged;
   final String hintText;
+  final Color?bgcolor;
+  final BoxDecoration? decoration;
   final TextStyle? style;
   final TextStyle? hintstyle;
   final Object? value;
@@ -20,24 +21,26 @@ class CustomDropDown extends StatelessWidget with BaseContextHelpers {
       required this.items,
       required this.onChanged,
       required this.hintText,
-      this.value});
+      this.value,
+      this.decoration, this.bgcolor});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-       color: AppColors.white,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.white)),
-      child: Row(
+      decoration: decoration ??
+          BoxDecoration(
+              color:bgcolor??AppColors.white,
+              borderRadius: BorderRadius.circular(25),
+              border: Border.all(color: AppColors.white)),
+         child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           addHorizontal(10),
           Expanded(
             child: DropdownButtonHideUnderline(
                 child: DropdownButton(
-               
-                 dropdownColor: AppColors.app_text_color,
+                  padding: EdgeInsets.only(left: 8,right: 8),
+                 
               items: items,
               icon: Icon(
                 Icons.keyboard_arrow_down,
@@ -46,7 +49,7 @@ class CustomDropDown extends StatelessWidget with BaseContextHelpers {
               value: value,
               hint: Text(
                 hintText,
-                style: TextStyles.body4(color: Color(0xff8A90A2)),
+                style: TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.5)),
               ),
               onChanged: onChanged,
             )),
