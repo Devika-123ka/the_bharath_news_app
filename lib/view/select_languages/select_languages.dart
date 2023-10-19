@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../data/local_storage.dart';
+
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
@@ -97,8 +97,8 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
                           onPressed: () async {
-                            await LocalStorage.setLanguage('en');
-                            selecteButtonNotifier.value = 0;
+                            // await LocalStorage.setLanguage('en');
+                            // selecteButtonNotifier.value = 0;
                           },
                         ),
                         addHorizontal(5),
@@ -112,8 +112,8 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
                           onPressed: ()async {
-                            await LocalStorage.setLanguage('te');
-                            selecteButtonNotifier.value = 1;
+                            // await LocalStorage.setLanguage('te');
+                            // selecteButtonNotifier.value = 1;
                           },
                         ),
                       ],
@@ -125,7 +125,6 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         buttonHeight: getSize(context).height * 0.06,
                         text: StringConstants.getStarted.t(context),
                         onPressed: () {
-                 
                           Navigator.pushNamed(context, RouteList.homeScreen);
                         },
                       ),

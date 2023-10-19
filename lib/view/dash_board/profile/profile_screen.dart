@@ -14,28 +14,31 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
+import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../data/local_storage.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
+import '../web_view_screen/web_view_screen.dart';
 
 // ignore: must_be_immutable
-class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationMixins {
+class ProfileScreen extends StatelessWidget
+    with BaseContextHelpers, ValidationMixins {
   ProfileScreen({super.key});
- Future<void> _pickedImage(BuildContext context, ImageSource source) async {
+  Future<void> _pickedImage(BuildContext context, ImageSource source) async {
     final imagePickerr = ImagePicker();
     final XFile? image = await imagePickerr.pickImage(source: source);
 
     if (image != null) {
       Provider.of<ImageprofileSelector>(context, listen: false).setImage(image);
-       Navigator.of(context).pop();
-              
+      Navigator.of(context).pop();
     }
   }
-   Future<void> _pickdpImage(BuildContext context, ImageSource source) async {
-    final imagePicked= ImagePicker();
+
+  Future<void> _pickdpImage(BuildContext context, ImageSource source) async {
+    final imagePicked = ImagePicker();
     final XFile? image = await imagePicked.pickImage(source: source);
 
     if (image != null) {
@@ -43,37 +46,40 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
       Navigator.of(context).pop();
     }
   }
-   Future<void> _deleteImage(BuildContext context) async {
-    final imageSelectedModel = Provider.of<ImageprofileSelector>(context, listen: false);
-    
-   if (imageSelectedModel.image != null){
-    return  showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text("Confirm Delete"),
-          content: Text("Are you sure you want to delete the selected image?"),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text("Cancel"),
-            ),
-            TextButton(
-              onPressed: () {
-              imageSelectedModel.deleteImage();
-                Navigator.of(context).pop(); 
-              },
-              child: Text("Delete"),
-            ),
-          ],
-        );
-      },
-    );
-      }
-    
+
+  Future<void> _deleteImage(BuildContext context) async {
+    final imageSelectedModel =
+        Provider.of<ImageprofileSelector>(context, listen: false);
+
+    if (imageSelectedModel.image != null) {
+      return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text("Confirm Delete"),
+            content:
+                Text("Are you sure you want to delete the selected image?"),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text("Cancel"),
+              ),
+              TextButton(
+                onPressed: () {
+                  imageSelectedModel.deleteImage();
+                  Navigator.of(context).pop();
+                },
+                child: Text("Delete"),
+              ),
+            ],
+          );
+        },
+      );
+    }
   }
+
   final _formKey = GlobalKey<FormState>();
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
@@ -86,7 +92,6 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
           automaticallyImplyLeading: false,
-      
           title: Text(
             StringConstants.myProfile.t(context),
             style: TextStyles.subtitle(),
@@ -109,61 +114,85 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                       clipBehavior: Clip.none,
                       children: [
                         InkWell(
-                          onTap: (){
-                             final imageSelectorModel = Provider.of<ImageprofileSelector>(context, listen: false);
-    
-                   if (imageSelectorModel.image == null)  {
-                       showModalBottomSheet(
-                      context: context, 
-                      builder: (context) {
-                        return Container(
-                          height: getSize(context).height*0.3,
-                          color: AppColors.white,
-                          child: Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(20),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text('Please select an option from below to get the image',
-                                  style:TextStyles.subtitle(),textAlign: TextAlign.center ,),
-                                   addVertical(20),
-                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      IconButton(onPressed:(){
-                                         _pickedImage(context, ImageSource.camera);
-                                       
-                                      },
-                                       icon: CircleAvatar(child: Icon(Icons.photo_camera))),
-                                      addHorizontal(50),
-                                      IconButton(onPressed: (){
-                                        _pickedImage(context, ImageSource.gallery);
-                                         
-                                      },
-                                       icon:CircleAvatar(
-                                        foregroundColor: AppColors.white,
-                                        child: Image.asset(ImageConstants.gallerylogo,width: 20,height: 20,
-                                        )) )
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text('Camera',style: TextStyles.body1(),),
-                                      addHorizontal(50),
-                                      Text('Gallery',style: TextStyles.body1(),)
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ),
-                          ),
-                        );
-                      },); 
-                                  
-                              } 
+                          onTap: () {
+                            final imageSelectorModel =
+                                Provider.of<ImageprofileSelector>(context,
+                                    listen: false);
+
+                            if (imageSelectorModel.image == null) {
+                              showModalBottomSheet(
+                                context: context,
+                                builder: (context) {
+                                  return Container(
+                                    height: getSize(context).height * 0.3,
+                                    color: AppColors.white,
+                                    child: Center(
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(20),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Text(
+                                              'Please select an option from below to get the image',
+                                              style: TextStyles.subtitle(),
+                                              textAlign: TextAlign.center,
+                                            ),
+                                            addVertical(20),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                IconButton(
+                                                    onPressed: () {
+                                                      _pickedImage(context,
+                                                          ImageSource.camera);
+                                                    },
+                                                    icon: CircleAvatar(
+                                                        child: Icon(Icons
+                                                            .photo_camera))),
+                                                addHorizontal(50),
+                                                IconButton(
+                                                    onPressed: () {
+                                                      _pickedImage(context,
+                                                          ImageSource.gallery);
+                                                    },
+                                                    icon: CircleAvatar(
+                                                        foregroundColor:
+                                                            AppColors.white,
+                                                        child: Image.asset(
+                                                          ImageConstants
+                                                              .gallerylogo,
+                                                          width: 20,
+                                                          height: 20,
+                                                        )))
+                                              ],
+                                            ),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  'Camera',
+                                                  style: TextStyles.body1(),
+                                                ),
+                                                addHorizontal(50),
+                                                Text(
+                                                  'Gallery',
+                                                  style: TextStyles.body1(),
+                                                )
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            }
                           },
                           child: Container(
                             margin: EdgeInsets.all(6),
@@ -175,28 +204,35 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                               color: AppColors.profilecolor,
                             ),
                             child: Consumer<ImageprofileSelector>(
-                                       builder: (context, imageSelectedModel, child)
-                           {  final selectedImage = imageSelectedModel.image;
-                             if (selectedImage != null)   
-                                                     {    
-                                                      return  ClipRRect(
-                                                         borderRadius: BorderRadius.circular(16.0),
-                                                        child: Image.file(File(selectedImage.path),
-                                                                      fit: BoxFit.cover,
-                                                                      height: getSize(context).height * 0.30,
-                                                                      width: double.infinity,),
-                                                      );
-                                                              }else
-                            {return  Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Align(
-                                alignment: Alignment.topLeft,
-                                child: Text('Set background image',
-                                style: TextStyles.caption2(color: AppColors.app_text_color.withOpacity(0.5)),),
-                              ),
-                            );}}
+                                builder: (context, imageSelectedModel, child) {
+                              final selectedImage = imageSelectedModel.image;
+                              if (selectedImage != null) {
+                                return ClipRRect(
+                                  borderRadius: BorderRadius.circular(16.0),
+                                  child: Image.file(
+                                    File(selectedImage.path),
+                                    fit: BoxFit.cover,
+                                    height: getSize(context).height * 0.30,
+                                    width: double.infinity,
+                                  ),
+                                );
+                              } else {
+                                return Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Align(
+                                    alignment: Alignment.topLeft,
+                                    child: Text(
+                                      'Set background image',
+                                      style: TextStyles.caption2(
+                                          color: AppColors.app_text_color
+                                              .withOpacity(0.5)),
+                                    ),
+                                  ),
+                                );
+                              }
+                            }),
                           ),
-                        ),),
+                        ),
                         Positioned(
                           bottom: -44,
                           left: 124,
@@ -204,90 +240,117 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                             child: CircleAvatar(
                               radius: 50,
                               backgroundColor: AppColors.app_bgcolor,
-                              child: InkWell(
-                                onTap: (){
-                                   final imagedpSelectorModel = Provider.of<ImagedpSelector>(context, listen: false);
-    
-                   if (imagedpSelectorModel.image == null)  {
-                       showModalBottomSheet(
-                      context: context, 
-                      builder: (context) {
-                        return Container(
-                          height: getSize(context).height*0.3,
-                          color: AppColors.white,
-                          child: Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(20),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text('Please select an option from below to get the image',
-                                  style:TextStyles.subtitle(),textAlign: TextAlign.center ,),
-                                   addVertical(20),
-                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      IconButton(onPressed:(){
-                                         _pickdpImage(context, ImageSource.camera);
-                                       
-                                      },
-                                       icon: CircleAvatar(child: Icon(Icons.photo_camera))),
-                                      addHorizontal(50),
-                                      IconButton(onPressed: (){
-                                        _pickdpImage(context, ImageSource.gallery);
-                                         
-                                      },
-                                       icon:CircleAvatar(
-                                        foregroundColor: AppColors.white,
-                                        child: Image.asset(ImageConstants.gallerylogo,width: 20,height: 20,
-                                        )) )
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text('Camera',style: TextStyles.body1(),),
-                                      addHorizontal(50),
-                                      Text('Gallery',style: TextStyles.body1(),)
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ),
-                          ),
-                        );
-                      },); 
-                                  
-                              }
-                                },
-                                child: Consumer<ImagedpSelector>(
-                                       builder: (context, imagedpSelectedModel, child)
-                                 {final selectedImage = imagedpSelectedModel.image;
-                                                      if (selectedImage != null)   
-                                                     {    
-                                                      return  ClipOval(
-                                                        child: Image.file(File(selectedImage.path),
-                                                                 width: 100,
-                                                                    height: 100,
-                                                                     fit: BoxFit.cover,     
-                                                                     ),
-                                                      );
-                                                              }else
-                                 { return
-                                  Image.asset(ImageConstants.camera);}})),
+                              child: InkWell(onTap: () {
+                                final imagedpSelectorModel =
+                                    Provider.of<ImagedpSelector>(context,
+                                        listen: false);
+
+                                if (imagedpSelectorModel.image == null) {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    builder: (context) {
+                                      return Container(
+                                        height: getSize(context).height * 0.3,
+                                        color: AppColors.white,
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(20),
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  'Please select an option from below to get the image',
+                                                  style: TextStyles.subtitle(),
+                                                  textAlign: TextAlign.center,
+                                                ),
+                                                addVertical(20),
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    IconButton(
+                                                        onPressed: () {
+                                                          _pickdpImage(
+                                                              context,
+                                                              ImageSource
+                                                                  .camera);
+                                                        },
+                                                        icon: CircleAvatar(
+                                                            child: Icon(Icons
+                                                                .photo_camera))),
+                                                    addHorizontal(50),
+                                                    IconButton(
+                                                        onPressed: () {
+                                                          _pickdpImage(
+                                                              context,
+                                                              ImageSource
+                                                                  .gallery);
+                                                        },
+                                                        icon: CircleAvatar(
+                                                            foregroundColor:
+                                                                AppColors.white,
+                                                            child: Image.asset(
+                                                              ImageConstants
+                                                                  .gallerylogo,
+                                                              width: 20,
+                                                              height: 20,
+                                                            )))
+                                                  ],
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Camera',
+                                                      style: TextStyles.body1(),
+                                                    ),
+                                                    addHorizontal(50),
+                                                    Text(
+                                                      'Gallery',
+                                                      style: TextStyles.body1(),
+                                                    )
+                                                  ],
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  );
+                                }
+                              }, child: Consumer<ImagedpSelector>(builder:
+                                  (context, imagedpSelectedModel, child) {
+                                final selectedImage =
+                                    imagedpSelectedModel.image;
+                                if (selectedImage != null) {
+                                  return ClipOval(
+                                    child: Image.file(
+                                      File(selectedImage.path),
+                                      width: 100,
+                                      height: 100,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  );
+                                } else {
+                                  return Image.asset(ImageConstants.camera);
+                                }
+                              })),
                             ),
                           ),
                         ),
                         Positioned(
                             left: MediaQuery.of(context).size.width * 0.8,
                             bottom: MediaQuery.of(context).size.width * 0.05,
-                            child:
-                                InkWell(
-                                  onTap: (){
-                                   _deleteImage(context);  
-                                  },
-                                  child: Image.asset(ImageConstants.trashlogo))),
+                            child: InkWell(
+                                onTap: () {
+                                  _deleteImage(context);
+                                },
+                                child: Image.asset(ImageConstants.trashlogo))),
                         addVertical(20),
                       ],
                     ),
@@ -297,7 +360,9 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          titleHeading(StringConstants.fullName.t(context),),
+                          titleHeading(
+                            StringConstants.fullName.t(context),
+                          ),
                           addVertical(10),
                           InputTextField(
                             controller: nameController,
@@ -319,7 +384,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                                 Icon(Icons.person_outline_outlined),
                                 VerticalDivider(
                                   thickness: 2,
-                                color: AppColors.border_color,
+                                  color: AppColors.border_color,
                                   endIndent: 6,
                                   indent: 6,
                                 ),
@@ -336,13 +401,14 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                             keyboardType: TextInputType.phone,
                             isfilled: true,
                             fillcolor: AppColors.profilecolor,
-                            hintText: StringConstants.enterPhoneNumber.t(context),
+                            hintText:
+                                StringConstants.enterPhoneNumber.t(context),
                             readOnly: true,
                             hintstyle: TextStyles.body2(
                                 color: AppColors.app_text_color),
                             suffixIcon: const Icon(
                               Icons.lock_outlined,
-                            color: AppColors.border_color,
+                              color: AppColors.border_color,
                             ),
                             prefixIcon: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -386,7 +452,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                                 ),
                                 VerticalDivider(
                                   thickness: 2,
-                                color: AppColors.border_color,
+                                  color: AppColors.border_color,
                                   endIndent: 6,
                                   indent: 6,
                                 )
@@ -436,10 +502,11 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                                 color: AppColors.sub_title_color),
                             contentPadding: EdgeInsets.only(left: 20),
                             suffixIcon: InkWell(
-                              onTap: (){
-                                _selectDate(context, dateOfBirthController.text);
-                              },
-                              child: Icon(Icons.calendar_today_outlined)),
+                                onTap: () {
+                                  _selectDate(
+                                      context, dateOfBirthController.text);
+                                },
+                                child: Icon(Icons.calendar_today_outlined)),
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
                           addVertical(20),
@@ -460,16 +527,41 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                           ),
                           addVertical(10),
                           _listTile(StringConstants.english.t(context), () {
-                            Navigator.pushNamed(
-                                context, RouteList.selectlanguagesScreen);
+                            // Navigator.pushNamed(
+                            //     context, RouteList.selectlanguagesScreen);
                           }, Icons.keyboard_arrow_right),
                           addVertical(20),
-                          _listTile(StringConstants.aboutUs.t(context), () {},
-                              Icons.keyboard_arrow_right),
-                          // addVertical(20),
-                          // _listTile(StringConstants.fAQ.t(context), () {},
-                          //     Icons.keyboard_arrow_right),
+                          _listTile(StringConstants.aboutUs.t(context), () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => WedViewScreen(
+                                          title: StringConstants.aboutUs.t(context),
+                                          uri: ApiConstants.aboutUs,
+                                        )));
+                          }, Icons.keyboard_arrow_right),
                           addVertical(20),
+                          _listTile(StringConstants.fAQ.t(context), () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => WedViewScreen(
+                                          title: StringConstants.fAQ
+                                              .t(context),
+                                          uri: ApiConstants.fAQ,
+                                        )));
+                          }, Icons.keyboard_arrow_right),
+                          addVertical(20),
+                          _listTile('Contact Us', () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => WedViewScreen(
+                                          title: 'Contact Us',
+                                          uri: ApiConstants.contactUs,
+                                        )));
+                          }, Icons.keyboard_arrow_right),
+                          /*  addVertical(20),
                           _listTile("Log Out", () {
                             showDialog(
                                 context: context,
@@ -497,7 +589,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
                                     ],
                                   );
                                 });
-                          }, Icons.logout),
+                          }, Icons.logout),*/
                           addVertical(20),
                         ],
                       ),
@@ -544,6 +636,7 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
           ),
     );
   }
+
   Future<void> _selectDate(BuildContext context, String initialDate) async {
     DateTime currentDate = DateTime.now();
     if (initialDate.isNotEmpty) {
@@ -574,6 +667,4 @@ class ProfileScreen extends StatelessWidget with BaseContextHelpers, ValidationM
           style: TextStyles.caption2(fontWeight: FontWeight.w500)),
     );
   }
-  
 }
- 
