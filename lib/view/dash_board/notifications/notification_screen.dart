@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/text_styles.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
@@ -13,19 +14,22 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
     return Scaffold(
       backgroundColor: AppColors.slidercolor.withOpacity(0.3),
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: AppColors.white,
         elevation: 0.5,
         title: Padding(
         padding: const EdgeInsets.only(top: 23,bottom: 21,left: 20),
         child: Text( StringConstants.allNotification.t(context),),
       ),),
-      body:
-      Column(
+      body:Center(
+        child: Text('Coming Soon',style:TextStyles.subtitle(fontSize: 32),),
+      )
+     /* Column(
         children: [
           addVertical(25),
           Expanded(child: AllNotificationScreen()),
         ],
-      ) ,
+      ) ,*/
     );
   }
 }

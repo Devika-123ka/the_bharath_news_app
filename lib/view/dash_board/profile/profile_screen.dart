@@ -92,12 +92,18 @@ class ProfileScreen extends StatelessWidget
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          title: Text(
-            StringConstants.myProfile.t(context),
-            style: TextStyles.subtitle(),
+          title: Padding(
+            padding: const EdgeInsets.all(15),
+            child: Text(
+              StringConstants.myProfile.t(context),
+              style: TextStyles.subtitle(),
+            ),
           ),
         ),
-        body: Form(
+        body: Center(
+          child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
+        )
+         /*Form(
           key: _formKey,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -607,7 +613,7 @@ class ProfileScreen extends StatelessWidget
               //   context.go(RouteList.homeScreen);
             }
           },
-        ));
+        )*/);
   }
 
   Widget _listTile(
