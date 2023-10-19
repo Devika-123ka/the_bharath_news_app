@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../../view_model/create_feed_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/string_constants.dart';
@@ -15,6 +17,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
   FeedStepOne({super.key});
   @override
   Widget build(BuildContext context) {
+    final addStatesViewmodel=Provider.of<CreateFeedViewModel>(context);  
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.app_bgcolor,
@@ -88,14 +91,13 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             CustomDropDown(
-              items: <String>[
-                StringConstants.telangana.t(context),
-                StringConstants.andhraPradesh.t(context),
-              ].map<DropdownMenuItem<String>>((String category) {
+              items: 
+               addStatesViewmodel.statesData
+              .map<DropdownMenuItem<String>>((e) {
                 return DropdownMenuItem<String>(
-                  value: category,
+                value: e.state,
                   child: Text(
-                    category,
+                    e.state?? "",
                     style: TextStyle(fontSize: 14),
                   ),
                 );

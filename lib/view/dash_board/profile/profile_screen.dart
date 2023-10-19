@@ -5,8 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
-
+import '../../../view_model/image_picker_viewmodel.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/route_constant.dart';
@@ -87,7 +86,6 @@ class ProfileScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -100,10 +98,7 @@ class ProfileScreen extends StatelessWidget
             ),
           ),
         ),
-        body: Center(
-          child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
-        )
-         /*Form(
+        body: Form(
           key: _formKey,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -613,7 +608,7 @@ class ProfileScreen extends StatelessWidget
               //   context.go(RouteList.homeScreen);
             }
           },
-        )*/);
+        ));
   }
 
   Widget _listTile(

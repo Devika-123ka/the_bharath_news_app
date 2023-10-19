@@ -20,7 +20,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
         length: 3,
         child: Scaffold(
           appBar: AppBar(
-          /*  elevation: 0,
+            elevation: 0,
             bottom: TabBar(
               labelPadding: EdgeInsets.all(8),
               indicatorColor: AppColors.app_primary_color,
@@ -41,7 +41,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
                   text: (StringConstants.polls.t(context)),
                 ),
               ],
-            ),*/
+            ),
             title: Padding(
               padding: const EdgeInsets.only(left: 15),
               child: Text(
@@ -51,10 +51,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
             ),
             backgroundColor: AppColors.slidercolor.withOpacity(0.3),
           ),
-          body:Center(
-            child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
-          ),
-          /* TabBarView(
+          body:  TabBarView(
             children: [
               Column(
                 children: [
@@ -75,10 +72,10 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
                 ],
               ),
             ],
-          ),*/
+          ),
           backgroundColor: AppColors.slidercolor.withOpacity(0.3),
-        ), // Scaffold
-      ), // DefaultTabController
-    ); // MaterialApp
+        ), 
+      ),
+    );
   }
 }

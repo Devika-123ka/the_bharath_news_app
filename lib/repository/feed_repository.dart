@@ -1,3 +1,5 @@
+import '../models/response/add_states_resp.dart';
+
 import '../models/Entity/all_news_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../core/api_constants.dart';
@@ -12,3 +14,13 @@ class FeedRepository {
     return AllNewsResp.fromJson(response);
   }
 }
+
+class AddStatesRepository{
+  final baseCilent=BaseApiClient();
+
+  Future<AddStatesResp>addStatesList()async{
+     final response = await baseCilent.getCall(ApiConstants.addStatesEndPoint,);
+    return AddStatesResp.fromJson(response);
+  }
+}
+

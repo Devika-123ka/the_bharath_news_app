@@ -21,15 +21,12 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
         padding: const EdgeInsets.only(top: 23,bottom: 21,left: 20),
         child: Text( StringConstants.allNotification.t(context),),
       ),),
-      body:Center(
-        child: Text('Coming Soon',style:TextStyles.subtitle(fontSize: 32),),
-      )
-     /* Column(
+      body:  Column(
         children: [
           addVertical(25),
           Expanded(child: AllNotificationScreen()),
         ],
-      ) ,*/
+      ) ,
     );
   }
 }

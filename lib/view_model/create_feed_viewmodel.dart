@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/models/response/add_states_resp.dart';
+import 'package:the_bharat_news_app/repository/feed_repository.dart';
 
 class CreateFeedViewModel extends  ChangeNotifier {
+  final addStatesRepository= AddStatesRepository();
+
+  CreateFeedViewModel (){
+     getAllStates();
+  }
+  String ?selectedState;
+ List<AddStatesResponse> statesData = [];
+ List<AddStatesResponse>districtdata=[];
   TextEditingController createFeedTitle=TextEditingController();
    TextEditingController createFeedSubTitle=TextEditingController();
    int _wordsNum = 0;
@@ -17,5 +27,17 @@ class CreateFeedViewModel extends  ChangeNotifier {
       return 'enter 20 words only';
     }
     notifyListeners(); 
+  }
+ Future<void> getAllStates()async{
+    final result = await addStatesRepository.addStatesList();
+    if (result.status == 200) {
+      print(result.response);
+      statesData = result.response ?? [];
+    }
+    notifyListeners();
+  }
+  void filterDistricts(){
+   final districtList=statesData.where((e) => e.state ==selectedState ).toList();
+   
   }
 }

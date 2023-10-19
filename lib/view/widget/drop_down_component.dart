@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
+import '../../view_model/create_feed_viewmodel.dart';
 
 // ignore: must_be_immutable
 class CustomDropDown extends StatefulWidget with BaseContextHelpers {
@@ -30,6 +32,7 @@ class CustomDropDown extends StatefulWidget with BaseContextHelpers {
 class _CustomDropDownState extends State<CustomDropDown> {
   @override
   Widget build(BuildContext context) {
+    final districtsviewmodel=Provider.of<CreateFeedViewModel>(context);
     return Container(
       decoration: widget.decoration?? BoxDecoration(
        color: AppColors.white,
@@ -64,6 +67,8 @@ class _CustomDropDownState extends State<CustomDropDown> {
               onChanged: (newvalue) {
                 setState(() {
                   widget.initialvalue = newvalue;
+                districtsviewmodel.selectedState=newvalue as String?;
+                districtsviewmodel.filterDistricts();
                 });
               },
             )),
