@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/dropdown_view_model.dart';
 import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
 import 'package:the_bharat_news_app/view_model/profile_view_model.dart';
 
@@ -23,11 +24,12 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
-        ChangeNotifierProvider(create: (context) => AuthViewModel()),
-        ChangeNotifierProvider(create: (context) => ImageSelector()),
-        ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
-        ChangeNotifierProvider(create: (context) => ImagedpSelector()),
-        ChangeNotifierProvider(create: (context)=> ProfileViewModel()),
+         ChangeNotifierProvider(create: (context) => AuthViewModel()),
+          ChangeNotifierProvider(create: (context) => DropDownViewModel()),
+          ChangeNotifierProvider(create: (context) => ImageSelector()),
+          ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
+            ChangeNotifierProvider(create: (context) => ImagedpSelector()),
+
       ],
       child: MaterialApp(
         title: "The Bharat News App",
