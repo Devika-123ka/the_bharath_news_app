@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:the_bharat_news_app/core/api_constants.dart';
@@ -6,7 +7,7 @@ import 'package:the_bharat_news_app/data/local_storage.dart';
 import 'package:the_bharat_news_app/models/response/profile_res.dart';
 
 class ProfileViewModel extends ChangeNotifier {
-  final id = LocalStorage.getId();
+
   final profileResponse = ProfileResponse();
 
   TextEditingController nameController = TextEditingController();
@@ -15,15 +16,15 @@ class ProfileViewModel extends ChangeNotifier {
 
   Future<void> postProfileData() async {
     final url = '${ApiConstants.BaseUrl}${ApiConstants.profileUpdate}';
-
+    final id = await LocalStorage.getId();
     var data = FormData.fromMap({
       // 'files': [
       //   await MultipartFile.fromFile('f7kxFVaGI/Australia (AU).png',
       //       filename: 'f7kxFVaGI/Australia (AU).png')
       // ],
-      'id': '33ee616d-900c-423d-8a92-347f53496658',
+      'id': id,
       'displayName': nameController.text,
-      'gender': 'Male',
+      'gender': ' Male',
       'dateOfBirth': dateOfBirthController.text,
       'roleType': 'user',
       'email': emailController.text,
