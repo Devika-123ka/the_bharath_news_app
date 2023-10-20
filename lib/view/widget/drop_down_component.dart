@@ -6,76 +6,58 @@ import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/create_feed_viewmodel.dart';
 
-// ignore: must_be_immutable
-class CustomDropDown extends StatefulWidget with BaseContextHelpers {
+class CustomDropDown extends StatelessWidget with BaseContextHelpers {
   final List<DropdownMenuItem<Object>> items;
-
+  final Function(Object?) onChanged;
   final String hintText;
+  final Color?bgcolor;
+  final BoxDecoration? decoration;
   final TextStyle? style;
   final TextStyle? hintstyle;
-  final BoxDecoration? decoration;
-  var initialvalue;
-  CustomDropDown({
-    super.key,
-    this.style,
-    // required this.dropDownList,
-    this.hintstyle,
-    required this.items,
-    this.decoration,
-    required this.hintText,
-  });
+  final Object? value;
+  const CustomDropDown(
+      {super.key,
+      this.style,
+      //required this.dropDownList,
+      this.hintstyle,
+      required this.items,
+      required this.onChanged,
+      required this.hintText,
+      this.value,
+      this.decoration, this.bgcolor});
 
-  @override
-  State<CustomDropDown> createState() => _CustomDropDownState();
-}
-
-class _CustomDropDownState extends State<CustomDropDown> {
   @override
   Widget build(BuildContext context) {
     final districtsviewmodel=Provider.of<CreateFeedViewModel>(context);
     return Container(
-      decoration: widget.decoration?? BoxDecoration(
-       color: AppColors.white,
-         
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: AppColors.white)),
-      child: Row(
+      decoration: decoration ??
+          BoxDecoration(
+              color:bgcolor??AppColors.white,
+              borderRadius: BorderRadius.circular(25),
+              border: Border.all(color: AppColors.white)),
+         child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SizedBox(
-            width: 10,
-          ),
+          addHorizontal(10),
           Expanded(
             child: DropdownButtonHideUnderline(
                 child: DropdownButton(
-              dropdownColor: AppColors.white,
-              items: widget.items,
+                  padding: EdgeInsets.only(left: 8,right: 8),
+                 
+              items: items,
               icon: Icon(
                 Icons.keyboard_arrow_down,
                 color: AppColors.sub_title_color,
               ),
-              value: widget.initialvalue,
-              hint: Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: Text(
-                  widget.hintText,
-                  style: widget.hintstyle ??
-                      TextStyles.subtitle(
-                          color: Color(0xff8A90A2), fontSize: 16),
-                ),
+              value: value,
+              hint: Text(
+                hintText,
+                style: TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.5)),
               ),
-              onChanged: (newvalue) {
-                setState(() {
-                  widget.initialvalue = newvalue;
-                districtsviewmodel.selectedState=newvalue as String?;
-                districtsviewmodel.filterDistricts();
-                });
-              },
+              onChanged: onChanged,
             )),
           ),
-          SizedBox(
-            width: 5,
-          )
+          addHorizontal(5)
         ],
       ),
     );
