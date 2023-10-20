@@ -101,7 +101,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                 return DropdownMenuItem<String>(
                   value: e.state,
                   child: Text(
-                    e.state ?? "",
+                    e.state??"",
                     style: TextStyle(fontSize: 14),
                   ),
                 );
@@ -185,7 +185,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
         CircleAvatar(
           radius: 14,
           backgroundColor: bordercolor,
-          child: CircleAvatar(
+          child: CircleAvatar(                                   
             radius: 12,
             backgroundColor: insidebackgroundcolor,
             child: Text(
