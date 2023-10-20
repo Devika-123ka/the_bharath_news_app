@@ -93,7 +93,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         filled: isfilled ?? false,
         enabledBorder: enableborder ??
             OutlineInputBorder(
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(25),
               borderSide: BorderSide(
                   color: enableBorderColor ?? AppColors.app_text_color),
             ),

@@ -16,6 +16,7 @@ import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
+import '../../../view_model/dropdown_view_model.dart';
 import '../../../data/local_storage.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
@@ -87,7 +88,10 @@ class ProfileScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+   
     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
+    final dropdownviewModel = Provider.of<DropDownViewModel>(context);
+
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -466,6 +470,27 @@ class ProfileScreen extends StatelessWidget
                             ),
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
+                          addVertical(20),
+                          ValueListenableBuilder(
+                              valueListenable:
+                                  dropdownviewModel.gendervalueNotifier,
+                              builder: (context, value, child) =>
+                                  CustomDropDown(
+                                    bgcolor: AppColors.app_bgcolor,
+                                    value: value,
+                                    items: dropdownviewModel.gender
+                                        .map((e) => DropdownMenuItem<String>(
+                                              child: Text(e,style: TextStyles.body2(),),
+                                              value: e,
+                                            ))
+                                        .toList(),
+                                    hintText: "Select Gender",
+                                  
+                                    onChanged: (v) {
+                                      dropdownviewModel.gendervalueNotifier
+                                          .value = v as String?;
+                                    },
+                                  )),
                           addVertical(10),
                           titleHeading(StringConstants.gender.t(context)),
                           addVertical(10),
