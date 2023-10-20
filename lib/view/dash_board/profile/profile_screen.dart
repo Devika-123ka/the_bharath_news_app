@@ -18,6 +18,7 @@ import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../data/local_storage.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
+import '../../../view_model/profile_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -81,13 +82,11 @@ class ProfileScreen extends StatelessWidget
   }
 
   final _formKey = GlobalKey<FormState>();
-  TextEditingController nameController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
-  TextEditingController dateOfBirthController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
+    final profileviewModel = Provider.of<ProfileViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -100,10 +99,10 @@ class ProfileScreen extends StatelessWidget
             ),
           ),
         ),
-        body: Center(
-          child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
-        )
-         /*Form(
+        body: // Center(
+            //   child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
+            // ),
+            Form(
           key: _formKey,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -371,7 +370,7 @@ class ProfileScreen extends StatelessWidget
                           ),
                           addVertical(10),
                           InputTextField(
-                            controller: nameController,
+                            controller: profileviewModel.nameController,
                             validator: validateFirstName,
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(30),
@@ -405,6 +404,7 @@ class ProfileScreen extends StatelessWidget
                           addVertical(10),
                           InputTextField(
                             keyboardType: TextInputType.phone,
+                            
                             isfilled: true,
                             fillcolor: AppColors.profilecolor,
                             hintText:
@@ -439,7 +439,7 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.email.t(context)),
                           addVertical(10),
                           InputTextField(
-                            controller: emailController,
+                            controller: profileviewModel.emailController,
                             validator: validateemail,
                             isfilled: true,
                             fillcolor: AppColors.app_bgcolor,
@@ -488,6 +488,7 @@ class ProfileScreen extends StatelessWidget
                                 );
                               }).toList(),
                               hintText: StringConstants.selectGender.t(context),
+                              
                               hintstyle: TextStyles.body2(
                                   color: AppColors.app_text_color,
                                   fontSize: 14)),
@@ -495,7 +496,7 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.dob.t(context)),
                           addVertical(20),
                           InputTextField(
-                            controller: dateOfBirthController,
+                            controller: profileviewModel.dateOfBirthController,
                             isfilled: true,
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(10),
@@ -510,7 +511,10 @@ class ProfileScreen extends StatelessWidget
                             suffixIcon: InkWell(
                                 onTap: () {
                                   _selectDate(
-                                      context, dateOfBirthController.text);
+                                      context,
+                                      profileviewModel
+                                          .dateOfBirthController.text,
+                                      profileviewModel.dateOfBirthController);
                                 },
                                 child: Icon(Icons.calendar_today_outlined)),
                             enableBorderColor: AppColors.app_bgcolor,
@@ -542,7 +546,8 @@ class ProfileScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: StringConstants.aboutUs.t(context),
+                                          title: StringConstants.aboutUs
+                                              .t(context),
                                           uri: ApiConstants.aboutUs,
                                         )));
                           }, Icons.keyboard_arrow_right),
@@ -552,8 +557,7 @@ class ProfileScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: StringConstants.fAQ
-                                              .t(context),
+                                          title: StringConstants.fAQ.t(context),
                                           uri: ApiConstants.fAQ,
                                         )));
                           }, Icons.keyboard_arrow_right),
@@ -567,7 +571,7 @@ class ProfileScreen extends StatelessWidget
                                           uri: ApiConstants.contactUs,
                                         )));
                           }, Icons.keyboard_arrow_right),
-                          /*  addVertical(20),
+                          addVertical(20),
                           _listTile("Log Out", () {
                             showDialog(
                                 context: context,
@@ -595,7 +599,7 @@ class ProfileScreen extends StatelessWidget
                                     ],
                                   );
                                 });
-                          }, Icons.logout),*/
+                          }, Icons.logout),
                           addVertical(20),
                         ],
                       ),
@@ -610,10 +614,11 @@ class ProfileScreen extends StatelessWidget
           text: StringConstants.submit.t(context),
           onPressed: () {
             if (_formKey.currentState!.validate()) {
+              profileviewModel.postProfileData();
               //   context.go(RouteList.homeScreen);
             }
           },
-        )*/);
+        ));
   }
 
   Widget _listTile(
@@ -643,7 +648,8 @@ class ProfileScreen extends StatelessWidget
     );
   }
 
-  Future<void> _selectDate(BuildContext context, String initialDate) async {
+  Future<void> _selectDate(BuildContext context, String initialDate,
+      TextEditingController controller) async {
     DateTime currentDate = DateTime.now();
     if (initialDate.isNotEmpty) {
       final initial = DateTime.parse(initialDate);
@@ -661,7 +667,7 @@ class ProfileScreen extends StatelessWidget
 
     if (picked != null) {
       final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
-      dateOfBirthController.text = formattedDate;
+      controller.text = formattedDate;
     }
   }
 

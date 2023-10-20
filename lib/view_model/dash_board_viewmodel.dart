@@ -9,7 +9,7 @@ import '../models/response/feed_data_res.dart';
 import '../repository/feed_repository.dart';
 
 class DashBoardViewModel extends ChangeNotifier {
-  final feedRepository= FeedRepository();
+  final feedRepository = FeedRepository();
 
   bool isBottomNavigationBarVisible = true;
 
@@ -23,11 +23,11 @@ class DashBoardViewModel extends ChangeNotifier {
     //loadFeedData();
   }
   void toggleBottomNavigationBar() {
-   isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
+    isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
     print(isBottomNavigationBarVisible);
   }
-  
+
   void updateScreenIndex(int newIndex) {
     screenIndex = newIndex;
     notifyListeners();
@@ -42,11 +42,9 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getAllFeeds()async{
-    final result = await feedRepository.allNewsList(AllNewsEntity(
-      page: '1',
-      size: '150'
-    ));
+  Future<void> getAllFeeds() async {
+    final result =
+        await feedRepository.allNewsList(AllNewsEntity(page: '1', size: '150'));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
