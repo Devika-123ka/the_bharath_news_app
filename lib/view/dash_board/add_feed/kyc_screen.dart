@@ -1,6 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/kyc_detail_update_viewmodel.dart';
 
 import '../../../core/api_constants.dart';
 import '../../widget/drop_down_component.dart';
@@ -21,10 +24,10 @@ class KycScreen extends StatelessWidget
     with BaseContextHelpers, ValidationMixins {
   KycScreen({super.key});
   final _formKey = GlobalKey<FormState>();
-  TextEditingController nameController = TextEditingController();
-  TextEditingController aadhaarNumberController = TextEditingController();
+ TextEditingController dateOfBirthController=TextEditingController();
   @override
   Widget build(BuildContext context) {
+    final kycdetailviewmodel=Provider.of<KycDetailsUpdate>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -119,7 +122,7 @@ class KycScreen extends StatelessWidget
                   ),
                 ),
                 InputTextField(
-                  controller: aadhaarNumberController,
+                  controller: kycdetailviewmodel.adarNoController,
                   validator: isValidAadharNumber,
                   isfilled: true,
                   fillcolor: AppColors.white,
@@ -138,7 +141,7 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.fullNameasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
-                  controller: nameController,
+                  controller: kycdetailviewmodel.displayNameController,
                   validator: validateFirstName,
                   inputFormatters: [
                     LengthLimitingTextInputFormatter(30),
@@ -169,6 +172,7 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
+                  controller: dateOfBirthController,
                   isfilled: true,
                   fillcolor: AppColors.white,
                   inputFormatters: [
@@ -180,7 +184,12 @@ class KycScreen extends StatelessWidget
                   hintstyle: TextStyles.body2(
                       color: AppColors.sub_title_color.withOpacity(0.4)),
                   contentPadding: EdgeInsets.only(left: 20),
-                  suffixIcon: Image.asset(ImageConstants.calender),
+                  suffixIcon: InkWell(
+                    onTap: (){
+                      _selectDate(
+                 context,dateOfBirthController.text);
+                    },
+                    child: Image.asset(ImageConstants.calender)),
                   enableBorderColor: AppColors.white,
                 ),
                 addVertical(15),
@@ -209,6 +218,7 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.addressasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
+                  controller: kycdetailviewmodel.addressController,
                   isfilled: true,
                   fillcolor: AppColors.white,
                   keyboardType: TextInputType.name,
@@ -228,7 +238,9 @@ class KycScreen extends StatelessWidget
           text: StringConstants.submit.t(context),
           onPressed: () {
             if (_formKey.currentState!.validate()) {
-              Navigator.pushNamed(context, RouteList.feedCreatingScreen);
+              kycdetailviewmodel.addallKycDetails(context);
+         
+              
             }
           },
         ));
@@ -242,5 +254,27 @@ class KycScreen extends StatelessWidget
         style: TextStyles.body4(),
       ),
     );
+  }
+  Future<void> _selectDate(BuildContext context, String initialDate) async {
+    DateTime currentDate = DateTime.now();
+    if (initialDate.isNotEmpty) {
+      final initial = DateTime.parse(initialDate);
+      if (currentDate.isAfter(initial)) {
+        currentDate = initial;
+      }
+    }
+
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: currentDate,
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+    );
+
+    if (picked != null) {
+      final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
+   
+      dateOfBirthController.text = formattedDate;
+    }
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
+import 'package:the_bharat_news_app/view_model/kyc_detail_update_viewmodel.dart';
 import 'common/constants/route_constant.dart';
 import 'view_model/create_feed_viewmodel.dart';
 import 'view_model/auth_view_model.dart';
@@ -25,6 +26,7 @@ class MyApp extends StatelessWidget {
           ChangeNotifierProvider(create: (context) => ImageSelector()),
           ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
             ChangeNotifierProvider(create: (context) => ImagedpSelector()),
+             ChangeNotifierProvider(create: (context) => KycDetailsUpdate()),
 
       ],
       child: MaterialApp(

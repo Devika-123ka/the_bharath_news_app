@@ -1,3 +1,6 @@
+import 'package:the_bharat_news_app/models/Entity/kyc_details_update_entity.dart';
+import 'package:the_bharat_news_app/models/response/kyc_details_resp.dart';
+
 import '../models/response/add_states_resp.dart';
 
 import '../models/Entity/all_news_entity.dart';
@@ -23,4 +26,15 @@ class AddStatesRepository{
     return AddStatesResp.fromJson(response);
   }
 }
+
+class KycUesrDetailsRepository {
+  final baseCilent = BaseApiClient();
+  
+  Future<KycUserDetailsResp> addKycDetails(KycUserDetailsEntity kycUserDetailsEntity ) async {
+    final response = await baseCilent.postCall(ApiConstants.addKycDetailsEndPoint,
+        payload: kycUserDetailsEntity.toJson());
+    return KycUserDetailsResp.fromJson(response);
+  }
+}
+
 
