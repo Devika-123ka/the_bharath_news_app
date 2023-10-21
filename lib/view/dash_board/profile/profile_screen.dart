@@ -128,7 +128,7 @@ class ProfileScreen extends StatelessWidget
                                 context: context,
                                 builder: (context) {
                                   return Container(
-                                    height: getSize(context).height * 0.3,
+                                    height: getSize(context).height * 0.4,
                                     color: AppColors.white,
                                     child: Center(
                                       child: Padding(

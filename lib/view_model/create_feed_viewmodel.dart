@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/models/response/add_categories_resp.dart';
 import 'package:the_bharat_news_app/models/response/add_states_resp.dart';
-import 'package:the_bharat_news_app/repository/feed_repository.dart';
+
+import '../repository/create_feed_repository.dart';
+import '../utils/alert_dialog.dart';
 
 class CreateFeedViewModel extends ChangeNotifier {
-  final addStatesRepository = AddStatesRepository();
-
+  final createFeedRepository = CreateFeedRepository();
   CreateFeedViewModel() {
     getAllStates();
+    getAllCategories();
   }
-   ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
-     ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
+   ValueNotifier<String?> newfeedvalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
   String? selectedState;
   List<AddStatesResponse> statesData = [];
   List<String> districtdata = [];
-
+  List<CategoryResponse> categoryData = [];
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
   int _wordsNum = 0;
@@ -33,7 +38,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   Future<void> getAllStates() async {
-    final result = await addStatesRepository.addStatesList();
+    final result = await createFeedRepository.addStatesList();
     if (result.status == 200) {
       print(result.response);
       statesData = result.response ?? [];
@@ -46,9 +51,38 @@ class CreateFeedViewModel extends ChangeNotifier {
       if (element.state == statevalueNotifier.value) {
         districtdata = element.districts ?? [];
         distvalueNotifier.value = null;
-      } 
+      }
       return true;
     }).toList();
-   notifyListeners();
+    notifyListeners();
+  }
+
+  Future<void> getAllCategories() async {
+    final result = await createFeedRepository.addCategoryDetails();
+    if (result.status == 200) {
+      print(result.message);
+      categoryData = result.response ?? [];
+    }
+    notifyListeners();
+  }
+  bool validationDropDown(BuildContext context){
+    if(newfeedvalueNotifier.value == null){
+      showSnackBarMessage(context,"Please select feed type");
+      return false;
+    }
+     if(statevalueNotifier.value == null){
+      showSnackBarMessage(context,"Please select state");
+      return false;
+    }
+     if(distvalueNotifier.value == null){
+      showSnackBarMessage(context,"Please select district");
+      return false;
+    }
+     if(categoryvalueNotifier.value == null){
+      showSnackBarMessage(context,"Please select category");
+      return false;
+    }
+
+    return true;
   }
 }

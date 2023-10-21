@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/constantdata.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
@@ -7,7 +8,6 @@ import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
-import '../../../../view_model/dropdown_view_model.dart';
 import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/drop_down_component.dart';
@@ -18,7 +18,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final addStatesViewmodel = Provider.of<CreateFeedViewModel>(context);
-    final dropdownviewModel = Provider.of<DropDownViewModel>(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.app_bgcolor,
@@ -76,10 +76,10 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             ValueListenableBuilder(
-                valueListenable: dropdownviewModel.newfeedvalueNotifier,
+                valueListenable: addStatesViewmodel.newfeedvalueNotifier,
                 builder: (context, value, child) => CustomDropDown(
                       value: value,
-                      items: dropdownviewModel.newfeed
+                      items: constantData.newfeed
                           .map((e) => DropdownMenuItem<String>(
                                 child: Text(e),
                                 value: e,
@@ -87,7 +87,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                           .toList(),
                       hintText: "Select Feed Type",
                       onChanged: (v) {
-                        dropdownviewModel.newfeedvalueNotifier.value =
+                        addStatesViewmodel.newfeedvalueNotifier.value =
                             v as String?;
                       },
                     )),
@@ -127,7 +127,8 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                           .toList(),
                       hintText: "Select district",
                       onChanged: (v) {
-                        addStatesViewmodel.distvalueNotifier.value = v as String?;
+                        addStatesViewmodel.distvalueNotifier.value =
+                            v as String?;
                       },
                     )),
             addVertical(10),
@@ -136,18 +137,19 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             ValueListenableBuilder(
-                valueListenable: dropdownviewModel.categoryvalueNotifier,
+                valueListenable: addStatesViewmodel.categoryvalueNotifier,
                 builder: (context, value, child) => CustomDropDown(
                       value: value,
-                      items: dropdownviewModel.categotyList
+                      items: addStatesViewmodel.categoryData
                           .map((e) => DropdownMenuItem<String>(
-                                child: Text(e, style: TextStyles.body2()),
-                                value: e,
+                                child: Text(e.categoryName ?? "",
+                                    style: TextStyles.body2()),
+                                value: e.categoryName,
                               ))
                           .toList(),
-                      hintText: "Select Catgory",
+                      hintText: "Select Category",
                       onChanged: (v) {
-                        dropdownviewModel.categoryvalueNotifier.value =
+                        addStatesViewmodel.categoryvalueNotifier.value =
                             v as String?;
                       },
                     )),
@@ -158,7 +160,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.next.t(context),
         onPressed: () {
-          Navigator.pushNamed(context, RouteList.feedStepTwo);
+          if (addStatesViewmodel.validationDropDown(context)) {
+            Navigator.pushNamed(context, RouteList.feedStepTwo);
+          }
         },
       ),
     );

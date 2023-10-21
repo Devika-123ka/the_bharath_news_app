@@ -25,7 +25,7 @@ class KycScreen extends StatelessWidget
     with BaseContextHelpers, ValidationMixins {
   KycScreen({super.key});
   final _formKey = GlobalKey<FormState>();
- TextEditingController dateOfBirthController=TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     final kycdetailviewmodel=Provider.of<KycDetailsUpdate>(context);
@@ -174,7 +174,7 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
-                  controller: dateOfBirthController,
+                  controller:kycdetailviewmodel. dateOfBirthController,
                   isfilled: true,
                   fillcolor: AppColors.white,
                   inputFormatters: [
@@ -189,7 +189,7 @@ class KycScreen extends StatelessWidget
                   suffixIcon: InkWell(
                     onTap: (){
                       _selectDate(
-                 context,dateOfBirthController.text);
+                 context,kycdetailviewmodel.dateOfBirthController.text,kycdetailviewmodel.dateOfBirthController);
                     },
                     child: Image.asset(ImageConstants.calender)),
                   enableBorderColor: AppColors.white,
@@ -198,10 +198,10 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.genderasperAadhaarcard.t(context)),
                 addVertical(8),
                 ValueListenableBuilder(
-                    valueListenable: dropdownviewModel.gendervalueNotifier,
+                    valueListenable: kycdetailviewmodel.gendervalueNotifier,
                     builder: (context, value, child) => CustomDropDown(
                           value: value,
-                          items: dropdownviewModel.gender
+                          items: kycdetailviewmodel.gender
                               .map((e) => DropdownMenuItem<String>(
                                     child: Text(e),
                                     value: e,
@@ -211,7 +211,7 @@ class KycScreen extends StatelessWidget
                           hintstyle: TextStyles.body2(
                               color: AppColors.app_text_color, fontSize: 14),
                           onChanged: (v) {
-                            dropdownviewModel.gendervalueNotifier.value =
+                            kycdetailviewmodel.gendervalueNotifier.value =
                                 v as String?;
                           },
                         )),
@@ -238,12 +238,12 @@ class KycScreen extends StatelessWidget
         bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.submit.t(context),
           onPressed: () {
-            Navigator.pushNamed(context, RouteList.feedStepOne);
-            // if (_formKey.currentState!.validate()) {
-            //   kycdetailviewmodel.addallKycDetails(context);
+           
+             if (_formKey.currentState!.validate()) {
+              kycdetailviewmodel.addallKycDetails(context);
          
-              
-            // }
+               Navigator.pushNamed(context, RouteList.feedStepOne);
+             }
           },
         ));
   }
@@ -257,7 +257,7 @@ class KycScreen extends StatelessWidget
       ),
     );
   }
-  Future<void> _selectDate(BuildContext context, String initialDate) async {
+  Future<void> _selectDate(BuildContext context, String initialDate,TextEditingController controller) async {
     DateTime currentDate = DateTime.now();
     if (initialDate.isNotEmpty) {
       final initial = DateTime.parse(initialDate);
@@ -275,8 +275,8 @@ class KycScreen extends StatelessWidget
 
     if (picked != null) {
       final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
-   
-      dateOfBirthController.text = formattedDate;
+    
+      controller.text = formattedDate;
     }
   }
 }
