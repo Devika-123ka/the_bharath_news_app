@@ -6,7 +6,7 @@ import '../../data/local_storage.dart';
 import '../../view_model/dash_board_viewmodel.dart';
 
 Future<void> logoutWidget(BuildContext context) {
-    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context,listen: false);
   return showDialog(
       context: context,
       builder: (context) {

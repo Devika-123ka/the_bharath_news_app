@@ -142,8 +142,8 @@ class ProfileScreen extends StatelessWidget
                           ),
                         ),
                         Positioned(
-                            left: MediaQuery.of(context).size.width * 0.8,
-                            bottom: MediaQuery.of(context).size.width * 0.05,
+                            right: 2,
+                            bottom: 10,
                             child: InkWell(
                                 onTap: () {
                                   deleteImage(context);
@@ -366,7 +366,7 @@ class ProfileScreen extends StatelessWidget
           text: StringConstants.submit.t(context),
           onPressed: () {
             if (profileViewModel.formKey.currentState!.validate()) {
-              //   context.go(RouteList.homeScreen);
+              profileViewModel.profileUpdate(context);
             }
           },
         ));
