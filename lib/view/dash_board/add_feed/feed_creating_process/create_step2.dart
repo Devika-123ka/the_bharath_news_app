@@ -49,7 +49,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
             TextButton(
               onPressed: () {
               imageModel.deleteImage();
-                Navigator.of(context).pop(); 
+                Navigator.of(context).pop();
               },
               child: Text("Delete"),
             ),
