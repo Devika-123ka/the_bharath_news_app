@@ -1,11 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/firebase_options.dart';
-import 'package:the_bharat_news_app/news_app.dart';
-import 'package:the_bharat_news_app/view_model/dropdown_view_model.dart';
-import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
+import 'firebase_options.dart';
+import 'news_app.dart';
+import 'view_model/dropdown_view_model.dart';
+import 'view_model/image_picker_viewmodel.dart';
 import 'common/constants/route_constant.dart';
 import 'view_model/create_feed_viewmodel.dart';
 import 'view_model/auth_view_model.dart';
