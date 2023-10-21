@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import '../../../../view_model/dropdown_view_model.dart';
+import 'package:image_picker/image_picker.dart';
+
 import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
 import '../../../widget/button.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -61,6 +63,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
+     final dropdownviewModel = Provider.of<DropDownViewModel>(context);
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: StringConstants.createFeedOrPoll.t(context),
@@ -104,29 +107,23 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
            addVertical(20),
            title(StringConstants.selectImageorVideo.t(context)),
             addVertical(7),
-          CustomDropDown(
-            
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: AppColors.app_bgcolor)
-            ),
-                  items: <String>[
-                    StringConstants.image.t(context),
-                    StringConstants.video.t(context),
-                  ].map<DropdownMenuItem<String>>((String category) {
-                    return DropdownMenuItem<String>(
-                      value: category,
-                      child: Text(
-                        category,
-                        style: TextStyle(fontSize: 14),
-                      ),
-                    );
-                  }).toList(),
-                  hintText: StringConstants.videowithThumbnail.t(context),
-                  hintstyle: TextStyles.body2(
-                      color: AppColors.sub_title_color.withOpacity(0.4), fontSize: 14)),
-              addVertical(15),
+             ValueListenableBuilder(valueListenable:dropdownviewModel.imagevalueNotifier ,
+                         builder: (context,value,child)=>
+                         
+                        CustomDropDown(
+                          value:value,
+                          items: dropdownviewModel.image.map((e) =>
+                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
+                         hintText: StringConstants.videowithThumbnail.t(context),
+                         hintstyle: TextStyles.body2(
+                                  color: AppColors.app_text_color,
+                                  fontSize: 14), 
+                                  onChanged: (v) { 
+                                    dropdownviewModel.imagevalueNotifier.value=v as String?;
+                                   },
+                        )
+                        ),
+                    addVertical(15),
               Align(
                 alignment: Alignment.center,
                 child: Stack(

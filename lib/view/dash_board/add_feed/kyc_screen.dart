@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
+import 'package:provider/provider.dart';
+import '../../../view_model/dropdown_view_model.dart';
 import '../../../core/api_constants.dart';
 import '../../widget/drop_down_component.dart';
 import '../../../common/constants/app_colors.dart';
@@ -25,6 +26,7 @@ class KycScreen extends StatelessWidget
   TextEditingController aadhaarNumberController = TextEditingController();
   @override
   Widget build(BuildContext context) {
+    final dropdownviewModel = Provider.of<DropDownViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -186,25 +188,24 @@ class KycScreen extends StatelessWidget
                 addVertical(15),
                 title(StringConstants.genderasperAadhaarcard.t(context)),
                 addVertical(8),
-                CustomDropDown(
-                    decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: AppColors.app_bgcolor)),
-                    items: <String>["Male", 'Female', 'Other']
-                        .map<DropdownMenuItem<String>>((String category) {
-                      return DropdownMenuItem<String>(
-                        value: category,
-                        child: Text(
-                          category,
-                          style: TextStyle(fontSize: 14),
-                        ),
-                      );
-                    }).toList(),
-                    hintText: StringConstants.gender.t(context),
-                    hintstyle: TextStyles.body2(
-                        color: AppColors.sub_title_color.withOpacity(0.4),
-                        fontSize: 14)),
+                ValueListenableBuilder(
+                    valueListenable: dropdownviewModel.gendervalueNotifier,
+                    builder: (context, value, child) => CustomDropDown(
+                          value: value,
+                          items: dropdownviewModel.gender
+                              .map((e) => DropdownMenuItem<String>(
+                                    child: Text(e),
+                                    value: e,
+                                  ))
+                              .toList(),
+                          hintText: StringConstants.gender.t(context),
+                          hintstyle: TextStyles.body2(
+                              color: AppColors.app_text_color, fontSize: 14),
+                          onChanged: (v) {
+                            dropdownviewModel.gendervalueNotifier.value =
+                                v as String?;
+                          },
+                        )),
                 addVertical(15),
                 title(StringConstants.addressasperAadhaarcard.t(context)),
                 addVertical(8),

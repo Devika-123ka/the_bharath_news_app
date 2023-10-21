@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
+import '../../../../view_model/dropdown_view_model.dart';
 import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/drop_down_component.dart';
@@ -15,6 +17,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
   FeedStepOne({super.key});
   @override
   Widget build(BuildContext context) {
+      final dropdownviewModel = Provider.of<DropDownViewModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.app_bgcolor,
@@ -65,90 +68,77 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectFeedType.t(context),
             ),
             addVertical(8),
-            CustomDropDown(
-              items: <String>[
-                StringConstants.newFeed.t(context),
-                StringConstants.poll.t(context),
-              ].map<DropdownMenuItem<String>>((String category) {
-                return DropdownMenuItem<String>(
-                  value: category,
-                  child: Text(
-                    category,
-                    style: TextStyle(fontSize: 14),
-                  ),
-                );
-              }).toList(),
-              hintText: StringConstants.newFeedorpol.t(context),
-              hintstyle: TextStyles.body2(
-                  color: AppColors.app_text_color.withOpacity(0.5)),
-            ),
+              ValueListenableBuilder(valueListenable:dropdownviewModel.newfeedvalueNotifier ,
+                         builder: (context,value,child)=>
+                         
+                        CustomDropDown(
+                          value:value,
+                          items: dropdownviewModel.newfeed.map((e) =>
+                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
+                         hintText:"Select Feed Type",
+                        
+                                  onChanged: (v) { 
+                                    dropdownviewModel.newfeedvalueNotifier.value=v as String?;
+                                   },
+                        )
+                        ),
+          
             addVertical(10),
             titleHeading(
-              StringConstants.selectStage.t(context),
+             "Select State"
             ),
             addVertical(8),
-            CustomDropDown(
-              items: <String>[
-                StringConstants.telangana.t(context),
-                StringConstants.andhraPradesh.t(context),
-              ].map<DropdownMenuItem<String>>((String category) {
-                return DropdownMenuItem<String>(
-                  value: category,
-                  child: Text(
-                    category,
-                    style: TextStyle(fontSize: 14),
-                  ),
-                );
-              }).toList(),
-              hintText: StringConstants.telanganaOrAndhraPradesh.t(context),
-              hintstyle: TextStyles.body2(
-                  color: AppColors.app_text_color.withOpacity(0.5)),
-            ),
+           
+              ValueListenableBuilder(valueListenable:dropdownviewModel.statevalueNotifier ,
+                         builder: (context,value,child)=>
+                         
+                        CustomDropDown(
+                          value:value,
+                          items: dropdownviewModel.state.map((e) =>
+                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                         hintText: "Select State",
+                         
+                                  onChanged: (v) { 
+                                    dropdownviewModel.statevalueNotifier.value=v as String?;
+                                   },
+                        )
+                        ),
             addVertical(10),
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
-            CustomDropDown(
-              items: <String>[
-                StringConstants.hyderabad.t(context),
-                StringConstants.vijayawada.t(context),
-              ].map<DropdownMenuItem<String>>((String category) {
-                return DropdownMenuItem<String>(
-                  value: category,
-                  child: Text(
-                    category,
-                    style: TextStyle(fontSize: 14),
-                  ),
-                );
-              }).toList(),
-              hintText: StringConstants.hyderabad.t(context),
-              hintstyle: TextStyles.body2(
-                  color: AppColors.app_text_color.withOpacity(0.5)),
-            ),
+            ValueListenableBuilder(valueListenable:dropdownviewModel.distvalueNotifier ,
+                         builder: (context,value,child)=>
+                         
+                        CustomDropDown(
+                          value:value,
+                          items: dropdownviewModel.district.map((e) =>
+                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                         hintText: "Select district",
+                        
+                                  onChanged: (v) { 
+                                    dropdownviewModel.distvalueNotifier.value=v as String?;
+                                   },
+                        )
+                        ),
             addVertical(10),
             titleHeading(
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
-            CustomDropDown(
-              items: <String>[
-                StringConstants.politics.t(context),
-                StringConstants.sports.t(context),
-                StringConstants.film.t(context),
-                StringConstants.technology.t(context),
-                StringConstants.health.t(context),
-              ].map<DropdownMenuItem<String>>((String category) {
-                return DropdownMenuItem<String>(
-                  value: category,
-                  child: Text(
-                    category,
-                    style: TextStyle(fontSize: 14),
-                  ),
-                );
-              }).toList(),
-              hintText: StringConstants.politicsSports.t(context),
-              hintstyle: TextStyles.body2(
-                  color: AppColors.app_text_color.withOpacity(0.5)),
-            ),
+            ValueListenableBuilder(valueListenable:dropdownviewModel.categoryvalueNotifier ,
+                         builder: (context,value,child)=>
+                         
+                        CustomDropDown(
+                          value:value,
+                          items: dropdownviewModel.categotyList.map((e) =>
+                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                         hintText: "Select Catgory",
+                        
+                                  onChanged: (v) { 
+                                    dropdownviewModel.categoryvalueNotifier.value=v as String?;
+                                   },
+                        )
+                        ),
             Spacer(),
           ],
         ),
