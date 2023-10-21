@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import 'favorite_and_upload.dart';
 
 class NotificationCard extends StatelessWidget with BaseContextHelpers {
-  const NotificationCard(
+  const  NotificationCard(
       {super.key,
       required this.notificationTitle,
       required this.writerName,
@@ -33,7 +32,9 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15,),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 15,
+        ),
         child: Card(
           elevation: 0,
           color: AppColors.white,
@@ -54,30 +55,17 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15)),
-                      color: AppColors.slidercolor,
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              gallery,
-                              height: getSize(context).height * 0.04,
-                              width: getSize(context).width * 0.12,
-                            ),
-                            Text(
-                              placeHolder ?? StringConstants.PlaceholderImage,
-                              style: TextStyles.body1(
-                                  fontSize: 4, color: AppColors.black),
-                            ),
-                            addVertical(10)
-                          ],
-                        ),
+                      color: const Color.fromRGBO(217, 217, 217, 1),
+                      child: Image.network(
+                        gallery,
+                        fit: BoxFit.cover,
+                        height: getSize(context).height * 0.14,
+                        width: getSize(context).width * 0.23,
                       ),
                     ),
                     Flexible(
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 15,left: 10),
+                        padding: const EdgeInsets.only(top: 15, left: 15),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,

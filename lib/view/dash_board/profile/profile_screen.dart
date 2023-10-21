@@ -16,9 +16,9 @@ import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
+import '../../../view_model/dropdown_view_model.dart';
 import '../../../data/local_storage.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
-import '../../../view_model/dropdown_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -82,12 +82,16 @@ class ProfileScreen extends StatelessWidget
   }
 
   final _formKey = GlobalKey<FormState>();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController dateOfBirthController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+   
     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
     final dropdownviewModel = Provider.of<DropDownViewModel>(context);
-    
+
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -100,10 +104,10 @@ class ProfileScreen extends StatelessWidget
             ),
           ),
         ),
-        body: // Center(
-            //   child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
-            // ),
-            Form(
+        body: Center(
+          child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
+        )
+         /*Form(
           key: _formKey,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -371,7 +375,7 @@ class ProfileScreen extends StatelessWidget
                           ),
                           addVertical(10),
                           InputTextField(
-                      
+                            controller: nameController,
                             validator: validateFirstName,
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(30),
@@ -439,7 +443,7 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.email.t(context)),
                           addVertical(10),
                           InputTextField(
-                            
+                            controller: emailController,
                             validator: validateemail,
                             isfilled: true,
                             fillcolor: AppColors.app_bgcolor,
@@ -476,14 +480,12 @@ class ProfileScreen extends StatelessWidget
                                     value: value,
                                     items: dropdownviewModel.gender
                                         .map((e) => DropdownMenuItem<String>(
-                                              child: Text(
-                                                e,
-                                                style: TextStyles.body2(),
-                                              ),
+                                              child: Text(e,style: TextStyles.body2(),),
                                               value: e,
                                             ))
                                         .toList(),
                                     hintText: "Select Gender",
+                                  
                                     onChanged: (v) {
                                       dropdownviewModel.gendervalueNotifier
                                           .value = v as String?;
@@ -493,35 +495,32 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.gender.t(context)),
                           addVertical(10),
                           CustomDropDown(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(30),
-                                color: AppColors.app_bgcolor),
-                            items: <String>[
-                              'MALE',
-                              'FEMALE',
-                              'OTHER',
-                            ].map<DropdownMenuItem<String>>((String category) {
-                              return DropdownMenuItem<String>(
-                                value: category,
-                                child: Text(
-                                  category,
-                                  style: TextStyle(fontSize: 14),
-                                ),
-                              );
-                            }).toList(),
-                            hintText: StringConstants.selectGender.t(context),
-                            hintstyle: TextStyles.body2(
-                                color: AppColors.app_text_color, fontSize: 14),
-                            onChanged: (v) {
-                              dropdownviewModel.gendervalueNotifier.value =
-                                  v as String?;
-                            },
-                          ),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(30),
+                                  color: AppColors.app_bgcolor),
+                              items: <String>[
+                                'MALE',
+                                'FEMALE',
+                                'OTHER',
+                              ].map<DropdownMenuItem<String>>(
+                                  (String category) {
+                                return DropdownMenuItem<String>(
+                                  value: category,
+                                  child: Text(
+                                    category,
+                                    style: TextStyle(fontSize: 14),
+                                  ),
+                                );
+                              }).toList(),
+                              hintText: StringConstants.selectGender.t(context),
+                              hintstyle: TextStyles.body2(
+                                  color: AppColors.app_text_color,
+                                  fontSize: 14)),
                           addVertical(10),
                           titleHeading(StringConstants.dob.t(context)),
                           addVertical(20),
                           InputTextField(
-                          
+                            controller: dateOfBirthController,
                             isfilled: true,
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(10),
@@ -536,10 +535,7 @@ class ProfileScreen extends StatelessWidget
                             suffixIcon: InkWell(
                                 onTap: () {
                                   _selectDate(
-                                      context,
-                                      profileViewModel
-                                          .dateOfBirthController.text,
-                                      profileViewModel.dateOfBirthController);
+                                      context, dateOfBirthController.text);
                                 },
                                 child: Icon(Icons.calendar_today_outlined)),
                             enableBorderColor: AppColors.app_bgcolor,
@@ -571,8 +567,7 @@ class ProfileScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: StringConstants.aboutUs
-                                              .t(context),
+                                          title: StringConstants.aboutUs.t(context),
                                           uri: ApiConstants.aboutUs,
                                         )));
                           }, Icons.keyboard_arrow_right),
@@ -582,7 +577,8 @@ class ProfileScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: StringConstants.fAQ.t(context),
+                                          title: StringConstants.fAQ
+                                              .t(context),
                                           uri: ApiConstants.fAQ,
                                         )));
                           }, Icons.keyboard_arrow_right),
@@ -596,7 +592,7 @@ class ProfileScreen extends StatelessWidget
                                           uri: ApiConstants.contactUs,
                                         )));
                           }, Icons.keyboard_arrow_right),
-                          addVertical(20),
+                          /*  addVertical(20),
                           _listTile("Log Out", () {
                             showDialog(
                                 context: context,
@@ -624,7 +620,7 @@ class ProfileScreen extends StatelessWidget
                                     ],
                                   );
                                 });
-                          }, Icons.logout),
+                          }, Icons.logout),*/
                           addVertical(20),
                         ],
                       ),
@@ -639,11 +635,10 @@ class ProfileScreen extends StatelessWidget
           text: StringConstants.submit.t(context),
           onPressed: () {
             if (_formKey.currentState!.validate()) {
-              profileViewModel.postProfileData();
               //   context.go(RouteList.homeScreen);
             }
           },
-        ));
+        )*/);
   }
 
   Widget _listTile(
@@ -673,8 +668,7 @@ class ProfileScreen extends StatelessWidget
     );
   }
 
-  Future<void> _selectDate(BuildContext context, String initialDate,
-      TextEditingController controller) async {
+  Future<void> _selectDate(BuildContext context, String initialDate) async {
     DateTime currentDate = DateTime.now();
     if (initialDate.isNotEmpty) {
       final initial = DateTime.parse(initialDate);
@@ -692,7 +686,7 @@ class ProfileScreen extends StatelessWidget
 
     if (picked != null) {
       final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
-      controller.text = formattedDate;
+      dateOfBirthController.text = formattedDate;
     }
   }
 
@@ -702,6 +696,6 @@ class ProfileScreen extends StatelessWidget
       child: Text(title,
           textAlign: TextAlign.start,
           style: TextStyles.caption2(fontWeight: FontWeight.w500)),
-    );
-  }
+);
+}
 }

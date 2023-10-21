@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view_model/dropdown_view_model.dart';
 import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
+import 'package:the_bharat_news_app/view_model/likes_view_model.dart';
 
 import 'common/constants/route_constant.dart';
 import 'routes.dart';
@@ -9,7 +10,6 @@ import 'utils/app_localization.dart';
 import 'view_model/auth_view_model.dart';
 import 'view_model/create_feed_viewmodel.dart';
 import 'view_model/dash_board_viewmodel.dart';
-
 
 void main() {
   runApp(const MyApp());
@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ImageSelector()),
         ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
         ChangeNotifierProvider(create: (context) => ImagedpSelector()),
-        
+        ChangeNotifierProvider(create: (context) => LikesViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat News App",

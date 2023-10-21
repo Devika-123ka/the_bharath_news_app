@@ -1,7 +1,7 @@
 class GetLikesResponse {
   int? status;
   String? message;
-  List<Response>? response;
+  List<LikeResponse>? response;
   int? count;
 
   GetLikesResponse({this.status, this.message, this.response, this.count});
@@ -10,9 +10,9 @@ class GetLikesResponse {
     status = json['status'];
     message = json['message'];
     if (json['response'] != null) {
-      response = <Response>[];
+      response = <LikeResponse>[];
       json['response'].forEach((v) {
-        response!.add(new Response.fromJson(v));
+        response!.add(new LikeResponse.fromJson(v));
       });
     }
     count = json['count'];
@@ -30,17 +30,17 @@ class GetLikesResponse {
   }
 }
 
-class Response {
+class LikeResponse {
   String? id;
   String? postId;
   bool? isLike;
   String? createdById;
   NewsPost? newsPost;
 
-  Response(
+  LikeResponse(
       {this.id, this.postId, this.isLike, this.createdById, this.newsPost});
 
-  Response.fromJson(Map<String, dynamic> json) {
+  LikeResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     postId = json['postId'];
     isLike = json['isLike'];
