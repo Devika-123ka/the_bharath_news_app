@@ -15,6 +15,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
+   ValueNotifier<String?> imagevalueNotifier = ValueNotifier(null);
   String? selectedState;
   List<AddStatesResponse> statesData = [];
   List<String> districtdata = [];

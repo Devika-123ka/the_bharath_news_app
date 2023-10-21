@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/kyc_detail_update_viewmodel.dart';
-
-import '../../../view_model/dropdown_view_model.dart';
+import '../../../common/constants/constantdata.dart';
+import '../../../view_model/kyc_detail_update_viewmodel.dart';
 import '../../../core/api_constants.dart';
 import '../../widget/drop_down_component.dart';
 import '../../../common/constants/app_colors.dart';
@@ -29,7 +28,6 @@ class KycScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final kycdetailviewmodel=Provider.of<KycDetailsUpdate>(context);
-    final dropdownviewModel = Provider.of<DropDownViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -201,7 +199,7 @@ class KycScreen extends StatelessWidget
                     valueListenable: kycdetailviewmodel.gendervalueNotifier,
                     builder: (context, value, child) => CustomDropDown(
                           value: value,
-                          items: kycdetailviewmodel.gender
+                          items: constantData.gender
                               .map((e) => DropdownMenuItem<String>(
                                     child: Text(e),
                                     value: e,

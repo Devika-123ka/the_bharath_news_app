@@ -15,7 +15,7 @@ TextEditingController adarNoController = TextEditingController();
 TextEditingController displayNameController = TextEditingController();
 TextEditingController dateOfBirthController = TextEditingController();
  ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
-final List<String> gender=["Male","Female","Other"];
+
 String?message;
 Future<void> addallKycDetails(BuildContext context)async{
   final id= await LocalStorage.getId();

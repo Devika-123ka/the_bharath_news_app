@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'view_model/kyc_detail_update_viewmodel.dart';
 import 'firebase_options.dart';
 import 'news_app.dart';
-import 'view_model/dropdown_view_model.dart';
 import 'view_model/image_picker_viewmodel.dart';
 import 'common/constants/route_constant.dart';
 import 'view_model/create_feed_viewmodel.dart';
@@ -35,7 +34,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
         ChangeNotifierProvider(create: (context) => AuthViewModel()),
-        ChangeNotifierProvider(create: (context) => DropDownViewModel()),
         ChangeNotifierProvider(create: (context) => ImageSelector()),
         ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
         ChangeNotifierProvider(create: (context) => ImagedpSelector()),
