@@ -5,19 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
-
-import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
-import '../../../common/constants/route_constant.dart';
+import '../../../core/api_constants.dart';
+import '../../../view_model/image_picker_viewmodel.dart';
+import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
-import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/dropdown_view_model.dart';
-import '../../../data/local_storage.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
@@ -88,7 +85,6 @@ class ProfileScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-   
     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
     final dropdownviewModel = Provider.of<DropDownViewModel>(context);
 
@@ -104,10 +100,7 @@ class ProfileScreen extends StatelessWidget
             ),
           ),
         ),
-        body: Center(
-          child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
-        )
-         /*Form(
+        body: Form(
           key: _formKey,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -470,7 +463,9 @@ class ProfileScreen extends StatelessWidget
                             ),
                             enableBorderColor: AppColors.app_bgcolor,
                           ),
-                          addVertical(20),
+                          addVertical(10),
+                          titleHeading(StringConstants.gender.t(context)),
+                          addVertical(10),
                           ValueListenableBuilder(
                               valueListenable:
                                   dropdownviewModel.gendervalueNotifier,
@@ -480,42 +475,19 @@ class ProfileScreen extends StatelessWidget
                                     value: value,
                                     items: dropdownviewModel.gender
                                         .map((e) => DropdownMenuItem<String>(
-                                              child: Text(e,style: TextStyles.body2(),),
+                                              child: Text(
+                                                e,
+                                                style: TextStyles.body2(),
+                                              ),
                                               value: e,
                                             ))
                                         .toList(),
                                     hintText: "Select Gender",
-                                  
                                     onChanged: (v) {
                                       dropdownviewModel.gendervalueNotifier
                                           .value = v as String?;
                                     },
                                   )),
-                          addVertical(10),
-                          titleHeading(StringConstants.gender.t(context)),
-                          addVertical(10),
-                          CustomDropDown(
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(30),
-                                  color: AppColors.app_bgcolor),
-                              items: <String>[
-                                'MALE',
-                                'FEMALE',
-                                'OTHER',
-                              ].map<DropdownMenuItem<String>>(
-                                  (String category) {
-                                return DropdownMenuItem<String>(
-                                  value: category,
-                                  child: Text(
-                                    category,
-                                    style: TextStyle(fontSize: 14),
-                                  ),
-                                );
-                              }).toList(),
-                              hintText: StringConstants.selectGender.t(context),
-                              hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14)),
                           addVertical(10),
                           titleHeading(StringConstants.dob.t(context)),
                           addVertical(20),
@@ -567,7 +539,8 @@ class ProfileScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: StringConstants.aboutUs.t(context),
+                                          title: StringConstants.aboutUs
+                                              .t(context),
                                           uri: ApiConstants.aboutUs,
                                         )));
                           }, Icons.keyboard_arrow_right),
@@ -577,8 +550,7 @@ class ProfileScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: StringConstants.fAQ
-                                              .t(context),
+                                          title: StringConstants.fAQ.t(context),
                                           uri: ApiConstants.fAQ,
                                         )));
                           }, Icons.keyboard_arrow_right),
@@ -638,7 +610,7 @@ class ProfileScreen extends StatelessWidget
               //   context.go(RouteList.homeScreen);
             }
           },
-        )*/);
+        ));
   }
 
   Widget _listTile(
@@ -659,12 +631,7 @@ class ProfileScreen extends StatelessWidget
           ),
           trailing: Icon(
             icon ?? Icons.keyboard_arrow_right,
-          )
-          // trailing: Icon(
-          //   Icons.keyboard_arrow_right,
-          //   color: AppColors.app_text_color,
-          // ),
-          ),
+          )),
     );
   }
 
