@@ -39,7 +39,7 @@ class DashBoardViewModel extends ChangeNotifier {
     final result = await feedRepository.allNewsList(AllNewsEntity(
         page: '1',
         size: '150',
-        createdById: 'a1ecf3a6-d2cb-4dbb-8621-2c4a9a7527b3'));
+        createdById: '089042e9-1525-4ad4-8d45-5da7eb4f9b07'));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
@@ -50,7 +50,7 @@ class DashBoardViewModel extends ChangeNotifier {
     updateTheNewsFeedLike(true, postId);
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.addLike(LikeEntity(
-        postId: postId, createdById: 'a1ecf3a6-d2cb-4dbb-8621-2c4a9a7527b3'));
+        postId: postId, createdById: '089042e9-1525-4ad4-8d45-5da7eb4f9b07'));
     if (result.status == 200) {
       //  newsData = result.response ?? [];
     }
@@ -61,7 +61,7 @@ class DashBoardViewModel extends ChangeNotifier {
     updateTheNewsFeedLike(false, postId);
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.deleteLike(LikeEntity(
-        postId: postId, createdById: 'a1ecf3a6-d2cb-4dbb-8621-2c4a9a7527b3'));
+        postId: postId, createdById: '089042e9-1525-4ad4-8d45-5da7eb4f9b07'));
     if (result.status == 200) {
       //  newsData = result.response ?? [];
     }
