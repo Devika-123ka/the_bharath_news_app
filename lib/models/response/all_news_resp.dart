@@ -41,6 +41,7 @@ class  NewsResponse {
   String? category;
   String? feedType;
   String? stage;
+  bool? isLike;
   String? createdAt;
   User? user;
 
@@ -55,6 +56,7 @@ class  NewsResponse {
       this.category,
       this.feedType,
       this.stage,
+      this.isLike,
       this.createdAt,
       this.user});
 
@@ -69,6 +71,7 @@ class  NewsResponse {
     category = json['category'];
     feedType = json['feedType'];
     stage = json['stage'];
+    isLike = json['isLike'];
     createdAt = json['createdAt'];
     user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
@@ -85,6 +88,7 @@ class  NewsResponse {
     data['category'] = this.category;
     data['feedType'] = this.feedType;
     data['stage'] = this.stage;
+    data['isLike'] = this.isLike;
     data['createdAt'] = this.createdAt;
     if (this.user != null) {
       data['user'] = this.user!.toJson();

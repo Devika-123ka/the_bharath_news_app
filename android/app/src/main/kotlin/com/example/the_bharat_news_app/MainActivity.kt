@@ -1,4 +1,4 @@
-package com.thebharatapp
+package com.thebharat.app
 
 import io.flutter.embedding.android.FlutterActivity
 

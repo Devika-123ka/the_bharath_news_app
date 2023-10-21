@@ -1,13 +1,9 @@
-import 'package:the_bharat_news_app/models/Entity/kyc_details_update_entity.dart';
-import 'package:the_bharat_news_app/models/response/add_categories_resp.dart';
-import 'package:the_bharat_news_app/models/response/kyc_details_resp.dart';
-
-import '../models/response/add_states_resp.dart';
-
 import '../models/Entity/all_news_entity.dart';
+import '../models/Entity/like_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
+import '../models/response/like_res.dart';
 
 class FeedRepository {
   final baseCilent = BaseApiClient();
@@ -17,7 +13,18 @@ class FeedRepository {
         payload: allNewsEntity.toJson());
     return AllNewsResp.fromJson(response);
   }
-  
+
+  Future<LikeResponse> addLike(LikeEntity likeEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.addLikeEndPoint,
+        payload: likeEntity.toJson());
+    return LikeResponse.fromJson(response);
+  }
+
+  Future<LikeResponse> deleteLike(LikeEntity likeEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.deleteLikeEndPoint,
+        payload: likeEntity.toJson());
+    return LikeResponse.fromJson(response);
+  }
 }
 
 

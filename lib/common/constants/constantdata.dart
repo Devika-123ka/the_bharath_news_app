@@ -74,4 +74,6 @@ class constantData {
     ImageConstants.redheart,
   ];
   static const List<String> newfeed = ["New Feed", "Poll"];
+
+  static const List<dynamic> gender = ["Male", "Female", "Other"];
 }

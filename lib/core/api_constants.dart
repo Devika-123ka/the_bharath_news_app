@@ -16,4 +16,7 @@ static const String domin = 'http://3.109.145.116:3200/';
   static const String addStatesEndPoint="user/getStatesAndDistricts";
   static const String addKycDetailsEndPoint="user/informationUpdate";
   static const String addCategoryDetailsEndPoint="category/getAllCatgories";
+  static const String addLikeEndPoint = "news/likesAddingToFeed";
+  static const String deleteLikeEndPoint = "news/deleteLike";
+  static const String profileUpdate = "user/profileUpdate";
 }

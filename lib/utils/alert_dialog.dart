@@ -1,7 +1,12 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../common/constants/app_colors.dart';
 import '../common/constants/text_styles.dart';
+
+FormData convertMapToFormData(Map<String, dynamic> payload) {
+  return FormData.fromMap(payload);
+}
 
 void showSnackBarMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
