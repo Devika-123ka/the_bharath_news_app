@@ -7,8 +7,6 @@ class FirebasePushNotifications{
   final firebaseMessaging= FirebaseMessaging.instance;
   Future<void> initNotifications() async{
     await firebaseMessaging.requestPermission();
-    final token= await firebaseMessaging.getToken();
-    print("ApiToken: $token");
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   }

@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 
 import '../data/local_storage.dart';
@@ -39,6 +40,7 @@ class AuthViewModel with ChangeNotifier {
           context, RouteList.homeScreen, (route) => false);
       await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');
       await LocalStorage.setUserId(result.response?.id ?? '');
+      FirebaseMessaging.instance.subscribeToTopic(result.response?.id ?? '');
       await LocalStorage.setUserName('${result.response?.displayName ?? ''}');
       await LocalStorage.setAuthenticate(true);
       await LocalStorage.setEmail(result.response?.email ?? '');
