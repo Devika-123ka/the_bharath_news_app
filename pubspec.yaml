@@ -51,6 +51,7 @@ dependencies:
   image_picker: ^1.0.4
   flutter_inappwebview: ^5.8.0
   firebase_core: ^2.19.0
+  firebase_messaging: ^14.7.1
 flutter_native_splash:
   android_gravity: fill
   android: true
