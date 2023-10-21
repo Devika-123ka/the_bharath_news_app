@@ -45,6 +45,7 @@ class CreateFeedViewModel extends ChangeNotifier {
     statesData.where((element) {
       if (element.state == statevalueNotifier.value) {
         districtdata = element.districts ?? [];
+        distvalueNotifier.value = null;
       } 
       return true;
     }).toList();

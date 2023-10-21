@@ -238,11 +238,12 @@ class KycScreen extends StatelessWidget
         bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.submit.t(context),
           onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              kycdetailviewmodel.addallKycDetails(context);
-         Navigator.pushNamed(context, RouteList.feedStepOne);
+            Navigator.pushNamed(context, RouteList.feedStepOne);
+            // if (_formKey.currentState!.validate()) {
+            //   kycdetailviewmodel.addallKycDetails(context);
+         
               
-            }
+            // }
           },
         ));
   }

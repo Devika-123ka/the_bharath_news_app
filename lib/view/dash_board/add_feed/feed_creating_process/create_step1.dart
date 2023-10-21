@@ -18,7 +18,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final addStatesViewmodel = Provider.of<CreateFeedViewModel>(context);
-      final dropdownviewModel = Provider.of<DropDownViewModel>(context);
+    final dropdownviewModel = Provider.of<DropDownViewModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.app_bgcolor,
@@ -75,78 +75,82 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectFeedType.t(context),
             ),
             addVertical(8),
-              ValueListenableBuilder(valueListenable:dropdownviewModel.newfeedvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.newfeed.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText:"Select Feed Type",
-                        
-                                  onChanged: (v) { 
-                                    dropdownviewModel.newfeedvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
-          
+            ValueListenableBuilder(
+                valueListenable: dropdownviewModel.newfeedvalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: dropdownviewModel.newfeed
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e),
+                                value: e,
+                              ))
+                          .toList(),
+                      hintText: "Select Feed Type",
+                      onChanged: (v) {
+                        dropdownviewModel.newfeedvalueNotifier.value =
+                            v as String?;
+                      },
+                    )),
             addVertical(10),
-            titleHeading(
-             "Select State"
-            ),
+            titleHeading("Select State"),
             addVertical(8),
-           
-              ValueListenableBuilder(valueListenable:addStatesViewmodel.statevalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: addStatesViewmodel.statesData.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e.state??"",style: TextStyles.body2()),value: e.state,)).toList(), 
-                         hintText: "Select State",
-                         
-                                  onChanged: (v) { 
-                                    addStatesViewmodel.statevalueNotifier.value=v as String?;
-                                    addStatesViewmodel.filterDistricts();
-                                   },
-                        )
-                        ),
+            ValueListenableBuilder(
+                valueListenable: addStatesViewmodel.statevalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: addStatesViewmodel.statesData
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e.state ?? "",
+                                    style: TextStyles.body2()),
+                                value: e.state,
+                              ))
+                          .toList(),
+                      hintText: "Select State",
+                      onChanged: (v) {
+                        addStatesViewmodel.statevalueNotifier.value =
+                            v as String?;
+                        addStatesViewmodel.filterDistricts();
+                      },
+                    )),
             addVertical(10),
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
-            ValueListenableBuilder(valueListenable:addStatesViewmodel.distvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: addStatesViewmodel.districtdata.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
-                         hintText: "Select district",
-                        
-                                  onChanged: (v) { 
-                                    addStatesViewmodel.distvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
+            ValueListenableBuilder(
+                valueListenable: addStatesViewmodel.distvalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: addStatesViewmodel.districtdata
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e, style: TextStyles.body2()),
+                                value: e,
+                              ))
+                          .toList(),
+                      hintText: "Select district",
+                      onChanged: (v) {
+                        addStatesViewmodel.distvalueNotifier.value = v as String?;
+                      },
+                    )),
             addVertical(10),
             titleHeading(
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
-            ValueListenableBuilder(valueListenable:dropdownviewModel.categoryvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.categotyList.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
-                         hintText: "Select Catgory",
-                        
-                                  onChanged: (v) { 
-                                    dropdownviewModel.categoryvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
+            ValueListenableBuilder(
+                valueListenable: dropdownviewModel.categoryvalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: dropdownviewModel.categotyList
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e, style: TextStyles.body2()),
+                                value: e,
+                              ))
+                          .toList(),
+                      hintText: "Select Catgory",
+                      onChanged: (v) {
+                        dropdownviewModel.categoryvalueNotifier.value =
+                            v as String?;
+                      },
+                    )),
             Spacer(),
           ],
         ),
@@ -179,7 +183,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
         CircleAvatar(
           radius: 14,
           backgroundColor: bordercolor,
-          child: CircleAvatar(                                   
+          child: CircleAvatar(
             radius: 12,
             backgroundColor: insidebackgroundcolor,
             child: Text(
