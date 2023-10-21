@@ -67,10 +67,12 @@ class constantData {
     ImageConstants.modi,
   ];
   static const List<dynamic> redFavoriteIcon = [
-  ImageConstants.redheart,
     ImageConstants.redheart,
-      ImageConstants.redheart,
-        ImageConstants.redheart,
-          ImageConstants.redheart,
+    ImageConstants.redheart,
+    ImageConstants.redheart,
+    ImageConstants.redheart,
+    ImageConstants.redheart,
   ];
+
+  static const List<dynamic> gender = ["Male", "Female", "Other"];
 }

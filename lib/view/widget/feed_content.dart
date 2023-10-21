@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../common/constants/string_constants.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
+import '../../view_model/dash_board_viewmodel.dart';
 
 class FeedContent extends StatelessWidget with BaseContextHelpers {
   FeedContent(
@@ -12,32 +14,60 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       required this.title,
       required this.derscription,
       required this.news_image,
-      required this.feedWriterName});
+      required this.feedWriterName,
+      required this.isLike,
+      this.postId});
   final String title;
   final String derscription;
   final String news_image;
   final String feedWriterName;
-
-  // final ValueNotifier<Icon> selecteButtonNotifier = ValueNotifier<Icon>(Icon(
-  //   Icons.favorite_outline_outlined,
-  //   color: AppColors.black,
-  // ));
+  final bool isLike;
+  final String? postId;
 
   @override
   Widget build(BuildContext context) {
+    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: double.infinity,
-          height: getSize(context).height * 0.32,
-          child: Image.network(
-            news_image,
-            fit: BoxFit.fitHeight,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.grey,
-          ),
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: double.infinity,
+              height: getSize(context).height * 0.32,
+              child: Image.network(
+                news_image,
+                fit: BoxFit.fitHeight,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.grey,
+              ),
+            ),
+            Positioned(
+                bottom: -22,
+                right: 22,
+                child: InkWell(
+                  onTap: () {
+                    isLike
+                        ? _dashBoardViewModel.newsUnLike(postId)
+                        : _dashBoardViewModel.newsLike(postId);
+                  },
+                  child: CircleAvatar(
+                    radius: 22,
+                    backgroundColor: AppColors.app_bgcolor,
+                    child: isLike
+                        ? Icon(
+                            Icons.favorite,
+                            color: AppColors.app_primary_color,
+                          )
+                        : Icon(
+                            Icons.favorite_outline_outlined,
+                            color: AppColors.app_text_color,
+                          ),
+                  ),
+                ))
+          ],
         ),
         addVertical(30),
         Padding(

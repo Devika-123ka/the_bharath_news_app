@@ -11,10 +11,10 @@ import 'view_model/auth_view_model.dart';
 import 'routes.dart';
 import 'utils/app_localization.dart';
 import 'view_model/dash_board_viewmodel.dart';
+import 'view_model/profile_view_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-   FirebaseApp app =
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
      );
@@ -33,19 +33,19 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
-         ChangeNotifierProvider(create: (context) => AuthViewModel()),
-          ChangeNotifierProvider(create: (context) => DropDownViewModel()),
-          ChangeNotifierProvider(create: (context) => ImageSelector()),
-          ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
-            ChangeNotifierProvider(create: (context) => ImagedpSelector()),
-
+        ChangeNotifierProvider(create: (context) => AuthViewModel()),
+        ChangeNotifierProvider(create: (context) => DropDownViewModel()),
+        ChangeNotifierProvider(create: (context) => ImageSelector()),
+        ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
+        ChangeNotifierProvider(create: (context) => ImagedpSelector()),
+        ChangeNotifierProvider(create: (context) => ProfileViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat News App",
         debugShowCheckedModeBanner: false,
-        supportedLocales:[
-          const Locale('en','US'),
-         const Locale('te','IN'),
+        supportedLocales: [
+          const Locale('en', 'US'),
+          const Locale('te', 'IN'),
         ],
         localizationsDelegates: const [
           AppLocalizations.delegate,
@@ -53,8 +53,8 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           useMaterial3: true,
         ),
-      initialRoute: RouteList.initial,
-      routes: Routes.routes,
+        initialRoute: RouteList.initial,
+        routes: Routes.routes,
       ),
     );
   }

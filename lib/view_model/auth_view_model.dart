@@ -38,8 +38,8 @@ class AuthViewModel with ChangeNotifier {
       Navigator.pushNamedAndRemoveUntil(
           context, RouteList.homeScreen, (route) => false);
       await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');
-      await LocalStorage.setUserName(
-          '${result.response?.firstName ?? ''} ${result.response?.lastName ?? ''}');
+      await LocalStorage.setUserId(result.response?.id ?? '');
+      await LocalStorage.setUserName('${result.response?.displayName ?? ''}');
       await LocalStorage.setAuthenticate(true);
       await LocalStorage.setEmail(result.response?.email ?? '');
       await LocalStorage.setKycStatus(result.response?.kycStatus ?? '');

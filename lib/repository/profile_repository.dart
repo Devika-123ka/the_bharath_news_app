@@ -1,0 +1,16 @@
+import 'package:dio/dio.dart';
+
+import '../core/api_constants.dart';
+import '../core/base_api_cilent.dart';
+import '../models/response/profile_res.dart';
+
+class ProfileRepository {
+  
+  final baseCilent = BaseApiClient();
+
+   Future<ProfileRes> profile(FormData? data) async {
+    final response = await baseCilent.postCall(ApiConstants.profileUpdate,
+        payload: data);
+    return ProfileRes.fromJson(response);
+  }
+}

@@ -13,4 +13,7 @@ static const String domin = 'http://3.109.145.116:3200/';
   static const String sentOtpEndpoint = "user/sendOtp";
   static const String verifyOtpEndpoint = "user/verifyOtp";
   static const String allNewsEndPoint = "news/getAllNewsBYUser";
+  static const String addLikeEndPoint = "news/likesAddingToFeed";
+  static const String deleteLikeEndPoint = "news/deleteLike";
+  static const String profileUpdate = "user/profileUpdate";
 }
