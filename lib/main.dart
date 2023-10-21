@@ -13,10 +13,10 @@ import 'utils/app_localization.dart';
 import 'view_model/auth_view_model.dart';
 import 'view_model/create_feed_viewmodel.dart';
 import 'view_model/dash_board_viewmodel.dart';
+import 'view_model/profile_view_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-   FirebaseApp app =
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
      );
@@ -41,6 +41,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
         ChangeNotifierProvider(create: (context) => ImagedpSelector()),
         ChangeNotifierProvider(create: (context) => LikesViewModel()),
+        ChangeNotifierProvider(create: (context) => ProfileViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat News App",

@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -125,7 +126,8 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                         buttonHeight: getSize(context).height * 0.06,
                         text: StringConstants.getStarted.t(context),
                         onPressed: () {
-                          Navigator.pushNamed(context, RouteList.homeScreen);
+                          Navigator.pushNamed(context, RouteList.loginScreen);
+                          FirebaseMessaging.instance.subscribeToTopic("TheBharat");
                         },
                       ),
                     ),

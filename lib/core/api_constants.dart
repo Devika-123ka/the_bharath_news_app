@@ -13,6 +13,8 @@ class ApiConstants {
   static const String sentOtpEndpoint = "user/sendOtp";
   static const String verifyOtpEndpoint = "user/verifyOtp";
   static const String allNewsEndPoint = "news/getAllNewsBYUser";
+  static const String addLikeEndPoint = "news/likesAddingToFeed";
+  static const String deleteLikeEndPoint = "news/deleteLike";
   static const String profileUpdate = "user/profileUpdate";
   static const String getAllMyLikes = "news/getAllMyLikes";
 }
