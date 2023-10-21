@@ -18,7 +18,7 @@ class feedSubContent extends StatelessWidget with BaseContextHelpers {
               SubContent,
               style: TextStyle(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.black), 
+                  color: AppColors.black),
             )
           ],
         ),

@@ -15,7 +15,7 @@ class FeedTitleContent extends StatelessWidget with BaseContextHelpers {
         children: [
           Text(
             news_Image_title_data,
-            style: TextStyle(fontWeight: FontWeight.bold), 
+            style: TextStyle(fontWeight: FontWeight.bold),
           )
         ],
       ),

@@ -51,7 +51,10 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
             ),
             backgroundColor: AppColors.slidercolor.withOpacity(0.3),
           ),
-          body:  TabBarView(
+          body: //Center(
+              //   child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
+              // ),
+              TabBarView(
             children: [
               Column(
                 children: [
