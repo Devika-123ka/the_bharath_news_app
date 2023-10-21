@@ -14,4 +14,5 @@ class ApiConstants {
   static const String verifyOtpEndpoint = "user/verifyOtp";
   static const String allNewsEndPoint = "news/getAllNewsBYUser";
   static const String profileUpdate = "user/profileUpdate";
+  static const String getAllMyLikes = "news/getAllMyLikes";
 }

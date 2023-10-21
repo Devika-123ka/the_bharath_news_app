@@ -19,7 +19,6 @@ import '../../../core/api_mixin.dart';
 import '../../../data/local_storage.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 import '../../../view_model/dropdown_view_model.dart';
-import '../../../view_model/profile_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
@@ -88,7 +87,7 @@ class ProfileScreen extends StatelessWidget
   Widget build(BuildContext context) {
     final dashBoardviewModel = Provider.of<DashBoardViewModel>(context);
     final dropdownviewModel = Provider.of<DropDownViewModel>(context);
-    final profileViewModel = Provider.of<ProfileViewModel>(context);
+    
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -372,7 +371,7 @@ class ProfileScreen extends StatelessWidget
                           ),
                           addVertical(10),
                           InputTextField(
-                            controller: profileViewModel.nameController,
+                      
                             validator: validateFirstName,
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(30),
@@ -440,7 +439,7 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.email.t(context)),
                           addVertical(10),
                           InputTextField(
-                            controller: profileViewModel.emailController,
+                            
                             validator: validateemail,
                             isfilled: true,
                             fillcolor: AppColors.app_bgcolor,
@@ -522,7 +521,7 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.dob.t(context)),
                           addVertical(20),
                           InputTextField(
-                            controller: profileViewModel.dateOfBirthController,
+                          
                             isfilled: true,
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(10),
