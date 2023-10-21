@@ -8,6 +8,8 @@ class CreateFeedViewModel extends ChangeNotifier {
   CreateFeedViewModel() {
     getAllStates();
   }
+   ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
+     ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
   String? selectedState;
   List<AddStatesResponse> statesData = [];
   List<String> districtdata = [];
@@ -41,7 +43,7 @@ class CreateFeedViewModel extends ChangeNotifier {
 
   void filterDistricts() {
     statesData.where((element) {
-      if (element.state == selectedState) {
+      if (element.state == statevalueNotifier.value) {
         districtdata = element.districts ?? [];
       } 
       return true;

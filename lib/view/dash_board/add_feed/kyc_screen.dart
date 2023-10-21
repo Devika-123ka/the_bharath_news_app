@@ -240,7 +240,7 @@ class KycScreen extends StatelessWidget
           onPressed: () {
             if (_formKey.currentState!.validate()) {
               kycdetailviewmodel.addallKycDetails(context);
-         
+         Navigator.pushNamed(context, RouteList.feedStepOne);
               
             }
           },

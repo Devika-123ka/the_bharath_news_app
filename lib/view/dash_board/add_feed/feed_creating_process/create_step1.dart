@@ -96,34 +96,35 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
            
-              ValueListenableBuilder(valueListenable:dropdownviewModel.statevalueNotifier ,
+              ValueListenableBuilder(valueListenable:addStatesViewmodel.statevalueNotifier ,
                          builder: (context,value,child)=>
                          
                         CustomDropDown(
                           value:value,
-                          items: dropdownviewModel.state.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
+                          items: addStatesViewmodel.statesData.map((e) =>
+                         DropdownMenuItem<String>(child: Text(e.state??"",style: TextStyles.body2()),value: e.state,)).toList(), 
                          hintText: "Select State",
                          
                                   onChanged: (v) { 
-                                    dropdownviewModel.statevalueNotifier.value=v as String?;
+                                    addStatesViewmodel.statevalueNotifier.value=v as String?;
+                                    addStatesViewmodel.filterDistricts();
                                    },
                         )
                         ),
             addVertical(10),
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
-            ValueListenableBuilder(valueListenable:dropdownviewModel.distvalueNotifier ,
+            ValueListenableBuilder(valueListenable:addStatesViewmodel.distvalueNotifier ,
                          builder: (context,value,child)=>
                          
                         CustomDropDown(
                           value:value,
-                          items: dropdownviewModel.district.map((e) =>
+                          items: addStatesViewmodel.districtdata.map((e) =>
                          DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
                          hintText: "Select district",
                         
                                   onChanged: (v) { 
-                                    dropdownviewModel.distvalueNotifier.value=v as String?;
+                                    addStatesViewmodel.distvalueNotifier.value=v as String?;
                                    },
                         )
                         ),
