@@ -17,25 +17,30 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
     BuildContext context,
   ) {
     final likesViewModel = Provider.of<LikesViewModel>(context);
-    return ListView.builder(
-      itemCount: likesViewModel.likeList.length,
-      itemBuilder: ((context, index) {
-        final obj = likesViewModel.likeList[index];
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          child: NotificationCard(
-              notificationTitle: obj.newsPost?.title ?? '',
-              writerName: constantData.WriterName[index],
-              favoriteImage: ImageConstants.favoriteicon,
-              likes: '2 likes',
-              timeImage: ImageConstants.clockpng,
-              gallery:obj.newsPost?.thumbNail??'',
-              placeHolder: constantData.PlaceHolder[index],
-              bottomLiftRadius: Radius.circular(20),
-              bottomRightRadius: Radius.circular(20),
-              notification_update_time: constantData.UpdateTime[index]),
-        );
-      }),
+    return RefreshIndicator(
+      onRefresh: () {return
+        likesViewModel.GetMyLikesList();
+      },
+      child: ListView.builder(
+        itemCount: likesViewModel.likeList.length,
+        itemBuilder: ((context, index) {
+          final obj = likesViewModel.likeList[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: NotificationCard(
+                notificationTitle: obj.newsPost?.title ?? '',
+                writerName: constantData.WriterName[index],
+                favoriteImage: ImageConstants.favoriteicon,
+                likes: '2 likes',
+                timeImage: ImageConstants.clockpng,
+                gallery: obj.newsPost?.thumbNail ?? '',
+                placeHolder: constantData.PlaceHolder[index],
+                bottomLiftRadius: Radius.circular(20),
+                bottomRightRadius: Radius.circular(20),
+                notification_update_time: constantData.UpdateTime[index]),
+          );
+        }),
+      ),
     );
   }
 }
