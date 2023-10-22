@@ -29,6 +29,9 @@ class ProfileScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final profileViewModel = Provider.of<ProfileViewModel>(context);
+       
+    TextEditingController email =profileViewModel.emailController;
+      
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -192,6 +195,7 @@ class ProfileScreen extends StatelessWidget
                             StringConstants.mobile.t(context),
                           ),
                           InputTextField(
+                            controller: profileViewModel.phonenoController,
                             keyboardType: TextInputType.phone,
                             isfilled: true,
                             fillcolor: AppColors.profilecolor,

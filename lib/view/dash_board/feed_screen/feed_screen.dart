@@ -19,6 +19,9 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
               scrollDirection: Axis.vertical,
               children: _dashBoardViewModel.newsData
                   .map((e) => InkWell(
+                     splashColor: Colors.transparent, 
+      highlightColor: Colors.transparent,
+                  enableFeedback: false,
                     onTap: _dashBoardViewModel.toggleBottomNavigationBar,
                     child: FeedContent(
                         title: e.title ?? '',
