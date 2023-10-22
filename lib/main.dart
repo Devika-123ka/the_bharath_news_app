@@ -1,11 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'view_model/kyc_detail_update_viewmodel.dart';
 import 'view_model/likes_view_model.dart';
 
 import 'firebase_options.dart';
 import 'news_app.dart';
-import 'view_model/dropdown_view_model.dart';
 import 'view_model/image_picker_viewmodel.dart';
 import 'common/constants/route_constant.dart';
 import 'routes.dart';
@@ -36,12 +36,12 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
         ChangeNotifierProvider(create: (context) => AuthViewModel()),
-        ChangeNotifierProvider(create: (context) => DropDownViewModel()),
         ChangeNotifierProvider(create: (context) => ImageSelector()),
         ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
         ChangeNotifierProvider(create: (context) => ImagedpSelector()),
         ChangeNotifierProvider(create: (context) => LikesViewModel()),
         ChangeNotifierProvider(create: (context) => ProfileViewModel()),
+         ChangeNotifierProvider(create: (context) => KycDetailsUpdate()),
       ],
       child: MaterialApp(
         title: "The Bharat News App",

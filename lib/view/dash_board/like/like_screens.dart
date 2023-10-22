@@ -46,7 +46,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
               child: NotificationCard(
                   notificationTitle: obj.newsPost?.title ?? '',
                   writerName: constantData.WriterName[index],
-                  favoriteImage: ImageConstants.favoriteicon,
+                  favoriteImage: ImageConstants.redheart,
                   likes: '2 likes',
                   timeImage: ImageConstants.clockpng,
                   gallery: obj.newsPost?.thumbNail ?? '',

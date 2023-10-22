@@ -1,0 +1,30 @@
+import '../core/api_constants.dart';
+import '../core/base_api_cilent.dart';
+import '../models/Entity/kyc_details_update_entity.dart';
+import '../models/response/add_categories_resp.dart';
+import '../models/response/add_states_resp.dart';
+import '../models/response/kyc_details_resp.dart';
+
+class CreateFeedRepository {
+  final baseCilent = BaseApiClient();
+  Future<AddStatesResp> addStatesList() async {
+    final response = await baseCilent.getCall(
+      ApiConstants.addStatesEndPoint,
+    );
+    return AddStatesResp.fromJson(response);
+  }
+
+  Future<KycUserDetailsResp> addKycDetails(
+      KycUserDetailsEntity kycUserDetailsEntity) async {
+    final response = await baseCilent.postCall(
+        ApiConstants.addKycDetailsEndPoint,
+        payload: kycUserDetailsEntity.toJson());
+    return KycUserDetailsResp.fromJson(response);
+  }
+
+  Future<CategoryResp> addCategoryDetails() async {
+    final response =
+        await baseCilent.postCall(ApiConstants.addCategoryDetailsEndPoint);
+    return CategoryResp.fromJson(response);
+  }
+}

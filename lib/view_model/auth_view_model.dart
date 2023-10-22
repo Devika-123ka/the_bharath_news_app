@@ -47,6 +47,7 @@ class AuthViewModel with ChangeNotifier {
       await LocalStorage.setKycStatus(result.response?.kycStatus ?? '');
       await LocalStorage.setGender(result.response?.gender ?? '');
       await LocalStorage.setDataBirth(result.response?.dateOfBirth ?? '');
+      await LocalStorage.setId(result.response?.id??"");
     } else {
       showSnackBarMessage(context, result.message ?? "");
     }

@@ -26,6 +26,7 @@ Future<void> successAlertDialogBox(
   String subtitle_success,
   String bottom_help,
   String need_helps,
+ 
 ) {
   return showDialog(
     context: context,
@@ -37,18 +38,19 @@ Future<void> successAlertDialogBox(
       }
 
       final height = MediaQuery.of(context).size;
+      final width=MediaQuery.of(context).size.width*0.3;
       return AlertDialog(
         backgroundColor: AppColors.white,
         actions: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              sizedbox(height: 30),
+              sizedbox(height: 30,width: width),
               SvgPicture.asset(images,
                 height: height.height * 0.13,
                 width: height.width * 0.13,
               ),
-              sizedbox(height: 10),
+              sizedbox(height: 10,width: width),
               Text(
                 title_Success,
                 style:
@@ -62,7 +64,7 @@ Future<void> successAlertDialogBox(
                     color: AppColors.sub_title_color),
                     textAlign: TextAlign.center,
               ),
-              sizedbox(height: 48),
+              sizedbox(height: 48,width: width),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
