@@ -47,6 +47,7 @@ class LoginScreen extends StatelessWidget
                         StringConstants.loginnScreentext1.t(context),
                         style: TextStyles.body2(
                           fontWeight: FontWeight.w400,
+                          color: AppColors.app_text_color.withOpacity(0.8)
                         ),
                       ),
                       addVertical(32),
@@ -62,6 +63,8 @@ class LoginScreen extends StatelessWidget
                           ],
                           keyboardType: TextInputType.phone,
                           hintText: StringConstants.enterPhoneNumber.t(context),
+                          hintstyle:TextStyles.body4(
+                            color: AppColors.app_text_color.withOpacity(0.5)) ,
                           suffixIcon: Icon(
                             Icons.clear,
                             color: AppColors.app_text_color,
@@ -83,6 +86,7 @@ class LoginScreen extends StatelessWidget
                               )
                             ],
                           ),
+                          enableBorderColor: AppColors.border_color.withOpacity(0.5),
                         ),
                       ),
                       addVertical(25),
@@ -95,6 +99,7 @@ class LoginScreen extends StatelessWidget
                               style: TextStyles.body2(
                                 fontWeight: FontWeight.w500,
                                 fontSize: 15,
+                                color: AppColors.app_text_color.withOpacity(0.8)
                               ),
                             ),
                           ],
@@ -121,13 +126,14 @@ class LoginScreen extends StatelessWidget
                                     decorationColor: AppColors.sub_title_color,
                                     fontSize: 15,
                                     fontWeight: FontWeight.w400,
-                                    color: AppColors.app_text_color)),
+                                    color: AppColors.app_text_color.withOpacity(0.7))),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 10),
                             child: Text(StringConstants.and.t(context),
                                 style: TextStyles.body2(
-                                    fontWeight: FontWeight.w500, fontSize: 15)),
+                                    fontWeight: FontWeight.w500, fontSize: 15,
+                                    color: AppColors.app_text_color.withOpacity(0.8))),
                           ),
                           InkWell(
                             onTap: () {
@@ -147,7 +153,7 @@ class LoginScreen extends StatelessWidget
                                     decorationColor: AppColors.sub_title_color,
                                     fontSize: 15,
                                     fontWeight: FontWeight.w400,
-                                    color: AppColors.app_text_color)),
+                                    color: AppColors.app_text_color.withOpacity(0.7))),
                           ),
                         ],
                       ),
@@ -171,31 +177,32 @@ class LoginScreen extends StatelessWidget
                         ),
                       ),
                       addVertical(27),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                        ),
-                        child: Row(
-                          //  mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            RichText(
-                              text: TextSpan(
-                                text: StringConstants.needHelpContactUS
-                                    .t(context),
-                                style: TextStyles.body4(),
-                                children: <TextSpan>[
-                                  TextSpan(
-                                    text: StringConstants.loginScreenMail
-                                        .t(context),
-                                    style: TextStyles.body4(
-                                        fontSize: 12,
-                                        color: AppColors.app_primary_color),
-                                  ),
-                                ],
-                              ),
-                            )
-                          ],
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                          ),
+                          child: Row(
+                            //mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  text: StringConstants.needHelpContactUs.t(context),
+                                  style: TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.8)),
+                                  children: <TextSpan>[
+                                    TextSpan(
+                                      text: StringConstants.loginScreenMail
+                                          .t(context),
+                                      style: TextStyles.body4(
+                                          fontSize: 12,
+                                          color: AppColors.app_primary_color),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
                         ),
                       ),
                     ],

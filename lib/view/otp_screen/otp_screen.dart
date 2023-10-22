@@ -29,121 +29,123 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
         backgroundColor: AppColors.app_bgcolor,
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              addVertical(20),
-              CircleAvatar(
-                backgroundColor: AppColors.white,
-                radius: 20,
-                child: InkWell(
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                  child: Icon(
-                    Icons.arrow_back,
-                    color: AppColors.app_text_color,
-                  ),
-                ),
-              ),
-              addVertical(25),
-              Padding(
-                padding: const EdgeInsets.only(left: 20),
-                child: Text(
-                  StringConstants.verifyotp.t(context),
-                  style: TextStyles.subtitle(),
-                ),
-              ),
-              Card(
-                elevation: 0,
-                color: AppColors.white,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadiusDirectional.circular(12)),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      addVertical(20),
-                      Text(
-                        '${StringConstants.enterotptitle.t(context)} ${viewModel.phonenoController.text}',
-                        style: TextStyles.body2(fontWeight: FontWeight.w500),
-                      ),
-                      addVertical(20),
-                      PinCodeTextField(
-                        focusNode: _otpFocusNode,
-                        cursorColor: AppColors.border_color,
-                        pastedTextStyle: TextStyles.body4(
-                            color: AppColors.border_color, fontSize: 32),
-                        textStyle: TextStyles.body4(
-                            color: AppColors.border_color, fontSize: 30),
-                        enablePinAutofill: false,
-                        
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        appContext: context,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        keyboardType: TextInputType.number,
-                        pinTheme: PinTheme(
-                          activeBorderWidth: 0.5,
-                          inactiveBorderWidth: 0.5,
-                          selectedFillColor: AppColors.app_primary_color,
-                          inactiveFillColor: AppColors.blue,
-                          activeColor: AppColors.border_color,
-                          disabledColor: AppColors.border_color,
-                          selectedColor: AppColors.border_color,
-                          inactiveColor: AppColors.border_color,
-                          shape: PinCodeFieldShape.circle,
-                          borderRadius: BorderRadius.circular(33),
-                          fieldHeight: 65,
-                          fieldWidth: 65,
-                        ),
-                        length: 4,
-                        onCompleted: (v) {
-                          viewModel.otpValue = v;
-                        },
-                        onChanged: (value) {},
-                      ),
-                      addVertical(10),
-                      ResendOtpTimer(
-                        onPressed: () {
-                          viewModel.otpSent(context);
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              addVertical(20),
-              Padding(
-                padding: const EdgeInsets.only(left: 10),
-                child: InkWell(
-                  onTap: () {
-                    FocusScope.of(context).unfocus();
-                    Navigator.pushNamed(context, RouteList.loginScreen);
-                  },
-                  child: Text(
-                    StringConstants.editPhoneNumber.t(context),
-                    style: TextStyles.body4(
-                      color: AppColors.border_color,
-                      decoration: TextDecoration.underline,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                addVertical(20),
+                CircleAvatar(
+                  backgroundColor: AppColors.white,
+                  radius: 20,
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Icon(
+                      Icons.arrow_back,
+                      color: AppColors.app_text_color,
                     ),
                   ),
                 ),
-              ),
-              addVertical(30),
-              Center(
-                child: Button(
-                  width: getSize(context).width * 0.68,
-                  text: StringConstants.verifyNow.t(context),
-                  onPressed: () {
-                    viewModel.verifyOtpSent(context);
-                  },
+                addVertical(25),
+                Padding(
+                  padding: const EdgeInsets.only(left: 20,bottom: 12),
+                  child: Text(
+                    StringConstants.verifyotp.t(context),
+                    style: TextStyles.subtitle(),
+                  ),
                 ),
-              ),
-            ],
+                Card(
+                  elevation: 0,
+                  color: AppColors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusDirectional.circular(12)),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        addVertical(20),
+                        Text(
+                          '${StringConstants.enterotptitle.t(context)} ${viewModel.phonenoController.text}',
+                          style: TextStyles.body2(fontWeight: FontWeight.w500),
+                        ),
+                        addVertical(20),
+                        PinCodeTextField(
+                          focusNode: _otpFocusNode,
+                          cursorColor: AppColors.border_color,
+                          pastedTextStyle: TextStyles.body4(
+                              color: AppColors.border_color, fontSize: 32),
+                          textStyle: TextStyles.body4(
+                              color: AppColors.border_color, fontSize: 30),
+                          enablePinAutofill: false,
+                          
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          appContext: context,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          keyboardType: TextInputType.number,
+                          pinTheme: PinTheme(
+                            activeBorderWidth: 0.5,
+                            inactiveBorderWidth: 0.5,
+                            selectedFillColor: AppColors.app_primary_color,
+                            inactiveFillColor: AppColors.blue,
+                            activeColor: AppColors.border_color,
+                            disabledColor: AppColors.border_color,
+                            selectedColor: AppColors.border_color,
+                            inactiveColor: AppColors.border_color,
+                            shape: PinCodeFieldShape.circle,
+                            borderRadius: BorderRadius.circular(33),
+                            fieldHeight: 65,
+                            fieldWidth: 65,
+                          ),
+                          length: 4,
+                          onCompleted: (v) {
+                            viewModel.otpValue = v;
+                          },
+                          onChanged: (value) {},
+                        ),
+                        addVertical(10),
+                        ResendOtpTimer(
+                          onPressed: () {
+                            viewModel.otpSent(context);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                addVertical(20),
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: InkWell(
+                    onTap: () {
+                      FocusScope.of(context).unfocus();
+                      Navigator.pushNamed(context, RouteList.loginScreen);
+                    },
+                    child: Text(
+                      StringConstants.editPhoneNumber.t(context),
+                      style: TextStyles.body4(
+                        color: AppColors.border_color,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ),
+                addVertical(30),
+                Center(
+                  child: Button(
+                    width: getSize(context).width * 0.68,
+                    text: StringConstants.verifyNow.t(context),
+                    onPressed: () {
+                      viewModel.verifyOtpSent(context);
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

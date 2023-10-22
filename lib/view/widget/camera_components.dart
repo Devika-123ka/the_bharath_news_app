@@ -44,7 +44,7 @@ class CameraBottomSheetDesign extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: getSize(context).height * 0.3,
+      height: getSize(context).height * 0.4,
       color: AppColors.white,
       child: Center(
         child: Padding(

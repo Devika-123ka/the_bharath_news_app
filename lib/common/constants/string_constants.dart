@@ -22,7 +22,7 @@ class StringConstants {
   static const String welcometobharatnews = "welcometobharatnews";
 
   static const String termsofUse = 'termsofUse';
-  static const String needHelpContactUS = 'needHelpContactUS';
+  static const String needHelpContactUs = 'needHelpContactUs';
   static const String loginScreenMail = 'loginScreenMail';
   static const String elonMusk = "elonMusk";
   static const String feedMainContent = "feedMainContent";

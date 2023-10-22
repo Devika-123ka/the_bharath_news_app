@@ -32,6 +32,7 @@ class ProfileScreen extends StatelessWidget
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
+          backgroundColor: AppColors.white,
           automaticallyImplyLeading: false,
           title: Padding(
             padding: const EdgeInsets.all(15),
@@ -91,7 +92,7 @@ class ProfileScreen extends StatelessWidget
                                 );
                               } else {
                                 return Padding(
-                                  padding: const EdgeInsets.all(8.0),
+                                  padding: const EdgeInsets.all(20),
                                   child: Align(
                                     alignment: Alignment.topLeft,
                                     child: Text(
@@ -142,8 +143,8 @@ class ProfileScreen extends StatelessWidget
                           ),
                         ),
                         Positioned(
-                            right: 2,
-                            bottom: 10,
+                            right: 16,
+                            bottom: 16,
                             child: InkWell(
                                 onTap: () {
                                   deleteImage(context);
@@ -168,8 +169,8 @@ class ProfileScreen extends StatelessWidget
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.name,
                             hintText: StringConstants.fullName.t(context),
-                            hintstyle: TextStyles.body2(
-                                color: AppColors.sub_title_color),
+                            hintstyle: TextStyles.body4(
+                    color: AppColors.app_text_color.withOpacity(0.5)),
                             prefixIcon: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -231,8 +232,8 @@ class ProfileScreen extends StatelessWidget
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.emailAddress,
                             hintText: StringConstants.email.t(context),
-                            hintstyle: TextStyles.body2(
-                                color: AppColors.sub_title_color),
+                            hintstyle: TextStyles.body4(
+                            color: AppColors.app_text_color.withOpacity(0.5)),
                             prefixIcon: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -279,13 +280,13 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.dob.t(context)),
                           InputTextField(
                             controller: profileViewModel.dateOfBirthController,
-                            isfilled: true,
+                            isfilled: true,               
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.phone,
                             hintText: StringConstants.dateOfBirth.t(context),
-                            hintstyle: TextStyles.body2(
-                                color: AppColors.sub_title_color),
-                            contentPadding: EdgeInsets.only(left: 20),
+                            hintstyle: TextStyles.body4(
+                            color: AppColors.app_text_color.withOpacity(0.5)),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 20),
                             suffixIcon: InkWell(
                                 onTap: () {
                                   _selectDate(
@@ -388,6 +389,7 @@ class ProfileScreen extends StatelessWidget
             title,
             style: TextStyles.body2(),
           ),
+          contentPadding: EdgeInsets.only(left: 20,right: 10),
           trailing: Icon(
             icon ?? Icons.keyboard_arrow_right,
           )),
