@@ -14,70 +14,65 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: DefaultTabController(
-        length: 3,
-        child: Scaffold(
-          appBar: AppBar(
-            elevation: 0,
-            bottom: TabBar(
-              labelPadding: EdgeInsets.all(8),
-              indicatorColor: AppColors.app_primary_color,
-              labelColor: AppColors.black,
-              dividerColor: AppColors.slidercolor.withOpacity(0.3),
-              indicatorSize: TabBarIndicatorSize.tab,
-              unselectedLabelColor: AppColors.app_text_color,
-              unselectedLabelStyle: TextStyles.body1(),
-              labelStyle: TextStyles.body1(),
-              tabs: [
-                Tab(
-                  text: (StringConstants.liked.t(context)),
-                ),
-                Tab(
-                  text: (StringConstants.followed.t(context)),
-                ),
-                Tab(
-                  text: (StringConstants.polls.t(context)),
-                ),
-              ],
-            ),
-            title: Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: Text(
-                StringConstants.allLiked.t(context),
-                style: TextStyles.subtitle(),
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          bottom: TabBar(
+            labelPadding: EdgeInsets.all(8),
+            indicatorColor: AppColors.app_primary_color,
+            labelColor: AppColors.black,
+            dividerColor: AppColors.slidercolor.withOpacity(0.3),
+            indicatorSize: TabBarIndicatorSize.tab,
+            unselectedLabelColor: AppColors.app_text_color,
+            unselectedLabelStyle: TextStyles.body1(),
+            labelStyle: TextStyles.body1(),
+            tabs: [
+              Tab(
+                text: (StringConstants.liked.t(context)),
               ),
-            ),
-            backgroundColor: AppColors.slidercolor.withOpacity(0.3),
-          ),
-          body: //Center(
-              //   child: Text('Coming Soon',style: TextStyles.subtitle(fontSize: 32),),
-              // ),
-              TabBarView(
-            children: [
-              Column(
-                children: [
-                  addVertical(20),
-                  Expanded(child: LikedFeedScreens()),
-                ],
+              Tab(
+                text: (StringConstants.followed.t(context)),
               ),
-              Column(
-                children: [
-                  addVertical(20),
-                  Expanded(child: FollowedScreens()),
-                ],
-              ),
-              Column(
-                children: [
-                  addVertical(20),
-                  Expanded(child: PollScreens()),
-                ],
+              Tab(
+                text: (StringConstants.polls.t(context)),
               ),
             ],
           ),
+          title: Padding(
+            padding: const EdgeInsets.only(left: 15),
+            child: Text(
+              StringConstants.allLiked.t(context),
+              style: TextStyles.subtitle(),
+            ),
+          ),
           backgroundColor: AppColors.slidercolor.withOpacity(0.3),
-        ), 
+        ),
+        body: 
+            TabBarView(
+          children: [
+            Column(
+              children: [
+                addVertical(20),
+                Expanded(child: LikedFeedScreens()),
+              ],
+            ),
+            Column(
+              children: [
+                addVertical(20),
+                Expanded(child: FollowedScreens()),
+              ],
+            ),
+            Column(
+              children: [
+                addVertical(20),
+                Expanded(child: PollScreens()),
+              ],
+            ),
+          ],
+        ),
+        backgroundColor: AppColors.slidercolor.withOpacity(0.3),
       ),
     );
   }

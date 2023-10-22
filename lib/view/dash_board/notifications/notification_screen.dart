@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+
+import '../../../common/constants/text_styles.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../core/api_mixin.dart';
-import 'allnotification_screen.dart';
 
 class NotificationScreen extends StatelessWidget with BaseContextHelpers{
   const NotificationScreen({super.key});
@@ -20,12 +21,15 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
         padding: const EdgeInsets.only(top: 23,bottom: 21,left: 20),
         child: Text( StringConstants.allNotification.t(context),),
       ),),
-      body:  Column(
+      body:Center(
+        child: Text('Coming Soon',style:TextStyles.subtitle(fontSize: 32),),
+      )
+     /* body:  Column(
         children: [
           addVertical(25),
           Expanded(child: AllNotificationScreen()),
         ],
-      ) ,
+      ) ,*/
     );
   }
 }
