@@ -5,7 +5,7 @@ import '../data/local_storage.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/sent_otp_entity.dart';
 import '../models/Entity/verify_otp_entity.dart';
-import '../utils/alert_dialog.dart';
+import '../utils/sucess_alert_dialog.dart';
 import '../view/widget/loader.dart';
 import '../repository/auth_repository.dart';
 
@@ -20,8 +20,18 @@ class AuthViewModel with ChangeNotifier {
         .sentOtp(SentOtpEntity(phoneNumber: phonenoController.text));
     hideLoader(context);
     if (result.status == 200) {
-      showSnackBarMessage(context, result.message ?? "");
-      Navigator.pushNamed(context, RouteList.otpScreen);
+      showDialog(context: context, builder: (_){
+        return AlertDialog(
+          title: Text(result.message??""),
+          content: InkWell(
+            onTap: () {
+               Navigator.pushNamed(context, RouteList.otpScreen);
+            },
+            child: Text("Ok")),
+        );
+      });
+     
+     
     } else {
       showSnackBarMessage(context, result.message ?? "");
     }

@@ -327,7 +327,7 @@ class ProfileScreen extends StatelessWidget
                                               .t(context),
                                           uri: ApiConstants.aboutUs,
                                         )));
-                          }, Icons.keyboard_arrow_right),
+                          }, Icons.keyboard_arrow_right,context),
                           addVertical(20),
                           _listTile(StringConstants.fAQ.t(context), () {
                             Navigator.push(
@@ -337,7 +337,7 @@ class ProfileScreen extends StatelessWidget
                                           title: StringConstants.fAQ.t(context),
                                           uri: ApiConstants.fAQ,
                                         )));
-                          }, Icons.keyboard_arrow_right),
+                          }, Icons.keyboard_arrow_right,context),
                           addVertical(20),
                           _listTile('Contact Us', () {
                             Navigator.push(
@@ -347,11 +347,11 @@ class ProfileScreen extends StatelessWidget
                                           title: 'Contact Us',
                                           uri: ApiConstants.contactUs,
                                         )));
-                          }, Icons.keyboard_arrow_right),
+                          }, Icons.keyboard_arrow_right,context),
                           addVertical(20),
                           _listTile("Log Out", () {
                             logoutWidget(context);
-                          }, Icons.logout),
+                          }, Icons.logout,context),
                           addVertical(20),
                         ],
                       ),
@@ -376,19 +376,23 @@ class ProfileScreen extends StatelessWidget
     String title,
     Function()? onTap,
     IconData? icon,
+    BuildContext context
   ) {
     return Container(
+      
       decoration: BoxDecoration(
         color: AppColors.app_bgcolor,
         borderRadius: BorderRadius.circular(30),
       ),
       child: ListTile(
+       
           onTap: onTap,
           title: Text(
             title,
             style: TextStyles.body2(),
           ),
           trailing: Icon(
+            
             icon ?? Icons.keyboard_arrow_right,
           )),
     );

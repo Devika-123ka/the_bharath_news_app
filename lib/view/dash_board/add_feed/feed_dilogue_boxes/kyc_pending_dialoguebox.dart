@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../common/constants/image_constants.dart';
-import '../../../../utils/alert_dialog.dart';
+import '../../../../utils/sucess_alert_dialog.dart';
 
  kycPending(BuildContext context){
   return successAlertDialogBox(context,

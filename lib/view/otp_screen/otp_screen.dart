@@ -40,6 +40,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 child: InkWell(
                   onTap: () {
                     Navigator.pop(context);
+                    viewModel.phonenoController.clear();
                   },
                   child: Icon(
                     Icons.arrow_back,

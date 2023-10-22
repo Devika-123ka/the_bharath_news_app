@@ -16,5 +16,6 @@ class ApiConstants {
   static const String addLikeEndPoint = "news/likesAddingToFeed";
   static const String deleteLikeEndPoint = "news/deleteLike";
   static const String profileUpdate = "user/profileUpdate";
+  static const String getProfile = "user/getProfileDetails";
   static const String getAllMyLikes = "news/getAllMyLikes";
 }
