@@ -20,16 +20,8 @@ class AuthViewModel with ChangeNotifier {
         .sentOtp(SentOtpEntity(phoneNumber: phonenoController.text));
     hideLoader(context);
     if (result.status == 200) {
-      showDialog(context: context, builder: (_){
-        return AlertDialog(
-          title: Text(result.message??""),
-          content: InkWell(
-            onTap: () {
-               Navigator.pushNamed(context, RouteList.otpScreen);
-            },
-            child: Text("Ok")),
-        );
-      });
+      showSnackBarMessage(context, result.message ?? "");
+      Navigator.pushNamed(context, RouteList.otpScreen);
      
      
     } else {
