@@ -24,7 +24,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
       body:Center(
         child: Text('Coming Soon',style:TextStyles.subtitle(fontSize: 32),),
       )
-     /* Column(
+     /* body:  Column(
         children: [
           addVertical(25),
           Expanded(child: AllNotificationScreen()),

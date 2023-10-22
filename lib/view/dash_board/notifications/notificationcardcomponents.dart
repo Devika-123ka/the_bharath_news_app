@@ -54,13 +54,16 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                     Card(
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15)),
+                          borderRadius: BorderRadius.circular(20)),
                       color: const Color.fromRGBO(217, 217, 217, 1),
-                      child: Image.network(
-                        gallery,
-                        fit: BoxFit.cover,
-                        height: getSize(context).height * 0.14,
-                        width: getSize(context).width * 0.23,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(15),
+                        child: Image.network(
+                          gallery,
+                          fit: BoxFit.cover,
+                          height: getSize(context).height * 0.14,
+                          width: getSize(context).width * 0.23,
+                        ),
                       ),
                     ),
                     Flexible(

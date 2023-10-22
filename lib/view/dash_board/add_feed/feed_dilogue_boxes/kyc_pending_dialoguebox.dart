@@ -22,6 +22,7 @@ accountBlocked(BuildContext context){
 
 kycUpdated(BuildContext context){
   return successAlertDialogBox(context,
+  
    ImageConstants.sucessfullimage,
     'KYC updated Successfully',
      "We will verify your Aadhaar card and\n we will update you soon to active\n your journalist profile.",

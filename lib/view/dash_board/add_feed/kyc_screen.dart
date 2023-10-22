@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import '../../../view_model/dropdown_view_model.dart';
+import '../../../common/constants/constantdata.dart';
+import '../../../view_model/kyc_detail_update_viewmodel.dart';
 import '../../../core/api_constants.dart';
 import '../../widget/drop_down_component.dart';
 import '../../../common/constants/app_colors.dart';
@@ -22,11 +24,10 @@ class KycScreen extends StatelessWidget
     with BaseContextHelpers, ValidationMixins {
   KycScreen({super.key});
   final _formKey = GlobalKey<FormState>();
-  TextEditingController nameController = TextEditingController();
-  TextEditingController aadhaarNumberController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
-    final dropdownviewModel = Provider.of<DropDownViewModel>(context);
+    final kycdetailviewmodel=Provider.of<KycDetailsUpdate>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -121,7 +122,7 @@ class KycScreen extends StatelessWidget
                   ),
                 ),
                 InputTextField(
-                  controller: aadhaarNumberController,
+                  controller: kycdetailviewmodel.adarNoController,
                   validator: isValidAadharNumber,
                   isfilled: true,
                   fillcolor: AppColors.white,
@@ -140,7 +141,7 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.fullNameasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
-                  controller: nameController,
+                  controller: kycdetailviewmodel.displayNameController,
                   validator: validateFirstName,
                   inputFormatters: [
                     LengthLimitingTextInputFormatter(30),
@@ -171,6 +172,7 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
+                  controller:kycdetailviewmodel. dateOfBirthController,
                   isfilled: true,
                   fillcolor: AppColors.white,
                   inputFormatters: [
@@ -182,17 +184,22 @@ class KycScreen extends StatelessWidget
                   hintstyle: TextStyles.body2(
                       color: AppColors.sub_title_color.withOpacity(0.4)),
                   contentPadding: EdgeInsets.only(left: 20),
-                  suffixIcon: Image.asset(ImageConstants.calender),
+                  suffixIcon: InkWell(
+                    onTap: (){
+                      _selectDate(
+                 context,kycdetailviewmodel.dateOfBirthController.text,kycdetailviewmodel.dateOfBirthController);
+                    },
+                    child: Image.asset(ImageConstants.calender)),
                   enableBorderColor: AppColors.white,
                 ),
                 addVertical(15),
                 title(StringConstants.genderasperAadhaarcard.t(context)),
                 addVertical(8),
                 ValueListenableBuilder(
-                    valueListenable: dropdownviewModel.gendervalueNotifier,
+                    valueListenable: kycdetailviewmodel.gendervalueNotifier,
                     builder: (context, value, child) => CustomDropDown(
                           value: value,
-                          items: dropdownviewModel.gender
+                          items: constantData.gender
                               .map((e) => DropdownMenuItem<String>(
                                     child: Text(e),
                                     value: e,
@@ -202,7 +209,7 @@ class KycScreen extends StatelessWidget
                           hintstyle: TextStyles.body2(
                               color: AppColors.app_text_color, fontSize: 14),
                           onChanged: (v) {
-                            dropdownviewModel.gendervalueNotifier.value =
+                            kycdetailviewmodel.gendervalueNotifier.value =
                                 v as String?;
                           },
                         )),
@@ -210,6 +217,7 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.addressasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
+                  controller: kycdetailviewmodel.addressController,
                   isfilled: true,
                   fillcolor: AppColors.white,
                   keyboardType: TextInputType.name,
@@ -228,9 +236,12 @@ class KycScreen extends StatelessWidget
         bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.submit.t(context),
           onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              Navigator.pushNamed(context, RouteList.feedCreatingScreen);
-            }
+           
+             if (_formKey.currentState!.validate()) {
+              kycdetailviewmodel.addallKycDetails(context);
+         
+               Navigator.pushNamed(context, RouteList.feedStepOne);
+             }
           },
         ));
   }
@@ -243,5 +254,27 @@ class KycScreen extends StatelessWidget
         style: TextStyles.body4(),
       ),
     );
+  }
+  Future<void> _selectDate(BuildContext context, String initialDate,TextEditingController controller) async {
+    DateTime currentDate = DateTime.now();
+    if (initialDate.isNotEmpty) {
+      final initial = DateTime.parse(initialDate);
+      if (currentDate.isAfter(initial)) {
+        currentDate = initial;
+      }
+    }
+
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: currentDate,
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+    );
+
+    if (picked != null) {
+      final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
+    
+      controller.text = formattedDate;
+    }
   }
 }

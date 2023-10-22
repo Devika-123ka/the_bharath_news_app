@@ -1,23 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/constantdata.dart';
+import '../../../../view_model/create_feed_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
-import '../../../../view_model/dropdown_view_model.dart';
 import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/drop_down_component.dart';
-
 
 // ignore: must_be_immutable
 class FeedStepOne extends StatelessWidget with BaseContextHelpers {
   FeedStepOne({super.key});
   @override
   Widget build(BuildContext context) {
-      final dropdownviewModel = Provider.of<DropDownViewModel>(context);
+    final addStatesViewmodel = Provider.of<CreateFeedViewModel>(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.app_bgcolor,
@@ -37,108 +38,121 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-             stepper(AppColors.white,
-              AppColors.app_primary_color,
-               AppColors.app_primary_color,
-                '1', AppColors.app_primary_color,'Step 1'),
-                stepper(AppColors.border_color.withOpacity(0.3),
-                 AppColors.circular_avatar_color, 
-                 AppColors.border_color.withOpacity(0.3),
-                  '2',
-                   AppColors.circular_avatar_color,
+                stepper(
+                    AppColors.white,
+                    AppColors.app_primary_color,
+                    AppColors.app_primary_color,
+                    '1',
+                    AppColors.app_primary_color,
+                    'Step 1'),
+                stepper(
+                    AppColors.border_color.withOpacity(0.3),
+                    AppColors.circular_avatar_color,
+                    AppColors.border_color.withOpacity(0.3),
+                    '2',
+                    AppColors.circular_avatar_color,
                     'Step 2'),
-                     stepper(AppColors.border_color.withOpacity(0.3),
-                 AppColors.circular_avatar_color, 
-                 AppColors.border_color.withOpacity(0.3),
-                  '3',
-                   AppColors.circular_avatar_color,
-                    'Step 3'),                  
+                stepper(
+                    AppColors.border_color.withOpacity(0.3),
+                    AppColors.circular_avatar_color,
+                    AppColors.border_color.withOpacity(0.3),
+                    '3',
+                    AppColors.circular_avatar_color,
+                    'Step 3'),
               ],
             ),
             addVertical(15),
-          LinearProgressIndicator(
-            minHeight: getSize(context).height*0.003,
-            borderRadius: BorderRadius.circular(100),
-            backgroundColor: AppColors.profilecolor,
-            value: 0.3,
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
-          ),
-           addVertical(20),
+            LinearProgressIndicator(
+              minHeight: getSize(context).height * 0.003,
+              borderRadius: BorderRadius.circular(100),
+              backgroundColor: AppColors.profilecolor,
+              value: 0.3,
+              valueColor:
+                  AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
+            ),
+            addVertical(20),
             titleHeading(
               StringConstants.selectFeedType.t(context),
             ),
             addVertical(8),
-              ValueListenableBuilder(valueListenable:dropdownviewModel.newfeedvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.newfeed.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText:"Select Feed Type",
-                        
-                                  onChanged: (v) { 
-                                    dropdownviewModel.newfeedvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
-          
+            ValueListenableBuilder(
+                valueListenable: addStatesViewmodel.newfeedvalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: constantData.newfeed
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e),
+                                value: e,
+                              ))
+                          .toList(),
+                      hintText: "Select Feed Type",
+                      onChanged: (v) {
+                        addStatesViewmodel.newfeedvalueNotifier.value =
+                            v as String?;
+                      },
+                    )),
             addVertical(10),
-            titleHeading(
-             "Select State"
-            ),
+            titleHeading("Select State"),
             addVertical(8),
-           
-              ValueListenableBuilder(valueListenable:dropdownviewModel.statevalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.state.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
-                         hintText: "Select State",
-                         
-                                  onChanged: (v) { 
-                                    dropdownviewModel.statevalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
+            ValueListenableBuilder(
+                valueListenable: addStatesViewmodel.statevalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: addStatesViewmodel.statesData
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e.state ?? "",
+                                    style: TextStyles.body2()),
+                                value: e.state,
+                              ))
+                          .toList(),
+                      hintText: "Select State",
+                      onChanged: (v) {
+                        addStatesViewmodel.statevalueNotifier.value =
+                            v as String?;
+                        addStatesViewmodel.filterDistricts();
+                      },
+                    )),
             addVertical(10),
             titleHeading(StringConstants.selectDistricts.t(context)),
             addVertical(8),
-            ValueListenableBuilder(valueListenable:dropdownviewModel.distvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.district.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
-                         hintText: "Select district",
-                        
-                                  onChanged: (v) { 
-                                    dropdownviewModel.distvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
+            ValueListenableBuilder(
+                valueListenable: addStatesViewmodel.distvalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: addStatesViewmodel.districtdata
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e, style: TextStyles.body2()),
+                                value: e,
+                              ))
+                          .toList(),
+                      hintText: "Select district",
+                      onChanged: (v) {
+                        addStatesViewmodel.distvalueNotifier.value =
+                            v as String?;
+                      },
+                    )),
             addVertical(10),
             titleHeading(
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
-            ValueListenableBuilder(valueListenable:dropdownviewModel.categoryvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.categotyList.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
-                         hintText: "Select Catgory",
-                        
-                                  onChanged: (v) { 
-                                    dropdownviewModel.categoryvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
+            ValueListenableBuilder(
+                valueListenable: addStatesViewmodel.categoryvalueNotifier,
+                builder: (context, value, child) => CustomDropDown(
+                      value: value,
+                      items: addStatesViewmodel.categoryData
+                          .map((e) => DropdownMenuItem<String>(
+                                child: Text(e.categoryName ?? "",
+                                    style: TextStyles.body2()),
+                                value: e.categoryName,
+                              ))
+                          .toList(),
+                      hintText: "Select Category",
+                      onChanged: (v) {
+                        addStatesViewmodel.categoryvalueNotifier.value =
+                            v as String?;
+                      },
+                    )),
             Spacer(),
           ],
         ),
@@ -146,7 +160,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.next.t(context),
         onPressed: () {
-          Navigator.pushNamed(context, RouteList.feedStepTwo);
+          if (addStatesViewmodel.validationDropDown(context)) {
+            Navigator.pushNamed(context, RouteList.feedStepTwo);
+          }
         },
       ),
     );
@@ -158,7 +174,14 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       child: Text(title, style: TextStyles.body2()),
     );
   }
-  Widget stepper(Color insidebackgroundcolor,Color numbercolor,Color bordercolor,String stepnumber,Color textcolor,String stepnumbertext){
+
+  Widget stepper(
+      Color insidebackgroundcolor,
+      Color numbercolor,
+      Color bordercolor,
+      String stepnumber,
+      Color textcolor,
+      String stepnumbertext) {
     return Row(
       children: [
         CircleAvatar(
@@ -167,11 +190,19 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
           child: CircleAvatar(
             radius: 12,
             backgroundColor: insidebackgroundcolor,
-            child: Text(stepnumber,style: TextStyles.body4(fontWeight: FontWeight.w500,color: numbercolor),),
+            child: Text(
+              stepnumber,
+              style: TextStyles.body4(
+                  fontWeight: FontWeight.w500, color: numbercolor),
+            ),
           ),
         ),
         addHorizontal(10),
-        Text(stepnumbertext,style: TextStyles.caption2(fontWeight: FontWeight.w500,color: textcolor),)
+        Text(
+          stepnumbertext,
+          style: TextStyles.caption2(
+              fontWeight: FontWeight.w500, color: textcolor),
+        )
       ],
     );
   }

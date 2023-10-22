@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import '../../../common/constants/app_colors.dart';
@@ -17,7 +17,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-       final dropdownviewModel = Provider.of<DropDownViewModel>(context);
+   
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
@@ -129,4 +129,4 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       
     );
   }
-}
+}*/
