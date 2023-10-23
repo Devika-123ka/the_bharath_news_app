@@ -32,7 +32,7 @@ class Routes {
       RouteList.onboardingScreen: (context) => OnBoardingScreen(),
       RouteList.preLoginScreen: (context) => PreLoginScreen(),
       RouteList.homeScreen: (context) => BottomNavigationHome(),
-      RouteList.creatingFeedLoginScreen: (context) => CreatingFeedLoginScreen(),
+      RouteList.creatingFeedLoginScreen: (context) => CreatingFeedScreen(),
       RouteList.profileScreen: (context) => ProfileScreen(),
       RouteList.feedCreatingScreen: (context) => FeedCreatingScreen(),
       RouteList.feedStepOne: (context) => FeedStepOne(),
