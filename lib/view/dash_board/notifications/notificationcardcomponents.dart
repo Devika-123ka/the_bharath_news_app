@@ -82,7 +82,7 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                                         fontSize: 16),
                                     children: <TextSpan>[
                                   TextSpan(
-                                    text: "By ",
+                                    text: " By ",
                                     style: TextStyles.body1(
                                         fontWeight: FontWeight.normal,
                                         color: AppColors.app_text_color,
