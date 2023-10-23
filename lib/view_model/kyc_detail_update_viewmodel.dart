@@ -8,7 +8,7 @@ import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_dilogue_boxes/
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 
-
+//Pending,Approve,Reject,Join
 class KycDetailsUpdate extends  ChangeNotifier {
 final createFeedRepository=CreateFeedRepository();
 final profileRepository=ProfileRepository();
