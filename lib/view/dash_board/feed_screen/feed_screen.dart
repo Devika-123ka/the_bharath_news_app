@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/add_feed_screen.dart';
 import 'package:the_bharat_news_app/view/dash_board/feed_screen/ads_screen.dart';
 
 import '../../../common/constants/app_colors.dart';
