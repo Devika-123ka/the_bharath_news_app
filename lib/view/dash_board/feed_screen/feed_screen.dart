@@ -16,23 +16,25 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
         child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
           body: PageView(
-              scrollDirection: Axis.vertical,
-              children: _dashBoardViewModel.newsData
-                  .map((e) => InkWell(
-                     splashColor: Colors.transparent, 
-      highlightColor: Colors.transparent,
-                  enableFeedback: false,
-                    onTap: _dashBoardViewModel.toggleBottomNavigationBar,
-                    child: FeedContent(
+            scrollDirection: Axis.vertical,
+            children: _dashBoardViewModel.newsData
+                .map((e) => InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      enableFeedback: false,
+                      onTap: _dashBoardViewModel.toggleBottomNavigationBar,
+                      child: FeedContent(
                         title: e.title ?? '',
                         derscription: e.content ?? '',
                         news_image: e.thumbNail ?? '',
-                        feedWriterName: '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}',
+                        feedWriterName:
+                            '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}',
                         isLike: e.isLike ?? false,
-                        postId: e.id,),
-                  ))
-                  .toList(),
-            ),
+                        postId: e.id,
+                      ),
+                    ))
+                .toList(),
+          ),
         ),
       ),
     );

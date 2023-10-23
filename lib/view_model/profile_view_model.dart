@@ -18,18 +18,19 @@ class ProfileViewModel extends ChangeNotifier {
   final formKey = GlobalKey<FormState>();
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
-   TextEditingController phonenoController = TextEditingController();
+  TextEditingController phonenoController = TextEditingController();
   TextEditingController dateOfBirthController = TextEditingController();
   ValueNotifier<String?> genderNotifier = ValueNotifier(null);
-    ProfileViewModel(){
-      GetProfileDetails();
-    }
+  ProfileViewModel() {
+    GetProfileDetails();
+  }
   Future<void> profileUpdate(BuildContext context) async {
-    final img = Provider.of<ImagedpSelector>(context,listen: false);
+    final img = Provider.of<ImagedpSelector>(context, listen: false);
     final userId = await LocalStorage.getUserId();
     final payload = {
       'files': [
-        await MultipartFile.fromFile(img.image?.path ?? '', filename: img.image?.path)
+        await MultipartFile.fromFile(img.image?.path ?? '',
+            filename: img.image?.path)
       ],
       'id': userId,
       'displayName': nameController.text,
@@ -44,38 +45,51 @@ class ProfileViewModel extends ChangeNotifier {
     final result = await profileRepository.profile(formData);
     hideLoader(context);
     if (result.status == 200) {
-   showDialog(context: context, builder: (_){
-    return  AlertDialog(
-    title: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: SizedBox(
-          width: MediaQuery.of(context).size.width*0.9,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-            SvgPicture.asset(ImageConstants.sucessimg,width: MediaQuery.of(context).size.width*0.2),
-            Text("Profile Updated Successfully",style: TextStyles.body1(color: AppColors.searchcolor,fontSize: 20),),
-            Text("You can edit anytime if you need.",style: TextStyles.body2(color: AppColors.sub_title_color),)
-          ],),
-        ),
-      ),
-    );
-   });
+      GetProfileDetails();
+      showDialog(
+          context: context,
+          builder: (_) {
+            return AlertDialog(
+              title: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(ImageConstants.sucessimg,
+                          width: MediaQuery.of(context).size.width * 0.2),
+                      Text(
+                        "Profile Updated Successfully",
+                        style: TextStyles.body1(
+                            color: AppColors.searchcolor, fontSize: 20),
+                      ),
+                      Text(
+                        "You can edit anytime if you need.",
+                        style:
+                            TextStyles.body2(color: AppColors.sub_title_color),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            );
+          });
     }
     notifyListeners();
   }
 
-  Future<void> GetProfileDetails()async{
-     final userId = await LocalStorage.getUserId();
-    final result = await profileRepository.getProfile(GetProfileEntity(id: userId));
-    if(result.status == 200){
-      emailController.text=result.response?.email??"";
-      genderNotifier.value= result.response?.gender ?? "";
-      nameController.text= result.response?.displayName ?? "";
-      phonenoController.text= result.response?.phoneNumber ?? "";
-      dateOfBirthController.text = result.response?.dateOfBirth ??"";
-      }
+  Future<void> GetProfileDetails() async {
+    final userId = await LocalStorage.getUserId();
+    final result =
+        await profileRepository.getProfile(GetProfileEntity(id: userId));
+    if (result.status == 200) {
+      emailController.text = result.response?.email ?? "";
+      nameController.text = result.response?.displayName ?? "";
+      phonenoController.text = result.response?.phoneNumber ?? "";
+      dateOfBirthController.text = result.response?.dateOfBirth ?? "";
+    }
     notifyListeners();
   }
 }

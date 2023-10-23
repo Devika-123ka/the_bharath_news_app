@@ -56,7 +56,7 @@ class AuthViewModel with ChangeNotifier {
       await LocalStorage.setId(result.response?.id??"");
     Provider.of<DashBoardViewModel>(context,listen: false).getAllFeeds();
     Provider.of<LikesViewModel>(context,listen: false).GetMyLikesList();
-    Provider.of<ProfileViewModel>(context,listen: false).profileUpdate(context);
+    Provider.of<ProfileViewModel>(context,listen: false).GetProfileDetails();
     } else {
       showSnackBarMessage(context, result.message ?? "");
     }
