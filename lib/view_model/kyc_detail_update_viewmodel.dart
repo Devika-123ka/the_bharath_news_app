@@ -9,6 +9,12 @@ import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 
 //Pending,Approve,Reject,Join
+/* 
+join- go to join screen
+pending-go to alertdialoguebox that shows pending
+reject-go to alertdialoguebox that shows reject
+approve-go to alertdialogue box that shows approved and then go to create screen
+ */
 class KycDetailsUpdate extends  ChangeNotifier {
 final createFeedRepository=CreateFeedRepository();
 final profileRepository=ProfileRepository();
