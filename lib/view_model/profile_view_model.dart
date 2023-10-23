@@ -22,16 +22,16 @@ class ProfileViewModel extends ChangeNotifier {
   TextEditingController dateOfBirthController = TextEditingController();
   ValueNotifier<String?> genderNotifier = ValueNotifier(null);
   ProfileViewModel() {
-    GetProfileDetails();
+    getProfileDetails();
   }
   Future<void> profileUpdate(BuildContext context) async {
     final img = Provider.of<ImagedpSelector>(context, listen: false);
     final userId = await LocalStorage.getUserId();
     final payload = {
-      'files': [
-        await MultipartFile.fromFile(img.image?.path ?? '',
-            filename: img.image?.path)
-      ],
+      // 'files': [
+      //  await  MultipartFile.fromFile(img.image?.path ?? '',
+      //       filename: img.image?.path)
+      // ],
       'id': userId,
       'displayName': nameController.text,
       'gender': genderNotifier.value,
@@ -45,7 +45,7 @@ class ProfileViewModel extends ChangeNotifier {
     final result = await profileRepository.profile(formData);
     hideLoader(context);
     if (result.status == 200) {
-      GetProfileDetails();
+      getProfileDetails();
       showDialog(
           context: context,
           builder: (_) {
@@ -80,7 +80,7 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> GetProfileDetails() async {
+  Future<void> getProfileDetails() async {
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));

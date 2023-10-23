@@ -35,7 +35,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
       ),
       body: RefreshIndicator(
         onRefresh: () {
-          return likesViewModel.GetMyLikesList();
+          return likesViewModel.getMyLikesList();
         },
         child: ListView.builder(
           itemCount: likesViewModel.likeList.length,

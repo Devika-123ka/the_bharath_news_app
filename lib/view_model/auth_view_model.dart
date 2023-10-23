@@ -26,8 +26,6 @@ class AuthViewModel with ChangeNotifier {
     if (result.status == 200) {
       showSnackBarMessage(context, result.message ?? "");
       Navigator.pushNamed(context, RouteList.otpScreen);
-     
-     
     } else {
       showSnackBarMessage(context, result.message ?? "");
     }
@@ -53,10 +51,10 @@ class AuthViewModel with ChangeNotifier {
       await LocalStorage.setKycStatus(result.response?.kycStatus ?? '');
       await LocalStorage.setGender(result.response?.gender ?? '');
       await LocalStorage.setDataBirth(result.response?.dateOfBirth ?? '');
-      await LocalStorage.setId(result.response?.id??"");
-    Provider.of<DashBoardViewModel>(context,listen: false).getAllFeeds();
-    Provider.of<LikesViewModel>(context,listen: false).GetMyLikesList();
-    Provider.of<ProfileViewModel>(context,listen: false).GetProfileDetails();
+      await LocalStorage.setId(result.response?.id ?? "");
+      Provider.of<DashBoardViewModel>(context, listen: false).getAllFeeds();
+      Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
+      Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
     } else {
       showSnackBarMessage(context, result.message ?? "");
     }
