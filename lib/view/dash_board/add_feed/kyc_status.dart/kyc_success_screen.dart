@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
-
+import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/route_constant.dart';
+import '../../../../core/api_mixin.dart';
 import '../../../../common/constants/image_constants.dart';
 import '../../../widget/alert_dialogue_box_component.dart';
 

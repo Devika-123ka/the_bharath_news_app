@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
-
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import '../../widget/button.dart';

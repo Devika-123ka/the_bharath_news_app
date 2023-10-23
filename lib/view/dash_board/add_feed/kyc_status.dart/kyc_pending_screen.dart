@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-import 'package:the_bharat_news_app/view/widget/alert_dialogue_box_component.dart';
-
+import '../../../../core/api_mixin.dart';
+import '../../../widget/alert_dialogue_box_component.dart';
 import '../../../../common/constants/image_constants.dart';
 
 class KycPendingScreen extends StatelessWidget with BaseContextHelpers{

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/image_picker_viewmodel.dart';
+import '../../../../view_model/image_picker_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/data/local_storage.dart';
-import 'package:the_bharat_news_app/models/Entity/kyc_details_update_entity.dart';
-import 'package:the_bharat_news_app/repository/profile_repository.dart';
-
-import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
-
+import '../data/local_storage.dart';
+import '../models/Entity/kyc_details_update_entity.dart';
+import '../repository/profile_repository.dart';
+import '../view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 
@@ -26,7 +24,7 @@ TextEditingController dateOfBirthController = TextEditingController();
  ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
 String?message;
-String? kycstatus='Join';
+String? kycstatus;
 Future<void> addallKycDetails(BuildContext context)async{
   final id= await LocalStorage.getId();
 
@@ -49,7 +47,7 @@ Future<void> addallKycDetails(BuildContext context)async{
     notifyListeners();
   }
   Future<void> getProfileDetails() async {
-    return;
+    
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
