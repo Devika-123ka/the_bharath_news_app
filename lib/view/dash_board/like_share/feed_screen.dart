@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
@@ -31,26 +32,24 @@ class LikeAndShareButton extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(20),
             FeedTitleContent(
-              news_Image_title_data:
-                 StringConstants.feedMainContent.t(context),
+              news_Image_title_data: StringConstants.feedMainContent.t(context),
             ),
             addVertical(7),
             feedSubContent(
-              SubContent:
-                 StringConstants.feedSubContent.t(context),
+              SubContent: StringConstants.feedSubContent.t(context),
             ),
             addVertical(5),
             BottomContent(
               news_image_botom_data:
-                  StringConstants.feedBottomContent.t(context) ,
+                  StringConstants.feedBottomContent.t(context),
             ),
             BottomShareLike(
-              image_upload_time:  StringConstants.time.t(context),
-              image_upload_likes:  StringConstants.likes.t(context),
-              share_project_bundle_id:  StringConstants.bundleid.t(context),
-              kebab_name:StringConstants.kebabmenu.t(context),
-              image_uplod_share:  StringConstants.share.t(context),
-              share_image:ImageConstants.share.t(context),
+              image_upload_time: StringConstants.time.t(context),
+              image_upload_likes: StringConstants.likes.t(context),
+              share_project_bundle_id: StringConstants.bundleid.t(context),
+              kebab_name: StringConstants.kebabmenu.t(context),
+              image_uplod_share: StringConstants.share.t(context),
+              share_image: ImageConstants.share.t(context),
             )
           ],
         ),
