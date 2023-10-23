@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/kyc_detail_update_viewmodel.dart';
+import 'package:the_bharat_news_app/view_model/likes_view_model.dart';
 
 import '../data/local_storage.dart';
 import '../models/Entity/all_news_entity.dart';
@@ -24,9 +27,35 @@ class DashBoardViewModel extends ChangeNotifier {
     print(isBottomNavigationBarVisible);
   }
 
-  void updateScreenIndex(int newIndex) {
+  void updateScreenIndex(int newIndex, BuildContext context) {
     screenIndex = newIndex;
     notifyListeners();
+    getTheDetails(newIndex, context);
+  }
+
+  getTheDetails(int index, BuildContext context) {
+    /*
+      Provider.of<DashBoardViewModel>(context,listen: false).getAllFeeds();
+    Provider.of<LikesViewModel>(context,listen: false).GetMyLikesList();
+    Provider.of<ProfileViewModel>(context,listen: false).GetProfileDetails();
+     */
+    switch (index) {
+      case 0:
+        Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
+        break;
+      case 1:
+        Provider.of<KycDetailsUpdate>(context, listen: false)
+            .getProfileDetails();
+        break;
+      case 2:
+        getAllFeeds();
+        break;
+      case 3:
+        break;
+      case 4:
+        break;
+      default:
+    }
   }
 
   Future updateTheNewsFeedLike(bool isIncrement, String? FeedId) async {
@@ -37,10 +66,8 @@ class DashBoardViewModel extends ChangeNotifier {
 
   Future<void> getAllFeeds() async {
     final userId = await LocalStorage.getUserId();
-    final result = await feedRepository.allNewsList(AllNewsEntity(
-        page: '1',
-        size: '150',
-        createdById: userId));
+    final result = await feedRepository.allNewsList(
+        AllNewsEntity(page: '1', size: '150', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
@@ -50,20 +77,18 @@ class DashBoardViewModel extends ChangeNotifier {
   Future<void> newsLike(String? postId) async {
     updateTheNewsFeedLike(true, postId);
     final userId = await LocalStorage.getUserId();
-    final result = await feedRepository.addLike(LikeEntity(
-        postId: postId, createdById: userId));
-    if (result.status == 200) {
-    }
+    final result = await feedRepository
+        .addLike(LikeEntity(postId: postId, createdById: userId));
+    if (result.status == 200) {}
     notifyListeners();
   }
 
   Future<void> newsUnLike(String? postId) async {
     updateTheNewsFeedLike(false, postId);
     final userId = await LocalStorage.getUserId();
-    final result = await feedRepository.deleteLike(LikeEntity(
-        postId: postId, createdById: userId));
-    if (result.status == 200) {
-    }
+    final result = await feedRepository
+        .deleteLike(LikeEntity(postId: postId, createdById: userId));
+    if (result.status == 200) {}
     notifyListeners();
   }
 }

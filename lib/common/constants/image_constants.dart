@@ -48,4 +48,5 @@ class ImageConstants {
   static const String kycpendinglogo='assets/svg/kycpending.svg';
   static const String accountblockedlogo='assets/svg/accountblocked.svg';
   static const String kycVerified='assets/svg/kyc_verified.svg';
+  static const String sucessimg="assets/svg/sucessimage.svg";
 }

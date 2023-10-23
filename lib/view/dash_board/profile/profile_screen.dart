@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/constantdata.dart';
+import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
@@ -26,9 +26,11 @@ class ProfileScreen extends StatelessWidget
     with BaseContextHelpers, ValidationMixins {
   ProfileScreen({super.key});
 
+  final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     final profileViewModel = Provider.of<ProfileViewModel>(context);
+
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -43,7 +45,7 @@ class ProfileScreen extends StatelessWidget
           ),
         ),
         body: Form(
-          key: profileViewModel.formKey,
+          key: _formKey,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: SingleChildScrollView(
@@ -142,14 +144,14 @@ class ProfileScreen extends StatelessWidget
                             ),
                           ),
                         ),
-                        Positioned(
+                       /* Positioned(
                             right: 16,
                             bottom: 16,
                             child: InkWell(
                                 onTap: () {
                                   deleteImage(context);
                                 },
-                                child: Image.asset(ImageConstants.trashlogo))),
+                                child: Image.asset(ImageConstants.trashlogo))),*/
                         addVertical(20),
                       ],
                     ),
@@ -170,7 +172,8 @@ class ProfileScreen extends StatelessWidget
                             keyboardType: TextInputType.name,
                             hintText: StringConstants.fullName.t(context),
                             hintstyle: TextStyles.body4(
-                    color: AppColors.app_text_color.withOpacity(0.5)),
+                                color:
+                                    AppColors.app_text_color.withOpacity(0.5)),
                             prefixIcon: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -192,6 +195,7 @@ class ProfileScreen extends StatelessWidget
                             StringConstants.mobile.t(context),
                           ),
                           InputTextField(
+                            controller: profileViewModel.phonenoController,
                             keyboardType: TextInputType.phone,
                             isfilled: true,
                             fillcolor: AppColors.profilecolor,
@@ -233,7 +237,8 @@ class ProfileScreen extends StatelessWidget
                             keyboardType: TextInputType.emailAddress,
                             hintText: StringConstants.email.t(context),
                             hintstyle: TextStyles.body4(
-                            color: AppColors.app_text_color.withOpacity(0.5)),
+                                color:
+                                    AppColors.app_text_color.withOpacity(0.5)),
                             prefixIcon: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -280,13 +285,15 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.dob.t(context)),
                           InputTextField(
                             controller: profileViewModel.dateOfBirthController,
-                            isfilled: true,               
+                            isfilled: true,
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.phone,
                             hintText: StringConstants.dateOfBirth.t(context),
                             hintstyle: TextStyles.body4(
-                            color: AppColors.app_text_color.withOpacity(0.5)),
-                            contentPadding: EdgeInsets.symmetric(horizontal: 20),
+                                color:
+                                    AppColors.app_text_color.withOpacity(0.5)),
+                            contentPadding:
+                                EdgeInsets.symmetric(horizontal: 20),
                             suffixIcon: InkWell(
                                 onTap: () {
                                   _selectDate(
@@ -328,7 +335,7 @@ class ProfileScreen extends StatelessWidget
                                               .t(context),
                                           uri: ApiConstants.aboutUs,
                                         )));
-                          }, Icons.keyboard_arrow_right),
+                          }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.fAQ.t(context), () {
                             Navigator.push(
@@ -338,7 +345,7 @@ class ProfileScreen extends StatelessWidget
                                           title: StringConstants.fAQ.t(context),
                                           uri: ApiConstants.fAQ,
                                         )));
-                          }, Icons.keyboard_arrow_right),
+                          }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile('Contact Us', () {
                             Navigator.push(
@@ -348,11 +355,11 @@ class ProfileScreen extends StatelessWidget
                                           title: 'Contact Us',
                                           uri: ApiConstants.contactUs,
                                         )));
-                          }, Icons.keyboard_arrow_right),
+                          }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile("Log Out", () {
                             logoutWidget(context);
-                          }, Icons.logout),
+                          }, Icons.logout, context),
                           addVertical(20),
                         ],
                       ),
@@ -366,7 +373,7 @@ class ProfileScreen extends StatelessWidget
         bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.submit.t(context),
           onPressed: () {
-            if (profileViewModel.formKey.currentState!.validate()) {
+            if (_formKey.currentState!.validate()) {
               profileViewModel.profileUpdate(context);
             }
           },
@@ -374,10 +381,7 @@ class ProfileScreen extends StatelessWidget
   }
 
   Widget _listTile(
-    String title,
-    Function()? onTap,
-    IconData? icon,
-  ) {
+      String title, Function()? onTap, IconData? icon, BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.app_bgcolor,
@@ -389,7 +393,7 @@ class ProfileScreen extends StatelessWidget
             title,
             style: TextStyles.body2(),
           ),
-          contentPadding: EdgeInsets.only(left: 20,right: 10),
+          contentPadding: EdgeInsets.only(left: 20, right: 10),
           trailing: Icon(
             icon ?? Icons.keyboard_arrow_right,
           )),

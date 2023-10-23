@@ -75,6 +75,9 @@ class NewsPost {
   String? feedType;
   String? stage;
   String? createdAt;
+  String? createdById;
+  int? likeCount;
+  User? user;
 
   NewsPost(
       {this.id,
@@ -87,7 +90,10 @@ class NewsPost {
       this.category,
       this.feedType,
       this.stage,
-      this.createdAt});
+      this.createdAt,
+      this.createdById,
+      this.likeCount,
+      this.user});
 
   NewsPost.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -101,6 +107,9 @@ class NewsPost {
     feedType = json['feedType'];
     stage = json['stage'];
     createdAt = json['createdAt'];
+    createdById = json['createdById'];
+    likeCount = json['likeCount'];
+    user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -116,6 +125,44 @@ class NewsPost {
     data['feedType'] = this.feedType;
     data['stage'] = this.stage;
     data['createdAt'] = this.createdAt;
+    data['createdById'] = this.createdById;
+    data['likeCount'] = this.likeCount;
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
+    }
+    return data;
+  }
+}
+
+class User {
+  String? email;
+  String? firstName;
+  String? lastName;
+  String? phoneNumber;
+  String? displayName;
+
+  User(
+      {this.email,
+      this.firstName,
+      this.lastName,
+      this.phoneNumber,
+      this.displayName});
+
+  User.fromJson(Map<String, dynamic> json) {
+    email = json['email'];
+    firstName = json['firstName'];
+    lastName = json['LastName'];
+    phoneNumber = json['phoneNumber'];
+    displayName = json['displayName'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['email'] = this.email;
+    data['firstName'] = this.firstName;
+    data['LastName'] = this.lastName;
+    data['phoneNumber'] = this.phoneNumber;
+    data['displayName'] = this.displayName;
     return data;
   }
 }
