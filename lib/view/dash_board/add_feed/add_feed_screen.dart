@@ -21,7 +21,7 @@ class AddFeedScreen extends StatelessWidget {
   loadScaffoldBodyBasedOnStatus(
       KycDetailsUpdate kycDetailsVm, BuildContext context) {
     // /Pending,Approve,Reject,Join
-    switch (kycDetailsVm.kysstatus) {
+    switch (kycDetailsVm.kycstatus) {
       case "Join":
         return CreatingFeedScreen();
       case "Pending":
