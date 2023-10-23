@@ -12,7 +12,7 @@ import 'view/dash_board/add_feed/feed_creating_process/create_step3_screen.dart'
 import 'view/dash_board/add_feed/kyc_screen.dart';
 import 'view/dash_board/bottom_navigation_bar/bottom_navigation_bar_screen.dart';
 import 'view/dash_board/feed_screen/feed_screen.dart';
-import 'view/dash_board/like_share/feed_screen.dart';
+import 'view/dash_board/like_share/LikeAndShareButton.dart';
 import 'view/dash_board/profile/profile_screen.dart';
 import 'view/login_screen/login_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';

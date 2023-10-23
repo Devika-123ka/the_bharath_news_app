@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../core/api_mixin.dart';
@@ -35,7 +35,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
       ),
       body: RefreshIndicator(
         onRefresh: () {
-          return likesViewModel.GetMyLikesList();
+          return likesViewModel.getMyLikesList();
         },
         child: ListView.builder(
           itemCount: likesViewModel.likeList.length,
@@ -45,15 +45,16 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
               padding: const EdgeInsets.symmetric(vertical: 7),
               child: NotificationCard(
                   notificationTitle: obj.newsPost?.title ?? '',
-                  writerName: constantData.WriterName[index],
+                  writerName: '${obj.newsPost?.user?.firstName ?? ''} ${obj.newsPost?.user?.lastName ?? ''}',
                   favoriteImage: ImageConstants.redheart,
-                  likes: '2 likes',
+                  likes: '${obj.newsPost?.likeCount} like(s)',
                   timeImage: ImageConstants.clockpng,
                   gallery: obj.newsPost?.thumbNail ?? '',
-                  placeHolder: constantData.PlaceHolder[index],
+                  placeHolder: '',
                   bottomLiftRadius: Radius.circular(20),
                   bottomRightRadius: Radius.circular(20),
-                  notification_update_time: constantData.UpdateTime[index]),
+                  notification_update_time:
+                      Jiffy.parse(obj.newsPost?.createdAt ?? '').fromNow()),
             );
           }),
         ),

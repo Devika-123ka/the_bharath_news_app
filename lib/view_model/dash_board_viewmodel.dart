@@ -41,7 +41,7 @@ class DashBoardViewModel extends ChangeNotifier {
      */
     switch (index) {
       case 0:
-        Provider.of<LikesViewModel>(context, listen: false).GetMyLikesList();
+        Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
         break;
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)

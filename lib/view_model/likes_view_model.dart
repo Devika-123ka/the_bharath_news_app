@@ -7,13 +7,13 @@ import '../models/response/get_likes_res.dart';
 
 class LikesViewModel extends ChangeNotifier {
   LikesViewModel() {
-    GetMyLikesList();
+    getMyLikesList();
   }
 
   final likeRepository = LikeRepository();
   List<LikeResponse> likeList = [];
   String? likes;
-  Future<void> GetMyLikesList() async {
+  Future<void> getMyLikesList() async {
     final userId = await LocalStorage.getUserId();
     final result = await likeRepository.GetMyLikesList(
       GetLikesEntity(

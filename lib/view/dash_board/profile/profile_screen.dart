@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/constantdata.dart';
+import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
@@ -26,6 +26,7 @@ class ProfileScreen extends StatelessWidget
     with BaseContextHelpers, ValidationMixins {
   ProfileScreen({super.key});
 
+  final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     final profileViewModel = Provider.of<ProfileViewModel>(context);
@@ -44,7 +45,7 @@ class ProfileScreen extends StatelessWidget
           ),
         ),
         body: Form(
-          key: profileViewModel.formKey,
+          key: _formKey,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: SingleChildScrollView(
@@ -143,14 +144,14 @@ class ProfileScreen extends StatelessWidget
                             ),
                           ),
                         ),
-                        Positioned(
+                       /* Positioned(
                             right: 16,
                             bottom: 16,
                             child: InkWell(
                                 onTap: () {
                                   deleteImage(context);
                                 },
-                                child: Image.asset(ImageConstants.trashlogo))),
+                                child: Image.asset(ImageConstants.trashlogo))),*/
                         addVertical(20),
                       ],
                     ),
@@ -372,7 +373,7 @@ class ProfileScreen extends StatelessWidget
         bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.submit.t(context),
           onPressed: () {
-            if (profileViewModel.formKey.currentState!.validate()) {
+            if (_formKey.currentState!.validate()) {
               profileViewModel.profileUpdate(context);
             }
           },
