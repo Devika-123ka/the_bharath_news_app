@@ -10,8 +10,8 @@ import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import '../../widget/button.dart';
 
-class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers {
-  const CreatingFeedLoginScreen({super.key});
+class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
+  const CreatingFeedScreen({super.key});
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -31,8 +31,8 @@ class CreatingFeedLoginScreen extends StatelessWidget with BaseContextHelpers {
               ),
               SvgPicture.asset(ImageConstants.createSvg),
               Spacer(),
-             //Text('Coming Soon',style: TextStyles.subtitle(color: AppColors.white),),
-            // addVertical(50),
+              //Text('Coming Soon',style: TextStyles.subtitle(color: AppColors.white),),
+              // addVertical(50),
               Button(
                 text: StringConstants.joinNow.t(context),
                 primary: AppColors.app_secondary_color,
