@@ -25,7 +25,7 @@ class ProfileViewModel extends ChangeNotifier {
     getProfileDetails();
   }
   Future<void> profileUpdate(BuildContext context) async {
-    final img = Provider.of<ImagedpSelector>(context, listen: false);
+    //final img = Provider.of<ImagedpSelector>(context, listen: false);
     final userId = await LocalStorage.getUserId();
     final payload = {
       // 'files': [
@@ -36,7 +36,7 @@ class ProfileViewModel extends ChangeNotifier {
       'displayName': nameController.text,
       'gender': genderNotifier.value,
       'dateOfBirth': dateOfBirthController.text,
-      'roleType': 'user',
+      // 'roleType': 'user',
       'email': emailController.text
     };
 
