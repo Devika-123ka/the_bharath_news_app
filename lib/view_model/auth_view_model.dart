@@ -1,13 +1,17 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../data/local_storage.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/sent_otp_entity.dart';
 import '../models/Entity/verify_otp_entity.dart';
-import '../utils/alert_dialog.dart';
+import '../utils/sucess_alert_dialog.dart';
 import '../view/widget/loader.dart';
 import '../repository/auth_repository.dart';
+import 'dash_board_viewmodel.dart';
+import 'likes_view_model.dart';
+import 'profile_view_model.dart';
 
 class AuthViewModel with ChangeNotifier {
   final _authRepository = AuthRepository();
@@ -22,6 +26,8 @@ class AuthViewModel with ChangeNotifier {
     if (result.status == 200) {
       showSnackBarMessage(context, result.message ?? "");
       Navigator.pushNamed(context, RouteList.otpScreen);
+     
+     
     } else {
       showSnackBarMessage(context, result.message ?? "");
     }
@@ -48,6 +54,9 @@ class AuthViewModel with ChangeNotifier {
       await LocalStorage.setGender(result.response?.gender ?? '');
       await LocalStorage.setDataBirth(result.response?.dateOfBirth ?? '');
       await LocalStorage.setId(result.response?.id??"");
+    Provider.of<DashBoardViewModel>(context,listen: false).getAllFeeds();
+    Provider.of<LikesViewModel>(context,listen: false).GetMyLikesList();
+    Provider.of<ProfileViewModel>(context,listen: false).GetProfileDetails();
     } else {
       showSnackBarMessage(context, result.message ?? "");
     }

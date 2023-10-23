@@ -48,6 +48,9 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                 bottom: -22,
                 right: 22,
                 child: InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  enableFeedback: false,
                   onTap: () {
                     isLike
                         ? _dashBoardViewModel.newsUnLike(postId)
@@ -74,6 +77,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
             title,
+            maxLines: 3,
             style: TextStyles.body2(
                 fontWeight: FontWeight.w600, color: AppColors.black),
           ),
