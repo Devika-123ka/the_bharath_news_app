@@ -38,4 +38,5 @@ Future<void> addallKycDetails(BuildContext context)async{
     }
     notifyListeners();
   }
+  
 }
