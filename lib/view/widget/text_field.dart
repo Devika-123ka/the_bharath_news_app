@@ -98,9 +98,10 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
                   color: enableBorderColor ?? AppColors.app_text_color),
             ),
         labelText: label,
-        contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),
+        contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 12, 0),
         suffixIcon: suffixIcon,
         hintText: hintText,
+       
         hintStyle: hintstyle ??
             TextStyles.body4(
               color: AppColors.sub_title_color,

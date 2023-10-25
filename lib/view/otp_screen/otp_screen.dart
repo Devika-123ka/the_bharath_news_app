@@ -17,13 +17,13 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
   OTPScreen({
     super.key,
   });
-  final FocusNode _otpFocusNode = FocusNode();
+  // final FocusNode _otpFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
-    FocusScope.of(context).requestFocus(_otpFocusNode);
+    //FocusScope.of(context).requestFocus(_otpFocusNode);
     final viewModel = Provider.of<AuthViewModel>(context);
-    FocusScope.of(context).requestFocus(_otpFocusNode);
+    //FocusScope.of(context).requestFocus(_otpFocusNode);
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
@@ -73,7 +73,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         ),
                         addVertical(20),
                         PinCodeTextField(
-                          focusNode: _otpFocusNode,
+                         // focusNode: _otpFocusNode,
                           cursorColor: AppColors.border_color,
                           pastedTextStyle: TextStyles.body4(
                               color: AppColors.border_color, fontSize: 32),

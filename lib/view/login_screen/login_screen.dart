@@ -65,9 +65,14 @@ class LoginScreen extends StatelessWidget
                           hintText: StringConstants.enterPhoneNumber.t(context),
                           hintstyle:TextStyles.body4(
                             color: AppColors.app_text_color.withOpacity(0.5)) ,
-                          suffixIcon: Icon(
-                            Icons.clear,
-                            color: AppColors.app_text_color,
+                          suffixIcon: InkWell(
+                            onTap: () {
+                              viewModel.phonenoController.clear();
+                            },
+                            child: Icon(
+                              Icons.clear,
+                              color: AppColors.app_text_color,
+                            ),
                           ),
                           prefixIcon: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -157,6 +162,7 @@ class LoginScreen extends StatelessWidget
                           ),
                         ],
                       ),
+                       
                       addVertical(30),
                       Center(
                         child: Padding(
