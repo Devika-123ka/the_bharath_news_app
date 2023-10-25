@@ -1,8 +1,16 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
+import '../common/constants/app_colors.dart';
+import '../common/constants/image_constants.dart';
+import '../common/constants/text_styles.dart';
+import '../data/local_storage.dart';
 import '../models/response/add_categories_resp.dart';
 import '../models/response/add_states_resp.dart';
 import '../repository/create_feed_repository.dart';
 import '../utils/sucess_alert_dialog.dart';
+import 'image_picker_viewmodel.dart';
 
 class CreateFeedViewModel extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
@@ -16,11 +24,13 @@ class CreateFeedViewModel extends ChangeNotifier {
   ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
    ValueNotifier<String?> imagevalueNotifier = ValueNotifier(null);
   String? selectedState;
+  DateTime createdtime=DateTime.now();
   List<AddStatesResponse> statesData = [];
   List<String> districtdata = [];
   List<CategoryResponse> categoryData = [];
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
+  TextEditingController youtubeurl = TextEditingController();
   int _wordsNum = 0;
   int maximumwords = 20;
 
@@ -85,4 +95,63 @@ class CreateFeedViewModel extends ChangeNotifier {
 
     return true;
   }
+  
+    Future<void> addNews(BuildContext context) async {
+      final userId = await LocalStorage.getUserId();
+        final img = Provider.of<ImageSelector>(context, listen: false);
+    final payload = {
+    'title': createFeedTitle.text,
+    'content':createFeedSubTitle.text,
+    'contentType':imagevalueNotifier.value,
+    'stage':statevalueNotifier.value,
+    'feedType':newfeedvalueNotifier.value,
+    'category':categoryvalueNotifier.value,
+    'createdById':userId,
+    'file':img.image?.path,
+    'youTubeUrl':youtubeurl.text,
+    'publishedAt':createdtime,
+    'status':'InActive',
+    'district':distvalueNotifier.value
+    };
+
+    print(payload);
+    final uploadformData = convertMapToFormData(payload);
+    final result = await createFeedRepository.addFeed(uploadformData);
+    if (result.status == 200) {
+      print(result.message);
+      showDialog(
+          context: context,
+          builder: (_) {
+            return AlertDialog(
+              title: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(ImageConstants.sucessimg,
+                          width: MediaQuery.of(context).size.width * 0.2),
+                      Text(
+                        "Profile Updated Successfully",
+                        style: TextStyles.body1(
+                            color: AppColors.searchcolor, fontSize: 20),
+                      ),
+                      Text(
+                        "You can edit anytime if you need.",
+                        style:
+                            TextStyles.body2(color: AppColors.sub_title_color),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            );
+          });
+    }
+    notifyListeners();
+  }
 }
+
+

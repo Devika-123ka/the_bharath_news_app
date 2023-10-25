@@ -1,3 +1,5 @@
+
+import 'package:the_bharat_news_app/models/response/add_news_resp.dart';
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
@@ -26,5 +28,10 @@ class CreateFeedRepository {
     final response =
         await baseCilent.postCall(ApiConstants.addCategoryDetailsEndPoint);
     return CategoryResp.fromJson(response);
+  }
+  Future<AddFeedResp> addFeed(dynamic data) async {
+    final response = await baseCilent.postCall(ApiConstants.addFeedEndPoint,
+        payload: data);
+    return AddFeedResp.fromJson(response);
   }
 }

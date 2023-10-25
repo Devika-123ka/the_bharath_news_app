@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_components.dart/image_picker.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_components.dart/video_picker.dart';
+import '../feed_components.dart/image_picker.dart';
+import '../feed_components.dart/video_picker.dart';
 import '../../../../common/constants/constantdata.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
 import '../../../widget/button.dart';
