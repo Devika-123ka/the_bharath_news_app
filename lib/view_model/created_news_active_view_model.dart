@@ -10,8 +10,8 @@ class CreatedNewsActiveViewModel extends ChangeNotifier {
     getCreateNewsActive();
   }
   final allFeedNewsAndPollRepository = AllFeedNewsAndPollRepository();
-  List<ActiveResponse> postActiveAndInActive = [];
-  
+  List<ActiveResponse> postActive = [];
+
   Future<void> getCreateNewsActive() async {
     final userId = await LocalStorage.getUserId();
     final result =
@@ -24,7 +24,7 @@ class CreatedNewsActiveViewModel extends ChangeNotifier {
       ),
     );
     if (result.status == 200) {
-      postActiveAndInActive = result.response ?? [];
+      postActive = result.response ?? [];
     }
     notifyListeners();
   }

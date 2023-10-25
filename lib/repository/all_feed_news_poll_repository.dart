@@ -12,6 +12,7 @@ class AllFeedNewsAndPollRepository {
     final response = await baseCilent.postCall(
         ApiConstants.getMyPostsActiveAndInActive,
         payload: activeResponseEntity.toJson());
+        
     return CreatedNewsActiveResponse.fromJson(response);
   }
 }

@@ -74,9 +74,9 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
             }),
         Expanded(
           child: ListView.builder(
-            itemCount: createdNewsActiveViewModel.postActiveAndInActive.length,
+            itemCount: createdNewsActiveViewModel.postActive.length,
             itemBuilder: ((context, index) {
-              final obj = createdNewsActiveViewModel.postActiveAndInActive[index];
+              final obj = createdNewsActiveViewModel.postActive[index];
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 7),
                 child: NotificationCard(
