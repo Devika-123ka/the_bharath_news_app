@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
 
-import 'package:the_bharat_news_app/utils/alert_dialog.dart';
-import 'package:the_bharat_news_app/utils/loaders.dart';
+import '../utils/alert_dialog.dart';
+import '../utils/loaders.dart';
 
 import '../data/local_storage.dart';
 import '../common/constants/route_constant.dart';

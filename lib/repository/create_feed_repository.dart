@@ -1,5 +1,5 @@
 
-import 'package:the_bharat_news_app/models/response/add_news_resp.dart';
+import '../models/response/add_news_resp.dart';
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
