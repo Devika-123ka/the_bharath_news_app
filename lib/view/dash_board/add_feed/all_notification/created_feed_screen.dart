@@ -98,5 +98,6 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
             ),
           );
         });
+        
   }
 }
