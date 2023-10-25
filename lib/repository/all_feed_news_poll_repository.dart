@@ -7,7 +7,7 @@ import '../models/response/active_resp.dart';
 class AllFeedNewsAndPollRepository {
   final baseCilent = BaseApiClient();
 
-  Future<CreatedNewsActiveResponse> GetMyPostsActiveAndInActive(
+  Future<CreatedNewsActiveResponse> getMyPostsActiveAndInActive(
       ActiveResponseEntity activeResponseEntity) async {
     final response = await baseCilent.postCall(
         ApiConstants.getMyPostsActiveAndInActive,

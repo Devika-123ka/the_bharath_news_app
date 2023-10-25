@@ -15,7 +15,7 @@ class CreatedNewsActiveViewModel extends ChangeNotifier {
   Future<void> getMyPostsActiveAndInActive() async {
     final userId = await LocalStorage.getUserId();
     final result =
-        await allFeedNewsAndPollRepository.GetMyPostsActiveAndInActive(
+        await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveResponseEntity(
         createdById: userId,
         status: "Active",
