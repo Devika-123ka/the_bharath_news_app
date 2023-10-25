@@ -1,13 +1,16 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+
 import 'package:provider/provider.dart';
+
+import '../utils/alert_dialog.dart';
+import '../utils/loaders.dart';
 
 import '../data/local_storage.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/sent_otp_entity.dart';
 import '../models/Entity/verify_otp_entity.dart';
-import '../utils/sucess_alert_dialog.dart';
-import '../view/widget/loader.dart';
+
 import '../repository/auth_repository.dart';
 import 'dash_board_viewmodel.dart';
 import 'likes_view_model.dart';
@@ -19,27 +22,31 @@ class AuthViewModel with ChangeNotifier {
 
   String? otpValue;
   Future<void> otpSent(BuildContext context) async {
-    showLoader("Login........", context);
+   // LoadersWigdet.Gfload();
+    Loaders.circularShowLoader(context);
+    //showLoader("Login........", context);
     final result = await _authRepository
         .sentOtp(SentOtpEntity(phoneNumber: phonenoController.text));
-    hideLoader(context);
+          Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      showSnackBarMessage(context, result.message ?? "");
+      toastmessage(result.message ?? "");
       Navigator.pushNamed(context, RouteList.otpScreen);
     } else {
-      showSnackBarMessage(context, result.message ?? "");
+       alertPopup(context, result.message ?? "");
     }
     notifyListeners();
   }
 
   Future<void> verifyOtpSent(BuildContext context) async {
-    showLoader("Otp Sent.............", context);
+     Loaders.circularShowLoader(context);
+    // showLoader("Otp Sent.............", context);
     final result = await _authRepository.verifyOtp(
         VerifyOtpEntity(phoneNumber: phonenoController.text, otp: otpValue));
-    hideLoader(context);
+    Loaders.circularHideLoader(context);
     if (result.status == 200) {
       phonenoController.clear();
-      showSnackBarMessage(context, result.message ?? "");
+     toastmessage(result.message ?? "");
+      //showSnackBarMessage(context, result.message ?? "");
       Navigator.pushNamedAndRemoveUntil(
           context, RouteList.homeScreen, (route) => false);
       await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');
@@ -56,7 +63,8 @@ class AuthViewModel with ChangeNotifier {
       Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
       Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
     } else {
-      showSnackBarMessage(context, result.message ?? "");
+      alertPopup(context, result.message ?? "");
+      //showSnackBarMessage(context, result.message ?? "");
     }
     notifyListeners();
   }

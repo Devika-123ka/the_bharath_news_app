@@ -67,6 +67,14 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
                 Stack(
                   children:[ InputTextField(
                     controller: feedcontentviewmodel.createFeedTitle,
+                    validator: (text) {
+                          if (text!.split(' ').length > 20) {
+                                  return 'Reached max words';
+                                             }else if(text.length==0){
+                                          return 'Please Enter the Feed Title';
+                                             }
+                                              return null;
+                                              },
                     onTap: (value) {
                       feedcontentviewmodel.countWords();
                     },
@@ -74,7 +82,7 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
                                    fillcolor: AppColors.white,
                                       keyboardType: TextInputType.emailAddress,
                                       hintText:StringConstants.enterYourFeedTilte.t(context),
-                                      maxLines: 5,
+                                      maxLines: 10,
                                       contentPadding: EdgeInsets.all(20),
                                       hintstyle: TextStyles.body2(
                                           color: AppColors.sub_title_color.withOpacity(0.4)),
@@ -93,25 +101,33 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
                  Stack(
                   children:[ InputTextField(
                     controller: feedcontentviewmodel.createFeedSubTitle,
-                    
+                    validator: (text) {
+                          if (text!.split(' ').length > 60) {
+                                  return 'Reached max words';
+                                             }else if(text.length==0){
+                                          return 'Please Enter the Feed Content';
+                                             }
+                                              return null;
+                                              },
                                   isfilled: true,
                                    fillcolor: AppColors.white,
                                       keyboardType: TextInputType.emailAddress,
                                       hintText:StringConstants.enterYourFeedContentHere.t(context),
-                                      maxLines: 9,
+                                      maxLines: 15,
                                       contentPadding: EdgeInsets.all(20),
                                       hintstyle: TextStyles.body2(
                                           color: AppColors.sub_title_color.withOpacity(0.4)),
                                       
                                       enableBorderColor: AppColors.white,
                                     ),
-                                    addVertical(14),
+                                    addVertical(20),
                                     Positioned(
                                       left:MediaQuery.of(context).size.width*0.68,
                                      bottom: MediaQuery.of(context).size.width*0.03,
                                       child: Text(StringConstants.sixtyWords.t(context)))
                                     ]
-                ), 
+                ),
+                addVertical(15),
               ],
             ),
           ),
@@ -157,8 +173,10 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
                                       : AppColors.white,
                                   borderRadius: BorderRadius.circular(30),
                                   onPressed: () {
-                                    selecteButtonNotifier.value = 1;
-                                    Navigator.pushNamed(context, RouteList.newFeed);
+                                    if (_formKey.currentState!.validate())
+                                    {
+                                      selecteButtonNotifier.value = 1;
+                                    Navigator.pushNamed(context, RouteList.newFeed);}
                                   },
                                 ),
                       ],

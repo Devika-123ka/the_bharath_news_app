@@ -54,5 +54,16 @@ mixin ValidationMixins {
     }
     return null;
   }
-
+String? validateDateOfBirth(value) {
+    if (value!.isEmpty) {
+      return "Please enter your Date of Birth";
+    }
+    return null;
+  }
+  String? validateAddress(value) {
+    if (value!.isEmpty) {
+      return "Please enter your Address";
+    }
+    return null;
+  }
 }

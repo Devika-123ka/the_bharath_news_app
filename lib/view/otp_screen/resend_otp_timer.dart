@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -40,7 +40,7 @@ class _ResendOtpTimerState extends State<ResendOtpTimer> {
             widget.onPressed();
           },
           child: Text(
-            enableResend ? 'Resend code' : '00:$secondsRemaining',
+            enableResend ? 'Resend code' : '00:${secondsRemaining.toString().padLeft(2,"0")}',
             style: TextStyles.body4(
                 color: AppColors.blue,
                 decorationColor: AppColors.blue,

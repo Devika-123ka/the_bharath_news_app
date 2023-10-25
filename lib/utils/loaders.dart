@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../common/constants/app_colors.dart';
+
 class Loaders {
-  static void circularShowLoader() {
-    const Dialog(child: Center(child: CircularProgressIndicator()));
+  static  circularShowLoader(context) {
+    showDialog(context: context, builder: (context){
+      return 
+      Center(child: CircularProgressIndicator(
+       backgroundColor: AppColors.app_bgcolor,
+         color: AppColors.app_primary_color,));
+    });
+    // Dialog(child: Center(child: CircularProgressIndicator(color: AppColors.app_secondary_color,)));
   }
 
-  static void circularHideLoader(BuildContext context) {
+  static  circularHideLoader(BuildContext context) {
     Navigator.pop(context);
   }
 }
+

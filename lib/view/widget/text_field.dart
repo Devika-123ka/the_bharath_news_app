@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../common/constants/app_colors.dart';
 import '../../core/api_mixin.dart';
-
 import '../../common/constants/text_styles.dart';
 
 class InputTextField extends StatelessWidget with BaseContextHelpers {
@@ -98,9 +97,10 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
                   color: enableBorderColor ?? AppColors.app_text_color),
             ),
         labelText: label,
-        contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 0, 0),
+        contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 12, 0),
         suffixIcon: suffixIcon,
         hintText: hintText,
+       
         hintStyle: hintstyle ??
             TextStyles.body4(
               color: AppColors.sub_title_color,

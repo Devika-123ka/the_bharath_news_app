@@ -1,5 +1,5 @@
 
-import 'package:the_bharat_news_app/models/response/get_likes_res.dart';
+import '../models/response/get_likes_res.dart';
 
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';

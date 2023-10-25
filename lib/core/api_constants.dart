@@ -22,4 +22,5 @@ class ApiConstants {
   static const String getProfile = "user/getProfileDetails";
   static const String getAllMyLikes = "news/getAllMyLikes";
   static const String getMyPostsActiveAndInActive = "news/getMyPostsActiveAndInActive";
+  static const String addFeedEndPoint= "news/postAdding";
 }

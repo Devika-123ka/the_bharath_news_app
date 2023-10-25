@@ -173,7 +173,8 @@ class KycScreen extends StatelessWidget
                 title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
                 InputTextField(
-                  controller: kycdetailviewmodel.dateOfBirthController,
+                  controller:kycdetailviewmodel. dateOfBirthController,
+                  validator: validateDateOfBirth,
                   isfilled: true,
                   fillcolor: AppColors.white,
                   inputFormatters: [
@@ -221,6 +222,7 @@ class KycScreen extends StatelessWidget
                 addVertical(8),
                 InputTextField(
                   controller: kycdetailviewmodel.addressController,
+                  validator: validateAddress,
                   isfilled: true,
                   fillcolor: AppColors.white,
                   keyboardType: TextInputType.name,

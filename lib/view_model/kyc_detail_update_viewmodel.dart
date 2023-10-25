@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/data/local_storage.dart';
-import 'package:the_bharat_news_app/models/Entity/kyc_details_update_entity.dart';
-import 'package:the_bharat_news_app/repository/profile_repository.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
-
+import '../data/local_storage.dart';
+import '../models/Entity/kyc_details_update_entity.dart';
+import '../repository/profile_repository.dart';
+import '../view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 
+//Pending,Approve,Reject,Join
+/* 
+join- go to join screen
+pending-go to alertdialoguebox that shows pending
+reject-go to alertdialoguebox that shows reject
+approve-go to alertdialogue box that shows approved and then go to create screen
+ */
 class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
@@ -18,7 +24,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus = 'Join';
+  String? kycstatus ='Approved';
   Future<void> addallKycDetails(BuildContext context) async {
     final id = await LocalStorage.getId();
 

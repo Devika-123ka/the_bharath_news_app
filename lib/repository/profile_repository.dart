@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:the_bharat_news_app/models/Entity/get_profile_entity.dart';
-import 'package:the_bharat_news_app/models/response/get_profile_resp.dart';
+import '../models/Entity/get_profile_entity.dart';
+import '../models/response/get_profile_resp.dart';
 
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';

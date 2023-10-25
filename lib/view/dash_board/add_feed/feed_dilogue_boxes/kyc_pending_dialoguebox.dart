@@ -31,7 +31,7 @@ kycUpdated(BuildContext context){
 }
 kycSuccess(BuildContext context){
   return successAlertDialogBox(context,
-   ImageConstants.kycVerified,
+   ImageConstants.kycSuccessful,
     'KYC Verified Successfully',
      "Your Aadhaar card verify, Now your\n journalist profile is active now you\n can start posting the NEWS and Poll.",
       'Need help? Email:',

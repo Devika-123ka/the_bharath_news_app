@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/kyc_detail_update_viewmodel.dart';
-import 'package:the_bharat_news_app/view_model/likes_view_model.dart';
-
+import 'kyc_detail_update_viewmodel.dart';
+import 'likes_view_model.dart';
 import '../data/local_storage.dart';
 import '../models/Entity/all_news_entity.dart';
 import '../models/Entity/like_entity.dart';
