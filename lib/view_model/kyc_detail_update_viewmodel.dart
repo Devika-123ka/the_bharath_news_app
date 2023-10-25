@@ -13,48 +13,48 @@ pending-go to alertdialoguebox that shows pending
 reject-go to alertdialoguebox that shows reject
 approve-go to alertdialogue box that shows approved and then go to create screen
  */
-class KycDetailsUpdate extends  ChangeNotifier {
-final createFeedRepository=CreateFeedRepository();
-final profileRepository=ProfileRepository();
+class KycDetailsUpdate extends ChangeNotifier {
+  final createFeedRepository = CreateFeedRepository();
+  final profileRepository = ProfileRepository();
 
-TextEditingController addressController = TextEditingController();
-TextEditingController adarNoController = TextEditingController();
-TextEditingController displayNameController = TextEditingController();
-TextEditingController dateOfBirthController = TextEditingController();
- ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
+  TextEditingController addressController = TextEditingController();
+  TextEditingController adarNoController = TextEditingController();
+  TextEditingController displayNameController = TextEditingController();
+  TextEditingController dateOfBirthController = TextEditingController();
+  ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
-String?message;
-String? kycstatus;
-Future<void> addallKycDetails(BuildContext context)async{
-  final id= await LocalStorage.getId();
+  String? message;
+  String? kycstatus = 'Join';
+  Future<void> addallKycDetails(BuildContext context) async {
+    final id = await LocalStorage.getId();
 
-    final result = await createFeedRepository.addKycDetails(KycUserDetailsEntity(
-      address:addressController.text ,
-      adharNo:adarNoController.text ,
-      dateOfBirth:dateOfBirthController.text,
-      displayName:displayNameController.text ,
+    final result =
+        await createFeedRepository.addKycDetails(KycUserDetailsEntity(
+      address: addressController.text,
+      adharNo: adarNoController.text,
+      dateOfBirth: dateOfBirthController.text,
+      displayName: displayNameController.text,
       id: id,
       kycStatus: 'Pending',
       gender: gendervalueNotifier.value,
-     
     ));
-    if(result.status==200){
+    if (result.status == 200) {
       print(result.message);
-      message=result.message??"";
+      message = result.message ?? "";
       kycUpdated(context);
-    
     }
     notifyListeners();
   }
+
   Future<void> getProfileDetails() async {
-    
+    return;
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
-      print(result.response?.kycStatus??"");
+      print(result.response?.kycStatus ?? "");
       kycstatus = result.response?.kycStatus ?? "";
-     
     }
     notifyListeners();
-}}
+  }
+}

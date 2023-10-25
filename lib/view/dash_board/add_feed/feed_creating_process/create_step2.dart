@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_components.dart/image_picker.dart';
@@ -93,17 +92,12 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                                 v as String?;
                           },
                         )),
-                    /*  ValueListenableBuilder(valueListenable: addStatesViewmodel.imagevalueNotifier,
-                       builder: (context, value, child){
-                        return
-                       }
-                       )  */
                 addVertical(15),
-               NewFeedThumbnail(),
-                addVertical(14),
-                title(StringConstants.youtubeVideoLink.t(context)),
-                addVertical(8),
-               FeedVideo(),
+                ValueListenableBuilder(
+                    valueListenable: addStatesViewmodel.imagevalueNotifier,
+                    builder: (context, value, child) {
+                      return selectImageType(context, addStatesViewmodel);
+                    }),
                 addVertical(14),
               ],
             ),
@@ -160,6 +154,29 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
         ),
       ),
     );
+  }
+
+  selectImageType(
+      BuildContext context, CreateFeedViewModel addStatesViewmodel) {
+    switch (addStatesViewmodel.imagevalueNotifier.value) {
+      case 'Image':
+        return NewFeedThumbnail();
+      case 'Video':
+        return FeedVideo();
+      default:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            NewFeedThumbnail(
+              onTap: () {},
+            ),
+            addVertical(14),
+            FeedVideo(
+              readOnly: true,
+            ),
+          ],
+        );
+    }
   }
 
   Widget title(String text) {
