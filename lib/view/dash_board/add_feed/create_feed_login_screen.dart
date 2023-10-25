@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+
+import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
-
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import '../../widget/button.dart';
@@ -31,14 +31,12 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
               ),
               SvgPicture.asset(ImageConstants.createSvg),
               Spacer(),
-              //Text('Coming Soon',style: TextStyles.subtitle(color: AppColors.white),),
-              // addVertical(50),
               Button(
                 text: StringConstants.joinNow.t(context),
                 primary: AppColors.app_secondary_color,
                 width: (getSize(context).width * 0.6 + 20),
                 onPressed: () {
-                  Navigator.pushNamed(context, RouteList.kycScreen);
+                  Navigator.pushNamed(context, RouteList.feedStepOne);
                 },
               ),
               addVertical(12),

@@ -72,9 +72,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                 ),
               );
             }),
-        
-        Container(
-          height: 400,
+        Expanded(
           child: ListView.builder(
             itemCount: createdNewsActiveViewModel.postActiveAndInActive.length,
             itemBuilder: ((context, index) {
@@ -100,6 +98,5 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
         ),
       ],
     );
-    
   }
 }

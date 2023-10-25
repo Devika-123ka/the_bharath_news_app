@@ -7,17 +7,17 @@ import '../repository/all_feed_news_poll_repository.dart';
 
 class CreatedNewsActiveViewModel extends ChangeNotifier {
   CreatedNewsActiveViewModel() {
-    getMyPostsActiveAndInActive();
+    getCreateNewsActive();
   }
   final allFeedNewsAndPollRepository = AllFeedNewsAndPollRepository();
   List<ActiveResponse> postActiveAndInActive = [];
   
-  Future<void> getMyPostsActiveAndInActive() async {
+  Future<void> getCreateNewsActive() async {
     final userId = await LocalStorage.getUserId();
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveResponseEntity(
-        createdById: userId,
+        createdById: '7b204601-ae52-4c3c-81b0-fc54ef56b1a9',
         status: "Active",
         page: "1",
         size: "10",
