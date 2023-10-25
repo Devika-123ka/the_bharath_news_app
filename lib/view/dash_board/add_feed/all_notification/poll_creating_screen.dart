@@ -61,6 +61,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                     ],
                   ),
                 ),
+                
               ],
             ),
           );
