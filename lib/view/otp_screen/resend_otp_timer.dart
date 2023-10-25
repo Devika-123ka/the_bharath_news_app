@@ -40,7 +40,7 @@ class _ResendOtpTimerState extends State<ResendOtpTimer> {
             widget.onPressed();
           },
           child: Text(
-            enableResend ? 'Resend code' : '00:$secondsRemaining',
+            enableResend ? 'Resend code' : '00:${secondsRemaining.toString().padLeft(2,"0")}',
             style: TextStyles.body4(
                 color: AppColors.blue,
                 decorationColor: AppColors.blue,
