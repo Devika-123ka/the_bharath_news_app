@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/constantdata.dart';
+import '../../../../common/constants/constantdata.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';

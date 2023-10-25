@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../common/constants/app_colors.dart';
 import '../../core/api_mixin.dart';
-
 import '../../common/constants/text_styles.dart';
 
 class InputTextField extends StatelessWidget with BaseContextHelpers {

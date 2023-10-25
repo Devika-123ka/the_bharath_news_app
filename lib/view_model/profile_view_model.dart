@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import '../common/constants/image_constants.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../common/constants/app_colors.dart';
