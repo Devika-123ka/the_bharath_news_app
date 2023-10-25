@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
+import 'kyc_status.dart/kyc_blocked_screen.dart';
+import 'kyc_status.dart/kyc_pending_screen.dart';
+import 'kyc_status.dart/kyc_success_screen.dart';
 import '../../../view_model/kyc_detail_update_viewmodel.dart';
-
 import 'create_feed_login_screen.dart';
 
 class AddFeedScreen extends StatelessWidget {
@@ -25,12 +26,13 @@ class AddFeedScreen extends StatelessWidget {
       case "Join":
         return CreatingFeedScreen();
       case "Pending":
-        return kycPending(context);
-      case "Approve":
-        return kycSuccess(context);
-      case "Reject":
-        return accountBlocked(context);
+        return KycPendingScreen();
+      case "Approved":
+        return KycSuccessScreen();
+      case "Rejected":
+        return KycBlockedScreen();
       default:
+      return Container();
     }
   }
 }

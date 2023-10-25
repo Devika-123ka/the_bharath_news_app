@@ -36,7 +36,8 @@ class BottomNavigationButton extends StatelessWidget with BaseContextHelpers {
       decoration: BoxDecoration(
         
        color: AppColors.white,
-        boxShadow: [BoxShadow(blurRadius: 2,)]),
+        boxShadow: [BoxShadow(blurRadius: 1,color: Colors.grey,
+        )]),
      
       width: double.infinity,
       child: Padding(
