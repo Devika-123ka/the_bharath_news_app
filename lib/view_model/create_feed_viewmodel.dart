@@ -3,7 +3,6 @@ import 'package:the_bharat_news_app/models/response/add_categories_resp.dart';
 import 'package:the_bharat_news_app/models/response/add_states_resp.dart';
 
 import '../repository/create_feed_repository.dart';
-
 import '../utils/sucess_alert_dialog.dart';
 
 class CreateFeedViewModel extends ChangeNotifier {
@@ -12,11 +11,11 @@ class CreateFeedViewModel extends ChangeNotifier {
     getAllStates();
     getAllCategories();
   }
-   ValueNotifier<String?> newfeedvalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> newfeedvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
-   ValueNotifier<String?> imagevalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> imagevalueNotifier = ValueNotifier(null);
   String? selectedState;
   List<AddStatesResponse> statesData = [];
   List<String> districtdata = [];
@@ -67,21 +66,22 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
-  bool validationDropDown(BuildContext context){
-    if(newfeedvalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select feed type");
+
+  bool validationDropDown(BuildContext context) {
+    if (newfeedvalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select feed type");
       return false;
     }
-     if(statevalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select state");
+    if (statevalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select state");
       return false;
     }
-     if(distvalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select district");
+    if (distvalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select district");
       return false;
     }
-     if(categoryvalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select category");
+    if (categoryvalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select category");
       return false;
     }
 
