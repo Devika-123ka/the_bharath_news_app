@@ -160,9 +160,28 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
       BuildContext context, CreateFeedViewModel addStatesViewmodel) {
     switch (addStatesViewmodel.imagevalueNotifier.value) {
       case 'Image':
-        return NewFeedThumbnail();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            NewFeedThumbnail(),
+            addVertical(14),
+            FeedVideo(
+              readOnly: true,
+            ),
+          ],
+        );
       case 'Video':
-        return FeedVideo();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            NewFeedThumbnail(
+              onTap: () {},
+            ),
+            addVertical(14),
+             FeedVideo(),
+          ],
+        ); 
+       
       default:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

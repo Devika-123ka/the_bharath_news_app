@@ -24,7 +24,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus ;
+  String? kycstatus ='Approved';
   Future<void> addallKycDetails(BuildContext context) async {
     final id = await LocalStorage.getId();
 
@@ -47,7 +47,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   }
 
   Future<void> getProfileDetails() async {
-    
+    return;
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));

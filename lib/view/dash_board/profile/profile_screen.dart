@@ -404,7 +404,7 @@ class ProfileScreen extends StatelessWidget
       TextEditingController controller) async {
     DateTime currentDate = DateTime.now();
     DateTime maximumDate=DateTime(currentDate.year-100);
-    DateTime minimumDate=DateTime(currentDate.year-18);
+    DateTime minimumDate=DateTime(currentDate.year-13);
     if (initialDate.isNotEmpty) {
       final initial = DateTime.parse(initialDate);
       if (minimumDate.isAfter(initial)) {

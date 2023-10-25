@@ -97,6 +97,7 @@ class NewFeed extends StatelessWidget with BaseContextHelpers {
                         borderRadius: BorderRadius.circular(30),
                         onPressed: () {
                           selecteButtonNotifier.value = 1;
+                          viewmodel.addNews(context);
                         },
                       ),
                     ],
