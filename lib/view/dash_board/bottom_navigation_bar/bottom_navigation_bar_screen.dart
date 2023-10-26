@@ -30,67 +30,68 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
     int currentScreenIndex = _dashBoardViewModel.fetchCurrentScreenIndex;
 
     return Scaffold(
-      bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible ? BottomNavigationBar(
-        
-        selectedItemColor: AppColors.black,
-        type: BottomNavigationBarType.fixed,
-        showSelectedLabels: false,
-        currentIndex: currentScreenIndex,
-        onTap: (value) => _dashBoardViewModel.updateScreenIndex(value,context),
-        items: [
-          BottomNavigationBarItem(
-            label: '',
-            icon: _iconWidget(
-              context,
-              (currentScreenIndex == 0)
-                  ? ImageConstants.colorlike
-                  : ImageConstants.like,
-            ),
-          ),
-          BottomNavigationBarItem(
-            label: '',
-            icon: _iconWidget(
-              context,
-              (currentScreenIndex == 1)
-                  ? ImageConstants.coloredit
-                  : ImageConstants.edit,
-            ),
-          ),
-          BottomNavigationBarItem(
-            label: '',
-            icon: _iconWidget(
-              context,
-              (currentScreenIndex == 2)
-                  ? ImageConstants.colorfeed
-                  : ImageConstants.feed,
-            ),
-          ),
-          BottomNavigationBarItem(
-            label: '',
-            icon: _iconWidget(
-              context,
-              (currentScreenIndex == 3)
-                  ? ImageConstants.colorbell
-                  : ImageConstants.bell,
-            ),
-          ),
-          BottomNavigationBarItem(
-            label: '',
-            icon: _iconWidget(
-              context,
-              (currentScreenIndex == 4)
-                  ? ImageConstants.coloruser
-                  : ImageConstants.user,
-            ),
-          ),
-        ],
-      ) : SizedBox(),
+      bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible
+          ? BottomNavigationBar(
+              selectedItemColor: AppColors.black,
+              type: BottomNavigationBarType.fixed,
+              showSelectedLabels: false,
+              currentIndex: currentScreenIndex,
+              onTap: (value) =>
+                  _dashBoardViewModel.updateScreenIndex(value, context),
+              items: [
+                BottomNavigationBarItem(
+                  label: '',
+                  icon: _iconWidget(
+                    context,
+                    (currentScreenIndex == 0)
+                        ? ImageConstants.colorlike
+                        : ImageConstants.like,
+                  ),
+                ),
+                BottomNavigationBarItem(
+                  label: '',
+                  icon: _iconWidget(
+                    context,
+                    (currentScreenIndex == 1)
+                        ? ImageConstants.coloredit
+                        : ImageConstants.edit,
+                  ),
+                ),
+                BottomNavigationBarItem(
+                  label: '',
+                  icon: _iconWidget(
+                    context,
+                    (currentScreenIndex == 2)
+                        ? ImageConstants.colorfeed
+                        : ImageConstants.feed,
+                  ),
+                ),
+                BottomNavigationBarItem(
+                  label: '',
+                  icon: _iconWidget(
+                    context,
+                    (currentScreenIndex == 3)
+                        ? ImageConstants.colorbell
+                        : ImageConstants.bell,
+                  ),
+                ),
+                BottomNavigationBarItem(
+                  label: '',
+                  icon: _iconWidget(
+                    context,
+                    (currentScreenIndex == 4)
+                        ? ImageConstants.coloruser
+                        : ImageConstants.user,
+                  ),
+                ),
+              ],
+            )
+          : SizedBox(),
       body: screens[currentScreenIndex],
     );
   }
 
   Widget _iconWidget(BuildContext context, String img) {
-    return SvgPicture.asset(
-      img);
+    return SvgPicture.asset(img);
   }
 }
