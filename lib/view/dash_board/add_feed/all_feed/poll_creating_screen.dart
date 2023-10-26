@@ -73,30 +73,55 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                 ),
               );
             }),
-        Expanded(
-          child: ListView.builder(
-            itemCount: createdPollsActiveViewModel.postActive.length,
-            itemBuilder: ((context, index) {
-              final obj = createdPollsActiveViewModel.postActive[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: NotificationCard(
-                    notificationTitle: obj.title ?? '',
-                    writerName:
-                        '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                    favoriteImage: ImageConstants.redheart,
-                    likes: '${obj.likeCount} like(s)',
-                    timeImage: ImageConstants.clockpng,
-                    gallery: obj.thumbNail ?? '',
-                    placeHolder: '',
-                    bottomLiftRadius: Radius.circular(20),
-                    bottomRightRadius: Radius.circular(20),
-                    notification_update_time:
-                        Jiffy.parse(obj.createdAt ?? '').fromNow()),
-              );
-            }),
-          ),
-        ),
+        selecteButtonNotifier.value == 1
+            ? Expanded(
+                child: ListView.builder(
+                  itemCount: createdPollsActiveViewModel.postActive.length,
+                  itemBuilder: ((context, index) {
+                    final obj = createdPollsActiveViewModel.postActive[index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      child: NotificationCard(
+                          notificationTitle: obj.title ?? '',
+                          writerName:
+                              '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                          favoriteImage: ImageConstants.redheart,
+                          likes: '${obj.likeCount} like(s)',
+                          timeImage: ImageConstants.clockpng,
+                          gallery: obj.thumbNail ?? '',
+                          placeHolder: '',
+                          bottomLiftRadius: Radius.circular(20),
+                          bottomRightRadius: Radius.circular(20),
+                          notification_update_time:
+                              Jiffy.parse(obj.createdAt ?? '').fromNow()),
+                    );
+                  }),
+                ),
+              )
+            : Expanded(
+                child: ListView.builder(
+                  itemCount: createdPollsActiveViewModel.postInActive.length,
+                  itemBuilder: ((context, index) {
+                    final obj = createdPollsActiveViewModel.postInActive[index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      child: NotificationCard(
+                          notificationTitle: obj.title ?? '',
+                          writerName:
+                              '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                          favoriteImage: ImageConstants.redheart,
+                          likes: '${obj.likeCount} like(s)',
+                          timeImage: ImageConstants.clockpng,
+                          gallery: obj.thumbNail ?? '',
+                          placeHolder: '',
+                          bottomLiftRadius: Radius.circular(20),
+                          bottomRightRadius: Radius.circular(20),
+                          notification_update_time:
+                              Jiffy.parse(obj.createdAt ?? '').fromNow()),
+                    );
+                  }),
+                ),
+              ),
       ],
     );
   }
