@@ -26,7 +26,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -68,8 +68,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     child: InkWell(
                       onTap: () {
                         isLike
-                            ? _dashBoardViewModel.newsUnLike(postId)
-                            : _dashBoardViewModel.newsLike(postId);
+                            ? dashBoardViewModel.newsUnLike(postId)
+                            : dashBoardViewModel.newsLike(postId);
                       },
                       child: CircleAvatar(
                         radius: 24,
@@ -101,8 +101,11 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
         ),
         addVertical(20),
         InkWell(
-          onTap: (){
-            _dashBoardViewModel.toggleBottomNavigationBar;
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          enableFeedback: false,
+          onTap: () {
+            dashBoardViewModel.toggleBottomNavigationBar();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
