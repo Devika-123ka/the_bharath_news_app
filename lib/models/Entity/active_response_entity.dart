@@ -1,16 +1,19 @@
-class ActiveResponseEntity {
+class ActiveEntity {
   String? page;
   String? size;
   String? status;
   String? createdById;
+  String? contentType;
 
-  ActiveResponseEntity({this.page, this.size, this.status, this.createdById});
+  ActiveEntity(
+      {this.page, this.size, this.status, this.createdById, this.contentType});
 
-  ActiveResponseEntity.fromJson(Map<String, dynamic> json) {
+  ActiveEntity.fromJson(Map<String, dynamic> json) {
     page = json['page'];
     size = json['size'];
     status = json['status'];
     createdById = json['createdById'];
+    contentType = json['contentType'];
   }
 
   Map<String, dynamic> toJson() {
@@ -19,6 +22,7 @@ class ActiveResponseEntity {
     data['size'] = this.size;
     data['status'] = this.status;
     data['createdById'] = this.createdById;
+    data['contentType'] = this.contentType;
     return data;
   }
 }

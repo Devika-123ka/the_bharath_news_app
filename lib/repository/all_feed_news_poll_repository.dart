@@ -8,11 +8,12 @@ class AllFeedNewsAndPollRepository {
   final baseCilent = BaseApiClient();
 
   Future<CreatedNewsActiveResponse> getMyPostsActiveAndInActive(
-      ActiveResponseEntity activeResponseEntity) async {
+      ActiveEntity activeResponseEntity) async {
     final response = await baseCilent.postCall(
         ApiConstants.getMyPostsActiveAndInActive,
         payload: activeResponseEntity.toJson());
         
     return CreatedNewsActiveResponse.fromJson(response);
   }
+  
 }

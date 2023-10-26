@@ -13,7 +13,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return InkWell(
-      onTap: _dashBoardViewModel.toggleBottomNavigationBar,
+     // onTap: _dashBoardViewModel.toggleBottomNavigationBar,
       child: SafeArea(
         child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
@@ -24,7 +24,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       enableFeedback: false,
-                      onTap: _dashBoardViewModel.toggleBottomNavigationBar,
+                     // onTap: _dashBoardViewModel.toggleBottomNavigationBar,
                       child: e.feedType == "Ads"
                           ? InkWell(
                               onTap: () {
@@ -42,6 +42,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                                   '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}',
                               isLike: e.isLike ?? false,
                               postId: e.id,
+                              
                             ),
                     ))
                 .toList(),

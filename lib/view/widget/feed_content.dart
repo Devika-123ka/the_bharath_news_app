@@ -1,12 +1,10 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../common/constants/string_constants.dart';
-import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
+import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
 
@@ -53,29 +51,39 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   enableFeedback: false,
-                  onTap: () {
-                    isLike
-                        ? _dashBoardViewModel.newsUnLike(postId)
-                        : _dashBoardViewModel.newsLike(postId);
-                  },
+                  // onTap: () {
+                  //   isLike
+                  //       ? _dashBoardViewModel.newsUnLike(postId)
+                  //       : _dashBoardViewModel.newsLike(postId);
+                  // },
                   child: Container(
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.app_bgcolor,
-                      boxShadow: [BoxShadow(blurRadius: 2,)]),
-                    child: CircleAvatar(
-                    
-                      radius: 24,
-                      backgroundColor: AppColors.app_bgcolor,
-                      child: isLike
-                          ? Icon(
-                              Icons.favorite,
-                              color: AppColors.app_primary_color,
-                            )
-                          : Icon(
-                              Icons.favorite_outline_outlined,
-                              color: AppColors.app_text_color,
-                            ),
+                        shape: BoxShape.circle,
+                        color: AppColors.app_bgcolor,
+                        boxShadow: [
+                          BoxShadow(
+                            blurRadius: 2,
+                          )
+                        ]),
+                    child: InkWell(
+                      onTap: () {
+                        isLike
+                            ? _dashBoardViewModel.newsUnLike(postId)
+                            : _dashBoardViewModel.newsLike(postId);
+                      },
+                      child: CircleAvatar(
+                        radius: 24,
+                        backgroundColor: AppColors.app_bgcolor,
+                        child: isLike
+                            ? Icon(
+                                Icons.favorite,
+                                color: AppColors.app_primary_color,
+                              )
+                            : Icon(
+                                Icons.favorite_outline_outlined,
+                                color: AppColors.app_text_color,
+                              ),
+                      ),
                     ),
                   ),
                 ))
@@ -92,15 +100,20 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ),
         ),
         addVertical(20),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            derscription,
-            maxLines: 8,
-            style: TextStyles.body2(
-                fontSize: 16,
-                color: AppColors.black,
-                fontWeight: FontWeight.w400),
+        InkWell(
+          onTap: (){
+            _dashBoardViewModel.toggleBottomNavigationBar;
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              derscription,
+              maxLines: 8,
+              style: TextStyles.body2(
+                  fontSize: 16,
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w400),
+            ),
           ),
         ),
         Spacer(),
