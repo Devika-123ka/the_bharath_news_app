@@ -41,7 +41,12 @@ class ProfileViewModel extends ChangeNotifier {
     hideLoader(context);
     if (result.status == 200) {
       getProfileDetails();
-      showDialog(
+     sucessAlertPopUp(context,
+      title: 'Profile Updated Successfully',
+      subtitle:  'You can edit anytime if you need.'
+        
+        );
+    /*  showDialog(
           context: context,
           builder: (_) {
             return AlertDialog(
@@ -70,7 +75,7 @@ class ProfileViewModel extends ChangeNotifier {
                 ),
               ),
             );
-          });
+          });*/
     }
     notifyListeners();
   }
