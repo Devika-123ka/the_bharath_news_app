@@ -1,8 +1,9 @@
 import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../core/enums.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -12,7 +13,6 @@ import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
-import '../../../view_model/image_picker_viewmodel.dart';
 import '../../../view_model/profile_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/camera_components.dart';
@@ -30,7 +30,6 @@ class ProfileScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final profileViewModel = Provider.of<ProfileViewModel>(context);
-
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -62,52 +61,42 @@ class ProfileScreen extends StatelessWidget
                       children: [
                         InkWell(
                           onTap: () {
-                            final imageSelectorModel =
-                                Provider.of<ImageprofileSelector>(context,
-                                    listen: false);
-
-                            if (imageSelectorModel.image == null) {
-                              coverImageSelection(context);
-                            }
+                            profileViewModel.coverImgList.clear();
+                            _openBottomSheet(context, true, profileViewModel);
                           },
                           child: Container(
-                            margin: EdgeInsets.all(6),
-                            width: double.infinity,
-                            height: 140,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: AppColors.app_bgcolor),
-                              color: AppColors.profilecolor,
-                            ),
-                            child: Consumer<ImageprofileSelector>(
-                                builder: (context, imageSelectedModel, child) {
-                              final selectedImage = imageSelectedModel.image;
-                              if (selectedImage != null) {
-                                return ClipRRect(
-                                  borderRadius: BorderRadius.circular(16.0),
-                                  child: Image.file(
-                                    File(selectedImage.path),
-                                    fit: BoxFit.cover,
-                                    height: getSize(context).height * 0.30,
-                                    width: double.infinity,
-                                  ),
-                                );
-                              } else {
-                                return Padding(
-                                  padding: const EdgeInsets.all(20),
-                                  child: Align(
-                                    alignment: Alignment.topLeft,
-                                    child: Text(
-                                      'Set background image',
-                                      style: TextStyles.caption2(
-                                          color: AppColors.app_text_color
-                                              .withOpacity(0.5)),
-                                    ),
-                                  ),
-                                );
-                              }
-                            }),
-                          ),
+                              margin: EdgeInsets.all(6),
+                              width: double.infinity,
+                              height: 140,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                border:
+                                    Border.all(color: AppColors.app_bgcolor),
+                                color: AppColors.profilecolor,
+                              ),
+                              child: profileViewModel.coverImgList.isEmpty
+                                  ? Padding(
+                                      padding: const EdgeInsets.all(20),
+                                      child: Align(
+                                        alignment: Alignment.topLeft,
+                                        child: Text(
+                                          'Set background image',
+                                          style: TextStyles.caption2(
+                                              color: AppColors.app_text_color
+                                                  .withOpacity(0.5)),
+                                        ),
+                                      ),
+                                    )
+                                  : ClipRRect(
+                                      borderRadius: BorderRadius.circular(16.0),
+                                      child: Image.file(
+                                        File(profileViewModel
+                                            .coverImgList.first.path),
+                                        fit: BoxFit.cover,
+                                        height: getSize(context).height * 0.30,
+                                        width: double.infinity,
+                                      ),
+                                    )),
                         ),
                         Positioned(
                           bottom: -44,
@@ -115,36 +104,47 @@ class ProfileScreen extends StatelessWidget
                           right: 1,
                           child: Center(
                             child: CircleAvatar(
-                              radius: 50,
-                              backgroundColor: AppColors.app_bgcolor,
-                              child: InkWell(onTap: () {
-                                final imagedpSelectorModel =
-                                    Provider.of<ImagedpSelector>(context,
-                                        listen: false);
-                                if (imagedpSelectorModel.image == null) {
-                                  profileImageSelection(context);
-                                }
-                              }, child: Consumer<ImagedpSelector>(builder:
-                                  (context, imagedpSelectedModel, child) {
-                                final selectedImage =
-                                    imagedpSelectedModel.image;
-                                if (selectedImage != null) {
-                                  return ClipOval(
-                                    child: Image.file(
-                                      File(selectedImage.path),
-                                      width: 100,
-                                      height: 100,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  );
-                                } else {
-                                  return Image.asset(ImageConstants.camera);
-                                }
-                              })),
-                            ),
+                                radius: 50,
+                                backgroundColor: AppColors.app_bgcolor,
+                                child: profileViewModel.imageFileList.isEmpty
+                                    ? InkWell(
+                                        onTap: () {
+                                          profileViewModel.imageFileList
+                                              .clear();
+                                          _openBottomSheet(
+                                              context, false, profileViewModel);
+                                        },
+                                        child: profileViewModel.profilePic == ''
+                                            ? Image.asset(ImageConstants.camera)
+                                            : ClipOval(
+                                                child: Image.network(
+                                                    profileViewModel
+                                                            .profilePic ??
+                                                        '',
+                                                    width: 100,
+                                                    height: 100,
+                                                    fit: BoxFit.cover),
+                                              ),
+                                      )
+                                    : InkWell(
+                                        onTap: () {
+                                          profileViewModel.imageFileList
+                                              .clear();
+                                          _openBottomSheet(
+                                              context, false, profileViewModel);
+                                        },
+                                        child: ClipOval(
+                                          child: Image.file(
+                                              File(profileViewModel
+                                                  .imageFileList.first.path),
+                                              width: 100,
+                                              height: 100,
+                                              fit: BoxFit.cover),
+                                        ),
+                                      )),
                           ),
                         ),
-                       /* Positioned(
+                        /* Positioned(
                             right: 16,
                             bottom: 16,
                             child: InkWell(
@@ -358,6 +358,8 @@ class ProfileScreen extends StatelessWidget
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile("Log Out", () {
+                            profileViewModel.imageFileList.clear();
+                            profileViewModel.coverImgList.clear();
                             logoutWidget(context);
                           }, Icons.logout, context),
                           addVertical(20),
@@ -371,11 +373,28 @@ class ProfileScreen extends StatelessWidget
           ),
         ),
         bottomNavigationBar: BottomNavigationButton(
-          text: StringConstants.submit.t(context),        
+          text: StringConstants.submit.t(context),
           onPressed: () {
             if (_formKey.currentState!.validate()) {
-              profileViewModel.profileUpdate(context);
+              profileViewModel.imageFileList.isEmpty
+                  ? profileViewModel.profileUpdate(context)
+                  : profileViewModel.uploadProfilePic(context);
             }
+          },
+        ));
+  }
+
+  Future<void> _openBottomSheet(
+      BuildContext context, bool isCoverImg, ProfileViewModel viewmodel) {
+    return openBottomSheet(context,
+        child: CameraBottomSheetDesign(
+          cameraOnTap: () {
+            Navigator.pop(context);
+            viewmodel.selectImages(isCoverImg, source: SelectSource.camera);
+          },
+          galleryOnTap: () {
+            Navigator.pop(context);
+            viewmodel.selectImages(isCoverImg, source: SelectSource.gallery);
           },
         ));
   }
@@ -403,8 +422,8 @@ class ProfileScreen extends StatelessWidget
   Future<void> _selectDate(BuildContext context, String initialDate,
       TextEditingController controller) async {
     DateTime currentDate = DateTime.now();
-    DateTime maximumDate=DateTime(currentDate.year-100);
-    DateTime minimumDate=DateTime(currentDate.year-13);
+    DateTime maximumDate = DateTime(currentDate.year - 100);
+    DateTime minimumDate = DateTime(currentDate.year - 13);
     if (initialDate.isNotEmpty) {
       final initial = DateTime.parse(initialDate);
       if (minimumDate.isAfter(initial)) {

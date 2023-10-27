@@ -25,7 +25,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       appBar: AppBarWidget(
         title: StringConstants.createFeedOrPoll.t(context),
         onTap: () {
-          Navigator.pushNamed(context, RouteList.feedCreatingScreen);
+          Navigator.pushNamed(context, RouteList.homeScreen);
         },
       ),
       body: Padding(

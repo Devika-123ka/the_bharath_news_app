@@ -8,9 +8,7 @@ import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../view_model/create_polls_active_viewmodel.dart';
-import '../../../widget/active_feeds_component.dart';
 import '../../../widget/button.dart';
-import '../../../widget/inactive_feeds_component.dart';
 import '../../../widget/polls_active_component.dart';
 import '../../../widget/polls_inactive_component.dart';
 // ignore: unused_import
