@@ -12,7 +12,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
       required this.notificationTitle,
       required this.writerName,
       required this.favoriteImage,
-      required this.likes,
+      required this.like,
       required this.timeImage,
       required this.gallery,
       this.placeHolder,
@@ -23,7 +23,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
   final String notificationTitle;
   final String writerName;
   final String favoriteImage;
-  final String likes;
+  final String like;
   final String timeImage;
   final String gallery;
   final String? placeHolder;
@@ -106,7 +106,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                                   width: getSize(context).height * 0.02,
                                 ),
                                 addHorizontal(8),
-                                Text(likes),
+                                Text(like),
                                 Spacer(),
                                 Image.asset(
                                   timeImage,
@@ -115,14 +115,14 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                                 ),
                                 addHorizontal(8),
                                 Text(notification_update_time),
-                                addHorizontal(10),
+                                addHorizontal(8),
                                 SvgPicture.asset(
                                   ImageConstants.checkcircle,
                                   fit: BoxFit.fitWidth,
                                   height: getSize(context).height * 0.02,
                                   width: getSize(context).height * 0.02,
                                 ),
-                                addHorizontal(3),
+                                addHorizontal(5),
                               ],
                             ),
                           ],

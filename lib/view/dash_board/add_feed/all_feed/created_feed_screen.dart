@@ -87,7 +87,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           writerName:
                               '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
                           favoriteImage: ImageConstants.redheart,
-                          likes: '${obj.likeCount} likes',
+                          like: '${obj.likeCount} like',
                           timeImage: ImageConstants.clockpng,
                           gallery: obj.thumbNail ?? '',
                           placeHolder: '',
@@ -111,7 +111,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           writerName:
                               '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
                           favoriteImage: ImageConstants.redheart,
-                          likes: '${obj.likeCount} likes',
+                          like: '${obj.likeCount} like',
                           timeImage: ImageConstants.clockpng,
                           gallery: obj.thumbNail ?? '',
                           placeHolder: '',

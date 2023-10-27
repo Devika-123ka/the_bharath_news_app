@@ -103,7 +103,8 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                                 notification_update_time:
                                     notification_update_time,
                                     
-                                    )
+                                    ),
+                                    
                           ],
                         ),
                       ),

@@ -11,8 +11,9 @@ import '../../../../view_model/create_polls_active_viewmodel.dart';
 import '../../../widget/active_feeds_component.dart';
 import '../../../widget/button.dart';
 import '../../../widget/inactive_feeds_component.dart';
+import '../../../widget/polls_active_component.dart';
+import '../../../widget/polls_inactive_component.dart';
 // ignore: unused_import
-import '../../notifications/notificationcardcomponents.dart';
 
 class CreatedPoll extends StatelessWidget with BaseContextHelpers {
   CreatedPoll({super.key});
@@ -76,55 +77,66 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                 ),
               );
             }),
-        selecteButtonNotifier.value == 0
-            ? Expanded(
-                child: ListView.builder(
-                  itemCount: createdPollsActiveViewModel.postActive.length,
-                  itemBuilder: ((context, index) {
-                    final obj = createdPollsActiveViewModel.postActive[index];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: ActiveFeedComponent(
-                          notificationTitle: obj.title ?? '',
-                          writerName:
-                              '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                          favoriteImage: ImageConstants.redheart,
-                          likes: '${obj.likeCount} likes',
-                          timeImage: ImageConstants.clockpng,
-                          gallery: obj.thumbNail ?? '',
-                          placeHolder: '',
-                          bottomLiftRadius: Radius.circular(20),
-                          bottomRightRadius: Radius.circular(20),
-                          notification_update_time:
-                              Jiffy.parse(obj.createdAt ?? '').fromNow()),
-                    );
-                  }),
+        ValueListenableBuilder(
+          valueListenable: selecteButtonNotifier,
+          builder: (context, value, child) => selecteButtonNotifier.value == 0
+              ? Expanded(
+                  child: createdPollsActiveViewModel.postActive.isEmpty
+                      ? Center(child: Text("No Data Found"))
+                      : ListView.builder(
+                          itemCount:
+                              createdPollsActiveViewModel.postActive.length,
+                          itemBuilder: ((context, index) {
+                            final obj =
+                                createdPollsActiveViewModel.postActive[index];
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 7),
+                              child: PollsAciveComponent(
+                                  notificationTitle: obj.title ?? '',
+                                  writerName:
+                                      '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                  favoriteImage: ImageConstants.redheart,
+                                  like: '${obj.likeCount} like',
+                                  timeImage: ImageConstants.clockpng,
+                                  gallery: obj.thumbNail ?? '',
+                                  placeHolder: '',
+                                  bottomLiftRadius: Radius.circular(20),
+                                  bottomRightRadius: Radius.circular(20),
+                                  notification_update_time:
+                                      Jiffy.parse(obj.createdAt ?? '')
+                                          .fromNow()),
+                            );
+                          }),
+                        ),
+                )
+              : Expanded(  child: createdPollsActiveViewModel.postInActive.isEmpty
+                      ? Center(child: Text("No Data Found"))
+                      :
+                    ListView.builder(
+                    itemCount: createdPollsActiveViewModel.postInActive.length,
+                    itemBuilder: ((context, index) {
+                      final obj =
+                          createdPollsActiveViewModel.postInActive[index];
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 7),
+                        child: PollsInAciveComponent(
+                            notificationTitle: obj.title ?? '',
+                            writerName:
+                                '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                            favoriteImage: ImageConstants.redheart,
+                            like: '${obj.likeCount} like',
+                            timeImage: ImageConstants.clockpng,
+                            gallery: obj.thumbNail ?? '',
+                            placeHolder: '',
+                            bottomLiftRadius: Radius.circular(20),
+                            bottomRightRadius: Radius.circular(20),
+                            notification_update_time:
+                                Jiffy.parse(obj.createdAt ?? '').fromNow()),
+                      );
+                    }),
+                  ),
                 ),
-              )
-            : Expanded(
-                child: ListView.builder(
-                  itemCount: createdPollsActiveViewModel.postInActive.length,
-                  itemBuilder: ((context, index) {
-                    final obj = createdPollsActiveViewModel.postInActive[index];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: InActiveFeedComponent(
-                          notificationTitle: obj.title ?? '',
-                          writerName:
-                              '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                          favoriteImage: ImageConstants.favoriteicon,
-                          likes: '${obj.likeCount} likes',
-                          timeImage: ImageConstants.clockpng,
-                          gallery: obj.thumbNail ?? '',
-                          placeHolder: '',
-                          bottomLiftRadius: Radius.circular(20),
-                          bottomRightRadius: Radius.circular(20),
-                          notification_update_time:
-                              Jiffy.parse(obj.createdAt ?? '').fromNow()),
-                    );
-                  }),
-                ),
-              ),
+        )
       ],
     );
   }

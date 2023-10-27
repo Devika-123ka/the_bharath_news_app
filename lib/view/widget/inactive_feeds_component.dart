@@ -12,7 +12,7 @@ class InActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
       required this.notificationTitle,
       required this.writerName,
       required this.favoriteImage,
-      required this.likes,
+      required this.like,
       required this.timeImage,
       required this.gallery,
       this.placeHolder,
@@ -23,7 +23,7 @@ class InActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
   final String notificationTitle;
   final String writerName;
   final String favoriteImage;
-  final String likes;
+  final String like;
   final String timeImage;
   final String gallery;
   final String? placeHolder;
