@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../../common/constants/route_constant.dart';
+
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/api_mixin.dart';
-import 'feed_and_polls_screen.dart';
+import '../all_feed/feed_and_polls_screen.dart';
 
 class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
   const FeedCreatingScreen({super.key});

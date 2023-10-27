@@ -14,11 +14,11 @@ class CreateFeedViewModel extends ChangeNotifier {
     getAllStates();
     getAllCategories();
   }
-   ValueNotifier<String?> newfeedvalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> newfeedvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
-   ValueNotifier<String?> imagevalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> imagevalueNotifier = ValueNotifier(null);
   String? selectedState;
   DateTime createdtime=DateTime.now();
   List<AddStatesResponse> statesData = [];
@@ -72,21 +72,22 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
-  bool validationDropDown(BuildContext context){
-    if(newfeedvalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select feed type");
+
+  bool validationDropDown(BuildContext context) {
+    if (newfeedvalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select feed type");
       return false;
     }
-     if(statevalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select state");
+    if (statevalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select state");
       return false;
     }
-     if(distvalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select district");
+    if (distvalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select district");
       return false;
     }
-     if(categoryvalueNotifier.value == null){
-      showSnackBarMessage(context,"Please select category");
+    if (categoryvalueNotifier.value == null) {
+      showSnackBarMessage(context, "Please select category");
       return false;
     }
 

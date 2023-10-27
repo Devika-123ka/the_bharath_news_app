@@ -13,13 +13,14 @@ class ApiConstants {
   static const String sentOtpEndpoint = "user/sendOtp";
   static const String verifyOtpEndpoint = "user/verifyOtp";
   static const String allNewsEndPoint = "news/getAllNewsBYUser";
-  static const String addStatesEndPoint="user/getStatesAndDistricts";
-  static const String addKycDetailsEndPoint="user/informationUpdate";
-  static const String addCategoryDetailsEndPoint="category/getAllCatgories";
+  static const String addStatesEndPoint = "user/getStatesAndDistricts";
+  static const String addKycDetailsEndPoint = "user/informationUpdate";
+  static const String addCategoryDetailsEndPoint = "category/getAllCatgories";
   static const String addLikeEndPoint = "news/likesAddingToFeed";
   static const String deleteLikeEndPoint = "news/deleteLike";
   static const String profileUpdate = "user/profileUpdate";
   static const String getProfile = "user/getProfileDetails";
   static const String getAllMyLikes = "news/getAllMyLikes";
+  static const String getMyPostsActiveAndInActive = "news/getMyPostsActiveAndInActive";
   static const String addFeedEndPoint= "news/postAdding";
 }

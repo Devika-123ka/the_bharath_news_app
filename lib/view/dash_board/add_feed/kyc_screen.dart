@@ -3,19 +3,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import '../../../common/constants/constantdata.dart';
-import '../../../view_model/kyc_detail_update_viewmodel.dart';
-import '../../../core/api_constants.dart';
-import '../../widget/drop_down_component.dart';
+
 import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
+import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
+import '../../../view_model/kyc_detail_update_viewmodel.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
+import '../../widget/drop_down_component.dart';
 import '../../widget/text_field.dart';
 import '../web_view_screen/web_view_screen.dart';
 
@@ -27,7 +28,7 @@ class KycScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    final kycdetailviewmodel=Provider.of<KycDetailsUpdate>(context);
+    final kycdetailviewmodel = Provider.of<KycDetailsUpdate>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -186,11 +187,13 @@ class KycScreen extends StatelessWidget
                       color: AppColors.sub_title_color.withOpacity(0.4)),
                   contentPadding: EdgeInsets.only(left: 20),
                   suffixIcon: InkWell(
-                    onTap: (){
-                      _selectDate(
-                 context,kycdetailviewmodel.dateOfBirthController.text,kycdetailviewmodel.dateOfBirthController);
-                    },
-                    child: Image.asset(ImageConstants.calender)),
+                      onTap: () {
+                        _selectDate(
+                            context,
+                            kycdetailviewmodel.dateOfBirthController.text,
+                            kycdetailviewmodel.dateOfBirthController);
+                      },
+                      child: Image.asset(ImageConstants.calender)),
                   enableBorderColor: AppColors.white,
                 ),
                 addVertical(15),
@@ -238,8 +241,7 @@ class KycScreen extends StatelessWidget
         bottomNavigationBar: BottomNavigationButton(
           text: StringConstants.submit.t(context),
           onPressed: () {
-           
-             if (_formKey.currentState!.validate()) {
+            if (_formKey.currentState!.validate()) {
               kycdetailviewmodel.addallKycDetails(context);
          
               // Navigator.pushNamed(context, RouteList.feedStepOne);
@@ -257,7 +259,9 @@ class KycScreen extends StatelessWidget
       ),
     );
   }
-  Future<void> _selectDate(BuildContext context, String initialDate,TextEditingController controller) async {
+
+  Future<void> _selectDate(BuildContext context, String initialDate,
+      TextEditingController controller) async {
     DateTime currentDate = DateTime.now();
     DateTime maximumDate=DateTime(currentDate.year-100);
     DateTime minimumDate=DateTime(currentDate.year-13);
@@ -277,7 +281,7 @@ class KycScreen extends StatelessWidget
 
     if (picked != null) {
       final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
-    
+
       controller.text = formattedDate;
     }
   }

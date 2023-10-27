@@ -3,9 +3,9 @@ import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_creating_proce
 import 'package:the_bharat_news_app/view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
 
 import 'common/constants/route_constant.dart';
-import 'view/dash_board/add_feed/all_notification/created_feed_screen.dart';
-import 'view/dash_board/add_feed/all_notification/feed_creating_screen.dart';
-import 'view/dash_board/add_feed/all_notification/poll_creating_screen.dart';
+import 'view/dash_board/add_feed/all_feed/created_feed_screen.dart';
+import 'view/dash_board/add_feed/all_feed/feed_creating_screen.dart';
+import 'view/dash_board/add_feed/all_feed/poll_creating_screen.dart';
 import 'view/dash_board/add_feed/create_feed_login_screen.dart';
 import 'view/dash_board/add_feed/feed_creating_process/create_step1.dart';
 import 'view/dash_board/add_feed/feed_creating_process/create_step2.dart';
