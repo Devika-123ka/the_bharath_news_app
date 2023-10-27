@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'all_notification/feed_creating_screen.dart';
 import 'kyc_status.dart/kyc_blocked_screen.dart';
 import 'kyc_status.dart/kyc_pending_screen.dart';
 import 'kyc_status.dart/kyc_success_screen.dart';
@@ -13,10 +14,12 @@ class AddFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final _kycDetailsVm = Provider.of<KycDetailsUpdate>(context);
 
-    return Scaffold(
-      body:
-          Center(child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
-    );
+    return _kycDetailsVm.roleType == 'Reporter'
+        ? FeedCreatingScreen()
+        : Scaffold(
+            body: Center(
+                child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
+          );
   }
 
   loadScaffoldBodyBasedOnStatus(
@@ -32,7 +35,7 @@ class AddFeedScreen extends StatelessWidget {
       case "Rejected":
         return KycBlockedScreen();
       default:
-      return Container();
+        return Container();
     }
   }
 }

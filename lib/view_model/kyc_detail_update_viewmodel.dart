@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../common/constants/route_constant.dart';
 import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
+import '../models/Entity/kyc_role_type_entity.dart';
 import '../repository/profile_repository.dart';
 import '../view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
 import '../models/Entity/get_profile_entity.dart';
@@ -17,6 +19,10 @@ class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
 
+  KycDetailsUpdate() {
+    getRoleType();
+  }
+
   TextEditingController addressController = TextEditingController();
   TextEditingController adarNoController = TextEditingController();
   TextEditingController displayNameController = TextEditingController();
@@ -24,8 +30,9 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus ='Approved';
-  String?roleType;
+  String? kycstatus = 'Approved';
+  String? roleType = '';
+
   Future<void> addallKycDetails(BuildContext context) async {
     final id = await LocalStorage.getId();
 
@@ -48,15 +55,34 @@ class KycDetailsUpdate extends ChangeNotifier {
   }
 
   Future<void> getProfileDetails() async {
-    return;
+  
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-      kycstatus = result.response?.kycStatus ?? "";
-      roleType=result.response?.roleType??"";
+    //  kycstatus = result.response?.kycStatus ?? "";
+      await LocalStorage.setRoleType(result.response?.roleType ?? '');
+      roleType = result.response?.roleType ?? "";
+      getRoleType();
     }
     notifyListeners();
+  }
+
+  Future<void> kycRoleTypeUpdate(BuildContext context) async {
+    final id = await LocalStorage.getId();
+
+    final result = await createFeedRepository
+        .addRoleTypeDetails(KycRoleTypeEntity(id: id, roleType: 'Reporter'));
+    if (result.status == 200) {
+      getProfileDetails();
+      Navigator.pushNamed(context, RouteList.homeScreen);
+    }
+    notifyListeners();
+  }
+
+  getRoleType() async {
+    var roleType = await LocalStorage.getRoleType();
+    roleType = roleType ?? '';
   }
 }

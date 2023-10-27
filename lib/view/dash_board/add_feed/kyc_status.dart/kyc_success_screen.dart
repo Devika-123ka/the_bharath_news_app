@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view/widget/button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../common/constants/image_constants.dart';
+import '../../../../view_model/kyc_detail_update_viewmodel.dart';
 
 class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
   const KycSuccessScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final _kycDetailsVm = Provider.of<KycDetailsUpdate>(context);
     return Scaffold(
       backgroundColor: AppColors.black.withOpacity(0.5),
       body: Center(
@@ -53,7 +56,7 @@ class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
                     Button(
                         text: 'Proceed', width: getSize(context).width * 0.4,
                         onPressed: () {
-                          
+                          _kycDetailsVm.kycRoleTypeUpdate(context);
                         },),
                     addVertical(15),
                     RichText(
