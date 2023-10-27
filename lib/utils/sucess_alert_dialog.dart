@@ -91,6 +91,9 @@ void showSnackBarMessage(BuildContext context, String message) {
 
   Future<void> sucessAlertPopUp(BuildContext context, {required title,required subtitle,String ?richtext1,String ?richText2}){
   return showDialog(context: context, builder: (_){
+     Future.delayed(Duration(seconds: 1), () async {
+      Navigator.pop(context);
+    });
     return AlertDialog(
       actionsPadding: EdgeInsets.symmetric(horizontal: 30),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),

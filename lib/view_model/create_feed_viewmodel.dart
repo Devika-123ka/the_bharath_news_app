@@ -125,7 +125,7 @@ class CreateFeedViewModel extends ChangeNotifier {
    createFeedTitle.text = '';
    createFeedSubTitle.text='';
    imagevalueNotifier.value=null;
-   img.image==null;
+   img.deleteImage();
    youtubeurl.text="";
     /*  showDialog(
           context: context,

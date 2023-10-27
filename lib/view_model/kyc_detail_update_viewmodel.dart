@@ -4,6 +4,7 @@ import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../repository/profile_repository.dart';
+import '../utils/sucess_alert_dialog.dart';
 import '../view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
@@ -49,7 +50,12 @@ class KycDetailsUpdate extends ChangeNotifier {
     if (result.status == 200) {
       print(result.message);
       message = result.message ?? "";
-      kycUpdated(context);
+       sucessAlertPopUp(context,
+      title: 'KYC updated Successfully',
+      subtitle:  'We will verify your Aadhaar card and \nwe will update you soon to active\n your journalist profile.',
+        richtext1: 'Need help? Email: ',
+        richText2: 'help@thebharatnews.in'
+        );
     }
     notifyListeners();
   }
@@ -64,6 +70,7 @@ class KycDetailsUpdate extends ChangeNotifier {
     //  kycstatus = result.response?.kycStatus ?? "";
       await LocalStorage.setRoleType(result.response?.roleType ?? '');
       roleType = result.response?.roleType ?? "";
+       print(result.response?.roleType ?? "");
       getRoleType();
     }
     notifyListeners();

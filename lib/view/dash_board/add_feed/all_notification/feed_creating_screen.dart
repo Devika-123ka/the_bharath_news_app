@@ -21,6 +21,7 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
             ),
           ),
           backgroundColor: AppColors.white,
+          automaticallyImplyLeading: false,
         ),
         body: FeedAndPollCreateScreen(),
         floatingActionButton: SizedBox(

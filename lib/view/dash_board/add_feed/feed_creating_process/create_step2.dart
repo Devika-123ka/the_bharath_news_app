@@ -166,7 +166,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
             NewFeedThumbnail(),
             addVertical(14),
             FeedVideo(
-             linktitle: 'link',
+             linktitle: 'Link',
             ),
           ],
         );
