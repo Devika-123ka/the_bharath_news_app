@@ -11,14 +11,15 @@ import '../../../widget/text_field.dart';
 
 class FeedVideo extends StatelessWidget with BaseContextHelpers {
   final bool? readOnly;
-  const FeedVideo({super.key, this.readOnly});
+  const FeedVideo({super.key, this.readOnly,required this.linktitle});
+  final String linktitle;
   @override
   Widget build(BuildContext context) {
     final addvideoViewmodel = Provider.of<CreateFeedViewModel>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        title(StringConstants.youtubeVideoLink.t(context)),
+        title(linktitle),
         addVertical(8),
         InputTextField(
           controller: addvideoViewmodel.youtubeurl,

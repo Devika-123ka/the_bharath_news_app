@@ -166,7 +166,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
             NewFeedThumbnail(),
             addVertical(14),
             FeedVideo(
-              readOnly: true,
+             linktitle: 'link',
             ),
           ],
         );
@@ -174,11 +174,9 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            NewFeedThumbnail(
-              onTap: () {},
-            ),
+            NewFeedThumbnail(),
             addVertical(14),
-             FeedVideo(),
+             FeedVideo(linktitle: StringConstants.youtubeVideoLink.t(context),),
           ],
         ); 
        
@@ -192,6 +190,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
             addVertical(14),
             FeedVideo(
               readOnly: true,
+              linktitle: StringConstants.youtubeVideoLink.t(context),
             ),
           ],
         );

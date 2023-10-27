@@ -25,13 +25,13 @@ class NewFeed extends StatelessWidget with BaseContextHelpers {
             Container(
                 width: double.infinity,
                 height: getSize(context).height * 0.30,
-                child: loadThumbnailBasedOnStatus(imageModel,viewmodel , context)
-                /*Image.file(
+                child: 
+                Image.file(
                   File(imageModel.image!.path),
                   height: getSize(context).height * 0.30,
                   width: getSize(context).width * 0.8,
                   fit: BoxFit.cover,
-                )*/),
+                )),
             addVertical(30),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -109,21 +109,5 @@ class NewFeed extends StatelessWidget with BaseContextHelpers {
         )
       ),
     );
-  }
-  loadThumbnailBasedOnStatus(
-     ImageSelector imageModel ,CreateFeedViewModel viewmodel,BuildContext context) {
-    switch (viewmodel.imagevalueNotifier.value) {
-      case "Image":
-        return Image.file(
-                  File(imageModel.image!.path),
-                  height: getSize(context).height * 0.30,
-                  width: getSize(context).width * 0.8,
-                  fit: BoxFit.cover,
-                );
-      case "Video":
-        return  viewmodel.youtubeurl.text;
-      default:
-      return Container();
-    }
   }
 }
