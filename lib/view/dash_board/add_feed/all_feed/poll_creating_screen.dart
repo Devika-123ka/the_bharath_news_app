@@ -8,7 +8,10 @@ import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../view_model/create_polls_active_viewmodel.dart';
+import '../../../widget/active_feeds_component.dart';
 import '../../../widget/button.dart';
+import '../../../widget/inactive_feeds_component.dart';
+// ignore: unused_import
 import '../../notifications/notificationcardcomponents.dart';
 
 class CreatedPoll extends StatelessWidget with BaseContextHelpers {
@@ -73,7 +76,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                 ),
               );
             }),
-        selecteButtonNotifier.value == 1
+        selecteButtonNotifier.value == 0
             ? Expanded(
                 child: ListView.builder(
                   itemCount: createdPollsActiveViewModel.postActive.length,
@@ -81,12 +84,12 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                     final obj = createdPollsActiveViewModel.postActive[index];
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: NotificationCard(
+                      child: ActiveFeedComponent(
                           notificationTitle: obj.title ?? '',
                           writerName:
                               '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
                           favoriteImage: ImageConstants.redheart,
-                          likes: '${obj.likeCount} like(s)',
+                          likes: '${obj.likeCount} likes',
                           timeImage: ImageConstants.clockpng,
                           gallery: obj.thumbNail ?? '',
                           placeHolder: '',
@@ -105,12 +108,12 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                     final obj = createdPollsActiveViewModel.postInActive[index];
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: NotificationCard(
+                      child: InActiveFeedComponent(
                           notificationTitle: obj.title ?? '',
                           writerName:
                               '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                          favoriteImage: ImageConstants.redheart,
-                          likes: '${obj.likeCount} like(s)',
+                          favoriteImage: ImageConstants.favoriteicon,
+                          likes: '${obj.likeCount} likes',
                           timeImage: ImageConstants.clockpng,
                           gallery: obj.thumbNail ?? '',
                           placeHolder: '',

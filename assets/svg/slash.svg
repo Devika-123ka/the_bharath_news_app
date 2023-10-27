@@ -1,0 +1,20 @@
+<svg id="slash" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15" height="15" viewBox="0 0 15 15">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Combined_Shape" data-name="Combined Shape" d="M2.2,12.8A7.5,7.5,0,1,1,12.8,2.2,7.5,7.5,0,1,1,2.2,12.8ZM1.364,7.5a6.133,6.133,0,0,0,9.965,4.792L2.708,3.672A6.108,6.108,0,0,0,1.364,7.5Zm10.929,3.828A6.133,6.133,0,0,0,3.672,2.708Z" fill="#f65a5a"/>
+    </clipPath>
+    <filter id="_Icon_Color" x="-61" y="-43" width="137" height="137" filterUnits="userSpaceOnUse">
+      <feOffset dy="18" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feFlood flood-color="#6b67d2" flood-opacity="0.349"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <path id="Combined_Shape-2" data-name="Combined Shape" d="M2.2,12.8A7.5,7.5,0,1,1,12.8,2.2,7.5,7.5,0,1,1,2.2,12.8ZM1.364,7.5a6.133,6.133,0,0,0,9.965,4.792L2.708,3.672A6.108,6.108,0,0,0,1.364,7.5Zm10.929,3.828A6.133,6.133,0,0,0,3.672,2.708Z" fill="#f65a5a"/>
+  <g id="Mask_Group_79" data-name="Mask Group 79" clip-path="url(#clip-path)">
+    <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#_Icon_Color)">
+      <rect id="_Icon_Color-2" data-name="↳ Icon Color" width="17" height="17" transform="translate(-1 -1)" fill="#f65a5a"/>
+    </g>
+  </g>
+</svg>

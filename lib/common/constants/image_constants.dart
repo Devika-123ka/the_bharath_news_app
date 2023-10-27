@@ -1,3 +1,5 @@
+import 'package:the_bharat_news_app/common/constants/constantdata.dart';
+
 class ImageConstants {
   ImageConstants._();
 
@@ -20,11 +22,11 @@ class ImageConstants {
   static const redheart = "assets/png/redheart.png";
   static const modi = "assets/png/modi.png";
   static const String createfeedlogo = "assets/png/creating_feed.png";
-  static const String calender='assets/png/calendar.png';
-  static const String pendinglogo='assets/png/Group 1631.png';
-  static const String trashlogo='assets/png/trash.png';
-  static const String gallerylogo='assets/png/Component 306 – 1.png';
-  static const String profilegallerylogo='assets/png/gallerylogo.png';
+  static const String calender = 'assets/png/calendar.png';
+  static const String pendinglogo = 'assets/png/Group 1631.png';
+  static const String trashlogo = 'assets/png/trash.png';
+  static const String gallerylogo = 'assets/png/Component 306 – 1.png';
+  static const String profilegallerylogo = 'assets/png/gallerylogo.png';
 
   // SVG
   static const String englishlang = "assets/svg/englishlang.svg";
@@ -32,21 +34,23 @@ class ImageConstants {
   static const String languageSvg = 'assets/svg/language.svg';
   static const String sucessfullimage = "assets/svg/accountsuccessimage.svg";
   static const String searchicon = "/assets/svg/searchicon.svg";
-  static const String createSvg="assets/svg/Component 304 – 1.svg";
-  static const String aadharlogo="assets/svg/aadhaar.svg";
+  static const String createSvg = "assets/svg/Component 304 – 1.svg";
+  static const String aadharlogo = "assets/svg/aadhaar.svg";
   static const String info = "assets/svg/info.svg";
-  static const String like="assets/svg/heart.svg";
-  static const String colorlike="assets/svg/colorheart.svg";
-  static const String edit="assets/svg/edit.svg";
-  static const String coloredit="assets/svg/coloredit.svg";
-  static const String feed="assets/svg/feed.svg";
-  static const String colorfeed="assets/svg/colorfeed.svg";
-  static const String bell="assets/svg/bell.svg";
-  static const String colorbell="assets/svg/colorbell.svg";
-  static const String user="assets/svg/user.svg";
-  static const String coloruser="assets/svg/coloruser.svg";
-  static const String kycpendinglogo='assets/svg/kycpending.svg';
-  static const String accountblockedlogo='assets/svg/accountblocked.svg';
-  static const String kycSuccessful='assets/svg/kyc_successfull.svg';
-  static const String sucessimg="assets/svg/sucessimage.svg";
+  static const String like = "assets/svg/heart.svg";
+  static const String colorlike = "assets/svg/colorheart.svg";
+  static const String edit = "assets/svg/edit.svg";
+  static const String coloredit = "assets/svg/coloredit.svg";
+  static const String feed = "assets/svg/feed.svg";
+  static const String colorfeed = "assets/svg/colorfeed.svg";
+  static const String bell = "assets/svg/bell.svg";
+  static const String colorbell = "assets/svg/colorbell.svg";
+  static const String user = "assets/svg/user.svg";
+  static const String coloruser = "assets/svg/coloruser.svg";
+  static const String kycpendinglogo = 'assets/svg/kycpending.svg';
+  static const String accountblockedlogo = 'assets/svg/accountblocked.svg';
+  static const String kycSuccessful = 'assets/svg/kyc_successfull.svg';
+  static const String sucessimg = "assets/svg/sucessimage.svg";
+  static const String slas = "assets/svg/slash.svg";
+  static const String checkcircle = "assets/svg/check-circle.svg";
 }

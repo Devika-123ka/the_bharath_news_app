@@ -8,7 +8,11 @@ import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../view_model/created_news_active_view_model.dart';
+import '../../../widget/active_feeds_component.dart';
 import '../../../widget/button.dart';
+// ignore: unused_import
+import '../../../widget/inactive_feeds_component.dart';
+// ignore: unused_import
 import '../../notifications/notificationcardcomponents.dart';
 
 class CreatedFeed extends StatelessWidget with BaseContextHelpers {
@@ -28,6 +32,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
               child: Column(
                 children: [
                   Padding(
+                    
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -67,59 +72,68 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                       ],
                     ),
                   ),
+                  // selecteButtonNotifier.value == 0
+                  //     ? Expanded(
+                        
+                  //         child: ListView.builder(
+                  //           itemCount:
+                  //               createdNewsActiveViewModel.postActive.length,
+                  //           itemBuilder: ((context, index) {
+                  //             final obj =
+                  //                 createdNewsActiveViewModel.postActive[index];
+                  //             return Padding(
+                  //               padding:
+                  //                   const EdgeInsets.symmetric(vertical: 7),
+                  //               child: ActiveFeedComponent(
+                  //                   notificationTitle: obj.title ?? '',
+                  //                   writerName:
+                  //                       '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                  //                   favoriteImage: ImageConstants.redheart,
+                  //                   likes: '${obj.likeCount} likes',
+                  //                   timeImage: ImageConstants.clockpng,
+                  //                   gallery: obj.thumbNail ?? '',
+                  //                   placeHolder: '',
+                  //                   bottomLiftRadius: Radius.circular(20),
+                  //                   bottomRightRadius: Radius.circular(20),
+                  //                   notification_update_time:
+                  //                       Jiffy.parse(obj.createdAt ?? '')
+                  //                           .fromNow()),
+                  //             );
+                  //           }),
+                  //         ),
+                  //       )
+                      // : Expanded(
+                      //     child: ListView.builder(
+                      //       itemCount:
+                      //           createdNewsActiveViewModel.postInActive.length,
+                      //       itemBuilder: ((context, index) {
+                      //         final obj = createdNewsActiveViewModel
+                      //             .postInActive[index];
+                      //         return Padding(
+                      //           padding:
+                      //               const EdgeInsets.symmetric(vertical: 7),
+                      //           child: InActiveFeedComponent(
+                      //               notificationTitle: obj.title ?? '',
+                      //               writerName:
+                      //                   '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                      //               favoriteImage: ImageConstants.redheart,
+                      //               likes: '${obj.likeCount} likes',
+                      //               timeImage: ImageConstants.clockpng,
+                      //               gallery: obj.thumbNail ?? '',
+                      //               placeHolder: '',
+                      //               bottomLiftRadius: Radius.circular(20),
+                      //               bottomRightRadius: Radius.circular(20),
+                      //               notification_update_time:
+                      //                   Jiffy.parse(obj.createdAt ?? '')
+                      //                       .fromNow()),
+                      //         );
+                      //       }),
+                      //     ),
+                      //   ),
                 ],
               ),
             );
           }),
-      selecteButtonNotifier.value == 0 ?
-        Expanded(
-          child: ListView.builder(
-            itemCount: createdNewsActiveViewModel.postActive.length,
-            itemBuilder: ((context, index) {
-              final obj = createdNewsActiveViewModel.postActive[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: NotificationCard(
-                    notificationTitle: obj.title ?? '',
-                    writerName:
-                        '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                    favoriteImage: ImageConstants.redheart,
-                    likes: '${obj.likeCount} like(s)',
-                    timeImage: ImageConstants.clockpng,
-                    gallery: obj.thumbNail ?? '',
-                    placeHolder: '',
-                    bottomLiftRadius: Radius.circular(20),
-                    bottomRightRadius: Radius.circular(20),
-                    notification_update_time:
-                        Jiffy.parse(obj.createdAt ?? '').fromNow()),
-              );
-            }),
-          ),
-        ):
-        Expanded(
-          child: ListView.builder(
-            itemCount: createdNewsActiveViewModel.postInActive.length,
-            itemBuilder: ((context, index) {
-              final obj = createdNewsActiveViewModel.postInActive[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: NotificationCard(
-                    notificationTitle: obj.title ?? '',
-                    writerName:
-                        '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                    favoriteImage: ImageConstants.redheart ,
-                    likes: '${obj.likeCount} like(s)',
-                    timeImage: ImageConstants.clockpng,
-                    gallery: obj.thumbNail ?? '',
-                    placeHolder: '',
-                    bottomLiftRadius: Radius.circular(20),
-                    bottomRightRadius: Radius.circular(20),
-                    notification_update_time:
-                        Jiffy.parse(obj.createdAt ?? '').fromNow()),
-              );
-            }),
-          ),
-        ),
     ]);
   }
 }
