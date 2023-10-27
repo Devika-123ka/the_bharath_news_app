@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_creating_process/new_feed.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
 
 import 'common/constants/route_constant.dart';
 import 'view/dash_board/add_feed/all_feed/created_feed_screen.dart';
@@ -47,6 +48,7 @@ class Routes {
       RouteList.selectlanguagesScreen: (context) => SelectlanguagesScreen(),
       RouteList.feedScreen: (context) => LikeAndShareButton(),
       RouteList.newFeed: (context) => NewFeed(),
+      RouteList.postCreatedSuccessScreen: (context) => PostCreatedSuccessScreen(),
     };
   }
 }

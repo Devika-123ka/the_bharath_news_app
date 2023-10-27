@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
+import '../common/constants/image_constants.dart';
 import '../common/constants/app_colors.dart';
 import '../common/constants/text_styles.dart';
 
@@ -89,15 +89,44 @@ void showSnackBarMessage(BuildContext context, String message) {
 }
 
 
-  Future<void> sucessAlertPopUp(BuildContext context,String title,String subtitle,String image){
+  Future<void> sucessAlertPopUp(BuildContext context, {required title,required subtitle,String ?richtext1,String ?richText2}){
   return showDialog(context: context, builder: (_){
+     Future.delayed(Duration(seconds: 1), () async {
+      Navigator.pop(context);
+    });
     return AlertDialog(
+      actionsPadding: EdgeInsets.symmetric(horizontal: 30),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
      actions: [
-      Column(children: [
-        SvgPicture.asset(ImageConstants.sucessimg),
-        Text(title,style: TextStyles.body1(color: AppColors.searchcolor,fontSize: 20),),
-        Text(subtitle)
-      ],)
+      Align(
+        alignment: Alignment.center,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 28),
+          child: Column(
+            children: [
+            SvgPicture.asset(ImageConstants.sucessimg),
+            SizedBox(height: 20,),
+            Text(title,style: TextStyles.body1(color: AppColors.searchcolor,fontSize: 18),),
+            SizedBox(height: 10,),
+            Text(subtitle,style: TextStyles.body3(color: AppColors.sub_title_color.withOpacity(0.8)),textAlign: TextAlign.center,),
+            SizedBox(height: 10,),
+            RichText(
+                    text: TextSpan(
+                   text: richtext1??"",
+           style: TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.9)),
+                     children: <TextSpan>[
+                         TextSpan(
+                        text: richText2??"",
+                         style: TextStyles.body4(
+                            fontSize: 12,
+                           color: AppColors.app_primary_color),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+          ],),
+        ),
+      )
      ],
     );
   });

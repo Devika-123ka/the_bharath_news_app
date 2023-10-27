@@ -25,7 +25,8 @@ class NewFeed extends StatelessWidget with BaseContextHelpers {
             Container(
                 width: double.infinity,
                 height: getSize(context).height * 0.30,
-                child: Image.file(
+                child: 
+                Image.file(
                   File(imageModel.image!.path),
                   height: getSize(context).height * 0.30,
                   width: getSize(context).width * 0.8,
@@ -98,13 +99,14 @@ class NewFeed extends StatelessWidget with BaseContextHelpers {
                         onPressed: () {
                           selecteButtonNotifier.value = 1;
                           viewmodel.addNews(context);
+                       //Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);
                         },
                       ),
                     ],
                   );
                 }),
           ),
-        ),
+        )
       ),
     );
   }

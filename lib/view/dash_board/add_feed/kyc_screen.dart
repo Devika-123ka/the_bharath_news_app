@@ -243,9 +243,9 @@ class KycScreen extends StatelessWidget
           onPressed: () {
             if (_formKey.currentState!.validate()) {
               kycdetailviewmodel.addallKycDetails(context);
-
-              Navigator.pushNamed(context, RouteList.feedStepOne);
-            }
+         
+              // Navigator.pushNamed(context, RouteList.feedStepOne);
+             }
           },
         ));
   }
@@ -263,18 +263,20 @@ class KycScreen extends StatelessWidget
   Future<void> _selectDate(BuildContext context, String initialDate,
       TextEditingController controller) async {
     DateTime currentDate = DateTime.now();
+    DateTime maximumDate=DateTime(currentDate.year-100);
+    DateTime minimumDate=DateTime(currentDate.year-13);
     if (initialDate.isNotEmpty) {
       final initial = DateTime.parse(initialDate);
-      if (currentDate.isAfter(initial)) {
-        currentDate = initial;
+      if (minimumDate.isAfter(initial)) {
+        minimumDate = initial;
       }
     }
 
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: currentDate,
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
+      initialDate: minimumDate,
+      firstDate: maximumDate,
+      lastDate: minimumDate,
     );
 
     if (picked != null) {
