@@ -1,4 +1,6 @@
 
+import 'package:the_bharat_news_app/models/Entity/kyc_role_type_entity.dart';
+
 import '../models/response/add_news_resp.dart';
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
@@ -33,5 +35,12 @@ class CreateFeedRepository {
     final response = await baseCilent.postCall(ApiConstants.addFeedEndPoint,
         payload: data);
     return AddFeedResp.fromJson(response);
+  }
+  Future<KycUserDetailsResp> addRoleTypeDetails(
+      KycRoleTypeEntity kycRoleTypeEntity) async {
+    final response = await baseCilent.postCall(
+        ApiConstants.addKycDetailsEndPoint,
+        payload: kycRoleTypeEntity.toJson());
+    return KycUserDetailsResp.fromJson(response);
   }
 }
