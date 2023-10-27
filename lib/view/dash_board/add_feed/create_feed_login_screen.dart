@@ -35,7 +35,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                 primary: AppColors.app_secondary_color,
                 width: (getSize(context).width * 0.6 + 20),
                 onPressed: () {
-                  Navigator.pushNamed(context, RouteList.feedStepOne);
+                  Navigator.pushNamed(context, RouteList.kycScreen);
                 },
               ),
               addVertical(12),

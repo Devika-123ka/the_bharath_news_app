@@ -1,5 +1,8 @@
-import 'package:dio/dio.dart';
+import 'dart:io';
+
 import '../models/Entity/get_profile_entity.dart';
+import '../models/Entity/profile_entity.dart';
+import '../models/response/file_upload_res.dart';
 import '../models/response/get_profile_resp.dart';
 
 import '../core/api_constants.dart';
@@ -10,14 +13,26 @@ class ProfileRepository {
   
   final baseCilent = BaseApiClient();
 
-   Future<ProfileRes> profile(FormData? data) async {
+   Future<ProfileRes> profile(ProfileEntity profileEntity) async {
     final response = await baseCilent.postCall(ApiConstants.profileUpdate,
-        payload: data);
+        payload: profileEntity.toJson());
     return ProfileRes.fromJson(response);
   }
+
    Future<GetProfileResp> getProfile(GetProfileEntity getProfileEntity) async {
     final response = await baseCilent.postCall(ApiConstants.getProfile,
         payload: getProfileEntity.toJson());
     return GetProfileResp.fromJson(response);
+  }
+  
+  Future<FileUploadResp> fileUpload(File image) async {
+    try {
+      final result =
+          await baseCilent.fileUpload('user/fileUpload', image);
+      return FileUploadResp.fromJson(result);
+    }  catch (e) {
+      print('catch exception is ${e.toString()}');
+      return FileUploadResp();
+    }
   }
 }

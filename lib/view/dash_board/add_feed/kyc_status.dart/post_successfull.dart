@@ -16,7 +16,7 @@ class PostCreatedSuccessScreen extends StatelessWidget with BaseContextHelpers{
      child: Scaffold(
       backgroundColor: AppColors.white,
       body: DialogueBoxComponent(title:'Post Created Successfully',
-       subtitle: 'Post / Poll, we will verify and \nactivate and publish. If your post \nhave any unwanted information it\n will not publish and inactive.',
+       subtitle: 'Post / Poll, we will verify and activate and publish. If your post have any unwanted information it will not publish and inactive.',
       images: ImageConstants.kycSuccessful,
       )
      ),

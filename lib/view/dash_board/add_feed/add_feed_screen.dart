@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'all_notification/feed_creating_screen.dart';
+import 'all_feed/feed_creating_screen.dart';
 import 'kyc_status.dart/kyc_blocked_screen.dart';
 import 'kyc_status.dart/kyc_pending_screen.dart';
 import 'kyc_status.dart/kyc_success_screen.dart';

@@ -51,10 +51,14 @@ class KycDetailsUpdate extends ChangeNotifier {
       message = result.message ?? "";
        sucessAlertPopUp(context,
       title: 'KYC updated Successfully',
-      subtitle:  'We will verify your Aadhaar card and \nwe will update you soon to active\n your journalist profile.',
+      subtitle:  'We will verify your Aadhaar card and we will update you soon to active your journalist profile.',
         richtext1: 'Need help? Email: ',
-        richText2: 'help@thebharatnews.in'
+        richText2: 'help@thebharatnews.in',
+        backNavigtion: (){
+       Navigator.pushNamed(context,RouteList.homeScreen);
+        }
         );
+       getProfileDetails(); 
     }
     notifyListeners();
   }
@@ -66,7 +70,7 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-    //  kycstatus = result.response?.kycStatus ?? "";
+      kycstatus = result.response?.kycStatus ?? "";
       await LocalStorage.setRoleType(result.response?.roleType ?? '');
       roleType = result.response?.roleType ?? "";
        print(result.response?.roleType ?? "");
