@@ -30,14 +30,12 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
               ),
               SvgPicture.asset(ImageConstants.createSvg),
               Spacer(),
-              //Text('Coming Soon',style: TextStyles.subtitle(color: AppColors.white),),
-              // addVertical(50),
               Button(
                 text: StringConstants.joinNow.t(context),
                 primary: AppColors.app_secondary_color,
                 width: (getSize(context).width * 0.6 + 20),
                 onPressed: () {
-                  Navigator.pushNamed(context, RouteList.kycScreen);
+                  Navigator.pushNamed(context, RouteList.feedStepOne);
                 },
               ),
               addVertical(12),

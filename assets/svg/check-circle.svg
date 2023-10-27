@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="23" height="22.001" viewBox="0 0 23 22.001">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Combined_Shape" data-name="Combined Shape" d="M1.772,16.988A11,11,0,0,1,15.477.953a1,1,0,0,1-.814,1.827A9,9,0,1,0,20,11.006v-.93a1,1,0,0,1,2,0v.931A11,11,0,0,1,1.772,16.988Zm8.521-3.274-3-3A1,1,0,0,1,8.708,9.3L11,11.592,21.293,1.3a1,1,0,0,1,1.414,1.414l-11,11a1,1,0,0,1-1.414,0Z" transform="translate(0 1)" fill="#23c562"/>
+    </clipPath>
+    <filter id="_Icon_Color" x="-60" y="-43" width="144" height="144" filterUnits="userSpaceOnUse">
+      <feOffset dy="18" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feFlood flood-color="#6b67d2" flood-opacity="0.349"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="check-circle" transform="translate(0 0)">
+    <path id="Combined_Shape-2" data-name="Combined Shape" d="M1.772,16.988A11,11,0,0,1,15.477.953a1,1,0,0,1-.814,1.827A9,9,0,1,0,20,11.006v-.93a1,1,0,0,1,2,0v.931A11,11,0,0,1,1.772,16.988Zm8.521-3.274-3-3A1,1,0,0,1,8.708,9.3L11,11.592,21.293,1.3a1,1,0,0,1,1.414,1.414l-11,11a1,1,0,0,1-1.414,0Z" transform="translate(0 0)" fill="#23c562"/>
+    <g id="Mask_Group_112" data-name="Mask Group 112" transform="translate(0 -1)" clip-path="url(#clip-path)">
+      <g transform="matrix(1, 0, 0, 1, 0, 1)" filter="url(#_Icon_Color)">
+        <rect id="_Icon_Color-2" data-name="↳ Icon Color" width="24" height="24" transform="translate(0 -1)" fill="#23c562"/>
+      </g>
+    </g>
+  </g>
+</svg>
