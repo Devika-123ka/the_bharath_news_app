@@ -22,7 +22,7 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers{
       ),
 leading: InkWell(
   onTap: () {
-    Navigator.pushNamed(context, RouteList.kycScreen);
+    Navigator.pushNamed(context, RouteList.homeScreen);
   },
   child: Icon(Icons.arrow_back)),
       backgroundColor: AppColors.white,

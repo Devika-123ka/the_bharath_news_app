@@ -105,7 +105,7 @@ void showSnackBarMessage(BuildContext context, String message) {
             SizedBox(height: 20,),
             Text(title,style: TextStyles.body1(color: AppColors.searchcolor,fontSize: 18),),
             SizedBox(height: 10,),
-            Text(subtitle,style: TextStyles.body3(color: AppColors.sub_title_color.withOpacity(0.8)),),
+            Text(subtitle,style: TextStyles.body3(color: AppColors.sub_title_color.withOpacity(0.8)),textAlign: TextAlign.center,),
             SizedBox(height: 10,),
             RichText(
                     text: TextSpan(

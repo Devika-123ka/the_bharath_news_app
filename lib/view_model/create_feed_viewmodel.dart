@@ -1,10 +1,6 @@
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import '../common/constants/app_colors.dart';
-import '../common/constants/image_constants.dart';
-import '../common/constants/text_styles.dart';
+import '../common/constants/route_constant.dart';
 import '../data/local_storage.dart';
 import '../models/response/add_categories_resp.dart';
 import '../models/response/add_states_resp.dart';
@@ -52,6 +48,8 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.response);
       statesData = result.response ?? [];
+ // List<AddStatesResponse> uniqueList = statesData.where((data) => Set<AddStatesResponse>().add(data)).toList();
+
     }
     notifyListeners();
   }
@@ -119,7 +117,17 @@ class CreateFeedViewModel extends ChangeNotifier {
     final result = await createFeedRepository.addFeed(uploadformData);
     if (result.status == 200) {
       print(result.message);
-      showDialog(
+    Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);
+   newfeedvalueNotifier.value = null;
+   statevalueNotifier.value = null;
+   distvalueNotifier.value = null;
+   categoryvalueNotifier.value = null;
+   createFeedTitle.text = '';
+   createFeedSubTitle.text='';
+   imagevalueNotifier.value=null;
+   img.image==null;
+   youtubeurl.text="";
+    /*  showDialog(
           context: context,
           builder: (_) {
             return AlertDialog(
@@ -148,7 +156,7 @@ class CreateFeedViewModel extends ChangeNotifier {
                 ),
               ),
             );
-          });
+          });*/
     }
     notifyListeners();
   }
