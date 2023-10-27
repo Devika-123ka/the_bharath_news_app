@@ -12,40 +12,31 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-    return InkWell(
-      onTap: _dashBoardViewModel.toggleBottomNavigationBar,
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: AppColors.app_bgcolor,
-          body: PageView(
-            scrollDirection: Axis.vertical,
-            children: _dashBoardViewModel.newsData
-                .map((e) => InkWell(
-                      splashColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      enableFeedback: false,
-                      onTap: _dashBoardViewModel.toggleBottomNavigationBar,
-                      child: e.feedType == "Ads"
-                          ? InkWell(
-                              onTap: () {
-                                //load the url in mobile browser
-                                
-                              },
-                              child: AdsScreen(
-                                addImageUrl: e.thumbNail ?? '',
-                              ))
-                          : FeedContent(
-                              title: e.title ?? '',
-                              derscription: e.content ?? '',
-                              news_image: e.thumbNail ?? '',
-                              feedWriterName:
-                                  '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}',
-                              isLike: e.isLike ?? false,
-                              postId: e.id,
-                            ),
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.app_bgcolor,
+        body: PageView(
+          scrollDirection: Axis.vertical,
+          children: _dashBoardViewModel.newsData
+              .map((e) => e.feedType == "Ads"
+                  ? InkWell(
+                      onTap: () {
+                        //load the url in mobile browser
+                        
+                      },
+                      child: AdsScreen(
+                        addImageUrl: e.thumbNail ?? '',
+                      ))
+                  : FeedContent(
+                      title: e.title ?? '',
+                      derscription: e.content ?? '',
+                      news_image: e.thumbNail ?? '',
+                      feedWriterName:
+                          '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}',
+                      isLike: e.isLike ?? false,
+                      postId: e.id,
                     ))
-                .toList(),
-          ),
+              .toList(),
         ),
       ),
     );

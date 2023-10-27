@@ -53,29 +53,39 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   enableFeedback: false,
-                  onTap: () {
-                    isLike
-                        ? _dashBoardViewModel.newsUnLike(postId)
-                        : _dashBoardViewModel.newsLike(postId);
-                  },
+                  // onTap: () {
+                  //   isLike
+                  //       ? _dashBoardViewModel.newsUnLike(postId)
+                  //       : _dashBoardViewModel.newsLike(postId);
+                  // },
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: AppColors.app_bgcolor,
                       boxShadow: [BoxShadow(blurRadius: 2,)]),
-                    child: CircleAvatar(
-                    
-                      radius: 24,
-                      backgroundColor: AppColors.app_bgcolor,
-                      child: isLike
-                          ? Icon(
-                              Icons.favorite,
-                              color: AppColors.app_primary_color,
-                            )
-                          : Icon(
-                              Icons.favorite_outline_outlined,
-                              color: AppColors.app_text_color,
-                            ),
+                    child: InkWell(
+                         splashColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    enableFeedback: false,
+                       onTap: () {
+                    isLike
+                        ? _dashBoardViewModel.newsUnLike(postId)
+                        : _dashBoardViewModel.newsLike(postId);
+                  },
+                      child: CircleAvatar(
+                      
+                        radius: 24,
+                        backgroundColor: AppColors.app_bgcolor,
+                        child: isLike
+                            ? Icon(
+                                Icons.favorite,
+                                color: AppColors.app_primary_color,
+                              )
+                            : Icon(
+                                Icons.favorite_outline_outlined,
+                                color: AppColors.app_text_color,
+                              ),
+                      ),
                     ),
                   ),
                 ))
@@ -92,15 +102,23 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ),
         ),
         addVertical(20),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            derscription,
-            maxLines: 8,
-            style: TextStyles.body2(
-                fontSize: 16,
-                color: AppColors.black,
-                fontWeight: FontWeight.w400),
+        InkWell(
+           splashColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    enableFeedback: false,
+          onTap: () {
+             _dashBoardViewModel.toggleBottomNavigationBar();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              derscription,
+              maxLines: 8,
+              style: TextStyles.body2(
+                  fontSize: 16,
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w400),
+            ),
           ),
         ),
         Spacer(),
