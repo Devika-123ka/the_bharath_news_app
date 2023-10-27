@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/widget/button.dart';
+import '../../../widget/button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/api_mixin.dart';

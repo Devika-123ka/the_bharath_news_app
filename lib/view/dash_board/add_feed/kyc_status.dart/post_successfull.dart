@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../core/api_mixin.dart';
@@ -11,7 +10,7 @@ class PostCreatedSuccessScreen extends StatelessWidget with BaseContextHelpers{
   @override
   Widget build(BuildContext context) {
     Future.delayed(Duration(seconds: 2), () async {
-      Navigator.pushNamed(context, RouteList.feedCreatingScreen);
+      Navigator.pushNamed(context, RouteList.homeScreen);
     });
    return SafeArea(
      child: Scaffold(

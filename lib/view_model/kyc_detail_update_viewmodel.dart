@@ -5,7 +5,6 @@ import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../repository/profile_repository.dart';
 import '../utils/sucess_alert_dialog.dart';
-import '../view/dash_board/add_feed/feed_dilogue_boxes/kyc_pending_dialoguebox.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 

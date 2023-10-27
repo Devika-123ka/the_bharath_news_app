@@ -48,7 +48,6 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.response);
       statesData = result.response ?? [];
- // List<AddStatesResponse> uniqueList = statesData.where((data) => Set<AddStatesResponse>().add(data)).toList();
 
     }
     notifyListeners();
@@ -127,36 +126,6 @@ class CreateFeedViewModel extends ChangeNotifier {
    imagevalueNotifier.value=null;
    img.deleteImage();
    youtubeurl.text="";
-    /*  showDialog(
-          context: context,
-          builder: (_) {
-            return AlertDialog(
-              title: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.9,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(ImageConstants.sucessimg,
-                          width: MediaQuery.of(context).size.width * 0.2),
-                      Text(
-                        "Profile Updated Successfully",
-                        style: TextStyles.body1(
-                            color: AppColors.searchcolor, fontSize: 20),
-                      ),
-                      Text(
-                        "You can edit anytime if you need.",
-                        style:
-                            TextStyles.body2(color: AppColors.sub_title_color),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            );
-          });*/
     }
     notifyListeners();
   }
