@@ -28,7 +28,7 @@ class DialogueBoxComponent extends StatelessWidget with BaseContextHelpers{
               borderRadius: BorderRadiusDirectional.circular(20),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 50,vertical: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 40,vertical: 20),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [

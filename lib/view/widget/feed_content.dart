@@ -1,12 +1,10 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../common/constants/string_constants.dart';
-import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
+import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
 
@@ -28,7 +26,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -69,8 +67,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     enableFeedback: false,
                        onTap: () {
                     isLike
-                        ? _dashBoardViewModel.newsUnLike(postId)
-                        : _dashBoardViewModel.newsLike(postId);
+                        ? dashBoardViewModel.newsUnLike(postId)
+                        : dashBoardViewModel.newsLike(postId);
                   },
                       child: CircleAvatar(
                       
@@ -107,7 +105,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     highlightColor: Colors.transparent,
                     enableFeedback: false,
           onTap: () {
-             _dashBoardViewModel.toggleBottomNavigationBar();
+             dashBoardViewModel.toggleBottomNavigationBar();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),

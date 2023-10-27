@@ -27,5 +27,6 @@ class RouteList {
    static const String feedStepOne = '/feedStepOne';
     static const String feedAndPollCreateScreen = '/feedAndPollCreateScreen';
      static const String newFeed = '/newFeed';
+      static const String postCreatedSuccessScreen = '/postCreatedSuccessScreen';
 
 }

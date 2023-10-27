@@ -20,9 +20,11 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
           children: _dashBoardViewModel.newsData
               .map((e) => e.feedType == "Ads"
                   ? InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      enableFeedback: false,
                       onTap: () {
                         //load the url in mobile browser
-                        
                       },
                       child: AdsScreen(
                         addImageUrl: e.thumbNail ?? '',

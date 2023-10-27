@@ -1,0 +1,132 @@
+class CreatedNewsActiveResponse {
+  int? status;
+  String? message;
+  List<ActiveResponse>? response;
+  int? count;
+
+  CreatedNewsActiveResponse(
+      {this.status, this.message, this.response, this.count});
+
+  CreatedNewsActiveResponse.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+    if (json['response'] != null) {
+      response = <ActiveResponse>[];
+      json['response'].forEach((v) {
+        response!.add(new ActiveResponse.fromJson(v));
+      });
+    }
+    count = json['count'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.response != null) {
+      data['response'] = this.response!.map((v) => v.toJson()).toList();
+    }
+    data['count'] = this.count;
+    return data;
+  }
+}
+
+class ActiveResponse {
+  String? id;
+  String? title;
+  String? content;
+  String? contentType;
+  String? thumbNail;
+  String? youTubeUrl;
+  String? status;
+  String? category;
+  String? feedType;
+  String? stage;
+  String? createdAt;
+  int? likeCount;
+  int? sharesCount;
+  Null? isLike;
+  User? user;
+
+  ActiveResponse(
+      {this.id,
+      this.title,
+      this.content,
+      this.contentType,
+      this.thumbNail,
+      this.youTubeUrl,
+      this.status,
+      this.category,
+      this.feedType,
+      this.stage,
+      this.createdAt,
+      this.likeCount,
+      this.sharesCount,
+      this.isLike,
+      this.user});
+
+  ActiveResponse.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    title = json['title'];
+    content = json['content'];
+    contentType = json['contentType'];
+    thumbNail = json['thumbNail'];
+    youTubeUrl = json['youTubeUrl'];
+    status = json['status'];
+    category = json['category'];
+    feedType = json['feedType'];
+    stage = json['stage'];
+    createdAt = json['createdAt'];
+    likeCount = json['likeCount'];
+    sharesCount = json['sharesCount'];
+    isLike = json['isLike'];
+    user = json['user'] != null ? new User.fromJson(json['user']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['title'] = this.title;
+    data['content'] = this.content;
+    data['contentType'] = this.contentType;
+    data['thumbNail'] = this.thumbNail;
+    data['youTubeUrl'] = this.youTubeUrl;
+    data['status'] = this.status;
+    data['category'] = this.category;
+    data['feedType'] = this.feedType;
+    data['stage'] = this.stage;
+    data['createdAt'] = this.createdAt;
+    data['likeCount'] = this.likeCount;
+    data['sharesCount'] = this.sharesCount;
+    data['isLike'] = this.isLike;
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
+    }
+    return data;
+  }
+}
+
+class User {
+  String? email;
+  String? firstName;
+  String? lastName;
+  String? id;
+
+  User({this.email, this.firstName, this.lastName, this.id});
+
+  User.fromJson(Map<String, dynamic> json) {
+    email = json['email'];
+    firstName = json['firstName'];
+    lastName = json['LastName'];
+    id = json['id'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['email'] = this.email;
+    data['firstName'] = this.firstName;
+    data['LastName'] = this.lastName;
+    data['id'] = this.id;
+    return data;
+  }
+}
