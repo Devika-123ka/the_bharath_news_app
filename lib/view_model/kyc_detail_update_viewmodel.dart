@@ -25,6 +25,7 @@ class KycDetailsUpdate extends ChangeNotifier {
 
   String? message;
   String? kycstatus ='Approved';
+  String?roleType;
   Future<void> addallKycDetails(BuildContext context) async {
     final id = await LocalStorage.getId();
 
@@ -54,6 +55,7 @@ class KycDetailsUpdate extends ChangeNotifier {
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
       kycstatus = result.response?.kycStatus ?? "";
+      roleType=result.response?.roleType??"";
     }
     notifyListeners();
   }
