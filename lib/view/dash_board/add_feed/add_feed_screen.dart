@@ -14,10 +14,10 @@ class AddFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final _kycDetailsVm = Provider.of<KycDetailsUpdate>(context);
 
-    return  Scaffold(
-            body: Center(
-                child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
-          );
+    return Scaffold(
+      body:
+          Center(child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
+    );
   }
 
   loadScaffoldBodyBasedOnStatus(

@@ -107,7 +107,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
               maxLines: 8,
               style: TextStyles.body2(
                   fontSize: 16,
-                  color: AppColors.black,
+                  color: AppColors.black.withOpacity(0.7),
                   fontWeight: FontWeight.w400),
             ),
           ),
