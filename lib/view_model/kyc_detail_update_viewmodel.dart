@@ -19,10 +19,6 @@ class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
 
-  KycDetailsUpdate() {
-    getRoleType();
-  }
-
   TextEditingController addressController = TextEditingController();
   TextEditingController adarNoController = TextEditingController();
   TextEditingController displayNameController = TextEditingController();
@@ -30,8 +26,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus ='Approved';
-  String? roleType = '';
+  String? kycstatus = 'Approved';
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
@@ -49,35 +44,34 @@ class KycDetailsUpdate extends ChangeNotifier {
     if (result.status == 200) {
       print(result.message);
       message = result.message ?? "";
-       sucessAlertPopUp(context,
-      title: 'KYC updated Successfully',
-      subtitle:  'We will verify your Aadhaar card and we will update you soon to active your journalist profile.',
-        richtext1: 'Need help? Email: ',
-        richText2: 'help@thebharatnews.in',
-        backNavigtion: (){
-       Navigator.pushNamed(context,RouteList.homeScreen);
-        }
-        );
-       getProfileDetails(); 
+      sucessAlertPopUp(context,
+          title: 'KYC updated Successfully',
+          subtitle:
+              'We will verify your Aadhaar card and we will update you soon to active your journalist profile.',
+          richtext1: 'Need help? Email: ',
+          richText2: 'help@thebharatnews.in', backNavigtion: () {
+        Navigator.pushNamed(context, RouteList.homeScreen);
+      });
+      getProfileDetails();
     }
     notifyListeners();
   }
 
   Future<void> getProfileDetails() async {
-  
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
       kycstatus = result.response?.kycStatus ?? "";
-      await LocalStorage.setRoleType(result.response?.roleType ?? '');
       if (result.response?.roleType == 'Reporter') {
-        kycstatus = result.response?.roleType ?? '';
+        if (result.response?.kycStatus == 'Rejected') {
+          kycstatus = result.response?.kycStatus ?? '';
+        } else {
+          kycstatus = result.response?.roleType ?? '';
+        }
       }
-      roleType = result.response?.roleType ?? "";
-       print(result.response?.roleType ?? "");
-      getRoleType();
+      print(result.response?.roleType ?? "");
     }
     notifyListeners();
   }
@@ -92,10 +86,5 @@ class KycDetailsUpdate extends ChangeNotifier {
       Navigator.pushNamed(context, RouteList.homeScreen);
     }
     notifyListeners();
-  }
-
-  getRoleType() async {
-    var roleType = await LocalStorage.getRoleType();
-    roleType = roleType ?? '';
   }
 }

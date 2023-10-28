@@ -41,6 +41,7 @@ class CreateFeedViewModel extends ChangeNotifier {
 
   List<XFile> feedImageList = [];
   String? feedPic;
+
   Future<void> selectFeedImages({
     SelectSource? source,
   }) async {
@@ -61,8 +62,8 @@ class CreateFeedViewModel extends ChangeNotifier {
     final result = await Future.wait(
         feedImageList.map((e) => profileRepository.fileUpload(File(e.path))));
     feedPic = result.first.fileUrl ?? '';
-    //addNews(context);
     Loaders.circularHideLoader(context);
+    Navigator.pushNamed(context, RouteList.feedStepThree);
     notifyListeners();
   }
 
@@ -143,8 +144,7 @@ class CreateFeedViewModel extends ChangeNotifier {
         youTubeUrl: youtubeurl.text,
         publishedAt: '$createdtime',
         status: 'InActive',
-        district: distvalueNotifier.value
-        ));
+        district: distvalueNotifier.value));
     if (result.status == 200) {
       print(result.message);
       Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);

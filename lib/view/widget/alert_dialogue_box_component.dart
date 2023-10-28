@@ -49,8 +49,9 @@ class DialogueBoxComponent extends StatelessWidget with BaseContextHelpers {
                     Text(
                       title,
                       style: TextStyles.body1(
-                          fontWeight: FontWeight.bold, fontSize: 20),
+                          fontWeight: FontWeight.bold, fontSize: 18),
                     ),
+                    addVertical(10),
                     Text(
                       subtitle,
                       style: TextStyles.body2(
