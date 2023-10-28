@@ -139,7 +139,7 @@ class CreateFeedViewModel extends ChangeNotifier {
     'feedType':newfeedvalueNotifier.value,
     'category':categoryvalueNotifier.value,
     'createdById':userId,
-    'file': feedPic,//img.image?.path,
+    'file': feedPic,
     'youTubeUrl':youtubeurl.text,
     'publishedAt':createdtime,
     'status':'Active',
@@ -160,6 +160,7 @@ class CreateFeedViewModel extends ChangeNotifier {
    createFeedSubTitle.text='';
    imagevalueNotifier.value=null;
    youtubeurl.text="";
+   feedImageList.clear();
     }
     notifyListeners();
   }

@@ -7,7 +7,7 @@ import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
-import '../../../../view_model/created_news_active_view_model.dart';
+import '../../../../view_model/all_feeds_viewmodel.dart';
 import '../../../widget/active_feeds_component.dart';
 import '../../../widget/button.dart';
 import '../../../widget/inactive_feeds_component.dart';
@@ -18,8 +18,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    final createdNewsActiveViewModel =
-        Provider.of<CreatedNewsActiveViewModel>(context);
+    final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return Column(children: [
       ValueListenableBuilder(
           valueListenable: selecteButtonNotifier,
@@ -76,52 +75,58 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
         valueListenable: selecteButtonNotifier,
         builder: (context, value, child) => selecteButtonNotifier.value == 0
             ? Expanded(
-                child: ListView.builder(
-                  itemCount: createdNewsActiveViewModel.postActive.length,
-                  itemBuilder: ((context, index) {
-                    final obj = createdNewsActiveViewModel.postActive[index];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: ActiveFeedComponent(
-                          notificationTitle: obj.title ?? '',
-                          writerName:
-                              '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                          favoriteImage: ImageConstants.redheart,
-                          like: '${obj.likeCount} like',
-                          timeImage: ImageConstants.clockpng,
-                          gallery: obj.thumbNail ?? '',
-                          placeHolder: '',
-                          bottomLiftRadius: Radius.circular(20),
-                          bottomRightRadius: Radius.circular(20),
-                          notification_update_time:
-                              Jiffy.parse(obj.createdAt ?? '').fromNow()),
-                    );
-                  }),
-                ),
+                child: allFeedViewModel.feedNewsActiveList.isEmpty
+                    ? Center(child: Text("No Data Found"))
+                    : ListView.builder(
+                        itemCount: allFeedViewModel.feedNewsActiveList.length,
+                        itemBuilder: ((context, index) {
+                          final obj =
+                              allFeedViewModel.feedNewsActiveList[index];
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 7),
+                            child: ActiveFeedComponent(
+                                notificationTitle: obj.title ?? '',
+                                writerName:
+                                    '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                favoriteImage: ImageConstants.redheart,
+                                like: '${obj.likeCount} like',
+                                timeImage: ImageConstants.clockpng,
+                                gallery: obj.thumbNail ?? '',
+                                placeHolder: '',
+                                bottomLiftRadius: Radius.circular(20),
+                                bottomRightRadius: Radius.circular(20),
+                                notification_update_time:
+                                    Jiffy.parse(obj.createdAt ?? '').fromNow()),
+                          );
+                        }),
+                      ),
               )
             : Expanded(
-                child: ListView.builder(
-                  itemCount: createdNewsActiveViewModel.postInActive.length,
-                  itemBuilder: ((context, index) {
-                    final obj = createdNewsActiveViewModel.postInActive[index];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: InActiveFeedComponent(
-                          notificationTitle: obj.title ?? '',
-                          writerName:
-                              '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                          favoriteImage: ImageConstants.redheart,
-                          like: '${obj.likeCount} like',
-                          timeImage: ImageConstants.clockpng,
-                          gallery: obj.thumbNail ?? '',
-                          placeHolder: '',
-                          bottomLiftRadius: Radius.circular(20),
-                          bottomRightRadius: Radius.circular(20),
-                          notification_update_time:
-                              Jiffy.parse(obj.createdAt ?? '').fromNow()),
-                    );
-                  }),
-                ),
+                child: allFeedViewModel.feedNewsInActiveList.isEmpty
+                    ? Center(child: Text("No Data Found"))
+                    : ListView.builder(
+                        itemCount: allFeedViewModel.feedNewsInActiveList.length,
+                        itemBuilder: ((context, index) {
+                          final obj =
+                              allFeedViewModel.feedNewsInActiveList[index];
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 7),
+                            child: InActiveFeedComponent(
+                                notificationTitle: obj.title ?? '',
+                                writerName:
+                                    '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                favoriteImage: ImageConstants.redheart,
+                                like: '${obj.likeCount} like',
+                                timeImage: ImageConstants.clockpng,
+                                gallery: obj.thumbNail ?? '',
+                                placeHolder: '',
+                                bottomLiftRadius: Radius.circular(20),
+                                bottomRightRadius: Radius.circular(20),
+                                notification_update_time:
+                                    Jiffy.parse(obj.createdAt ?? '').fromNow()),
+                          );
+                        }),
+                      ),
               ),
       )
     ]);

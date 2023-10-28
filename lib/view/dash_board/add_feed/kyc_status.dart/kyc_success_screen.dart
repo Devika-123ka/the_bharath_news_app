@@ -28,7 +28,7 @@ class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
               ),
               child: Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

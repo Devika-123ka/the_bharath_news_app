@@ -70,7 +70,7 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-   //   kycstatus = result.response?.kycStatus ?? "";
+      kycstatus = result.response?.kycStatus ?? "";
       await LocalStorage.setRoleType(result.response?.roleType ?? '');
       roleType = result.response?.roleType ?? "";
        print(result.response?.roleType ?? "");
