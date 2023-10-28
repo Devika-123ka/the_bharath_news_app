@@ -14,9 +14,7 @@ class AddFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final _kycDetailsVm = Provider.of<KycDetailsUpdate>(context);
 
-    return _kycDetailsVm.roleType == 'Reporter'
-        ? FeedCreatingScreen()
-        : Scaffold(
+    return  Scaffold(
             body: Center(
                 child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
           );
@@ -34,6 +32,8 @@ class AddFeedScreen extends StatelessWidget {
         return KycSuccessScreen();
       case "Rejected":
         return KycBlockedScreen();
+      case "Reporter":
+        return FeedCreatingScreen();
       default:
         return Container();
     }

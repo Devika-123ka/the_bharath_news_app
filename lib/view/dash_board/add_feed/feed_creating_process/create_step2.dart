@@ -74,7 +74,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                 title(StringConstants.selectImageorVideo.t(context)),
                 addVertical(7),
                 ValueListenableBuilder(
-                    valueListenable: addStatesViewmodel.imagevalueNotifier,
+                    valueListenable: addStatesViewmodel.contentTypeNotifier,
                     builder: (context, value, child) => CustomDropDown(
                           value: value,
                           items: constantData.thumbnailtype
@@ -88,13 +88,13 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                           hintstyle: TextStyles.body2(
                               color: AppColors.app_text_color, fontSize: 14),
                           onChanged: (v) {
-                            addStatesViewmodel.imagevalueNotifier.value =
+                            addStatesViewmodel.contentTypeNotifier.value =
                                 v as String?;
                           },
                         )),
                 addVertical(15),
                 ValueListenableBuilder(
-                    valueListenable: addStatesViewmodel.imagevalueNotifier,
+                    valueListenable: addStatesViewmodel.contentTypeNotifier,
                     builder: (context, value, child) {
                       return selectImageType(context, addStatesViewmodel);
                     }),
@@ -158,7 +158,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
 
   selectImageType(
       BuildContext context, CreateFeedViewModel addStatesViewmodel) {
-    switch (addStatesViewmodel.imagevalueNotifier.value) {
+    switch (addStatesViewmodel.contentTypeNotifier.value) {
       case 'Image':
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -166,7 +166,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
             NewFeedThumbnail(),
             addVertical(14),
             FeedVideo(
-             linktitle: 'Link',
+              linktitle: 'Link',
             ),
           ],
         );
@@ -176,10 +176,12 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
           children: [
             NewFeedThumbnail(),
             addVertical(14),
-             FeedVideo(linktitle: StringConstants.youtubeVideoLink.t(context),),
+            FeedVideo(
+              linktitle: StringConstants.youtubeVideoLink.t(context),
+            ),
           ],
-        ); 
-       
+        );
+
       default:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

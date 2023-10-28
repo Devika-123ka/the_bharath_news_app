@@ -72,6 +72,9 @@ class KycDetailsUpdate extends ChangeNotifier {
       print(result.response?.kycStatus ?? "");
       kycstatus = result.response?.kycStatus ?? "";
       await LocalStorage.setRoleType(result.response?.roleType ?? '');
+      if (result.response?.roleType == 'Reporter') {
+        kycstatus = result.response?.roleType ?? '';
+      }
       roleType = result.response?.roleType ?? "";
        print(result.response?.roleType ?? "");
       getRoleType();
