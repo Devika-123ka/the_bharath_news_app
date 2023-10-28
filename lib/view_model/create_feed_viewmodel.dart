@@ -57,12 +57,13 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   Future uploadFeedImg(BuildContext context) async {
-    Loaders.circularShowLoader(context);
+    
     final result = await Future.wait(
         feedImageList.map((e) => profileRepository.fileUpload(File(e.path))));
     feedPic = result.first.fileUrl ?? '';
+    print(feedPic);
     //addNews(context);
-    Loaders.circularHideLoader(context);
+  
     notifyListeners();
   }
 
@@ -147,6 +148,7 @@ class CreateFeedViewModel extends ChangeNotifier {
         ));
     if (result.status == 200) {
       print(result.message);
+      print(result);
       Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);
       feedTypeNotifier.value = null;
       statevalueNotifier.value = null;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../utils/sucess_alert_dialog.dart';
 import '../feed_components.dart/image_picker.dart';
 import '../feed_components.dart/video_picker.dart';
 import '../../../../common/constants/constantdata.dart';
@@ -145,7 +146,13 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                       borderRadius: BorderRadius.circular(30),
                       onPressed: () {
                         selecteButtonNotifier.value = 1;
+                        if(addStatesViewmodel.feedImageList.isEmpty){
+                         showSnackBarMessage(context, "Please select thumbnail");
+                        }else{
+                           addStatesViewmodel.uploadFeedImg(context);
                         Navigator.pushNamed(context, RouteList.feedStepThree);
+                        }
+                       
                       },
                     ),
                   ],

@@ -19,9 +19,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
 
-  KycDetailsUpdate() {
-    getRoleType();
-  }
+ 
 
   TextEditingController addressController = TextEditingController();
   TextEditingController adarNoController = TextEditingController();
@@ -31,7 +29,7 @@ class KycDetailsUpdate extends ChangeNotifier {
 
   String? message;
   String? kycstatus ;
-  String? roleType = '';
+ 
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
@@ -71,13 +69,10 @@ class KycDetailsUpdate extends ChangeNotifier {
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
       kycstatus = result.response?.kycStatus ?? "";
-      await LocalStorage.setRoleType(result.response?.roleType ?? '');
+     // await LocalStorage.setRoleType(result.response?.roleType ?? '');
       if (result.response?.roleType == 'Reporter') {
         kycstatus = result.response?.roleType ?? '';
       }
-      roleType = result.response?.roleType ?? "";
-       print(result.response?.roleType ?? "");
-      getRoleType();
     }
     notifyListeners();
   }
@@ -94,8 +89,8 @@ class KycDetailsUpdate extends ChangeNotifier {
     notifyListeners();
   }
 
-  getRoleType() async {
+ /* getRoleType() async {
     var roleType = await LocalStorage.getRoleType();
     roleType = roleType ?? '';
-  }
+  }*/
 }
