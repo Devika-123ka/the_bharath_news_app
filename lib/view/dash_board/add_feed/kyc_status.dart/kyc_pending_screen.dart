@@ -10,7 +10,7 @@ class KycPendingScreen extends StatelessWidget with BaseContextHelpers{
    return SafeArea(
      child: Scaffold(
       body: DialogueBoxComponent(title:'Your KYC pending',
-       subtitle: "We will verify your Aadhaar card and \nwe will update you soon to active\n your journalist profile.",
+       subtitle: "We will verify your Aadhaar card and we will update you soon to active your journalist profile.",
       images: ImageConstants.kycpendinglogo,
       richtext1:'Need help? Email:',
       richText2: 'help@thebharatnews.in', )

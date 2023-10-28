@@ -45,7 +45,7 @@ class ActiveResponse {
   String? createdAt;
   int? likeCount;
   int? sharesCount;
-  Null? isLike;
+  bool? isLike;
   User? user;
 
   ActiveResponse(

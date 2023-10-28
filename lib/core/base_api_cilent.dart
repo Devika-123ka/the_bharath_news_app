@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import 'api_constants.dart';
@@ -44,6 +47,27 @@ class BaseApiClient {
           options: Options(headers: headersPayload), data: payload);
       return respone.data;
     } catch (e) {
+      print(e);
+    }
+  }
+
+
+  Future<dynamic> fileUpload(String api, File imageFile) async {
+    String fileName = imageFile.path.split('/').last;
+
+    FormData data = FormData.fromMap({
+      'file': await MultipartFile.fromFile(imageFile.path,
+          filename: fileName,),
+    });
+    try {
+      var request = await client
+          .post(
+            api,
+            data: data,
+          );
+
+      return request.data;
+    } catch (e){
       print(e);
     }
   }

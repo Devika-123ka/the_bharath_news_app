@@ -45,7 +45,7 @@ class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
                           fontWeight: FontWeight.bold, fontSize: 20),
                     ),
                     Text(
-                      'Your Aadhaar card verify, Now your\n journalist profile is active now you\n can start posting the NEWS and Poll.',
+                      'Your Aadhaar card verify, Now your journalist profile is active now you can start posting the NEWS and Poll.',
                       style: TextStyles.body2(
                           fontSize: 14,
                           fontWeight: FontWeight.normal,

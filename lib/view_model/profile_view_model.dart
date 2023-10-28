@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import '../core/enums.dart';
 import '../models/Entity/get_profile_entity.dart';
+import '../models/Entity/profile_entity.dart';
+import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
 import '../data/local_storage.dart';
 import '../repository/profile_repository.dart';
-import '../view/widget/loader.dart';
 
 class ProfileViewModel extends ChangeNotifier {
   final profileRepository = ProfileRepository();
@@ -12,66 +17,77 @@ class ProfileViewModel extends ChangeNotifier {
   TextEditingController phonenoController = TextEditingController();
   TextEditingController dateOfBirthController = TextEditingController();
   ValueNotifier<String?> genderNotifier = ValueNotifier(null);
+
+  final ImagePicker imagePicker = ImagePicker();
+  SelectSource initialSource = SelectSource.gallery;
+
+  List<XFile> imageFileList = [];
+  List<XFile> coverImgList = [];
+  String? profilePic;
+  String? coverPic;
+
   ProfileViewModel() {
     getProfileDetails();
   }
-  Future<void> profileUpdate(BuildContext context) async {
-    //final img = Provider.of<ImagedpSelector>(context, listen: false);
-    final userId = await LocalStorage.getUserId();
-    final payload = {
-      // 'files': [
-      //  await  MultipartFile.fromFile(img.image?.path ?? '',
-      //       filename: img.image?.path)
-      // ],
-      'id': userId,
-      'displayName': nameController.text,
-      'gender': genderNotifier.value,
-      'dateOfBirth': dateOfBirthController.text,
-      // 'roleType': 'user',
-      'email': emailController.text
-    };
 
-    showLoader("", context);
-    final formData = convertMapToFormData(payload);
-    final result = await profileRepository.profile(formData);
-    hideLoader(context);
+  Future<void> selectImages(
+    bool isCoverImg, {
+    SelectSource? source,
+  }) async {
+    try {
+      final XFile? selectedImages = await imagePicker.pickImage(
+          source: initialSource == source
+              ? ImageSource.gallery
+              : ImageSource.camera);
+      if (selectedImages != null) {
+        isCoverImg
+            ? coverImgList.add(selectedImages)
+            : imageFileList.add(selectedImages);
+        notifyListeners();
+      } else {}
+    } catch (e) {}
+  }
+
+  Future uploadProfilePic(BuildContext context) async {
+    Loaders.circularShowLoader(context);
+    final result = await Future.wait(
+        imageFileList.map((e) => profileRepository.fileUpload(File(e.path))));
+    profilePic = result.first.fileUrl ?? '';
+    coverImgList.isEmpty ? profileUpdate(context) : coverImg(context);
+    Loaders.circularHideLoader(context);
+    notifyListeners();
+  }
+
+  Future coverImg(BuildContext context) async {
+    Loaders.circularShowLoader(context);
+    final result = await Future.wait(
+        coverImgList.map((e) => profileRepository.fileUpload(File(e.path))));
+    coverPic = result.first.fileUrl ?? '';
+    profileUpdate(context);
+    Loaders.circularHideLoader(context);
+    notifyListeners();
+  }
+
+  Future<void> profileUpdate(BuildContext context) async {
+    final userId = await LocalStorage.getUserId();
+    Loaders.circularShowLoader(context);
+    final result = await profileRepository.profile(ProfileEntity(
+      id: userId,
+      displayName: nameController.text,
+      gender: genderNotifier.value,
+      dateOfBirth: dateOfBirthController.text,
+      email: emailController.text,
+      profileImage: profilePic,
+      coverImage: coverPic,
+    ));
+
+    Loaders.circularHideLoader(context);
     if (result.status == 200) {
       getProfileDetails();
-     sucessAlertPopUp(context,
-      title: 'Profile Updated Successfully',
-      subtitle:  'You can edit anytime if you need.'
-        
-        );
-    /*  showDialog(
-          context: context,
-          builder: (_) {
-            return AlertDialog(
-              title: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.9,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(ImageConstants.sucessimg,
-                          width: MediaQuery.of(context).size.width * 0.2),
-                      Text(
-                        "Profile Updated Successfully",
-                        style: TextStyles.body1(
-                            color: AppColors.searchcolor, fontSize: 20),
-                      ),
-                      Text(
-                        "You can edit anytime if you need.",
-                        style:
-                            TextStyles.body2(color: AppColors.sub_title_color),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            );
-          });*/
+      sucessAlertPopUp(context,
+          title: 'Profile Updated Successfully',
+          subtitle: 'You can edit anytime if you need.',
+          );
     }
     notifyListeners();
   }
@@ -85,6 +101,10 @@ class ProfileViewModel extends ChangeNotifier {
       nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
+      result.response?.gender == null
+          ? null
+          : genderNotifier.value = result.response?.gender ?? '';
+      profilePic = result.response?.profileImage ?? '';
     }
     notifyListeners();
   }
