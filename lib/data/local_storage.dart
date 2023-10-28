@@ -110,6 +110,7 @@ class LocalStorage {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString("KycStatus") ?? "";
   }
+
   static Future<void> setLanguage(String? language) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('selectedLanguage', language ?? 'en');
@@ -118,15 +119,5 @@ class LocalStorage {
   static Future<String?> getLanguage() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString('selectedLanguage');
-}
-
-static Future<void> setRoleType(String roleType) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('roleType', roleType );
   }
-
-  static Future<String?> getRoleType() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('roleType');
-}
 }
