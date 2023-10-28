@@ -1,15 +1,20 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:image_picker/image_picker.dart';
+import '../core/enums.dart';
+import '../repository/profile_repository.dart';
 import '../common/constants/route_constant.dart';
 import '../data/local_storage.dart';
 import '../models/response/add_categories_resp.dart';
 import '../models/response/add_states_resp.dart';
 import '../repository/create_feed_repository.dart';
+import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
-import 'image_picker_viewmodel.dart';
 
 class CreateFeedViewModel extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
+  final profileRepository=ProfileRepository();
   CreateFeedViewModel() {
     getAllStates();
     getAllCategories();
@@ -29,6 +34,36 @@ class CreateFeedViewModel extends ChangeNotifier {
   TextEditingController youtubeurl = TextEditingController();
   int _wordsNum = 0;
   int maximumwords = 20;
+
+   final ImagePicker imagePicker = ImagePicker();
+  SelectSource initialSource = SelectSource.gallery;
+
+  List<XFile> feedImageList = [];
+  String? feedPic;
+  Future<void> selectFeedImages(
+   {
+    SelectSource? source,
+  }) async {
+    try {
+      final XFile? selectedImages = await imagePicker.pickImage(
+          source: initialSource == source
+              ? ImageSource.gallery
+              : ImageSource.camera);
+      if (selectedImages != null) {
+         feedImageList.add(selectedImages);
+        notifyListeners();
+      } else {}
+    } catch (e) {}
+  }
+ Future uploadFeedImg(BuildContext context) async {
+    Loaders.circularShowLoader(context);
+    final result = await Future.wait(
+        feedImageList.map((e) => profileRepository.fileUpload(File(e.path))));
+    feedPic = result.first.fileUrl ?? '';
+   //addNews(context);
+    Loaders.circularHideLoader(context);
+    notifyListeners();
+  }
 
   int get wordsNum => _wordsNum;
 
@@ -96,7 +131,6 @@ class CreateFeedViewModel extends ChangeNotifier {
   
     Future<void> addNews(BuildContext context) async {
       final userId = await LocalStorage.getUserId();
-        final img = Provider.of<ImageSelector>(context, listen: false);
     final payload = {
     'title': createFeedTitle.text,
     'content':createFeedSubTitle.text,
@@ -105,10 +139,10 @@ class CreateFeedViewModel extends ChangeNotifier {
     'feedType':newfeedvalueNotifier.value,
     'category':categoryvalueNotifier.value,
     'createdById':userId,
-    'file':img.image?.path,
+    'file': feedPic,//img.image?.path,
     'youTubeUrl':youtubeurl.text,
     'publishedAt':createdtime,
-    'status':'InActive',
+    'status':'Active',
     'district':distvalueNotifier.value
     };
 
@@ -125,7 +159,6 @@ class CreateFeedViewModel extends ChangeNotifier {
    createFeedTitle.text = '';
    createFeedSubTitle.text='';
    imagevalueNotifier.value=null;
-   img.deleteImage();
    youtubeurl.text="";
     }
     notifyListeners();

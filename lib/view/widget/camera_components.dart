@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/text_styles.dart';
-import '../../view_model/image_picker_viewmodel.dart';
+
 
 Future openBottomSheet(BuildContext context,{required Widget child}) {
   return showModalBottomSheet(
@@ -80,35 +78,4 @@ class CameraBottomSheetDesign extends StatelessWidget with BaseContextHelpers {
   }
 }
 
-  Future<void> deleteImage(BuildContext context) async {
-    final imageSelectedModel =
-        Provider.of<ImageprofileSelector>(context, listen: false);
-
-    if (imageSelectedModel.image != null) {
-      return showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            title: Text("Confirm Delete"),
-            content:
-                Text("Are you sure you want to delete the selected image?"),
-            actions: <Widget>[
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: Text("Cancel"),
-              ),
-              TextButton(
-                onPressed: () {
-                  imageSelectedModel.deleteImage();
-                  Navigator.of(context).pop();
-                },
-                child: Text("Delete"),
-              ),
-            ],
-          );
-        },
-      );
-    }
-  }
+  
