@@ -30,7 +30,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus ='Approved';
+  String? kycstatus ;
   String? roleType = '';
 
   Future<void> addallKycDetails(BuildContext context) async {
