@@ -378,7 +378,9 @@ class ProfileScreen extends StatelessWidget
           onPressed: () {
             if (_formKey.currentState!.validate()) {
               profileViewModel.imageFileList.isEmpty
-                  ? profileViewModel.profileUpdate(context)
+                  ? profileViewModel.coverImgList.isEmpty
+                      ? profileViewModel.profileUpdate(context)
+                      : profileViewModel.coverImg(context)
                   : profileViewModel.uploadProfilePic(context);
             }
           },
