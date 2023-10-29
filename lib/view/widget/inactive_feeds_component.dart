@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../core/api_mixin.dart';
@@ -54,11 +55,19 @@ class InActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                 color: AppColors.white,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(15),
-                  child: Image.network(
-                    gallery,
-                    fit: BoxFit.cover,
+                  child: SizedBox(
                     height: getSize(context).height * 0.14,
                     width: getSize(context).width * 0.23,
+                    child: CachedNetworkImage(
+                      fit: BoxFit.fitHeight,
+                      imageUrl: gallery,
+                      placeholder: (context, url) =>
+                          Center(child: const CircularProgressIndicator()),
+                      errorWidget: (context, url, error) => new Image.asset(
+                        ImageConstants.logo,
+                        fit: BoxFit.fitHeight,
+                      ),
+                    ),
                   ),
                 ),
               ),

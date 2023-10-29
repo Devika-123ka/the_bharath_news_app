@@ -16,7 +16,6 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
         itemBuilder: (context, index) {
           return Column(
             children: [
-              
               NotificationCard(
                   notificationTitle: constantData.NotificationTitle[index],
                   writerName: constantData.WriterName[index],
@@ -27,11 +26,9 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
                   bottomLiftRadius: Radius.circular(0),
                   bottomRightRadius: Radius.circular(0),
                   placeHolder: "",
-                  notification_update_time: constantData.UpdateTime[index]
-                  ),
+                  notification_update_time: constantData.UpdateTime[index]),
               BottomUsersJudge(),
               addVertical(15)
-        
             ],
           );
         });
