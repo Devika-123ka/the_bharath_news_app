@@ -68,10 +68,11 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                     ),
                     Flexible(
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 15, left: 15),
+                        padding: const EdgeInsets.only(top: 15, left: 15,),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
+                         
                           children: [
                             RichText(
                                 text: TextSpan(
@@ -104,7 +105,7 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                                     notification_update_time,
                                     
                                     ),
-                                    
+                              addVertical(10)      
                           ],
                         ),
                       ),

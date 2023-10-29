@@ -11,14 +11,13 @@ import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/enums.dart';
 
-
 class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
   final Function()? onTap;
   const NewFeedThumbnail({super.key, this.onTap});
-
+  
   @override
   Widget build(BuildContext context) {
-    final feedImageViewModel=Provider.of<CreateFeedViewModel>(context);
+    final feedImageViewModel = Provider.of<CreateFeedViewModel>(context);
     return Align(
       alignment: Alignment.center,
       child: Stack(children: [
@@ -87,18 +86,19 @@ class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
             )
           ),
         ),
-       /* Positioned(
+        /*  Positioned(
             left: MediaQuery.of(context).size.width * 0.8,
             bottom: MediaQuery.of(context).size.width * 0.06,
             child: InkWell(
                 onTap: () {
-                  _deleteImage(context);
+                  
                 },
                 child: Image.asset(ImageConstants.trashlogo)))*/
       ]),
     );
   }
-   Future<void> _openBottomSheets(
+
+  Future<void> _openBottomSheets(
       BuildContext context, CreateFeedViewModel viewmodel) {
     return openBottomSheet(context,
         child: CameraBottomSheetDesign(

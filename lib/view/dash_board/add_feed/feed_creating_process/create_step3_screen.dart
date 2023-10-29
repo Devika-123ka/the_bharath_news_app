@@ -158,7 +158,8 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
                          borderRadius: BorderRadius.circular(30),
                            onPressed: () {
                           selecteButtonNotifier.value = 0;
-                         Navigator.popUntil(context,ModalRoute.withName('/feedStepTwo'));                         
+                        // Navigator.popUntil(context,ModalRoute.withName('/feedStepTwo'));  
+                        Navigator.pushNamed(context, RouteList.feedStepTwo)  ;                     
                               },
                                 ),
                                 addHorizontal(5),

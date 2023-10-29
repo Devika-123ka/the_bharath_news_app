@@ -4,6 +4,7 @@ import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../repository/profile_repository.dart';
+import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
@@ -26,7 +27,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus = 'Reporter';
+  String? kycstatus;
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
@@ -63,14 +64,16 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-    // kycstatus = result.response?.kycStatus ?? "";
+
+      kycstatus = result.response?.kycStatus ?? "";
       if (result.response?.roleType == 'Reporter') {
         if (result.response?.kycStatus == 'Rejected') {
-      // kycstatus = result.response?.kycStatus ?? '';
+          // kycstatus = result.response?.kycStatus ?? '';
         } else {
-      // kycstatus = result.response?.roleType ?? '';
+          // kycstatus = result.response?.roleType ?? '';
         }
       }
+
       print(result.response?.roleType ?? "");
     }
     notifyListeners();
