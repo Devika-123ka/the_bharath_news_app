@@ -45,7 +45,7 @@ class DashBoardViewModel extends ChangeNotifier {
         break;
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
-            .getProfileDetails();
+            .getProfileDetails(context);
         break;
       case 2:
         getAllFeeds();
