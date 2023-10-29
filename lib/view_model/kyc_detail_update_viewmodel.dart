@@ -4,6 +4,7 @@ import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../repository/profile_repository.dart';
+import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
@@ -26,7 +27,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus = 'Approved';
+  String? kycstatus ;
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
@@ -52,17 +53,20 @@ class KycDetailsUpdate extends ChangeNotifier {
           richText2: 'help@thebharatnews.in', backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
       });
-      getProfileDetails();
+      getProfileDetails(context);
     }
     notifyListeners();
   }
 
-  Future<void> getProfileDetails() async {
+  Future<void> getProfileDetails(BuildContext context) async {
+    Loaders.circularShowLoader(context);
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
+   Loaders.circularHideLoader(context);
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
+      
       kycstatus = result.response?.kycStatus ?? "";
       if (result.response?.roleType == 'Reporter') {
         if (result.response?.kycStatus == 'Rejected') {
@@ -71,6 +75,7 @@ class KycDetailsUpdate extends ChangeNotifier {
           kycstatus = result.response?.roleType ?? '';
         }
       }
+
       print(result.response?.roleType ?? "");
     }
     notifyListeners();
@@ -82,7 +87,7 @@ class KycDetailsUpdate extends ChangeNotifier {
     final result = await createFeedRepository
         .addRoleTypeDetails(KycRoleTypeEntity(id: id, roleType: 'Reporter'));
     if (result.status == 200) {
-      getProfileDetails();
+      getProfileDetails(context);
       Navigator.pushNamed(context, RouteList.homeScreen);
     }
     notifyListeners();
