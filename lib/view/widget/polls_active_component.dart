@@ -35,8 +35,8 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:  EdgeInsets.symmetric(
-        horizontal: 20,
+      padding: EdgeInsets.symmetric(
+        horizontal: 18,
       ),
       child: Card(
         elevation: 0,
@@ -47,101 +47,104 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                 topRight: Radius.circular(20),
                 bottomLeft: bottomLiftRadius,
                 bottomRight: bottomRightRadius)),
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Row(
-            children: [
-              Card(
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20)),
-                color: AppColors.white,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: SizedBox(
-                    height: getSize(context).height * 0.14,
-                    width: getSize(context).width * 0.23,
-                    child: CachedNetworkImage(
-                      fit: BoxFit.fitHeight,
-                      imageUrl: gallery,
-                      placeholder: (context, url) =>
-                          Center(child: const CircularProgressIndicator()),
-                      errorWidget: (context, url, error) => new Image.asset(
-                        ImageConstants.logo,
-                        fit: BoxFit.cover,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                children: [
+                  Card(
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20)),
+                    color: AppColors.white,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: SizedBox(
+                        height: getSize(context).height * 0.14,
+                        width: getSize(context).width * 0.23,
+                        child: CachedNetworkImage(
+                          fit: BoxFit.fitHeight,
+                          imageUrl: gallery,
+                          placeholder: (context, url) =>
+                              Center(child: const CircularProgressIndicator()),
+                          errorWidget: (context, url, error) => new Image.asset(
+                            ImageConstants.logo,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
-             addHorizontal(10),
-              Flexible(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      maxLines: 2,
-                      notificationTitle,
-                      style: TextStyles.body1(
-                          fontWeight: FontWeight.normal,
-                          color: AppColors.app_text_color,
-                          fontSize: 16),
-                    ),
-                    RichText(
-                        text: TextSpan(children: [
-                      TextSpan(
-                        text: "By  ",
-                        style: TextStyles.body1(
-                            fontWeight: FontWeight.normal,
-                            color: AppColors.app_text_color,
-                            fontSize: 16),
-                      ),
-                      TextSpan(
-                          text: writerName,
+                  addHorizontal(8),
+                  Flexible(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          maxLines: 2,
+                          notificationTitle,
                           style: TextStyles.body1(
                               fontWeight: FontWeight.normal,
-                              color: AppColors.error_message_color,
-                              fontSize: 16))
-                    ])),
-                    addVertical(10),
-                    Row(
-                      children: [
-                        Image.asset(
-                          favoriteImage,
-                          height: getSize(context).height * 0.02,
-                          width: getSize(context).height * 0.02,
+                              color: AppColors.app_text_color,
+                              fontSize: 16),
                         ),
-                        addHorizontal(8),
-                        Text(like),
-                        Spacer(),
-                        Image.asset(
-                          timeImage,
-                          height: getSize(context).height * 0.02,
-                          width: getSize(context).height * 0.02,
+                        RichText(
+                            text: TextSpan(children: [
+                          TextSpan(
+                            text: "By  ",
+                            style: TextStyles.body1(
+                                fontWeight: FontWeight.normal,
+                                color: AppColors.app_text_color,
+                                fontSize: 16),
+                          ),
+                          TextSpan(
+                              text: writerName,
+                              style: TextStyles.body1(
+                                  fontWeight: FontWeight.normal,
+                                  color: AppColors.error_message_color,
+                                  fontSize: 16))
+                        ])),
+                        addVertical(10),
+                        Row(
+                          children: [
+                            Image.asset(
+                              favoriteImage,
+                              height: getSize(context).height * 0.02,
+                              width: getSize(context).height * 0.02,
+                            ),
+                            addHorizontal(2),
+                            Text(like),
+                            Spacer(),
+                            Image.asset(
+                              timeImage,
+                              height: getSize(context).height * 0.02,
+                              width: getSize(context).height * 0.02,
+                            ),
+                            addHorizontal(2),
+                            Text(notification_update_time),
+                            addHorizontal(2),
+                            SvgPicture.asset(
+                              ImageConstants.checkcircle,
+                              fit: BoxFit.fitWidth,
+                              height: getSize(context).height * 0.02,
+                              width: getSize(context).height * 0.02,
+                            ),
+                            
+                          ],
                         ),
-                        addHorizontal(8),
-                        Text(notification_update_time),
-                        addHorizontal(8),
-                        SvgPicture.asset(
-                          ImageConstants.checkcircle,
-                          fit: BoxFit.fitWidth,
-                          height: getSize(context).height * 0.02,
-                          width: getSize(context).height * 0.02,
-                        ),
-                        
-                        addVertical(19),
-                          BottomUsersJudge(),
-                       
                       ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            BottomUsersJudge(),
+          ],
         ),
       ),
+
     );
   }
 }

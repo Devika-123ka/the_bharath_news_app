@@ -93,7 +93,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                               child: PollsAciveComponent(
                                   notificationTitle: obj.title ?? '',
                                   writerName:
-                                      '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                      obj.user?.displayName ?? '',
                                   favoriteImage: ImageConstants.redheart,
                                   like: '${obj.likeCount} like',
                                   timeImage: ImageConstants.clockpng,
@@ -122,7 +122,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                               child: PollsInAciveComponent(
                                   notificationTitle: obj.title ?? '',
                                   writerName:
-                                      '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                       obj.user?.displayName ?? '',
                                   favoriteImage: ImageConstants.redheart,
                                   like: '${obj.likeCount} like',
                                   timeImage: ImageConstants.clockpng,

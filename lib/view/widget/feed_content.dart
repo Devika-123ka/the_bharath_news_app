@@ -48,10 +48,6 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                   fit: BoxFit.fitHeight,
                 ),
               ),
-              // Image.network(
-              //   news_image,
-              //   fit: BoxFit.fitHeight,
-              // ),
               decoration: BoxDecoration(
                 color: Colors.grey,
               ),

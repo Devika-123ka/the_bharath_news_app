@@ -21,9 +21,9 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            pollsoptions("Yes", "0", AppColors.border_color,
-                AppColors.app_text_color),
-            pollsoptions("Matbe!", "0", AppColors.border_color,
+            pollsoptions(
+                "Yes!", "0", AppColors.border_color, AppColors.app_text_color),
+            pollsoptions("Maybe!", "0", AppColors.border_color,
                 AppColors.app_text_color),
             pollsoptions("No!", '0', AppColors.app_text_color,
                 AppColors.app_primary_color)
@@ -37,12 +37,16 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
       String data, String number, Color? stringcolor, Color? numbercolors) {
     return Row(
       children: [
-        Text(data,
-           style: TextStyle(color: stringcolor??AppColors.border_color,fontSize: 16,fontWeight: FontWeight.w500),
-           ),
+        Text(
+          data,
+          style: TextStyle(
+              color: stringcolor ?? AppColors.border_color,
+              fontSize: 16,
+              fontWeight: FontWeight.w500),
+        ),
         addHorizontal(10),
         Text(number,
-            style: TextStyle(color: numbercolors??AppColors.app_text_color)),
+            style: TextStyle(color: numbercolors ?? AppColors.app_text_color)),
       ],
     );
   }

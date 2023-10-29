@@ -130,7 +130,6 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
                 ],
               ),
             ),
-            addVertical(19),
             BottomUsersJudge(),
           ],
         ),
