@@ -9,6 +9,8 @@ class AllFeedsViewModel extends ChangeNotifier {
   AllFeedsViewModel() {
     getCreatePollsActive();
     getCreatePollsInActive();
+    getCreateNewsActive();
+    getCreateNewsInActive();
   }
   final allFeedNewsAndPollRepository = AllFeedNewsAndPollRepository();
   List<ActiveResponse> pollsActiveList = [];
@@ -21,11 +23,11 @@ class AllFeedsViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: userId,
-        status: "Active",
         page: "1",
         size: "10",
-        contentType: "Feed",
+        status: "Active",
+        createdById: userId,
+        feedType: "Feed",
       ),
     );
     if (result.status == 200) {
@@ -39,11 +41,11 @@ class AllFeedsViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: userId,
-        status: "InActive",
         page: "1",
         size: "10",
-        contentType: "Feed",
+        status: "InActive",
+        createdById: userId,
+        feedType: "Feed",
       ),
     );
     if (result.status == 200) {
@@ -57,11 +59,11 @@ class AllFeedsViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: userId,
-        status: "Active",
         page: "1",
         size: "10",
-        contentType: "Poll",
+        status: "Active",
+        createdById: userId,
+        feedType: "Poll",
       ),
     );
     if (result.status == 200) {
@@ -75,11 +77,11 @@ class AllFeedsViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: userId,
-        status: "InActive",
         page: "1",
         size: "10",
-        contentType: "Poll",
+        status: "InActive",
+        createdById: userId,
+        feedType: "Poll",
       ),
     );
     if (result.status == 200) {

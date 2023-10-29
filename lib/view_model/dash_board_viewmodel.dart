@@ -7,6 +7,7 @@ import '../models/Entity/all_news_entity.dart';
 import '../models/Entity/like_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../repository/feed_repository.dart';
+import 'profile_view_model.dart';
 
 class DashBoardViewModel extends ChangeNotifier {
   final feedRepository = FeedRepository();
@@ -52,6 +53,7 @@ class DashBoardViewModel extends ChangeNotifier {
       case 3:
         break;
       case 4:
+      Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
         break;
       default:
     }
