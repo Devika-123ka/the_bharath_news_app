@@ -286,7 +286,6 @@ class ProfileScreen extends StatelessWidget
                           InputTextField(
                             controller: profileViewModel.dateOfBirthController,
                             isfilled: true,
-                            readOnly: true,
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.phone,
                             hintText: StringConstants.dateOfBirth.t(context),

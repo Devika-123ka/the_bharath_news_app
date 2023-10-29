@@ -63,12 +63,12 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-      kycstatus = result.response?.kycStatus ?? "";
+     kycstatus = result.response?.kycStatus ?? "";
       if (result.response?.roleType == 'Reporter') {
         if (result.response?.kycStatus == 'Rejected') {
-          kycstatus = result.response?.kycStatus ?? '';
+       kycstatus = result.response?.kycStatus ?? '';
         } else {
-          kycstatus = result.response?.roleType ?? '';
+       kycstatus = result.response?.roleType ?? '';
         }
       }
       print(result.response?.roleType ?? "");
