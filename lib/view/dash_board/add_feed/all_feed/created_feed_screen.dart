@@ -87,9 +87,10 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             child: ActiveFeedComponent(
-                                notificationTitle: obj.title ?? '',
+                                notificationTitle: 
+                                obj.title ?? '',
                                 writerName:
-                                    '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                    '${obj.user?.displayName ?? ''} ',
                                 isLike: obj.isLike ?? false,
                                 like: '${obj.likeCount} like',
                                 timeImage: ImageConstants.clockpng,
@@ -114,9 +115,10 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             child: InActiveFeedComponent(
-                                notificationTitle: obj.title ?? '',
+                                notificationTitle:
+                                obj.title ?? '',
                                 writerName:
-                                    '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                    '${obj.user?.displayName ?? ''} ',
                                 favoriteImage: ImageConstants.redheart,
                                 like: '${obj.likeCount} like',
                                 timeImage: ImageConstants.clockpng,

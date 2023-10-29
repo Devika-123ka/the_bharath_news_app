@@ -46,9 +46,8 @@ class LoginScreen extends StatelessWidget
                       Text(
                         StringConstants.loginnScreentext1.t(context),
                         style: TextStyles.body2(
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.app_text_color.withOpacity(0.8)
-                        ),
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.app_text_color.withOpacity(0.8)),
                       ),
                       addVertical(32),
                       Padding(
@@ -63,9 +62,12 @@ class LoginScreen extends StatelessWidget
                           ],
                           keyboardType: TextInputType.phone,
                           hintText: StringConstants.enterPhoneNumber.t(context),
-                          hintstyle:TextStyles.body4(
-                            color: AppColors.app_text_color.withOpacity(0.5)) ,
+                          hintstyle: TextStyles.body4(
+                              color: AppColors.app_text_color.withOpacity(0.5)),
                           suffixIcon: InkWell(
+                            splashColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            enableFeedback: false,
                             onTap: () {
                               viewModel.phonenoController.clear();
                             },
@@ -91,7 +93,8 @@ class LoginScreen extends StatelessWidget
                               )
                             ],
                           ),
-                          enableBorderColor: AppColors.border_color.withOpacity(0.5),
+                          enableBorderColor:
+                              AppColors.border_color.withOpacity(0.5),
                         ),
                       ),
                       addVertical(25),
@@ -102,10 +105,10 @@ class LoginScreen extends StatelessWidget
                               text:
                                   StringConstants.loginnScreentext2.t(context),
                               style: TextStyles.body2(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 15,
-                                color: AppColors.app_text_color.withOpacity(0.8)
-                              ),
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  color: AppColors.app_text_color
+                                     ),
                             ),
                           ],
                         ),
@@ -119,26 +122,27 @@ class LoginScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title:StringConstants.privacyPolicy.t(context),
+                                          title: StringConstants.privacyPolicy
+                                              .t(context),
                                           uri: ApiConstants.privacyPolicy,
                                         ))),
                             child: Text(
                                 StringConstants.privacyPolicy.t(context),
-                                style: TextStyle(
+                                style: TextStyles.body4(
+                                  color: AppColors.app_text_color.withOpacity(0.9),
                                     decoration: TextDecoration.underline,
-                                    decorationThickness: 2,
-                                    
-                                    decorationColor: AppColors.sub_title_color,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.app_text_color.withOpacity(0.7))),
+                                    decorationColor: AppColors.sub_title_color)
+                                
+                                ),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 10),
                             child: Text(StringConstants.and.t(context),
                                 style: TextStyles.body2(
-                                    fontWeight: FontWeight.w500, fontSize: 15,
-                                    color: AppColors.app_text_color.withOpacity(0.8))),
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 15,
+                                    color: AppColors.app_text_color
+                                        .withOpacity(0.8))),
                           ),
                           InkWell(
                             onTap: () {
@@ -152,17 +156,13 @@ class LoginScreen extends StatelessWidget
                                           )));
                             },
                             child: Text(StringConstants.termsofUse.t(context),
-                                style: TextStyle(
+                               style: TextStyles.body4(
+                                  color: AppColors.app_text_color.withOpacity(0.9),
                                     decoration: TextDecoration.underline,
-                                    decorationThickness: 2,
-                                    decorationColor: AppColors.sub_title_color,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.app_text_color.withOpacity(0.7))),
+                                    decorationColor: AppColors.sub_title_color)),
                           ),
                         ],
                       ),
-                       
                       addVertical(30),
                       Center(
                         child: Padding(
@@ -194,8 +194,11 @@ class LoginScreen extends StatelessWidget
                             children: [
                               RichText(
                                 text: TextSpan(
-                                  text: StringConstants.needHelpContactUs.t(context),
-                                  style: TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.8)),
+                                  text: StringConstants.needHelpContactUs
+                                      .t(context),
+                                  style: TextStyles.body4(
+                                      color: AppColors.app_text_color
+                                          .withOpacity(0.8)),
                                   children: <TextSpan>[
                                     TextSpan(
                                       text: StringConstants.loginScreenMail
