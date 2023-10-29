@@ -20,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
-    Future.delayed(Duration(seconds: 2), () async {
+    Future.delayed(Duration(seconds: 1), () async {
       await LocalStorage.getAuthenticate() == true
           ? Navigator.pushNamedAndRemoveUntil(
               context, RouteList.homeScreen, (route) => false)
