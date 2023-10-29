@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/app_colors.dart';
 
 import 'common/constants/route_constant.dart';
 import 'firebase_options.dart';
@@ -41,6 +42,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
       ],
       child: MaterialApp(
+        color: AppColors.app_primary_color,
         title: "The Bharat News App",
         debugShowCheckedModeBanner: false,
         supportedLocales: [
@@ -51,6 +53,12 @@ class MyApp extends StatelessWidget {
           AppLocalizations.delegate,
         ],
         theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.app_primary_color,
+     
+     
+    ),
+          primaryColor: AppColors.app_primary_color,
           useMaterial3: true,
         ),
         initialRoute: RouteList.initial,
