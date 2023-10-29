@@ -22,6 +22,9 @@ class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
       alignment: Alignment.center,
       child: Stack(children: [
         InkWell(
+           splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  enableFeedback: false,
           onTap: onTap ?? () {
           feedImageViewModel.feedImageList.clear();
           _openBottomSheets(context, feedImageViewModel);
