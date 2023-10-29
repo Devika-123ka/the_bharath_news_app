@@ -48,6 +48,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                             borderRadius: BorderRadius.circular(30),
                             onPressed: () {
                               selecteButtonNotifier.value = 0;
+                            allFeedViewModel.getCreatePollsActive();
                             },
                           ),
                           addHorizontal(5),
@@ -65,6 +66,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                             borderRadius: BorderRadius.circular(30),
                             onPressed: () {
                               selecteButtonNotifier.value = 1;
+                            allFeedViewModel.getCreatePollsInActive();
                             },
                           ),
                         ],

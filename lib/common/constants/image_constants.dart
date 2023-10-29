@@ -1,7 +1,5 @@
-import 'package:the_bharat_news_app/common/constants/constantdata.dart';
-
 class ImageConstants {
-  ImageConstants._();
+    ImageConstants._();
 
 // PNGS
 

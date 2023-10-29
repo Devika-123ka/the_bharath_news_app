@@ -45,6 +45,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           borderRadius: BorderRadius.circular(30),
                           onPressed: () {
                             selecteButtonNotifier.value = 0;
+                            allFeedViewModel.getCreateNewsActive();
                           },
                         ),
                         addHorizontal(5),
@@ -62,6 +63,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           borderRadius: BorderRadius.circular(30),
                           onPressed: () {
                             selecteButtonNotifier.value = 1;
+                            allFeedViewModel.getCreateNewsInActive();
                           },
                         ),
                       ],
@@ -88,7 +90,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                                 notificationTitle: obj.title ?? '',
                                 writerName:
                                     '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                                favoriteImage: ImageConstants.redheart,
+                                isLike: obj.isLike ?? false,
                                 like: '${obj.likeCount} like',
                                 timeImage: ImageConstants.clockpng,
                                 gallery: obj.thumbNail ?? '',
