@@ -105,6 +105,8 @@ class ProfileViewModel extends ChangeNotifier {
           ? null
           : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
+     
+      
     }
     notifyListeners();
   }

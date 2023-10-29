@@ -11,91 +11,94 @@ import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/enums.dart';
 
-
 class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
   final Function()? onTap;
   const NewFeedThumbnail({super.key, this.onTap});
-
+  
   @override
   Widget build(BuildContext context) {
-    final feedImageViewModel=Provider.of<CreateFeedViewModel>(context);
+    final feedImageViewModel = Provider.of<CreateFeedViewModel>(context);
     return Align(
       alignment: Alignment.center,
       child: Stack(children: [
         InkWell(
-          onTap: onTap ?? () {
-          
-          _openBottomSheets(context, feedImageViewModel);
-          },
+          onTap: onTap ??
+              () {
+                feedImageViewModel.feedImageList.clear();
+                _openBottomSheets(context, feedImageViewModel);
+              },
           child: Card(
-            color: AppColors.border_color.withOpacity(0.2),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            elevation: 0,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 60, bottom: 20),
-              child: Align(
-                alignment: Alignment.center,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    feedImageViewModel.feedImageList.isEmpty?
-                    Column(children: [
-                            Text(
-                              StringConstants.pngandjpeg.t(context),
-                              style: TextStyles.body4(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.border_color),
-                            ),
-                            addVertical(10),
-                            Image.asset(ImageConstants.gallerylogo),
-                            addVertical(6),
-                            Text(
-                              StringConstants.placeholderimage.t(context),
-                              style: TextStyles.body4(
-                                  fontSize: 10, color: AppColors.border_color),
-                            ),
-                            addVertical(20),
-                            Text(
-                              StringConstants.widthheight.t(context),
-                              style: TextStyles.body4(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.border_color),
-                            ),
-                            addVertical(12),
-                            Text(
-                              StringConstants.note.t(context),
-                              style: TextStyles.caption2(
-                                  color: AppColors.border_color,
-                                  fontWeight: FontWeight.w500),
-                            )
-                          ]):Image.file(
-                            File(feedImageViewModel
-                                            . feedImageList.first.path),
-                            fit: BoxFit.cover,
-                            height: getSize(context).height * 0.30,
-                            width: double.infinity,
-                          )
-                   
-                  ],
-                ),
-              ),
-            ),
-          ),
+              color: AppColors.border_color.withOpacity(0.2),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20)),
+              elevation: 0,
+              child: feedImageViewModel.feedImageList.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 60, bottom: 20),
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Column(children: [
+                              Text(
+                                StringConstants.pngandjpeg.t(context),
+                                style: TextStyles.body4(
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.border_color),
+                              ),
+                              addVertical(10),
+                              Image.asset(ImageConstants.gallerylogo),
+                              addVertical(6),
+                              Text(
+                                StringConstants.placeholderimage.t(context),
+                                style: TextStyles.body4(
+                                    fontSize: 10,
+                                    color: AppColors.border_color),
+                              ),
+                              addVertical(20),
+                              Text(
+                                StringConstants.widthheight.t(context),
+                                style: TextStyles.body4(
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.border_color),
+                              ),
+                              addVertical(12),
+                              Text(
+                                StringConstants.note.t(context),
+                                style: TextStyles.caption2(
+                                    color: AppColors.border_color,
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ])
+                          ],
+                        ),
+                      ),
+                    )
+                  : ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: Image.file(
+                        File(feedImageViewModel.feedImageList.first.path),
+                        height: getSize(context).height * 0.3,
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                      ),
+                    )),
         ),
-       /* Positioned(
+        /*  Positioned(
             left: MediaQuery.of(context).size.width * 0.8,
             bottom: MediaQuery.of(context).size.width * 0.06,
             child: InkWell(
                 onTap: () {
-                  _deleteImage(context);
+                  
                 },
                 child: Image.asset(ImageConstants.trashlogo)))*/
       ]),
     );
   }
-   Future<void> _openBottomSheets(
+
+  Future<void> _openBottomSheets(
       BuildContext context, CreateFeedViewModel viewmodel) {
     return openBottomSheet(context,
         child: CameraBottomSheetDesign(

@@ -14,7 +14,7 @@ class ResendOtpTimer extends StatefulWidget {
   State<ResendOtpTimer> createState() => _ResendOtpTimerState();
 }
 
-const int timerSec = 30;
+const int timerSec = 60;
 
 class _ResendOtpTimerState extends State<ResendOtpTimer> {
   int secondsRemaining = timerSec;

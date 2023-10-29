@@ -53,17 +53,15 @@ class KycDetailsUpdate extends ChangeNotifier {
           richText2: 'help@thebharatnews.in', backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
       });
-      getProfileDetails(context);
+      getProfileDetails();
     }
     notifyListeners();
   }
 
-  Future<void> getProfileDetails(BuildContext context) async {
-    Loaders.circularShowLoader(context);
+  Future<void> getProfileDetails() async {
     final userId = await LocalStorage.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
-   Loaders.circularHideLoader(context);
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
       
@@ -87,7 +85,7 @@ class KycDetailsUpdate extends ChangeNotifier {
     final result = await createFeedRepository
         .addRoleTypeDetails(KycRoleTypeEntity(id: id, roleType: 'Reporter'));
     if (result.status == 200) {
-      getProfileDetails(context);
+      getProfileDetails();
       Navigator.pushNamed(context, RouteList.homeScreen);
     }
     notifyListeners();
