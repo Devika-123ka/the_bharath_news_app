@@ -62,7 +62,7 @@ class InActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                       fit: BoxFit.fitHeight,
                       imageUrl: gallery,
                       placeholder: (context, url) =>
-                          Center(child: const CircularProgressIndicator()),
+                          Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
                       errorWidget: (context, url, error) => new Image.asset(
                         ImageConstants.loaderimage,
                         fit: BoxFit.fitHeight,

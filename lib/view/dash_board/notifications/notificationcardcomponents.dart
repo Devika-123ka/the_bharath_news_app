@@ -62,8 +62,10 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                     child: CachedNetworkImage(
                       fit: BoxFit.fitHeight,
                       imageUrl: gallery,
-                      placeholder: (context, url) =>
-                          Center(child: const CircularProgressIndicator()),
+                      placeholder: (context, url) => Center(
+                          child: const CircularProgressIndicator(
+                        color: AppColors.app_primary_color,
+                      )),
                       errorWidget: (context, url, error) => new Image.asset(
                         ImageConstants.loaderimage,
                         fit: BoxFit.fitHeight,

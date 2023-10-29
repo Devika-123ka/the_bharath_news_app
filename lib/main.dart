@@ -42,7 +42,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
       ],
       child: MaterialApp(
-        color: AppColors.app_primary_color,
         title: "The Bharat News App",
         debugShowCheckedModeBanner: false,
         supportedLocales: [
@@ -53,12 +52,6 @@ class MyApp extends StatelessWidget {
           AppLocalizations.delegate,
         ],
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.app_primary_color,
-     
-     
-    ),
-          primaryColor: AppColors.app_primary_color,
           useMaterial3: true,
         ),
         initialRoute: RouteList.initial,
