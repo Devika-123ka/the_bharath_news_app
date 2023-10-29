@@ -24,7 +24,7 @@ class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
       child: Stack(children: [
         InkWell(
           onTap: onTap ?? () {
-          
+          feedImageViewModel.feedImageList.clear();
           _openBottomSheets(context, feedImageViewModel);
           },
           child: Card(
@@ -32,7 +32,7 @@ class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             elevation: 0,
-            child: Padding(
+            child:feedImageViewModel.feedImageList.isEmpty? Padding(
               padding: const EdgeInsets.only(top: 60, bottom: 20),
               child: Align(
                 alignment: Alignment.center,
@@ -40,7 +40,7 @@ class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    feedImageViewModel.feedImageList.isEmpty?
+                    
                     Column(children: [
                             Text(
                               StringConstants.pngandjpeg.t(context),
@@ -70,18 +70,21 @@ class NewFeedThumbnail extends StatelessWidget with BaseContextHelpers {
                                   color: AppColors.border_color,
                                   fontWeight: FontWeight.w500),
                             )
-                          ]):Image.file(
-                            File(feedImageViewModel
-                                            . feedImageList.first.path),
-                            fit: BoxFit.cover,
-                            height: getSize(context).height * 0.30,
-                            width: double.infinity,
-                          )
+                          ])
                    
                   ],
                 ),
               ),
-            ),
+            ):ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.file(
+                              File(feedImageViewModel
+                                              . feedImageList.first.path),
+                              fit: BoxFit.cover,
+                              height: getSize(context).height * 0.30,
+                              width: double.infinity,
+                            ),
+            )
           ),
         ),
        /* Positioned(

@@ -26,7 +26,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus = 'Approved';
+  String? kycstatus = 'Reporter';
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
@@ -63,12 +63,12 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-     kycstatus = result.response?.kycStatus ?? "";
+    // kycstatus = result.response?.kycStatus ?? "";
       if (result.response?.roleType == 'Reporter') {
         if (result.response?.kycStatus == 'Rejected') {
-       kycstatus = result.response?.kycStatus ?? '';
+      // kycstatus = result.response?.kycStatus ?? '';
         } else {
-       kycstatus = result.response?.roleType ?? '';
+      // kycstatus = result.response?.roleType ?? '';
         }
       }
       print(result.response?.roleType ?? "");

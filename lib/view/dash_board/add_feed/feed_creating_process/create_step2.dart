@@ -160,6 +160,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
       ),
     );
   }
+  
 
   selectImageType(
       BuildContext context, CreateFeedViewModel addStatesViewmodel) {
