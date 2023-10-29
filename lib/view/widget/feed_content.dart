@@ -45,7 +45,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     Center(child: const CircularProgressIndicator()),
                 errorWidget: (context, url, error) => new Image.asset(
                   ImageConstants.logo,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fitHeight,
                 ),
               ),
               // Image.network(

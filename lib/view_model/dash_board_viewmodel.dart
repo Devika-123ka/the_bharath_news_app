@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
 import 'likes_view_model.dart';
 import '../data/local_storage.dart';
@@ -46,6 +47,8 @@ class DashBoardViewModel extends ChangeNotifier {
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
             .getProfileDetails();
+            Provider.of<AllFeedsViewModel>(context, listen: false)
+            .getCreateNewsActive();
         break;
       case 2:
         getAllFeeds();

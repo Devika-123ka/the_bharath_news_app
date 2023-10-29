@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../core/api_mixin.dart';
@@ -54,11 +55,19 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                 color: AppColors.white,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(15),
-                  child: Image.network(
-                    gallery,
-                    fit: BoxFit.cover,
-                    // height: getSize(context).height * 0.14,
-                    // width: getSize(context).width * 0.23,
+                  child: SizedBox(
+                    height: getSize(context).height * 0.14,
+                    width: getSize(context).width * 0.23,
+                    child: CachedNetworkImage(
+                      fit: BoxFit.fitHeight,
+                      imageUrl: gallery,
+                      placeholder: (context, url) =>
+                          Center(child: const CircularProgressIndicator()),
+                      errorWidget: (context, url, error) => new Image.asset(
+                        ImageConstants.logo,
+                        fit: BoxFit.fitHeight,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -69,28 +78,29 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        maxLines:2,
-                        notificationTitle,style:TextStyles.body1(
-                                  fontWeight: FontWeight.normal,
-                                  color: AppColors.app_text_color,
-                                 fontSize: 16),),
-                                 RichText(text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                               text: "By  ",
-                              style: TextStyles.body1(
-                                  fontWeight: FontWeight.normal,
-                                   color: AppColors.app_text_color,
-                                   fontSize: 16),
-                             ),
-                             TextSpan(
-                                 text: writerName,
-                                 style: TextStyles.body1(
-                                     fontWeight: FontWeight.normal,
-                                     color: AppColors.error_message_color,
-                                     fontSize: 16))
-                                  ]
-                                 )),
+                      maxLines: 2,
+                      notificationTitle,
+                      style: TextStyles.body1(
+                          fontWeight: FontWeight.normal,
+                          color: AppColors.app_text_color,
+                          fontSize: 16),
+                    ),
+                    RichText(
+                        text: TextSpan(children: [
+                      TextSpan(
+                        text: "By  ",
+                        style: TextStyles.body1(
+                            fontWeight: FontWeight.normal,
+                            color: AppColors.app_text_color,
+                            fontSize: 16),
+                      ),
+                      TextSpan(
+                          text: writerName,
+                          style: TextStyles.body1(
+                              fontWeight: FontWeight.normal,
+                              color: AppColors.error_message_color,
+                              fontSize: 16))
+                    ])),
                     addVertical(10),
                     Row(
                       children: [

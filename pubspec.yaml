@@ -55,7 +55,7 @@ dependencies:
   firebase_core: ^2.19.0
   firebase_messaging: ^14.7.1
   fluttertoast: ^8.2.2
-  cached_network_image: ^3.0.0
+  cached_network_image: ^3.3.0
 flutter_native_splash:
   android_gravity: fill
   android: true
