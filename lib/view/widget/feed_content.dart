@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../common/constants/app_colors.dart';
+import '../../common/constants/image_constants.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
@@ -36,10 +38,20 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
             Container(
               width: double.infinity,
               height: getSize(context).height * 0.32,
-              child: Image.network(
-                news_image,
+              child: CachedNetworkImage(
                 fit: BoxFit.fitHeight,
+                imageUrl: news_image,
+                placeholder: (context, url) =>
+                    Center(child: const CircularProgressIndicator()),
+                errorWidget: (context, url, error) => new Image.asset(
+                  ImageConstants.logo,
+                  fit: BoxFit.cover,
+                ),
               ),
+              // Image.network(
+              //   news_image,
+              //   fit: BoxFit.fitHeight,
+              // ),
               decoration: BoxDecoration(
                 color: Colors.grey,
               ),
