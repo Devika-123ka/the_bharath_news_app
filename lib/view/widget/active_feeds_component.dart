@@ -11,18 +11,17 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
       {super.key,
       required this.notificationTitle,
       required this.writerName,
-      required this.favoriteImage,
       required this.like,
       required this.timeImage,
       required this.gallery,
       this.placeHolder,
       required this.notification_update_time,
       required this.bottomLiftRadius,
+      required this.isLike,
       required this.bottomRightRadius});
 
   final String notificationTitle;
   final String writerName;
-  final String favoriteImage;
   final String like;
   final String timeImage;
   final String gallery;
@@ -30,6 +29,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
   final String notification_update_time;
   final Radius bottomRightRadius;
   final Radius bottomLiftRadius;
+  final bool isLike;
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -100,11 +100,20 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                             addVertical(10),
                             Row(
                               children: [
-                                Image.asset(
-                                  favoriteImage,
-                                  height: getSize(context).height * 0.02,
-                                  width: getSize(context).height * 0.02,
-                                ),
+                                isLike
+                          ? Icon(
+                              Icons.favorite,
+                              color: AppColors.app_primary_color,
+                            )
+                          : Icon(
+                              Icons.favorite_outline_outlined,
+                              color: AppColors.app_text_color,
+                            ),
+                                // Image.asset(
+                                //   favoriteImage,
+                                //   height: getSize(context).height * 0.02,
+                                //   width: getSize(context).height * 0.02,
+                                // ),
                                 addHorizontal(8),
                                 Text(like),
                                 Spacer(),
