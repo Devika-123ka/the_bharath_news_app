@@ -37,27 +37,32 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
         onRefresh: () {
           return likesViewModel.getMyLikesList();
         },
-        child: ListView.builder(
-          itemCount: likesViewModel.likeList.length,
-          itemBuilder: ((context, index) {
-            final obj = likesViewModel.likeList[index];
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 7),
-              child: NotificationCard(
-                  notificationTitle: obj.newsPost?.title ?? '',
-                  writerName: '${obj.newsPost?.user?.firstName ?? ''} ${obj.newsPost?.user?.lastName ?? ''}',
-                  favoriteImage: ImageConstants.redheart,
-                  likes: '${obj.newsPost?.likeCount} like(s)',
-                  timeImage: ImageConstants.clockpng,
-                  gallery: obj.newsPost?.thumbNail ?? '',
-                  placeHolder: '',
-                  bottomLiftRadius: Radius.circular(20),
-                  bottomRightRadius: Radius.circular(20),
-                  notification_update_time:
-                      Jiffy.parse(obj.newsPost?.createdAt ?? '').fromNow()),
-            );
-          }),
-        ),
+        child: likesViewModel.likeList.isEmpty
+            ? Center(
+                child: Text('No likes'),
+              )
+            : ListView.builder(
+                itemCount: likesViewModel.likeList.length,
+                itemBuilder: ((context, index) {
+                  final obj = likesViewModel.likeList[index];
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 7),
+                    child: NotificationCard(
+                        notificationTitle: obj.newsPost?.title ?? '',
+                        writerName: obj.newsPost?.user?.displayName ?? '',
+                        favoriteImage: ImageConstants.redheart,
+                        likes: '${obj.newsPost?.likeCount} like(s)',
+                        timeImage: ImageConstants.clockpng,
+                        gallery: obj.newsPost?.thumbNail ?? '',
+                        placeHolder: '',
+                        bottomLiftRadius: Radius.circular(20),
+                        bottomRightRadius: Radius.circular(20),
+                        notification_update_time:
+                            Jiffy.parse(obj.newsPost?.createdAt ?? '')
+                                .fromNow()),
+                  );
+                }),
+              ),
       ),
     );
   }

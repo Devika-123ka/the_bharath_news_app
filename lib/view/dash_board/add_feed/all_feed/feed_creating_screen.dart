@@ -25,6 +25,7 @@ automaticallyImplyLeading: false,
 
           ),
           backgroundColor: AppColors.white,
+          automaticallyImplyLeading: false,
         ),
         body: FeedAndPollCreateScreen(),
         floatingActionButton: SizedBox(

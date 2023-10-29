@@ -25,7 +25,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       appBar: AppBarWidget(
         title: StringConstants.createFeedOrPoll.t(context),
         onTap: () {
-          Navigator.pushNamed(context, RouteList.feedCreatingScreen);
+          Navigator.pushNamed(context, RouteList.homeScreen);
         },
       ),
       body: Padding(
@@ -76,7 +76,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             ValueListenableBuilder(
-                valueListenable: addStatesViewmodel.newfeedvalueNotifier,
+                valueListenable: addStatesViewmodel.feedTypeNotifier,
                 builder: (context, value, child) => CustomDropDown(
                       value: value,
                       items: constantData.newfeed
@@ -87,7 +87,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                           .toList(),
                       hintText: "Select Feed Type",
                       onChanged: (v) {
-                        addStatesViewmodel.newfeedvalueNotifier.value =
+                        addStatesViewmodel.feedTypeNotifier.value =
                             v as String?;
                       },
                     )),

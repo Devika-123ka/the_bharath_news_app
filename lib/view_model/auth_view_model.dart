@@ -59,7 +59,6 @@ class AuthViewModel with ChangeNotifier {
       await LocalStorage.setGender(result.response?.gender ?? '');
       await LocalStorage.setDataBirth(result.response?.dateOfBirth ?? '');
       await LocalStorage.setId(result.response?.id ?? "");
-      await LocalStorage.setRoleType(result.response?.roleType ?? '');
       Provider.of<DashBoardViewModel>(context, listen: false).getAllFeeds();
       Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
       Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();

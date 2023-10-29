@@ -7,10 +7,8 @@ import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
-import '../../../../view_model/create_polls_active_viewmodel.dart';
-import '../../../widget/active_feeds_component.dart';
+import '../../../../view_model/all_feeds_viewmodel.dart';
 import '../../../widget/button.dart';
-import '../../../widget/inactive_feeds_component.dart';
 import '../../../widget/polls_active_component.dart';
 import '../../../widget/polls_inactive_component.dart';
 // ignore: unused_import
@@ -20,8 +18,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
   final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
   @override
   Widget build(BuildContext context) {
-    final createdPollsActiveViewModel =
-        Provider.of<CreatedPollsActiveViewModel>(context);
+    final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return Column(
       children: [
         ValueListenableBuilder(
@@ -81,14 +78,14 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
           valueListenable: selecteButtonNotifier,
           builder: (context, value, child) => selecteButtonNotifier.value == 0
               ? Expanded(
-                  child: createdPollsActiveViewModel.postActive.isEmpty
+                  child: allFeedViewModel.pollsActiveList.isEmpty
                       ? Center(child: Text("No Data Found"))
                       : ListView.builder(
                           itemCount:
-                              createdPollsActiveViewModel.postActive.length,
+                              allFeedViewModel.pollsActiveList.length,
                           itemBuilder: ((context, index) {
                             final obj =
-                                createdPollsActiveViewModel.postActive[index];
+                                allFeedViewModel.pollsActiveList[index];
                             return Padding(
                               padding: const EdgeInsets.symmetric(vertical: 7),
                               child: PollsAciveComponent(
@@ -109,32 +106,34 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                           }),
                         ),
                 )
-              : Expanded(  child: createdPollsActiveViewModel.postInActive.isEmpty
+              : Expanded(
+                  child: allFeedViewModel.pollsInActiveList.isEmpty
                       ? Center(child: Text("No Data Found"))
-                      :
-                    ListView.builder(
-                    itemCount: createdPollsActiveViewModel.postInActive.length,
-                    itemBuilder: ((context, index) {
-                      final obj =
-                          createdPollsActiveViewModel.postInActive[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 7),
-                        child: PollsInAciveComponent(
-                            notificationTitle: obj.title ?? '',
-                            writerName:
-                                '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                            favoriteImage: ImageConstants.redheart,
-                            like: '${obj.likeCount} like',
-                            timeImage: ImageConstants.clockpng,
-                            gallery: obj.thumbNail ?? '',
-                            placeHolder: '',
-                            bottomLiftRadius: Radius.circular(20),
-                            bottomRightRadius: Radius.circular(20),
-                            notification_update_time:
-                                Jiffy.parse(obj.createdAt ?? '').fromNow()),
-                      );
-                    }),
-                  ),
+                      : ListView.builder(
+                          itemCount:
+                              allFeedViewModel.pollsInActiveList.length,
+                          itemBuilder: ((context, index) {
+                            final obj =
+                                allFeedViewModel.pollsInActiveList[index];
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 7),
+                              child: PollsInAciveComponent(
+                                  notificationTitle: obj.title ?? '',
+                                  writerName:
+                                      '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                  favoriteImage: ImageConstants.redheart,
+                                  like: '${obj.likeCount} like',
+                                  timeImage: ImageConstants.clockpng,
+                                  gallery: obj.thumbNail ?? '',
+                                  placeHolder: '',
+                                  bottomLiftRadius: Radius.circular(20),
+                                  bottomRightRadius: Radius.circular(20),
+                                  notification_update_time:
+                                      Jiffy.parse(obj.createdAt ?? '')
+                                          .fromNow()),
+                            );
+                          }),
+                        ),
                 ),
         )
       ],

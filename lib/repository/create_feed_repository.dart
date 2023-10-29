@@ -1,6 +1,6 @@
-
 import 'package:the_bharat_news_app/models/Entity/kyc_role_type_entity.dart';
 
+import '../models/Entity/add_feed_entity.dart';
 import '../models/response/add_news_resp.dart';
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
@@ -11,6 +11,7 @@ import '../models/response/kyc_details_resp.dart';
 
 class CreateFeedRepository {
   final baseCilent = BaseApiClient();
+
   Future<AddStatesResp> addStatesList() async {
     final response = await baseCilent.getCall(
       ApiConstants.addStatesEndPoint,
@@ -31,11 +32,13 @@ class CreateFeedRepository {
         await baseCilent.postCall(ApiConstants.addCategoryDetailsEndPoint);
     return CategoryResp.fromJson(response);
   }
-  Future<AddFeedResp> addFeed(dynamic data) async {
+
+  Future<AddFeedResp> addFeed(AddFeedEntity addFeedEntity) async {
     final response = await baseCilent.postCall(ApiConstants.addFeedEndPoint,
-        payload: data);
+        payload: addFeedEntity.toJson());
     return AddFeedResp.fromJson(response);
   }
+
   Future<KycUserDetailsResp> addRoleTypeDetails(
       KycRoleTypeEntity kycRoleTypeEntity) async {
     final response = await baseCilent.postCall(

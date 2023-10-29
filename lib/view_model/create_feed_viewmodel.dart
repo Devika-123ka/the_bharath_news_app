@@ -1,26 +1,32 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:image_picker/image_picker.dart';
+import '../core/enums.dart';
+import '../models/Entity/add_feed_entity.dart';
+import '../repository/profile_repository.dart';
 import '../common/constants/route_constant.dart';
 import '../data/local_storage.dart';
 import '../models/response/add_categories_resp.dart';
 import '../models/response/add_states_resp.dart';
 import '../repository/create_feed_repository.dart';
+import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
-import 'image_picker_viewmodel.dart';
 
 class CreateFeedViewModel extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
+  final profileRepository = ProfileRepository();
   CreateFeedViewModel() {
     getAllStates();
     getAllCategories();
   }
-  ValueNotifier<String?> newfeedvalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> feedTypeNotifier = ValueNotifier(null);
   ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
-  ValueNotifier<String?> imagevalueNotifier = ValueNotifier(null);
+  ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
   String? selectedState;
-  DateTime createdtime=DateTime.now();
+  DateTime createdtime = DateTime.now();
   List<AddStatesResponse> statesData = [];
   List<String> districtdata = [];
   List<CategoryResponse> categoryData = [];
@@ -29,6 +35,37 @@ class CreateFeedViewModel extends ChangeNotifier {
   TextEditingController youtubeurl = TextEditingController();
   int _wordsNum = 0;
   int maximumwords = 20;
+
+  final ImagePicker imagePicker = ImagePicker();
+  SelectSource initialSource = SelectSource.gallery;
+
+  List<XFile> feedImageList = [];
+  String? feedPic;
+
+  Future<void> selectFeedImages({
+    SelectSource? source,
+  }) async {
+    try {
+      final XFile? selectedImages = await imagePicker.pickImage(
+          source: initialSource == source
+              ? ImageSource.gallery
+              : ImageSource.camera);
+      if (selectedImages != null) {
+        feedImageList.add(selectedImages);
+        notifyListeners();
+      } else {}
+    } catch (e) {}
+  }
+
+  Future uploadFeedImg(BuildContext context) async {
+    
+    final result = await Future.wait(
+        feedImageList.map((e) => profileRepository.fileUpload(File(e.path))));
+    feedPic = result.first.fileUrl ?? '';
+    Loaders.circularHideLoader(context);
+    Navigator.pushNamed(context, RouteList.feedStepThree);
+    notifyListeners();
+  }
 
   int get wordsNum => _wordsNum;
 
@@ -48,7 +85,6 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.response);
       statesData = result.response ?? [];
-
     }
     notifyListeners();
   }
@@ -74,7 +110,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   bool validationDropDown(BuildContext context) {
-    if (newfeedvalueNotifier.value == null) {
+    if (feedTypeNotifier.value == null) {
       showSnackBarMessage(context, "Please select feed type");
       return false;
     }
@@ -93,43 +129,36 @@ class CreateFeedViewModel extends ChangeNotifier {
 
     return true;
   }
-  
-    Future<void> addNews(BuildContext context) async {
-      final userId = await LocalStorage.getUserId();
-        final img = Provider.of<ImageSelector>(context, listen: false);
-    final payload = {
-    'title': createFeedTitle.text,
-    'content':createFeedSubTitle.text,
-    'contentType':imagevalueNotifier.value,
-    'stage':statevalueNotifier.value,
-    'feedType':newfeedvalueNotifier.value,
-    'category':categoryvalueNotifier.value,
-    'createdById':userId,
-    'file':img.image?.path,
-    'youTubeUrl':youtubeurl.text,
-    'publishedAt':createdtime,
-    'status':'InActive',
-    'district':distvalueNotifier.value
-    };
 
-    print(payload);
-    final uploadformData = convertMapToFormData(payload);
-    final result = await createFeedRepository.addFeed(uploadformData);
+  Future<void> addNews(BuildContext context) async {
+    final userId = await LocalStorage.getUserId();
+    final result = await createFeedRepository.addFeed(AddFeedEntity(
+        title: createFeedTitle.text,
+        content: createFeedSubTitle.text,
+        contentType: contentTypeNotifier.value,
+        stage: statevalueNotifier.value,
+        feedType: feedTypeNotifier.value,
+        category: categoryvalueNotifier.value,
+        createdById: userId,
+        thumbNail: feedPic,
+        youTubeUrl: youtubeurl.text,
+        publishedAt: '$createdtime',
+        status: 'InActive',
+        district: distvalueNotifier.value));
     if (result.status == 200) {
       print(result.message);
-    Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);
-   newfeedvalueNotifier.value = null;
-   statevalueNotifier.value = null;
-   distvalueNotifier.value = null;
-   categoryvalueNotifier.value = null;
-   createFeedTitle.text = '';
-   createFeedSubTitle.text='';
-   imagevalueNotifier.value=null;
-   img.deleteImage();
-   youtubeurl.text="";
+      print(result);
+      Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);
+      feedTypeNotifier.value = null;
+      statevalueNotifier.value = null;
+      distvalueNotifier.value = null;
+      categoryvalueNotifier.value = null;
+      createFeedTitle.text = '';
+      createFeedSubTitle.text = '';
+      contentTypeNotifier.value = null;
+      youtubeurl.text = "";
+      feedImageList.clear();
     }
     notifyListeners();
   }
 }
-
-

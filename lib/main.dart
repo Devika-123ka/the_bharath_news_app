@@ -9,10 +9,8 @@ import 'routes.dart';
 import 'utils/app_localization.dart';
 import 'view_model/auth_view_model.dart';
 import 'view_model/create_feed_viewmodel.dart';
-import 'view_model/create_polls_active_viewmodel.dart';
-import 'view_model/created_news_active_view_model.dart';
+import 'view_model/all_feeds_viewmodel.dart';
 import 'view_model/dash_board_viewmodel.dart';
-import 'view_model/image_picker_viewmodel.dart';
 import 'view_model/kyc_detail_update_viewmodel.dart';
 import 'view_model/likes_view_model.dart';
 import 'view_model/profile_view_model.dart';
@@ -37,14 +35,10 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => DashBoardViewModel()),
         ChangeNotifierProvider(create: (context) => CreateFeedViewModel()),
         ChangeNotifierProvider(create: (context) => AuthViewModel()),
-        ChangeNotifierProvider(create: (context) => ImageSelector()),
-        ChangeNotifierProvider(create: (context) => ImageprofileSelector()),
-        ChangeNotifierProvider(create: (context) => ImagedpSelector()),
         ChangeNotifierProvider(create: (context) => LikesViewModel()),
         ChangeNotifierProvider(create: (context) => ProfileViewModel()),
         ChangeNotifierProvider(create: (context) => KycDetailsUpdate()),
-        ChangeNotifierProvider(create: (context)=>CreatedNewsActiveViewModel()),
-        ChangeNotifierProvider(create: (context)=>CreatedPollsActiveViewModel()),
+        ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat News App",

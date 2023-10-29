@@ -51,39 +51,32 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   enableFeedback: false,
-                  // onTap: () {
-                  //   isLike
-                  //       ? _dashBoardViewModel.newsUnLike(postId)
-                  //       : _dashBoardViewModel.newsLike(postId);
-                  // },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.app_bgcolor,
-                      boxShadow: [BoxShadow(blurRadius: 2,)]),
-                    child: InkWell(
-                         splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    enableFeedback: false,
-                       onTap: () {
+                  onTap: () {
                     isLike
                         ? dashBoardViewModel.newsUnLike(postId)
                         : dashBoardViewModel.newsLike(postId);
                   },
-                      child: CircleAvatar(
-                      
-                        radius: 24,
-                        backgroundColor: AppColors.app_bgcolor,
-                        child: isLike
-                            ? Icon(
-                                Icons.favorite,
-                                color: AppColors.app_primary_color,
-                              )
-                            : Icon(
-                                Icons.favorite_outline_outlined,
-                                color: AppColors.app_text_color,
-                              ),
-                      ),
+                  child: Container(
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.app_bgcolor,
+                        boxShadow: [
+                          BoxShadow(
+                            blurRadius: 2,
+                          )
+                        ]),
+                    child: CircleAvatar(
+                      radius: 24,
+                      backgroundColor: AppColors.app_bgcolor,
+                      child: isLike
+                          ? Icon(
+                              Icons.favorite,
+                              color: AppColors.app_primary_color,
+                            )
+                          : Icon(
+                              Icons.favorite_outline_outlined,
+                              color: AppColors.app_text_color,
+                            ),
                     ),
                   ),
                 ))
@@ -114,7 +107,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
               maxLines: 8,
               style: TextStyles.body2(
                   fontSize: 16,
-                  color: AppColors.black,
+                  color: AppColors.black.withOpacity(0.7),
                   fontWeight: FontWeight.w400),
             ),
           ),

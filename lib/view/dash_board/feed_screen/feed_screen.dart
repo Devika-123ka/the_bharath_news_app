@@ -33,8 +33,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       title: e.title ?? '',
                       derscription: e.content ?? '',
                       news_image: e.thumbNail ?? '',
-                      feedWriterName:
-                          '${e.user?.firstName ?? ''} ${e.user?.lastName ?? ''}',
+                      feedWriterName: e.user?.displayName ?? '',
                       isLike: e.isLike ?? false,
                       postId: e.id,
                     ))

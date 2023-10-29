@@ -12,7 +12,7 @@ class KycBlockedScreen extends StatelessWidget with BaseContextHelpers{
      child: Scaffold(
       backgroundColor: AppColors.white,
       body: DialogueBoxComponent(title:'Your Account is Blocked',
-       subtitle:  "Your account got blocked due to\n unwanted news posted in the\n application.",
+       subtitle:  "Your account got blocked due to unwanted news posted in the application.",
       images: ImageConstants.accountblockedlogo,
       richtext1:'Need help? Email:',
       richText2: 'help@thebharatnews.in', )

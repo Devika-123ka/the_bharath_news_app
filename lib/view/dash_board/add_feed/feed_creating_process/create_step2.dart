@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../utils/sucess_alert_dialog.dart';
 import '../feed_components.dart/image_picker.dart';
 import '../feed_components.dart/video_picker.dart';
 import '../../../../common/constants/constantdata.dart';
@@ -19,7 +20,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
-    final addStatesViewmodel = Provider.of<CreateFeedViewModel>(context);
+    final createFeedViewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
@@ -74,7 +75,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                 title(StringConstants.selectImageorVideo.t(context)),
                 addVertical(7),
                 ValueListenableBuilder(
-                    valueListenable: addStatesViewmodel.imagevalueNotifier,
+                    valueListenable: createFeedViewmodel.contentTypeNotifier,
                     builder: (context, value, child) => CustomDropDown(
                           value: value,
                           items: constantData.thumbnailtype
@@ -88,15 +89,15 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                           hintstyle: TextStyles.body2(
                               color: AppColors.app_text_color, fontSize: 14),
                           onChanged: (v) {
-                            addStatesViewmodel.imagevalueNotifier.value =
+                            createFeedViewmodel.contentTypeNotifier.value =
                                 v as String?;
                           },
                         )),
                 addVertical(15),
                 ValueListenableBuilder(
-                    valueListenable: addStatesViewmodel.imagevalueNotifier,
+                    valueListenable: createFeedViewmodel.contentTypeNotifier,
                     builder: (context, value, child) {
-                      return selectImageType(context, addStatesViewmodel);
+                      return selectImageType(context, createFeedViewmodel);
                     }),
                 addVertical(14),
               ],
@@ -145,7 +146,11 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                       borderRadius: BorderRadius.circular(30),
                       onPressed: () {
                         selecteButtonNotifier.value = 1;
-                        Navigator.pushNamed(context, RouteList.feedStepThree);
+                        if(createFeedViewmodel.feedImageList.isEmpty){
+                         showSnackBarMessage(context, "Please select thumbnail");
+                        }else{
+                           createFeedViewmodel.uploadFeedImg(context);
+                        }
                       },
                     ),
                   ],
@@ -158,7 +163,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
 
   selectImageType(
       BuildContext context, CreateFeedViewModel addStatesViewmodel) {
-    switch (addStatesViewmodel.imagevalueNotifier.value) {
+    switch (addStatesViewmodel.contentTypeNotifier.value) {
       case 'Image':
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -166,7 +171,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
             NewFeedThumbnail(),
             addVertical(14),
             FeedVideo(
-             linktitle: 'Link',
+              linktitle: 'Link',
             ),
           ],
         );
@@ -176,10 +181,12 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
           children: [
             NewFeedThumbnail(),
             addVertical(14),
-             FeedVideo(linktitle: StringConstants.youtubeVideoLink.t(context),),
+            FeedVideo(
+              linktitle: StringConstants.youtubeVideoLink.t(context),
+            ),
           ],
-        ); 
-       
+        );
+
       default:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

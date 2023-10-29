@@ -1,38 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
-
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/text_styles.dart';
-import '../../view_model/image_picker_viewmodel.dart';
 
-Future profileImageSelection(BuildContext context) {
+
+Future openBottomSheet(BuildContext context,{required Widget child}) {
   return showModalBottomSheet(
     context: context,
-    builder: (context) {
-      return CameraBottomSheetDesign(cameraOnTap: () {
-        _pickdpImage(context, ImageSource.camera);
-      }, galleryOnTap: () {
-        _pickdpImage(context, ImageSource.gallery);
-      });
-    },
+    builder:(context) => child,
   );
 }
 
-Future coverImageSelection(BuildContext context) {
-  return showModalBottomSheet(
-    context: context,
-    builder: (context) {
-      return CameraBottomSheetDesign(cameraOnTap: () {
-        _pickedImage(context, ImageSource.camera);
-      }, galleryOnTap: () {
-        _pickedImage(context, ImageSource.gallery);
-      });
-    },
-  );
-}
 
 class CameraBottomSheetDesign extends StatelessWidget with BaseContextHelpers {
   final void Function()? galleryOnTap;
@@ -99,55 +78,4 @@ class CameraBottomSheetDesign extends StatelessWidget with BaseContextHelpers {
   }
 }
 
-Future<void> _pickdpImage(BuildContext context, ImageSource source) async {
-  final imagePicked = ImagePicker();
-  final XFile? image = await imagePicked.pickImage(source: source);
-
-  if (image != null) {
-    Provider.of<ImagedpSelector>(context, listen: false).setImage(image);
-    Navigator.of(context).pop();
-  }
-}
-
-Future<void> _pickedImage(BuildContext context, ImageSource source) async {
-  final imagePickerr = ImagePicker();
-  final XFile? image = await imagePickerr.pickImage(source: source);
-
-  if (image != null) {
-    Provider.of<ImageprofileSelector>(context, listen: false).setImage(image);
-    Navigator.of(context).pop();
-  }
-}
-
-  Future<void> deleteImage(BuildContext context) async {
-    final imageSelectedModel =
-        Provider.of<ImageprofileSelector>(context, listen: false);
-
-    if (imageSelectedModel.image != null) {
-      return showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            title: Text("Confirm Delete"),
-            content:
-                Text("Are you sure you want to delete the selected image?"),
-            actions: <Widget>[
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: Text("Cancel"),
-              ),
-              TextButton(
-                onPressed: () {
-                  imageSelectedModel.deleteImage();
-                  Navigator.of(context).pop();
-                },
-                child: Text("Delete"),
-              ),
-            ],
-          );
-        },
-      );
-    }
-  }
+  

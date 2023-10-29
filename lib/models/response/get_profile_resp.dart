@@ -27,16 +27,16 @@ class GetProfileResp {
 class Response {
   String? id;
   String? kycStatus;
-  dynamic? address;
+  String? address;
   String? gender;
-  dynamic? roleType;
-  dynamic? profileImage;
+  String? roleType;
+  String? profileImage;
   String? status;
-  dynamic? displayName;
+  String? displayName;
   String? dateOfBirth;
   String? phoneNumber;
   String? email;
-  dynamic? adharNo;
+  String? adharNo;
 
   Response(
       {this.id,
