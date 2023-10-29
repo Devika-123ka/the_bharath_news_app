@@ -32,6 +32,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
     return Scaffold(
       bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible
           ? BottomNavigationBar(
+            
               selectedItemColor: AppColors.black,
               type: BottomNavigationBarType.fixed,
               showSelectedLabels: false,
