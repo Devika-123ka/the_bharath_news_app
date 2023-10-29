@@ -6,7 +6,7 @@ import '../../../../utils/sucess_alert_dialog.dart';
   return successAlertDialogBox(context,
    ImageConstants.kycpendinglogo,
     'Your KYC pending',
-     "We will verify your Aadhaar card and \nwe will update you soon to active\n your journalist profile.",
+     "We will verify your Aadhaar card and we will update you soon to active your journalist profile.",
       'Need help? Email:',
       'help@thebharatnews.in');
 }
