@@ -30,11 +30,11 @@ class KycDetailsUpdate extends ChangeNotifier {
   ValueNotifier<String?> gendervalueNotifier = ValueNotifier(null);
 
   String? message;
-  String? kycstatus = 'Approved';
+  String? kycstatus;
   String? roleType = '';
 
   Future<void> addallKycDetails(BuildContext context) async {
-    final id = await LocalStorage.getId();
+    final userId = await LocalStorage.getId();
 
     final result =
         await createFeedRepository.addKycDetails(KycUserDetailsEntity(
@@ -42,7 +42,7 @@ class KycDetailsUpdate extends ChangeNotifier {
       adharNo: adarNoController.text,
       dateOfBirth: dateOfBirthController.text,
       displayName: displayNameController.text,
-      id: id,
+      id: userId,
       kycStatus: 'Pending',
       gender: gendervalueNotifier.value,
     ));
@@ -66,7 +66,7 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-    //  kycstatus = result.response?.kycStatus ?? "";
+      kycstatus = result.response?.kycStatus ?? "";
       await LocalStorage.setRoleType(result.response?.roleType ?? '');
       roleType = result.response?.roleType ?? "";
        print(result.response?.roleType ?? "");

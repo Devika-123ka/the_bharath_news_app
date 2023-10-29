@@ -20,7 +20,7 @@ class CreatedPollsActiveViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: "7b204601-ae52-4c3c-81b0-fc54ef56b1a9",
+        createdById: userId,
         status: "Active",
         page: "1",
         size: "10",
@@ -38,7 +38,7 @@ class CreatedPollsActiveViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: "7b204601-ae52-4c3c-81b0-fc54ef56b1a9",
+        createdById: userId,
         status: "InActive",
         page: "1",
         size: "10",

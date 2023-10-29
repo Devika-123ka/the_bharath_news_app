@@ -15,18 +15,15 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
+automaticallyImplyLeading: false,
           title: Padding(
             padding: const EdgeInsets.all(30),
             child: Text(
               "All Feeds",
               style: TextStyles.subtitle(),
             ),
+
           ),
-          leading: InkWell(
-              onTap: () {
-                Navigator.pushNamed(context, RouteList.kycScreen);
-              },
-              child: Icon(Icons.arrow_back)),
           backgroundColor: AppColors.white,
         ),
         body: FeedAndPollCreateScreen(),

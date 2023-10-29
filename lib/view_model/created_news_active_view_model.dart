@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../data/local_storage.dart';
 import '../models/Entity/active_response_entity.dart';
 import '../models/response/active_resp.dart';
@@ -18,7 +17,7 @@ class CreatedNewsActiveViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: "7b204601-ae52-4c3c-81b0-fc54ef56b1a9",
+        createdById: userId,
         status: "Active",
         page: "1",
         size: "10",
@@ -36,7 +35,7 @@ class CreatedNewsActiveViewModel extends ChangeNotifier {
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
-        createdById: "7b204601-ae52-4c3c-81b0-fc54ef56b1a9",
+        createdById: userId,
         status: "InActive",
         page: "1",
         size: "10",
