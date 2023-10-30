@@ -199,6 +199,7 @@ class ProfileScreen extends StatelessWidget
                             StringConstants.mobile.t(context),
                           ),
                           InputTextField(
+                            canRequestFocus: false,
                             controller: profileViewModel.phonenoController,
                             keyboardType: TextInputType.phone,
                             isfilled: true,

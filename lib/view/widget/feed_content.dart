@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../common/constants/app_colors.dart';
@@ -46,6 +47,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                 errorWidget: (context, url, error) => new Image.asset(
                   ImageConstants.loaderimage,
                   fit: BoxFit.fitHeight,
+                   width: 0.3,
                 ),
               ),
               decoration: BoxDecoration(
@@ -55,10 +57,10 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
             Positioned(
                 bottom: -22,
                 right: 22,
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  enableFeedback: false,
+                child: GestureDetector(
+                  // splashColor: Colors.transparent,
+                  // highlightColor: Colors.transparent,
+                  // enableFeedback: false,
                   onTap: () {
                     isLike
                         ? dashBoardViewModel.newsUnLike(postId)
@@ -73,19 +75,22 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                             blurRadius: 2,
                           )
                         ]),
-                    child: CircleAvatar(
-                      radius: 24,
-                      backgroundColor: AppColors.app_bgcolor,
-                      child: isLike
-                          ? Icon(
-                              Icons.favorite,
-                              color: AppColors.app_primary_color,
-                            )
-                          : Icon(
-                              Icons.favorite_outline_outlined,
-                              color: AppColors.app_text_color,
-                            ),
-                    ),
+                    child: 
+                    Center(child: isLike ? SvgPicture.asset(ImageConstants.colorbglike):SvgPicture.asset(ImageConstants.backgroundlike))
+                    // CircleAvatar(
+                    //   radius: 24,
+                    //   backgroundColor: AppColors.app_bgcolor,
+                    //   child: isLike
+                    //      ? 
+                    //       Icon(
+                    //           Icons.favorite,
+                    //           color: AppColors.app_primary_color,
+                    //         )
+                    //       : Icon(
+                    //           Icons.favorite_outline_outlined,
+                    //           color: AppColors.app_text_color,
+                    //         ),
+                    // )
                   ),
                 ))
           ],

@@ -68,6 +68,7 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                       )),
                       errorWidget: (context, url, error) => new Image.asset(
                         ImageConstants.loaderimage,
+                        width: 0.3,
                         fit: BoxFit.fitHeight,
                       ),
                     ),
