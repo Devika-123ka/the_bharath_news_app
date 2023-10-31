@@ -40,12 +40,10 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.app_primary_color,
-        body: Padding(
-          padding: const EdgeInsets.only(top: 60),
-          child: Center(
-            child: Container(
-              child: Image.asset(ImageConstants.logo),
-            ),
+        body: Center(
+          child: Image.asset(
+            ImageConstants.loaderimage,
+            width: MediaQuery.of(context).size.width * 0.5,
           ),
         ));
   }

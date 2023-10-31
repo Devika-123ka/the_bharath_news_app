@@ -83,20 +83,21 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       getProfileDetails();
-      sucessAlertPopUp(context,
-          title: 'Profile Updated Successfully',
-          subtitle: 'You can edit anytime if you need.',
-          );
+      sucessAlertPopUp(
+        context,
+        title: 'Profile Updated Successfully',
+        subtitle: 'You can edit anytime if you need.',
+      );
     }
     notifyListeners();
   }
 
   Future<void> getProfileDetails() async {
     final userId = await LocalStorage.getUserId();
-    
+
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
-       
+
     if (result.status == 200) {
       emailController.text = result.response?.email ?? "";
       nameController.text = result.response?.displayName ?? "";
@@ -106,8 +107,7 @@ class ProfileViewModel extends ChangeNotifier {
           ? null
           : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
-     
-      
+      coverPic = result.response?.coverImage ?? '';
     }
     notifyListeners();
   }

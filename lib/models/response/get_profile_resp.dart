@@ -37,7 +37,7 @@ class Response {
   String? phoneNumber;
   String? email;
   String? adharNo;
-  
+  String? coverImage;
 
   Response(
       {this.id,
@@ -52,7 +52,7 @@ class Response {
       this.phoneNumber,
       this.email,
       this.adharNo,
-      });
+      this.coverImage});
 
   Response.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -67,7 +67,7 @@ class Response {
     phoneNumber = json['phoneNumber'];
     email = json['email'];
     adharNo = json['adharNo'];
-   
+    coverImage = json['coverImage'];
   }
 
   Map<String, dynamic> toJson() {
@@ -84,7 +84,7 @@ class Response {
     data['phoneNumber'] = this.phoneNumber;
     data['email'] = this.email;
     data['adharNo'] = this.adharNo;
-   
+    data['coverImage'] = this.coverImage;
     return data;
   }
 }

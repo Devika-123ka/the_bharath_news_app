@@ -1,5 +1,4 @@
-import 'package:the_bharat_news_app/models/Entity/kyc_role_type_entity.dart';
-
+import '../models/Entity/kyc_role_type_entity.dart';
 import '../models/Entity/add_feed_entity.dart';
 import '../models/response/add_news_resp.dart';
 import '../core/api_constants.dart';
