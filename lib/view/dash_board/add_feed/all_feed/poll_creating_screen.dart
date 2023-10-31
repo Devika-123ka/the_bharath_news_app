@@ -48,6 +48,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                             borderRadius: BorderRadius.circular(30),
                             onPressed: () {
                               selecteButtonNotifier.value = 0;
+                            allFeedViewModel.getCreatePollsActive();
                             },
                           ),
                           addHorizontal(5),
@@ -65,6 +66,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                             borderRadius: BorderRadius.circular(30),
                             onPressed: () {
                               selecteButtonNotifier.value = 1;
+                            allFeedViewModel.getCreatePollsInActive();
                             },
                           ),
                         ],
@@ -91,7 +93,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                               child: PollsAciveComponent(
                                   notificationTitle: obj.title ?? '',
                                   writerName:
-                                      '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                      obj.user?.displayName ?? '',
                                   favoriteImage: ImageConstants.redheart,
                                   like: '${obj.likeCount} like',
                                   timeImage: ImageConstants.clockpng,
@@ -120,7 +122,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                               child: PollsInAciveComponent(
                                   notificationTitle: obj.title ?? '',
                                   writerName:
-                                      '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                       obj.user?.displayName ?? '',
                                   favoriteImage: ImageConstants.redheart,
                                   like: '${obj.likeCount} like',
                                   timeImage: ImageConstants.clockpng,

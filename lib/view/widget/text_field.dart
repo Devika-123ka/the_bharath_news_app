@@ -31,6 +31,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final Color? enableBorderColor;
   final Color? borderColor;
   final bool? readOnly;
+  final bool? canRequestFocus;
   final String? initialValue;
   const InputTextField({
     Key? key,
@@ -60,12 +61,13 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
     this.enableBorderColor,
     this.borderColor,
     this.readOnly,
-    this.initialValue
+    this.initialValue,  this.canRequestFocus
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      canRequestFocus:canRequestFocus ?? true,
       initialValue: initialValue,
       onChanged: onTap,
       style: TextStyles.body3(

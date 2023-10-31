@@ -37,6 +37,7 @@ class Response {
   String? phoneNumber;
   String? email;
   String? adharNo;
+  
 
   Response(
       {this.id,
@@ -50,7 +51,8 @@ class Response {
       this.dateOfBirth,
       this.phoneNumber,
       this.email,
-      this.adharNo});
+      this.adharNo,
+      });
 
   Response.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -65,6 +67,7 @@ class Response {
     phoneNumber = json['phoneNumber'];
     email = json['email'];
     adharNo = json['adharNo'];
+   
   }
 
   Map<String, dynamic> toJson() {
@@ -81,6 +84,7 @@ class Response {
     data['phoneNumber'] = this.phoneNumber;
     data['email'] = this.email;
     data['adharNo'] = this.adharNo;
+   
     return data;
   }
 }

@@ -1,5 +1,3 @@
-import 'package:the_bharat_news_app/common/constants/constantdata.dart';
-
 class ImageConstants {
   ImageConstants._();
 
@@ -27,6 +25,7 @@ class ImageConstants {
   static const String trashlogo = 'assets/png/trash.png';
   static const String gallerylogo = 'assets/png/Component 306 – 1.png';
   static const String profilegallerylogo = 'assets/png/gallerylogo.png';
+  static const String loaderimage = "assets/png/noimageloader.png";
 
   // SVG
   static const String englishlang = "assets/svg/englishlang.svg";
@@ -53,4 +52,6 @@ class ImageConstants {
   static const String sucessimg = "assets/svg/sucessimage.svg";
   static const String slas = "assets/svg/slash.svg";
   static const String checkcircle = "assets/svg/check-circle.svg";
+  static const String backgroundlike = "assets/svg/like.svg";
+  static const String colorbglike = "assets/svg/colorlike.svg";
 }

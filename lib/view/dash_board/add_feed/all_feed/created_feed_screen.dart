@@ -45,6 +45,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           borderRadius: BorderRadius.circular(30),
                           onPressed: () {
                             selecteButtonNotifier.value = 0;
+                            allFeedViewModel.getCreateNewsActive();
                           },
                         ),
                         addHorizontal(5),
@@ -62,6 +63,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           borderRadius: BorderRadius.circular(30),
                           onPressed: () {
                             selecteButtonNotifier.value = 1;
+                            allFeedViewModel.getCreateNewsInActive();
                           },
                         ),
                       ],
@@ -85,10 +87,11 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             child: ActiveFeedComponent(
-                                notificationTitle: obj.title ?? '',
+                                notificationTitle: 
+                                obj.title ?? '',
                                 writerName:
-                                    '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
-                                favoriteImage: ImageConstants.redheart,
+                                    '${obj.user?.displayName ?? ''} ',
+                                isLike: obj.isLike ?? false,
                                 like: '${obj.likeCount} like',
                                 timeImage: ImageConstants.clockpng,
                                 gallery: obj.thumbNail ?? '',
@@ -112,9 +115,10 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             child: InActiveFeedComponent(
-                                notificationTitle: obj.title ?? '',
+                                notificationTitle:
+                                obj.title ?? '',
                                 writerName:
-                                    '${obj.user?.firstName ?? ''} ${obj.user?.lastName ?? ''}',
+                                    '${obj.user?.displayName ?? ''} ',
                                 favoriteImage: ImageConstants.redheart,
                                 like: '${obj.likeCount} like',
                                 timeImage: ImageConstants.clockpng,

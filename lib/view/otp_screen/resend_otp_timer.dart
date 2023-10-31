@@ -14,7 +14,7 @@ class ResendOtpTimer extends StatefulWidget {
   State<ResendOtpTimer> createState() => _ResendOtpTimerState();
 }
 
-const int timerSec = 30;
+const int timerSec = 60;
 
 class _ResendOtpTimerState extends State<ResendOtpTimer> {
   int secondsRemaining = timerSec;
@@ -26,7 +26,7 @@ class _ResendOtpTimerState extends State<ResendOtpTimer> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-        enableResend ?  StringConstants.idintreceivecode.t(context) : '',
+          enableResend ? StringConstants.idintreceivecode.t(context) : '',
           style: TextStyles.body2(),
         ),
         InkWell(
@@ -40,7 +40,9 @@ class _ResendOtpTimerState extends State<ResendOtpTimer> {
             widget.onPressed();
           },
           child: Text(
-            enableResend ? 'Resend code' : '00:${secondsRemaining.toString().padLeft(2,"0")}',
+            enableResend
+                ? 'Resend code'
+                : '00:${secondsRemaining.toString().padLeft(2, "0")}',
             style: TextStyles.body4(
                 color: AppColors.blue,
                 decorationColor: AppColors.blue,

@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../core/api_mixin.dart';
+import '../dash_board/like/usersjudgescreen.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -32,136 +34,104 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
   final Radius bottomLiftRadius;
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 15,
-        ),
-        child: Card(
-          elevation: 0,
-          color: AppColors.white,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
-                  bottomLeft: bottomLiftRadius,
-                  bottomRight: bottomRightRadius)),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Row(
-                  children: [
-                    addHorizontal(15),
-                    Card(
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20)),
-                      color: const Color.fromRGBO(217, 217, 217, 1),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(15),
-                        child: Image.network(
-                          gallery,
-                          fit: BoxFit.cover,
-                          height: getSize(context).height * 0.14,
-                          width: getSize(context).width * 0.23,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Card(
+        elevation: 0,
+        color: AppColors.white,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+                bottomLeft: bottomLiftRadius,
+                bottomRight: bottomRightRadius)),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                children: [
+                  Card(
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20)),
+                    color: AppColors.white,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: SizedBox(
+                        height: getSize(context).height * 0.14,
+                        width: getSize(context).width * 0.23,
+                        child: CachedNetworkImage(
+                          fit: BoxFit.fitHeight,
+                          imageUrl: gallery,
+                          placeholder: (context, url) =>
+                              Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
+                          errorWidget: (context, url, error) => new Image.asset(
+                            ImageConstants.loaderimage,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                     ),
-                    Flexible(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 15, left: 15),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                  ),
+                  addHorizontal(10),
+                  Flexible(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          maxLines: 2,
+                          notificationTitle,
+                          style: TextStyles.body1(
+                              fontWeight: FontWeight.normal,
+                              color: AppColors.app_text_color,
+                              fontSize: 16),
+                        ),
+                        RichText(
+                            text: TextSpan(children: [
+                          TextSpan(
+                            text: "By  ",
+                            style: TextStyles.body1(
+                                fontWeight: FontWeight.normal,
+                                color: AppColors.app_text_color,
+                                fontSize: 16),
+                          ),
+                          TextSpan(
+                              text: writerName,
+                              style: TextStyles.body1(
+                                  fontWeight: FontWeight.normal,
+                                  color: AppColors.error_message_color,
+                                  fontSize: 16))
+                        ])),
+                        addVertical(10),
+                        Row(
                           children: [
-                            RichText(
-                                text: TextSpan(
-                                    text: notificationTitle,
-                                    style: TextStyles.body1(
-                                        fontWeight: FontWeight.normal,
-                                        color: AppColors.app_text_color,
-                                        fontSize: 16),
-                                    children: <TextSpan>[
-                                  TextSpan(
-                                    text: " By ",
-                                    style: TextStyles.body1(
-                                        fontWeight: FontWeight.normal,
-                                        color: AppColors.app_text_color,
-                                        fontSize: 16),
-                                  ),
-                                  TextSpan(
-                                      text: writerName,
-                                      style: TextStyles.body1(
-                                          fontWeight: FontWeight.normal,
-                                          color: AppColors.error_message_color,
-                                          fontSize: 16))
-                                ])),
-                            addVertical(10),
-                            Row(
-                              children: [
-                                addHorizontal(10),
-                                Image.asset(
-                                  timeImage,
-                                  height: getSize(context).height * 0.02,
-                                  width: getSize(context).height * 0.02,
-                                ),
-                                addHorizontal(8),
-                                Text(notification_update_time),
-                                Spacer(),
-                                SvgPicture.asset(
-                                  ImageConstants.slas,
-                                  fit: BoxFit.fitWidth,
-                                  height: getSize(context).height * 0.02,
-                                  width: getSize(context).height * 0.02,
-                                ),
-                                addHorizontal(5),
-                              ],
+                            Image.asset(
+                              timeImage,
+                              height: getSize(context).height * 0.02,
+                              width: getSize(context).height * 0.02,
                             ),
+                            addHorizontal(8),
+                            Text(notification_update_time),
+                            Spacer(),
+                            SvgPicture.asset(
+                              ImageConstants.slas,
+                              fit: BoxFit.fitWidth,
+                              height: getSize(context).height * 0.02,
+                              width: getSize(context).height * 0.02,
+                            ),
+                            addHorizontal(5),
                           ],
                         ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-              addVertical(19),
-              Container(
-                
-                color: AppColors.border_color,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Text(
-                        "Yes!",
-                        selectionColor: AppColors.border_color,
-                      ),
-                      addHorizontal(5),
-                      Text("1"),
-                      addHorizontal(5),
-                      Text(
-                        "Matbe!",
-                        semanticsLabel: "1",
-                        selectionColor: AppColors.border_color,
-                      ),
-                      addHorizontal(5),
-                      Text("1"),
-                      addHorizontal(5),
-                      Text(
-                        "No!",
-                        selectionColor: AppColors.app_primary_color,
-                      ),
-                      addHorizontal(5),
-                      Text("1"),
-                      addVertical(16),
-                    ],
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+            BottomUsersJudge(),
+          ],
         ),
       ),
     );

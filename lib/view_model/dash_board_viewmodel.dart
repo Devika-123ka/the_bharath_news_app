@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
 import 'likes_view_model.dart';
 import '../data/local_storage.dart';
@@ -7,6 +8,7 @@ import '../models/Entity/all_news_entity.dart';
 import '../models/Entity/like_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../repository/feed_repository.dart';
+import 'profile_view_model.dart';
 
 class DashBoardViewModel extends ChangeNotifier {
   final feedRepository = FeedRepository();
@@ -45,6 +47,8 @@ class DashBoardViewModel extends ChangeNotifier {
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
             .getProfileDetails();
+            Provider.of<AllFeedsViewModel>(context, listen: false)
+            .getCreateNewsActive();
         break;
       case 2:
         getAllFeeds();
@@ -52,6 +56,7 @@ class DashBoardViewModel extends ChangeNotifier {
       case 3:
         break;
       case 4:
+      Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
         break;
       default:
     }

@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../core/enums.dart';
@@ -94,8 +93,10 @@ class ProfileViewModel extends ChangeNotifier {
 
   Future<void> getProfileDetails() async {
     final userId = await LocalStorage.getUserId();
+    
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
+       
     if (result.status == 200) {
       emailController.text = result.response?.email ?? "";
       nameController.text = result.response?.displayName ?? "";
@@ -105,6 +106,8 @@ class ProfileViewModel extends ChangeNotifier {
           ? null
           : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
+     
+      
     }
     notifyListeners();
   }

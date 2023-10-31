@@ -37,12 +37,12 @@ automaticallyImplyLeading: false,
             },
             icon: Icon(
               Icons.edit_outlined,
-              color: AppColors.app_secondary_color.withOpacity(0.6),
+              color: AppColors.white,
             ),
             label: Text(
               'Create',
               style: TextStyles.body1(
-                  color: AppColors.app_secondary_color.withOpacity(0.6)),
+                  color: AppColors.white),
             ),
             backgroundColor: AppColors.app_primary_color,
             shape:

@@ -3,17 +3,17 @@ class ActiveEntity {
   String? size;
   String? status;
   String? createdById;
-  String? contentType;
+  String? feedType;
 
   ActiveEntity(
-      {this.page, this.size, this.status, this.createdById, this.contentType});
+      {this.page, this.size, this.status, this.createdById, this.feedType});
 
   ActiveEntity.fromJson(Map<String, dynamic> json) {
     page = json['page'];
     size = json['size'];
     status = json['status'];
     createdById = json['createdById'];
-    contentType = json['contentType'];
+    feedType = json['feedType'];
   }
 
   Map<String, dynamic> toJson() {
@@ -22,7 +22,7 @@ class ActiveEntity {
     data['size'] = this.size;
     data['status'] = this.status;
     data['createdById'] = this.createdById;
-    data['contentType'] = this.contentType;
+    data['feedType'] = this.feedType;
     return data;
   }
 }

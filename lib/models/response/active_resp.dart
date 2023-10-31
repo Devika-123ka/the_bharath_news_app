@@ -35,6 +35,7 @@ class ActiveResponse {
   String? id;
   String? title;
   String? content;
+  String? createdById;
   String? contentType;
   String? thumbNail;
   String? youTubeUrl;
@@ -52,6 +53,7 @@ class ActiveResponse {
       {this.id,
       this.title,
       this.content,
+      this.createdById,
       this.contentType,
       this.thumbNail,
       this.youTubeUrl,
@@ -69,6 +71,7 @@ class ActiveResponse {
     id = json['id'];
     title = json['title'];
     content = json['content'];
+    createdById = json['createdById'];
     contentType = json['contentType'];
     thumbNail = json['thumbNail'];
     youTubeUrl = json['youTubeUrl'];
@@ -88,6 +91,7 @@ class ActiveResponse {
     data['id'] = this.id;
     data['title'] = this.title;
     data['content'] = this.content;
+    data['createdById'] = this.createdById;
     data['contentType'] = this.contentType;
     data['thumbNail'] = this.thumbNail;
     data['youTubeUrl'] = this.youTubeUrl;
@@ -111,14 +115,16 @@ class User {
   String? firstName;
   String? lastName;
   String? id;
+  String? displayName;
 
-  User({this.email, this.firstName, this.lastName, this.id});
+  User({this.email, this.firstName, this.lastName, this.id, this.displayName});
 
   User.fromJson(Map<String, dynamic> json) {
     email = json['email'];
     firstName = json['firstName'];
     lastName = json['LastName'];
     id = json['id'];
+    displayName = json['displayName'];
   }
 
   Map<String, dynamic> toJson() {
@@ -127,6 +133,10 @@ class User {
     data['firstName'] = this.firstName;
     data['LastName'] = this.lastName;
     data['id'] = this.id;
+    data['displayName'] = this.displayName;
     return data;
   }
 }
+
+
+

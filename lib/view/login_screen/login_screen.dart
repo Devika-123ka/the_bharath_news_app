@@ -65,6 +65,9 @@ class LoginScreen extends StatelessWidget
                           hintstyle: TextStyles.body4(
                               color: AppColors.app_text_color.withOpacity(0.5)),
                           suffixIcon: InkWell(
+                            splashColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            enableFeedback: false,
                             onTap: () {
                               viewModel.phonenoController.clear();
                             },
