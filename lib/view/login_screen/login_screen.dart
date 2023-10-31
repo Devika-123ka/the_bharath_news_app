@@ -108,7 +108,7 @@ class LoginScreen extends StatelessWidget
                                   fontWeight: FontWeight.w500,
                                   fontSize: 16,
                                   color: AppColors.app_text_color
-                                     ),
+                                      ),
                             ),
                           ],
                         ),
@@ -127,20 +127,22 @@ class LoginScreen extends StatelessWidget
                                           uri: ApiConstants.privacyPolicy,
                                         ))),
                             child: Text(
-                                StringConstants.privacyPolicy.t(context),
-                                style: TextStyles.body4(
+                              StringConstants.privacyPolicy.t(context),
+                              style: TextStyles.body4(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                  decoration: TextDecoration.underline,
                                   color: AppColors.app_text_color.withOpacity(0.9),
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.sub_title_color)
-                                
-                                ),
+                                  decorationColor: AppColors.sub_title_color),
+                            
+                            ),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 10),
                             child: Text(StringConstants.and.t(context),
                                 style: TextStyles.body2(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 15,
+                                    fontSize: 16,
                                     color: AppColors.app_text_color
                                         .withOpacity(0.8))),
                           ),
@@ -156,10 +158,12 @@ class LoginScreen extends StatelessWidget
                                           )));
                             },
                             child: Text(StringConstants.termsofUse.t(context),
-                               style: TextStyles.body4(
+                                style: TextStyles.body4(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                  decoration: TextDecoration.underline,
                                   color: AppColors.app_text_color.withOpacity(0.9),
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.sub_title_color)),
+                                  decorationColor: AppColors.sub_title_color),),
                           ),
                         ],
                       ),

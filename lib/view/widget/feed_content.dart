@@ -107,11 +107,11 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
         ),
         addVertical(20),
         InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          enableFeedback: false,
+           splashColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    enableFeedback: false,
           onTap: () {
-            dashBoardViewModel.toggleBottomNavigationBar();
+             dashBoardViewModel.toggleBottomNavigationBar();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),

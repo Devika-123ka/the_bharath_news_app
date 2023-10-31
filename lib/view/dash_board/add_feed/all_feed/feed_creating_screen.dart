@@ -15,12 +15,14 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
+automaticallyImplyLeading: false,
           title: Padding(
             padding: const EdgeInsets.all(30),
             child: Text(
               "All Feeds",
               style: TextStyles.subtitle(),
             ),
+
           ),
           backgroundColor: AppColors.white,
           automaticallyImplyLeading: false,
