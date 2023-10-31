@@ -1,9 +1,7 @@
 import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
@@ -37,15 +35,19 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
               ),
               child: profileViewModel.coverImgList.isEmpty
                   ? profileViewModel.coverPic != ''
-                      ? CachedNetworkImage(
-                          fit: BoxFit.cover,
-                          imageUrl: profileViewModel.coverPic ?? "",
-                          placeholder: (context, url) => Center(
-                                  child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppColors.app_primary_color,
-                              )),
-                          errorWidget: (context, url, error) => SizedBox())
+                      ? ClipRRect(
+                       
+                        borderRadius: BorderRadius.circular(20),
+                        child: CachedNetworkImage(
+                            fit: BoxFit.cover,
+                            imageUrl: profileViewModel.coverPic ?? "",
+                            placeholder: (context, url) => Center(
+                                    child: const CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.app_primary_color,
+                                )),
+                            errorWidget: (context, url, error) => SizedBox()),
+                      )
                       : Padding(
                           padding: const EdgeInsets.all(20),
                           child: Align(
