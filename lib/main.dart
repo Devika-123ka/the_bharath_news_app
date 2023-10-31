@@ -1,7 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/app_colors.dart';
 
 import 'common/constants/route_constant.dart';
 import 'firebase_options.dart';

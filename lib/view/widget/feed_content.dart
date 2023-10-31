@@ -42,12 +42,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
               child: CachedNetworkImage(
                 fit: BoxFit.fitHeight,
                 imageUrl: news_image,
-                placeholder: (context, url) =>
-                    Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
+                placeholder: (context, url) => Center(
+                    child: const CircularProgressIndicator(
+                        color: AppColors.app_primary_color)),
                 errorWidget: (context, url, error) => new Image.asset(
                   ImageConstants.loaderimage,
                   fit: BoxFit.fitHeight,
-                   width: 0.3,
+                  width: 0.3,
                 ),
               ),
               decoration: BoxDecoration(
@@ -57,16 +58,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
             Positioned(
                 bottom: -22,
                 right: 22,
-                child: GestureDetector(
-                  // splashColor: Colors.transparent,
-                  // highlightColor: Colors.transparent,
-                  // enableFeedback: false,
-                  onTap: () {
-                    isLike
-                        ? dashBoardViewModel.newsUnLike(postId)
-                        : dashBoardViewModel.newsLike(postId);
-                  },
-                  child: Container(
+                child: Container(
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AppColors.app_bgcolor,
@@ -75,13 +67,26 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                             blurRadius: 2,
                           )
                         ]),
-                    child: 
-                    Center(child: isLike ? SvgPicture.asset(ImageConstants.colorbglike):SvgPicture.asset(ImageConstants.backgroundlike))
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      enableFeedback: false,
+                      onTap: () {
+                        isLike
+                            ? dashBoardViewModel.newsUnLike(postId)
+                            : dashBoardViewModel.newsLike(postId);
+                      },
+                      child: Center(
+                          child: isLike
+                              ? SvgPicture.asset(ImageConstants.colorbglike)
+                              : SvgPicture.asset(
+                                  ImageConstants.backgroundlike)),
+                    )
                     // CircleAvatar(
                     //   radius: 24,
                     //   backgroundColor: AppColors.app_bgcolor,
                     //   child: isLike
-                    //      ? 
+                    //      ?
                     //       Icon(
                     //           Icons.favorite,
                     //           color: AppColors.app_primary_color,
@@ -91,8 +96,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     //           color: AppColors.app_text_color,
                     //         ),
                     // )
-                  ),
-                ))
+                    ))
           ],
         ),
         addVertical(30),
@@ -107,11 +111,11 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
         ),
         addVertical(20),
         InkWell(
-           splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    enableFeedback: false,
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          enableFeedback: false,
           onTap: () {
-             dashBoardViewModel.toggleBottomNavigationBar();
+            dashBoardViewModel.toggleBottomNavigationBar();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),

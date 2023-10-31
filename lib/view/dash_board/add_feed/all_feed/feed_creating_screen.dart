@@ -11,18 +11,15 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-automaticallyImplyLeading: false,
           title: Padding(
             padding: const EdgeInsets.all(30),
             child: Text(
               "All Feeds",
               style: TextStyles.subtitle(),
             ),
-
           ),
           backgroundColor: AppColors.white,
           automaticallyImplyLeading: false,
@@ -41,8 +38,7 @@ automaticallyImplyLeading: false,
             ),
             label: Text(
               'Create',
-              style: TextStyles.body1(
-                  color: AppColors.white),
+              style: TextStyles.body1(color: AppColors.white),
             ),
             backgroundColor: AppColors.app_primary_color,
             shape:
