@@ -13,7 +13,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final bool obsecureText;
   final Widget? suffixIcon;
   final TextInputType? keyboardType;
-  final Function(String value)? onTap;
+  final Function(String value)? onChange;
   final EdgeInsetsGeometry? contentPadding;
   final TextAlign? textAlign;
   final Color? fillcolor;
@@ -33,43 +33,46 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final bool? readOnly;
   final bool? canRequestFocus;
   final String? initialValue;
-  const InputTextField({
-    Key? key,
-    this.label,
-    this.controller,
-    this.textAlign,
-    this.maxLines,
-    this.isfilled = false,
-    this.width,
-    this.contentPadding,
-    this.onTap,
-    this.border,
-    this.enableborder,
-    this.labelstyle,
-    this.fillcolor,
-    this.inputFormatters,
-    this.keyboardType,
-    this.hintText,
-    this.obsecureText = false,
-    this.suffixIcon,
-    this.hintstyle,
-    this.prefixIcon,
-    this.validator,
-    this.borderRadius,
-    this.maxLength,
-    this.titleColor,
-    this.enableBorderColor,
-    this.borderColor,
-    this.readOnly,
-    this.initialValue,  this.canRequestFocus
-  });
+  final Function()? onTap;
+  const InputTextField(
+      {Key? key,
+      this.label,
+      this.controller,
+      this.textAlign,
+      this.maxLines,
+      this.isfilled = false,
+      this.width,
+      this.contentPadding,
+      this.onChange,
+      this.border,
+      this.enableborder,
+      this.labelstyle,
+      this.fillcolor,
+      this.inputFormatters,
+      this.keyboardType,
+      this.hintText,
+      this.obsecureText = false,
+      this.suffixIcon,
+      this.hintstyle,
+      this.prefixIcon,
+      this.validator,
+      this.borderRadius,
+      this.maxLength,
+      this.titleColor,
+      this.enableBorderColor,
+      this.borderColor,
+      this.readOnly,
+      this.initialValue,
+      this.canRequestFocus,
+      this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      canRequestFocus:canRequestFocus ?? true,
+      canRequestFocus: canRequestFocus ?? true,
       initialValue: initialValue,
-      onChanged: onTap,
+      onChanged: onChange,
+      onTap: onTap,
       style: TextStyles.body3(
           color: AppColors.app_text_color,
           fontWeight: FontWeight.w400,
@@ -102,7 +105,6 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
         contentPadding: contentPadding ?? EdgeInsets.fromLTRB(10, 10, 12, 0),
         suffixIcon: suffixIcon,
         hintText: hintText,
-       
         hintStyle: hintstyle ??
             TextStyles.body4(
               color: AppColors.sub_title_color,

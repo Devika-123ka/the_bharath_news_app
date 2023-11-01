@@ -19,7 +19,6 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-    // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     Future.delayed(Duration(seconds: 1), () async {
       await LocalStorage.getAuthenticate() == true
           ? Navigator.pushNamedAndRemoveUntil(
@@ -28,13 +27,6 @@ class _SplashScreenState extends State<SplashScreen>
               MaterialPageRoute(builder: (Contex) => SelectlanguagesScreen()));
     });
   }
-
-  // @override
-  // void dispose() {
-  //   SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual,
-  //       overlays: SystemUiOverlay.values);
-  //   super.dispose();
-  // }
 
   @override
   Widget build(BuildContext context) {

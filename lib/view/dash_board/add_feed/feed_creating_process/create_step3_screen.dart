@@ -12,21 +12,22 @@ import '../../../widget/appbar_widget.dart';
 import '../../../widget/button.dart';
 import '../../../widget/text_field.dart';
 
-
-
-class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMixins {
-   FeedStepThree({super.key});
+class FeedStepThree extends StatelessWidget
+    with BaseContextHelpers, ValidationMixins {
+  FeedStepThree({super.key});
   final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    final feedcontentviewmodel=Provider.of<CreateFeedViewModel>(context);
-  final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
+    final feedcontentviewmodel = Provider.of<CreateFeedViewModel>(context);
+    final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(title:StringConstants.createFeedOrPoll.t(context),
-      onTap: (){
-      Navigator.pushNamed(context, RouteList.feedStepTwo);
-      },),
+      appBar: AppBarWidget(
+        title: StringConstants.createFeedOrPoll.t(context),
+        onTap: () {
+          Navigator.pushNamed(context, RouteList.feedStepTwo);
+        },
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
         child: Form(
@@ -35,98 +36,107 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                 addVertical(15),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-             stepper(AppColors.white,
-              AppColors.app_primary_color,
-               AppColors.app_primary_color,
-                '1', AppColors.app_primary_color,'Step 1'),
-                  stepper(AppColors.white,
-              AppColors.app_primary_color,
-               AppColors.app_primary_color,
-                '2', AppColors.app_primary_color,'Step 2'),
-                 stepper(AppColors.white,
-              AppColors.app_primary_color,
-               AppColors.app_primary_color,
-                '3', AppColors.app_primary_color,'Step 3'),                     
-              ],
-            ),
-            addVertical(15),
-          LinearProgressIndicator(
-            minHeight: getSize(context).height*0.003,
-            borderRadius: BorderRadius.circular(100),
-            backgroundColor: AppColors.profilecolor,
-            value: 1,
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
-          ),
-           addVertical(20),
-                title(StringConstants.contentFeedOrPoll.t(context),),
+                addVertical(15),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    stepper(
+                        AppColors.white,
+                        AppColors.app_primary_color,
+                        AppColors.app_primary_color,
+                        '1',
+                        AppColors.app_primary_color,
+                        'Step 1'),
+                    stepper(
+                        AppColors.white,
+                        AppColors.app_primary_color,
+                        AppColors.app_primary_color,
+                        '2',
+                        AppColors.app_primary_color,
+                        'Step 2'),
+                    stepper(
+                        AppColors.white,
+                        AppColors.app_primary_color,
+                        AppColors.app_primary_color,
+                        '3',
+                        AppColors.app_primary_color,
+                        'Step 3'),
+                  ],
+                ),
+                addVertical(15),
+                LinearProgressIndicator(
+                  minHeight: getSize(context).height * 0.003,
+                  borderRadius: BorderRadius.circular(100),
+                  backgroundColor: AppColors.profilecolor,
+                  value: 1,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                      AppColors.app_primary_color),
+                ),
+                addVertical(20),
+                title(
+                  StringConstants.contentFeedOrPoll.t(context),
+                ),
                 addVertical(8),
-                Stack(
-                  children:[ InputTextField(
+                Stack(children: [
+                  InputTextField(
                     controller: feedcontentviewmodel.createFeedTitle,
                     validator: (text) {
-                          if (text!.split(' ').length > 20) {
-                                  return 'Reached max words';
-                                             }else if(text.length==0){
-                                          return 'Please Enter the Feed Title';
-                                             }
-                                              return null;
-                                              },
-                    onTap: (value) {
+                      if (text!.split(' ').length > 20) {
+                        return 'Reached max words';
+                      } else if (text.length == 0) {
+                        return 'Please Enter the Feed Title';
+                      }
+                      return null;
+                    },
+                    onChange: (value) {
                       feedcontentviewmodel.countWords();
                     },
-                                  isfilled: true,
-                                   fillcolor: AppColors.white,
-                                      keyboardType: TextInputType.emailAddress,
-                                      hintText:StringConstants.enterYourFeedTilte.t(context),
-                                      maxLines: 10,
-                                      contentPadding: EdgeInsets.all(20),
-                                      hintstyle: TextStyles.body2(
-                                          color: AppColors.sub_title_color.withOpacity(0.4)),
-                                      
-                                      enableBorderColor: AppColors.white,
-                                    ),
-                                    Positioned(
-                                      left:MediaQuery.of(context).size.width*0.68,
-                                     bottom: MediaQuery.of(context).size.width*0.04,
-                                      child: Text(StringConstants.twentywords.t(context)))
-                                    ]
-                ), 
+                    isfilled: true,
+                    fillcolor: AppColors.white,
+                    keyboardType: TextInputType.emailAddress,
+                    hintText: StringConstants.enterYourFeedTilte.t(context),
+                    maxLines: 10,
+                    contentPadding: EdgeInsets.all(20),
+                    hintstyle: TextStyles.body2(
+                        color: AppColors.sub_title_color.withOpacity(0.4)),
+                    enableBorderColor: AppColors.white,
+                  ),
+                  Positioned(
+                      left: MediaQuery.of(context).size.width * 0.68,
+                      bottom: MediaQuery.of(context).size.width * 0.04,
+                      child: Text(StringConstants.twentywords.t(context)))
+                ]),
                 addVertical(20),
                 title(StringConstants.feedContentNewsOrPost.t(context)),
                 addVertical(8),
-                 Stack(
-                  children:[ InputTextField(
+                Stack(children: [
+                  InputTextField(
                     controller: feedcontentviewmodel.createFeedSubTitle,
                     validator: (text) {
-                          if (text!.split(' ').length > 60) {
-                                  return 'Reached max words';
-                                             }else if(text.length==0){
-                                          return 'Please Enter the Feed Content';
-                                             }
-                                              return null;
-                                              },
-                                  isfilled: true,
-                                   fillcolor: AppColors.white,
-                                      keyboardType: TextInputType.emailAddress,
-                                      hintText:StringConstants.enterYourFeedContentHere.t(context),
-                                      maxLines: 15,
-                                      contentPadding: EdgeInsets.all(20),
-                                      hintstyle: TextStyles.body2(
-                                          color: AppColors.sub_title_color.withOpacity(0.4)),
-                                      
-                                      enableBorderColor: AppColors.white,
-                                    ),
-                                    addVertical(20),
-                                    Positioned(
-                                      left:MediaQuery.of(context).size.width*0.68,
-                                     bottom: MediaQuery.of(context).size.width*0.03,
-                                      child: Text(StringConstants.sixtyWords.t(context)))
-                                    ]
-                ),
+                      if (text!.split(' ').length > 60) {
+                        return 'Reached max words';
+                      } else if (text.length == 0) {
+                        return 'Please Enter the Feed Content';
+                      }
+                      return null;
+                    },
+                    isfilled: true,
+                    fillcolor: AppColors.white,
+                    keyboardType: TextInputType.emailAddress,
+                    hintText:
+                        StringConstants.enterYourFeedContentHere.t(context),
+                    maxLines: 15,
+                    contentPadding: EdgeInsets.all(20),
+                    hintstyle: TextStyles.body2(
+                        color: AppColors.sub_title_color.withOpacity(0.4)),
+                    enableBorderColor: AppColors.white,
+                  ),
+                  addVertical(20),
+                  Positioned(
+                      left: MediaQuery.of(context).size.width * 0.68,
+                      bottom: MediaQuery.of(context).size.width * 0.03,
+                      child: Text(StringConstants.sixtyWords.t(context)))
+                ]),
                 addVertical(15),
               ],
             ),
@@ -134,56 +144,57 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
         ),
       ),
       bottomNavigationBar: Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        boxShadow: [BoxShadow(blurRadius: 6)]
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 20,horizontal: 26),
-        child: ValueListenableBuilder(
-          valueListenable:selecteButtonNotifier,
-              builder: (context, value, child) 
-         { return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                         Button(
-                       width: (getSize(context).width * 0.4),
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: AppColors.white, boxShadow: [BoxShadow(blurRadius: 6)]),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 26),
+          child: ValueListenableBuilder(
+              valueListenable: selecteButtonNotifier,
+              builder: (context, value, child) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Button(
+                      width: (getSize(context).width * 0.4),
                       buttonHeight: (getSize(context).height * 0.06),
                       text: 'Back',
-                      btnTxtColor:value==0? AppColors.white:AppColors.app_primary_color,
+                      btnTxtColor: value == 0
+                          ? AppColors.white
+                          : AppColors.app_primary_color,
                       primary: value == 0
-                        ? AppColors.app_primary_color
-                         : AppColors.white,
-                         borderRadius: BorderRadius.circular(30),
-                           onPressed: () {
-                          selecteButtonNotifier.value = 0;
-                        // Navigator.popUntil(context,ModalRoute.withName('/feedStepTwo'));  
-                        Navigator.pushNamed(context, RouteList.feedStepTwo)  ;                     
-                              },
-                                ),
-                                addHorizontal(5),
-                                Button(
-                                  width: (getSize(context).width * 0.4),
-                                  buttonHeight:( getSize(context).height * 0.06),
-                                  fontSize: 16,
-                                  text: 'Preview',
-                                  btnTxtColor:value==1? AppColors.white:AppColors.app_primary_color,
-                                  primary: value == 1
-                                      ? AppColors.app_primary_color
-                                      : AppColors.white,
-                                  borderRadius: BorderRadius.circular(30),
-                                  onPressed: () {
-                                    if (_formKey.currentState!.validate())
-                                    {
-                                      selecteButtonNotifier.value = 1;
-                                    Navigator.pushNamed(context, RouteList.newFeed);}
-                                  },
-                                ),
-                      ],
-                     
-                      );}
-        ),
+                          ? AppColors.app_primary_color
+                          : AppColors.white,
+                      borderRadius: BorderRadius.circular(30),
+                      onPressed: () {
+                        selecteButtonNotifier.value = 0;
+                        // Navigator.popUntil(context,ModalRoute.withName('/feedStepTwo'));
+                        Navigator.pushNamed(context, RouteList.feedStepTwo);
+                      },
+                    ),
+                    addHorizontal(5),
+                    Button(
+                      width: (getSize(context).width * 0.4),
+                      buttonHeight: (getSize(context).height * 0.06),
+                      fontSize: 16,
+                      text: 'Preview',
+                      btnTxtColor: value == 1
+                          ? AppColors.white
+                          : AppColors.app_primary_color,
+                      primary: value == 1
+                          ? AppColors.app_primary_color
+                          : AppColors.white,
+                      borderRadius: BorderRadius.circular(30),
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          selecteButtonNotifier.value = 1;
+                          Navigator.pushNamed(context, RouteList.newFeed);
+                        }
+                      },
+                    ),
+                  ],
+                );
+              }),
         ),
       ),
     );
@@ -198,7 +209,14 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
       ),
     );
   }
-   Widget stepper(Color insidebackgroundcolor,Color numbercolor,Color bordercolor,String stepnumber,Color textcolor,String stepnumbertext){
+
+  Widget stepper(
+      Color insidebackgroundcolor,
+      Color numbercolor,
+      Color bordercolor,
+      String stepnumber,
+      Color textcolor,
+      String stepnumbertext) {
     return Row(
       children: [
         CircleAvatar(
@@ -207,11 +225,19 @@ class FeedStepThree extends StatelessWidget with BaseContextHelpers,ValidationMi
           child: CircleAvatar(
             radius: 12,
             backgroundColor: insidebackgroundcolor,
-            child: Text(stepnumber,style: TextStyles.body4(fontWeight: FontWeight.w500,color: numbercolor),),
+            child: Text(
+              stepnumber,
+              style: TextStyles.body4(
+                  fontWeight: FontWeight.w500, color: numbercolor),
+            ),
           ),
         ),
         addHorizontal(10),
-        Text(stepnumbertext,style: TextStyles.caption2(fontWeight: FontWeight.w500,color: textcolor),)
+        Text(
+          stepnumbertext,
+          style: TextStyles.caption2(
+              fontWeight: FontWeight.w500, color: textcolor),
+        )
       ],
     );
   }
