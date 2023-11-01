@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="20" height="29" viewBox="0 0 20 29">
-  <g id="Component_294_8" data-name="Component 294 – 8" transform="translate(0.5)">
-    <g id="Group_56972" data-name="Group 56972" transform="translate(2146 3705)">
-      <path id="Subtraction_2" data-name="Subtraction 2" d="M16,22H3a3,3,0,0,1-3-3V3A3,3,0,0,1,3,0H16a3,3,0,0,1,3,3V19A3,3,0,0,1,16,22ZM3,2A1,1,0,0,0,2,3V19a1,1,0,0,0,1,1H16a1,1,0,0,0,1-1V3a1,1,0,0,0-1-1Z" transform="translate(-2146 -3701.5)" fill="#15294b" stroke="rgba(0,0,0,0)" stroke-width="1"/>
-      <path id="Shape" d="M1,21H6a3,3,0,0,0,3-3V5A3,3,0,0,0,6,2H1A1,1,0,0,0,1,4H6A1,1,0,0,1,7,5V18a1,1,0,0,1-1,1H1a1,1,0,0,0,0,2Z" transform="translate(-2125 -3685) rotate(90)" fill="#15294b" opacity="0.5"/>
-      <path id="Shape-2" data-name="Shape" d="M1,24H6a3,3,0,0,0,3-3V8A3,3,0,0,0,6,5H1A1,1,0,0,0,1,7H6A1,1,0,0,1,7,8V21a1,1,0,0,1-1,1H1a1,1,0,0,0,0,2Z" transform="translate(-2151 -3696) rotate(-90)" fill="#15294b" opacity="0.5"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="29" viewBox="0 0 19 29">
+  <g id="Group_58680" data-name="Group 58680" transform="translate(1009 3785)">
+    <path id="Subtraction_15" data-name="Subtraction 15" d="M16,22H3a3,3,0,0,1-3-3V3A3,3,0,0,1,3,0H16a3,3,0,0,1,3,3V19A3,3,0,0,1,16,22ZM3,2A1,1,0,0,0,2,3V19a1,1,0,0,0,1,1H16a1,1,0,0,0,1-1V3a1,1,0,0,0-1-1Z" transform="translate(-1009 -3781.5)" fill="#15294b"/>
+    <path id="Union_5" data-name="Union 5" d="M3,29a3,3,0,0,1-3-3V21a1,1,0,1,1,2,0v5a1,1,0,0,0,1,1H16a1,1,0,0,0,1-1V21a1,1,0,1,1,2,0v5a3,3,0,0,1-3,3ZM17,8V3a1,1,0,0,0-1-1H3A1,1,0,0,0,2,3V8A1,1,0,0,1,0,8V3A3,3,0,0,1,3,0H16a3,3,0,0,1,3,3V8a1,1,0,1,1-2,0Z" transform="translate(-1009 -3785)" fill="#15294b" opacity="0.5"/>
   </g>
 </svg>
