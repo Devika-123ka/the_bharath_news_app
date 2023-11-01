@@ -41,7 +41,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
       ],
       child: MaterialApp(
-        title: "The Bharat News App",
+        title: "The Bharat",
         debugShowCheckedModeBanner: false,
         supportedLocales: [
           const Locale('en', 'US'),
@@ -49,6 +49,9 @@ class MyApp extends StatelessWidget {
         ],
         localizationsDelegates: const [
           AppLocalizations.delegate,
+    //       GlobalMaterialLocalizations.delegate,
+    // GlobalWidgetsLocalizations.delegate,
+    // GlobalCupertinoLocalizations.delegate,
         ],
         theme: ThemeData(
           useMaterial3: true,

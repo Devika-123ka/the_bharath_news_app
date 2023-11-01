@@ -3,7 +3,6 @@ class ProfileEntity {
   String? displayName;
   String? gender;
   String? dateOfBirth;
-  String? roleType;
   String? email;
   String? profileImage;
   String? coverImage;
@@ -13,7 +12,6 @@ class ProfileEntity {
       this.displayName,
       this.gender,
       this.dateOfBirth,
-      this.roleType,
       this.email,
       this.profileImage,
       this.coverImage});
@@ -23,7 +21,6 @@ class ProfileEntity {
     displayName = json['displayName'];
     gender = json['gender'];
     dateOfBirth = json['dateOfBirth'];
-    roleType = json['roleType'];
     email = json['email'];
     profileImage = json['profileImage'];
     coverImage = json['coverImage'];
@@ -35,7 +32,6 @@ class ProfileEntity {
     data['displayName'] = this.displayName;
     data['gender'] = this.gender;
     data['dateOfBirth'] = this.dateOfBirth;
-    data['roleType'] = this.roleType;
     data['email'] = this.email;
     data['profileImage'] = this.profileImage;
     data['coverImage'] = this.coverImage;

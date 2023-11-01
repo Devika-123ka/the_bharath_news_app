@@ -59,9 +59,9 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   Future<AppLocalizations> load(Locale locale) async {
-    final getLanguage = await LocalStorage.getLanguage();
+ //   final getLanguage = await LocalStorage.getLanguage();
     AppLocalizations localizations = AppLocalizations(locale);
-    await getLanguage == 'te' ? localizations.teluguJson() : localizations.englishJson();
+    await locale.languageCode == 'te' ? localizations.teluguJson() : localizations.englishJson();
     return localizations;
 }
 
@@ -73,5 +73,5 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   bool shouldReload(covariant LocalizationsDelegate<AppLocalizations> old) =>
-      false;
+      true;
 }
