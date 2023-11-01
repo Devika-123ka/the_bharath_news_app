@@ -1,9 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-
+import '../../widget/dateofbirth_component.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/image_constants.dart';
@@ -172,30 +171,11 @@ class KycScreen extends StatelessWidget
                 addVertical(15),
                 title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
-                InputTextField(
-                  controller:kycdetailviewmodel. dateOfBirthController,
-                  validator: validateDateOfBirth,
-                  isfilled: true,
-                  fillcolor: AppColors.white,
-                  inputFormatters: [
-                    LengthLimitingTextInputFormatter(10),
-                    FilteringTextInputFormatter.singleLineFormatter
-                  ],
-                  keyboardType: TextInputType.phone,
-                  hintText: StringConstants.dateOfBirthHintText.t(context),
-                  hintstyle: TextStyles.body2(
-                      color: AppColors.sub_title_color.withOpacity(0.4)),
-                  contentPadding: EdgeInsets.only(left: 20),
-                  suffixIcon: InkWell(
-                      onTap: () {
-                        _selectDate(
-                            context,
-                            kycdetailviewmodel.dateOfBirthController.text,
-                            kycdetailviewmodel.dateOfBirthController);
-                      },
-                      child: Image.asset(ImageConstants.calender)),
-                  enableBorderColor: AppColors.white,
-                ),
+                DateOfBirthComponent(dateofbirthcontroller: kycdetailviewmodel.dateOfBirthController,
+                fillcolor: AppColors.white,
+                enablebordercolor: AppColors.white,
+                hintstyle: TextStyles.body2(color: AppColors.sub_title_color.withOpacity(0.4)),
+                contentpadding: EdgeInsets.only(left: 20)),
                 addVertical(15),
                 title(StringConstants.genderasperAadhaarcard.t(context)),
                 addVertical(8),
@@ -258,31 +238,5 @@ class KycScreen extends StatelessWidget
         style: TextStyles.body4(),
       ),
     );
-  }
-
-  Future<void> _selectDate(BuildContext context, String initialDate,
-      TextEditingController controller) async {
-    DateTime currentDate = DateTime.now();
-    DateTime maximumDate=DateTime(currentDate.year-100);
-    DateTime minimumDate=DateTime(currentDate.year-13);
-    if (initialDate.isNotEmpty) {
-      final initial = DateTime.parse(initialDate);
-      if (minimumDate.isAfter(initial)) {
-        minimumDate = initial;
-      }
-    }
-
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: minimumDate,
-      firstDate: maximumDate,
-      lastDate: minimumDate,
-    );
-
-    if (picked != null) {
-      final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
-
-      controller.text = formattedDate;
-    }
   }
 }
