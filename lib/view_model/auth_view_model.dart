@@ -39,14 +39,12 @@ class AuthViewModel with ChangeNotifier {
 
   Future<void> verifyOtpSent(BuildContext context) async {
      Loaders.circularShowLoader(context);
-    // showLoader("Otp Sent.............", context);
     final result = await _authRepository.verifyOtp(
         VerifyOtpEntity(phoneNumber: phonenoController.text, otp: otpValue));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       phonenoController.clear();
      toastmessage(result.message ?? "");
-      //showSnackBarMessage(context, result.message ?? "");
       Navigator.pushNamedAndRemoveUntil(
           context, RouteList.homeScreen, (route) => false);
       await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');
@@ -59,6 +57,7 @@ class AuthViewModel with ChangeNotifier {
       await LocalStorage.setGender(result.response?.gender ?? '');
       await LocalStorage.setDataBirth(result.response?.dateOfBirth ?? '');
       await LocalStorage.setId(result.response?.id ?? "");
+       Provider.of<DashBoardViewModel>(context, listen: false).screenIndex = 2;
       Provider.of<DashBoardViewModel>(context, listen: false).getAllFeeds();
       Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
       Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();

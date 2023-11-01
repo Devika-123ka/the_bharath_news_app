@@ -264,6 +264,7 @@ class ProfileScreen extends StatelessWidget
         ));
   }
 
+
   Widget _listTile(
       String title, Function()? onTap, IconData? icon, BuildContext context) {
     return Container(
@@ -283,11 +284,11 @@ class ProfileScreen extends StatelessWidget
           )),
     );
   }
-  Future<void> _selectDate(BuildContext context, String initialDate, TextEditingController controller) async {
-  DateTime currentDate = DateTime.now();
-  DateTime minimumDate = DateTime(currentDate.year - 13, currentDate.month, currentDate.day);
+  // Future<void> _selectDate(BuildContext context, String initialDate, TextEditingController controller) async {
+  // DateTime currentDate = DateTime.now();
+  // DateTime minimumDate = DateTime(currentDate.year - 13, currentDate.month, currentDate.day);
 
-  }
+  // }
 
   Widget titleHeading(String title) {
     return Column(
