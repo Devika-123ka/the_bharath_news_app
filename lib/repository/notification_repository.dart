@@ -1,5 +1,5 @@
-import 'package:the_bharat_news_app/models/Entity/notification_entity.dart';
-import 'package:the_bharat_news_app/models/response/notification_resp.dart';
+import '../models/Entity/notification_entity.dart';
+import '../models/response/notification_resp.dart';
 
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';

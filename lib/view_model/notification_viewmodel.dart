@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/models/Entity/notification_entity.dart';
-import 'package:the_bharat_news_app/models/response/notification_resp.dart';
-import 'package:the_bharat_news_app/repository/notification_repository.dart';
+import '../models/Entity/notification_entity.dart';
+import '../models/response/notification_resp.dart';
+import '../repository/notification_repository.dart';
 import '../data/local_storage.dart';
 
 class NotificationViewModel extends ChangeNotifier {

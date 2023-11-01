@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/notification_viewmodel.dart';
+import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
 import 'likes_view_model.dart';
