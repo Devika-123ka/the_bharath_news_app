@@ -20,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
-    Future.delayed(Duration(seconds: 1), () async {
+    Future.delayed(Duration(seconds: 10), () async {
       await LocalStorage.getAuthenticate() == true
           ? Navigator.pushNamedAndRemoveUntil(
               context, RouteList.homeScreen, (route) => false)
@@ -42,7 +42,7 @@ class _SplashScreenState extends State<SplashScreen>
         backgroundColor: AppColors.app_primary_color,
         body: Center(
           child: Image.asset(
-            ImageConstants.loaderimage,
+            ImageConstants.logo,
             width: MediaQuery.of(context).size.width * 0.5,
           ),
         ));
