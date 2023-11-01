@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -186,8 +187,9 @@ class ProfileScreen extends StatelessWidget
                           InputTextField(
                             controller: profileViewModel.dateOfBirthController,
                             isfilled: true,
+                          
                             fillcolor: AppColors.app_bgcolor,
-                            keyboardType: TextInputType.phone,
+                            keyboardType: TextInputType.datetime,
                             hintText: StringConstants.dateOfBirth.t(context),
                             hintstyle: TextStyles.body4(
                                 color:
@@ -198,9 +200,11 @@ class ProfileScreen extends StatelessWidget
                                 onTap: () {
                                   _selectDate(
                                       context,
+                                     
                                       profileViewModel
                                           .dateOfBirthController.text,
-                                      profileViewModel.dateOfBirthController);
+                                      profileViewModel.dateOfBirthController
+                                    );
                                 },
                                 child: Icon(Icons.calendar_today_outlined)),
                             enableBorderColor: AppColors.app_bgcolor,
@@ -305,31 +309,48 @@ class ProfileScreen extends StatelessWidget
           )),
     );
   }
+  Future<void> _selectDate(BuildContext context, String initialDate, TextEditingController controller) async {
+  DateTime currentDate = DateTime.now();
+  DateTime minimumDate = DateTime(currentDate.year - 13, currentDate.month, currentDate.day);
 
-  Future<void> _selectDate(BuildContext context, String initialDate,
-      TextEditingController controller) async {
-    DateTime currentDate = DateTime.now();
-    DateTime maximumDate = DateTime(currentDate.year - 100);
-    DateTime minimumDate = DateTime(currentDate.year - 13);
-    if (initialDate.isNotEmpty) {
-      final initial = DateTime.parse(initialDate);
-      if (minimumDate.isAfter(initial)) {
-        minimumDate = initial;
-      }
-    }
+  final DateTime? picked = await showDatePicker(
+    context: context,
+    initialDate: minimumDate,
+    firstDate: DateTime(currentDate.year - 100),
+    lastDate: minimumDate,
+  );
 
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: minimumDate,
-      firstDate: maximumDate,
-      lastDate: minimumDate,
-    );
-
-    if (picked != null) {
-      final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
-      controller.text = formattedDate;
-    }
+  if (picked != null) {
+    final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
+    controller.text = formattedDate;
   }
+}
+
+
+//   Future<void> _selectDate(BuildContext context, String initialDate,
+//       TextEditingController controller) async {
+//     DateTime currentDate = DateTime.now();
+//     DateTime maximumDate = DateTime(currentDate.year - 100);
+//     DateTime minimumDate = DateTime(currentDate.year - 13);
+//     if (initialDate.isNotEmpty) {
+//       final initial = DateTime.parse(initialDate);
+//       if (minimumDate.isAfter(initial)) {
+//         minimumDate = initial;
+//       }
+//     }
+
+//     final DateTime? picked = await showDatePicker(
+//       context: context,
+//       initialDate: minimumDate,
+//       firstDate: maximumDate,
+//       lastDate:minimumDate.add(Duration(days: 1)),
+//     );
+
+//     if (picked != null) {
+//       final formattedDate = DateFormat("yyyy-M-dd").format(picked);
+//       controller.text = formattedDate;
+//     }
+//  }
 
   Widget titleHeading(String title) {
     return Column(

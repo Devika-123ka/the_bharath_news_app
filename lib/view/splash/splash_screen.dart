@@ -42,7 +42,7 @@ class _SplashScreenState extends State<SplashScreen>
         backgroundColor: AppColors.app_primary_color,
         body: Center(
           child: Image.asset(
-            ImageConstants.loaderimage,
+            ImageConstants.logo,
             width: MediaQuery.of(context).size.width * 0.5,
           ),
         ));
