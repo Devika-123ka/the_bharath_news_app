@@ -1,6 +1,8 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../utils/app_localization.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
@@ -96,8 +98,9 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
                           onPressed: () async {
+                            AppLocalizations.delegate.load(Locale('en'));
                             // await LocalStorage.setLanguage('en');
-                            // selecteButtonNotifier.value = 0;
+                             selecteButtonNotifier.value = 0;
                           },
                         ),
                         addHorizontal(5),
@@ -111,8 +114,9 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
                           onPressed: () async {
+                            AppLocalizations.delegate.load(Locale('te'));
                             // await LocalStorage.setLanguage('te');
-                            // selecteButtonNotifier.value = 1;
+                             selecteButtonNotifier.value = 1;
                           },
                         ),
                       ],
