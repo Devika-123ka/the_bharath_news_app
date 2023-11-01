@@ -8,7 +8,6 @@ import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../core/api_mixin.dart';
-import 'notificationcardcomponents.dart';
 
 class NotificationScreen extends StatelessWidget with BaseContextHelpers{
   const NotificationScreen({super.key});

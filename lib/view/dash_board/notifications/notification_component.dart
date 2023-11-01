@@ -87,7 +87,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                       displayname,
                       style: TextStyles.body1(
                           fontWeight: FontWeight.normal,
-                          color: AppColors.app_primary_color,
+                          color: AppColors.error_message_color,
                           fontSize: 16),
                     ),
                     Text(  
