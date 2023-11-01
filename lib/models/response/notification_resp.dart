@@ -1,3 +1,4 @@
+
 class NotificationResp {
   int? status;
   String? message;
@@ -28,17 +29,29 @@ class NotificationResp {
 }
 
 class NotificationResponse {
+  String? userId;
   String? message;
   String? status;
   String? createdAt;
+  LikedByDetails? likedByDetails;
   NewsPost? newsPost;
 
-  NotificationResponse({this.message, this.status, this.createdAt, this.newsPost});
+  NotificationResponse(
+      {this.userId,
+      this.message,
+      this.status,
+      this.createdAt,
+      this.likedByDetails,
+      this.newsPost});
 
   NotificationResponse.fromJson(Map<String, dynamic> json) {
+    userId = json['userId'];
     message = json['message'];
     status = json['status'];
     createdAt = json['createdAt'];
+    likedByDetails = json['likedByDetails'] != null
+        ? new LikedByDetails.fromJson(json['likedByDetails'])
+        : null;
     newsPost = json['newsPost'] != null
         ? new NewsPost.fromJson(json['newsPost'])
         : null;
@@ -46,12 +59,45 @@ class NotificationResponse {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['userId'] = this.userId;
     data['message'] = this.message;
     data['status'] = this.status;
     data['createdAt'] = this.createdAt;
+    if (this.likedByDetails != null) {
+      data['likedByDetails'] = this.likedByDetails!.toJson();
+    }
     if (this.newsPost != null) {
       data['newsPost'] = this.newsPost!.toJson();
     }
+    return data;
+  }
+}
+
+class LikedByDetails {
+  String? email;
+  String? firstName;
+  String? lastName;
+  String? id;
+  String? displayName;
+
+  LikedByDetails(
+      {this.email, this.firstName, this.lastName, this.id, this.displayName});
+
+  LikedByDetails.fromJson(Map<String, dynamic> json) {
+    email = json['email'];
+    firstName = json['firstName'];
+    lastName = json['LastName'];
+    id = json['id'];
+    displayName = json['displayName'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['email'] = this.email;
+    data['firstName'] = this.firstName;
+    data['LastName'] = this.lastName;
+    data['id'] = this.id;
+    data['displayName'] = this.displayName;
     return data;
   }
 }
@@ -163,3 +209,6 @@ class User {
     return data;
   }
 }
+
+
+
