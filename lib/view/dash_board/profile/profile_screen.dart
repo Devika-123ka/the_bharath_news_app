@@ -1,7 +1,5 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
@@ -12,6 +10,7 @@ import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/profile_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
+import '../../widget/dateofbirth_component.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/logout_dailog.dart';
 import '../../widget/text_field.dart';
@@ -183,28 +182,7 @@ class ProfileScreen extends StatelessWidget
                                   )),
                           addVertical(10),
                           titleHeading(StringConstants.dob.t(context)),
-                          InputTextField(
-                            controller: profileViewModel.dateOfBirthController,
-                            isfilled: true,
-                            fillcolor: AppColors.app_bgcolor,
-                            keyboardType: TextInputType.phone,
-                            hintText: StringConstants.dateOfBirth.t(context),
-                            hintstyle: TextStyles.body4(
-                                color:
-                                    AppColors.app_text_color.withOpacity(0.5)),
-                            contentPadding:
-                                EdgeInsets.symmetric(horizontal: 20),
-                            suffixIcon: InkWell(
-                                onTap: () {
-                                  _selectDate(
-                                      context,
-                                      profileViewModel
-                                          .dateOfBirthController.text,
-                                      profileViewModel.dateOfBirthController);
-                                },
-                                child: Icon(Icons.calendar_today_outlined)),
-                            enableBorderColor: AppColors.app_bgcolor,
-                          ),
+                           DateOfBirthComponent(dateofbirthcontroller: profileViewModel.dateOfBirthController),
                           addVertical(20),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -306,30 +284,7 @@ class ProfileScreen extends StatelessWidget
     );
   }
 
-  Future<void> _selectDate(BuildContext context, String initialDate,
-      TextEditingController controller) async {
-    DateTime currentDate = DateTime.now();
-    DateTime maximumDate = DateTime(currentDate.year - 100);
-    DateTime minimumDate = DateTime(currentDate.year - 13);
-    if (initialDate.isNotEmpty) {
-      final initial = DateTime.parse(initialDate);
-      if (minimumDate.isAfter(initial)) {
-        minimumDate = initial;
-      }
-    }
-
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: minimumDate,
-      firstDate: maximumDate,
-      lastDate: minimumDate,
-    );
-
-    if (picked != null) {
-      final formattedDate = DateFormat("dd-MM-yyyy").format(picked);
-      controller.text = formattedDate;
-    }
-  }
+ 
 
   Widget titleHeading(String title) {
     return Column(
