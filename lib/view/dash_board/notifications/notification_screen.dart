@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/image_constants.dart';
+import 'package:the_bharat_news_app/view/dash_board/notifications/notification_component.dart';
 import 'package:the_bharat_news_app/view_model/notification_viewmodel.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/string_constants.dart';
@@ -39,9 +40,10 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
           final objj = notificationviewmodel.notificationList[index];
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 7),
-            child: NotificationCard(
-              notificationTitle: objj.newsPost?.title??'',
-              writerName: objj.newsPost?.user?.displayName??'',
+            child: NotificationComponent(
+              displayname: objj.likedByDetails?.displayName??'',
+              message: objj.message??'',
+              content:objj.newsPost?.content??'' ,
               favoriteImage: ImageConstants.favoriteicon,
               likes: '${objj.newsPost?.likeCount} like(s)',
               timeImage: ImageConstants.clockpng,
