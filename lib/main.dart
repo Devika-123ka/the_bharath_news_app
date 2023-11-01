@@ -13,6 +13,7 @@ import 'view_model/all_feeds_viewmodel.dart';
 import 'view_model/dash_board_viewmodel.dart';
 import 'view_model/kyc_detail_update_viewmodel.dart';
 import 'view_model/likes_view_model.dart';
+import 'view_model/notification_viewmodel.dart';
 import 'view_model/profile_view_model.dart';
 
 void main() async {
@@ -39,6 +40,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ProfileViewModel()),
         ChangeNotifierProvider(create: (context) => KycDetailsUpdate()),
         ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
+        ChangeNotifierProvider(create: (context) => NotificationViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat News App",

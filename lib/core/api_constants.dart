@@ -23,4 +23,5 @@ class ApiConstants {
   static const String getAllMyLikes = "news/getAllMyLikes";
   static const String getMyPostsActiveAndInActive = "news/getMyPostsActiveAndInActive";
   static const String addFeedEndPoint= "news/postAdding";
+  static const String notificationEndPoint='notifications/getAllNotifications';
 }

@@ -13,6 +13,7 @@ class AllNotificationScreen extends StatelessWidget with BaseContextHelpers {
   Widget build(
     BuildContext context,
   ) {
+    
     return ListView.builder(
       itemCount: constantData.NotificationTitle.length,
       itemBuilder: ((context, index) {
