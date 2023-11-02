@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
 import 'likes_view_model.dart';
@@ -54,6 +55,7 @@ class DashBoardViewModel extends ChangeNotifier {
         getAllFeeds();
         break;
       case 3:
+      Provider.of<NotificationViewModel>(context,listen: false).getMyNotification();
         break;
       case 4:
       Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();

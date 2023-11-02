@@ -28,7 +28,6 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     int currentScreenIndex = _dashBoardViewModel.fetchCurrentScreenIndex;
-  print(_dashBoardViewModel.fetchCurrentScreenIndex);
     return Scaffold(
       bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible
           ? BottomNavigationBar(
