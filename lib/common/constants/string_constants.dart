@@ -133,5 +133,28 @@ class StringConstants {
   static const String polls = "polls";
   static const String allNotification = "allNotification";
   static const String allLiked = "allLiked";
-
+  static const String noDataFound='noDataFound';
+  static const String create='create';
+  static const String stepOne='stepOne';
+  static const String stepTwo='stepTwo';
+  static const String stepThree='stepThree';
+  static const String selectdistrict='selectdistrict';
+  static const String back='back';
+  static const String Pleaseselectthumbnail='Pleaseselectthumbnail';
+  static const String link='link';
+  static const String reachedMaxWords='reachedMaxWords';
+  static const String pleaseEnterTheFeedContent='pleaseEnterTheFeedContent';
+  static const String edit='edit';
+  static const String yourAccountisBlocked='yourAccountisBlocked';
+  static const String YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication='YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication';
+  static const String needhelpEmail='needhelpEmail';
+  static const String helpthebharatnewsin='help@thebharatnewsin';
+  static const String yourKYCPending='yourKYCPending';
+  static const String weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile='weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile';
+  static const String kYCVerifiedSuccessfully='kYCVerifiedSuccessfully';
+  static const String yourAadhaarcardverifyNowyourjournalistprofileisactivenowyoucanstartpostingtheNEWSandPoll='yourAadhaarcardverifyNowyourjournalistprofileisactivenowyoucanstartpostingtheNEWSandPoll';
+  static const String proceed='proceed';
+  static const String postCreatedSuccessfully='postCreatedSuccessfully';
+  static const String PostPollwewillverifyandactivateandpublishIfyourposthaveanyunwantedinformationitwillnotpublishandinactive='PostPollwewillverifyandactivateandpublishIfyourposthaveanyunwantedinformationitwillnotpublishandinactive';
+  static const String noLikes='noLikes';
 }

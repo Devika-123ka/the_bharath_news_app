@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/constantdata.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
-import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
@@ -44,21 +44,21 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                     AppColors.app_primary_color,
                     '1',
                     AppColors.app_primary_color,
-                    'Step 1'),
+                    StringConstants.stepOne.t(context)),
                 stepper(
                     AppColors.border_color.withOpacity(0.3),
                     AppColors.circular_avatar_color,
                     AppColors.border_color.withOpacity(0.3),
                     '2',
                     AppColors.circular_avatar_color,
-                    'Step 2'),
+                    StringConstants.stepTwo.t(context)),
                 stepper(
                     AppColors.border_color.withOpacity(0.3),
                     AppColors.circular_avatar_color,
                     AppColors.border_color.withOpacity(0.3),
                     '3',
                     AppColors.circular_avatar_color,
-                    'Step 3'),
+                    StringConstants.stepThree.t(context)),
               ],
             ),
             addVertical(15),
@@ -85,14 +85,14 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                                 value: e,
                               ))
                           .toList(),
-                      hintText: "Select Feed Type",
+                      hintText: StringConstants.selectFeedType.t(context),
                       onChanged: (v) {
                         addStatesViewmodel.feedTypeNotifier.value =
                             v as String?;
                       },
                     )),
             addVertical(10),
-            titleHeading("Select State"),
+            titleHeading(StringConstants.selectStage.t(context)),
             addVertical(8),
             ValueListenableBuilder(
                 valueListenable: addStatesViewmodel.statevalueNotifier,
@@ -105,7 +105,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                                 value: e.state,
                               ))
                           .toList(),
-                      hintText: "Select State",
+                      hintText: StringConstants.selectStage.t(context),
                       onChanged: (v) {
                         addStatesViewmodel.statevalueNotifier.value =
                             v as String?;
@@ -125,7 +125,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                                 value: e,
                               ))
                           .toList(),
-                      hintText: "Select district",
+                      hintText: StringConstants.selectdistrict.t(context),
                       onChanged: (v) {
                         addStatesViewmodel.distvalueNotifier.value =
                             v as String?;
@@ -147,7 +147,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                                 value: e.categoryName,
                               ))
                           .toList(),
-                      hintText: "Select Category",
+                      hintText: StringConstants.selectCategory.t(context),
                       onChanged: (v) {
                         addStatesViewmodel.categoryvalueNotifier.value =
                             v as String?;

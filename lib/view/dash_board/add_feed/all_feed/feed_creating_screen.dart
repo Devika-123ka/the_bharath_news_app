@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';
@@ -17,7 +18,7 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
           title: Padding(
             padding: const EdgeInsets.all(30),
             child: Text(
-              "All Feeds",
+              StringConstants.allFeeds.t(context),
               style: TextStyles.subtitle(),
             ),
           ),
@@ -30,15 +31,15 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
           height: getSize(context).height * 0.06,
           child: FloatingActionButton.extended(
             onPressed: () {
-              Navigator.pushNamed(context, RouteList.feedStepOne);
-             // Navigator.pushNamed(context, RouteList.selectDistricts);
+              //Navigator.pushNamed(context, RouteList.feedStepOne);
+              Navigator.pushNamed(context, RouteList.searchScreen);
             },
             icon: Icon(
               Icons.edit_outlined,
               color: AppColors.white,
             ),
             label: Text(
-              'Create',
+              StringConstants.create.t(context),
               style: TextStyles.body1(color: AppColors.white),
             ),
             backgroundColor: AppColors.app_primary_color,

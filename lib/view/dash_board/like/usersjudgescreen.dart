@@ -4,10 +4,20 @@ import '../../../common/constants/app_colors.dart';
 import '../../../core/api_mixin.dart';
 
 class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
-  const BottomUsersJudge({super.key});
-
+  const BottomUsersJudge({super.key,
+  required this.stringscolor,
+  required this.numberscolor,
+  required this.yescount,
+  required this.maybecount,
+  required this.nocount});
+final Color stringscolor;
+final Color numberscolor;
+final int yescount;
+final int nocount;
+final int maybecount;
   @override
   Widget build(BuildContext context) {
+
     return Container(
       height: getSize(context).height * 0.08,
       width: getSize(context).width * 0.9,
@@ -22,11 +32,10 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             pollsoptions(
-                "Yes!", "0", AppColors.border_color, AppColors.app_text_color),
-            pollsoptions("Maybe!", "0", AppColors.border_color,
-                AppColors.app_text_color),
-            pollsoptions("No!", '0', AppColors.app_text_color,
-                AppColors.app_primary_color)
+                data: "Yes!", number: yescount, ),
+            pollsoptions(data: "Maybe!", number: maybecount,),
+            pollsoptions(data:"No!" , number: nocount,stringcolor: stringscolor,numbercolors: numberscolor
+               )
           ],
         ),
       ),
@@ -34,7 +43,7 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
   }
 
   Widget pollsoptions(
-      String data, String number, Color? stringcolor, Color? numbercolors) {
+      {required data, required number, Color? stringcolor, Color? numbercolors}) {
     return Row(
       children: [
         Text(

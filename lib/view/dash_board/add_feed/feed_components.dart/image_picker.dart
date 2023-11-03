@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../widget/camera_components.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
-import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/image_constants.dart';

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';
@@ -67,7 +69,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                         Button(
                           width: (getSize(context).width * 0.4),
                           buttonHeight: (getSize(context).height * 0.06),
-                          text: 'Edit',
+                          text: StringConstants.edit.t(context),
                           btnTxtColor: value == 0
                               ? AppColors.white
                               : AppColors.app_primary_color,
@@ -86,7 +88,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                           width: (getSize(context).width * 0.4),
                           buttonHeight: (getSize(context).height * 0.06),
                           fontSize: 16,
-                          text: 'Submit',
+                          text: StringConstants.submit.t(context),
                           btnTxtColor: value == 1
                               ? AppColors.white
                               : AppColors.app_primary_color,

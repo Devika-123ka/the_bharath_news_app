@@ -27,7 +27,7 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
                   bottomRightRadius: Radius.circular(0),
                   placeHolder: "",
                   notification_update_time: constantData.UpdateTime[index]),
-              BottomUsersJudge(),
+              BottomUsersJudge(stringscolor: Colors.black,numberscolor: Colors.black12,yescount: 0,maybecount: 0,nocount: 0),
               addVertical(15)
             ],
           );

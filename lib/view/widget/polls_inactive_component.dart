@@ -20,7 +20,10 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
       this.placeHolder,
       required this.notification_update_time,
       required this.bottomLiftRadius,
-      required this.bottomRightRadius});
+      required this.bottomRightRadius,
+       required this.inactiveyescount,
+      required this.inactivemaybecount,
+      required this.inactivenocount});
 
   final String notificationTitle;
   final String writerName;
@@ -32,6 +35,9 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
   final String notification_update_time;
   final Radius bottomRightRadius;
   final Radius bottomLiftRadius;
+  final int inactiveyescount;
+  final int inactivenocount;
+  final int inactivemaybecount;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -130,7 +136,11 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
                 ],
               ),
             ),
-            BottomUsersJudge(),
+            BottomUsersJudge(stringscolor:AppColors.border_color,
+            numberscolor:AppColors.app_text_color,
+             yescount: inactiveyescount,
+            nocount: inactivenocount,
+            maybecount: inactivemaybecount,),
           ],
         ),
       ),

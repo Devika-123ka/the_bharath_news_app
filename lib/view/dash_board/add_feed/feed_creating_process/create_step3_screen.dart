@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../common/validations/validate_mixin.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
-import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../widget/appbar_widget.dart';
 import '../../../widget/button.dart';
@@ -46,21 +46,21 @@ class FeedStepThree extends StatelessWidget
                         AppColors.app_primary_color,
                         '1',
                         AppColors.app_primary_color,
-                        'Step 1'),
+                       StringConstants.stepOne.t(context)),
                     stepper(
                         AppColors.white,
                         AppColors.app_primary_color,
                         AppColors.app_primary_color,
                         '2',
                         AppColors.app_primary_color,
-                        'Step 2'),
+                        StringConstants.stepTwo.t(context)),
                     stepper(
                         AppColors.white,
                         AppColors.app_primary_color,
                         AppColors.app_primary_color,
                         '3',
                         AppColors.app_primary_color,
-                        'Step 3'),
+                        StringConstants.stepThree.t(context)),
                   ],
                 ),
                 addVertical(15),
@@ -82,9 +82,9 @@ class FeedStepThree extends StatelessWidget
                     controller: feedcontentviewmodel.createFeedTitle,
                     validator: (text) {
                       if (text!.split(' ').length > 20) {
-                        return 'Reached max words';
+                        return StringConstants.reachedMaxWords.t(context);
                       } else if (text.length == 0) {
-                        return 'Please Enter the Feed Title';
+                        return StringConstants.pleaseEnterTheFeedContent.t(context);
                       }
                       return null;
                     },
@@ -114,9 +114,9 @@ class FeedStepThree extends StatelessWidget
                     controller: feedcontentviewmodel.createFeedSubTitle,
                     validator: (text) {
                       if (text!.split(' ').length > 60) {
-                        return 'Reached max words';
+                        return StringConstants.reachedMaxWords.t(context);
                       } else if (text.length == 0) {
-                        return 'Please Enter the Feed Content';
+                        return StringConstants.pleaseEnterTheFeedContent.t(context);
                       }
                       return null;
                     },
@@ -158,7 +158,7 @@ class FeedStepThree extends StatelessWidget
                     Button(
                       width: (getSize(context).width * 0.4),
                       buttonHeight: (getSize(context).height * 0.06),
-                      text: 'Back',
+                      text: StringConstants.back.t(context),
                       btnTxtColor: value == 0
                           ? AppColors.white
                           : AppColors.app_primary_color,
@@ -177,7 +177,7 @@ class FeedStepThree extends StatelessWidget
                       width: (getSize(context).width * 0.4),
                       buttonHeight: (getSize(context).height * 0.06),
                       fontSize: 16,
-                      text: 'Preview',
+                      text: StringConstants.preview.t(context),
                       btnTxtColor: value == 1
                           ? AppColors.white
                           : AppColors.app_primary_color,
