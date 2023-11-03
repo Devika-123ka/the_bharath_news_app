@@ -117,6 +117,9 @@ class NewsPost {
   String? createdById;
   int? likeCount;
   bool? isLike;
+  int? yesVotesCount;
+  int? noVotesCount;
+  int? maybeVotesCount;
   User? user;
 
   NewsPost(
@@ -134,6 +137,9 @@ class NewsPost {
       this.createdById,
       this.likeCount,
       this.isLike,
+      this.yesVotesCount,
+      this.noVotesCount,
+      this.maybeVotesCount,
       this.user});
 
   NewsPost.fromJson(Map<String, dynamic> json) {
@@ -151,6 +157,9 @@ class NewsPost {
     createdById = json['createdById'];
     likeCount = json['likeCount'];
     isLike = json['isLike'];
+     yesVotesCount = json['yesVotesCount'];
+    noVotesCount = json['noVotesCount'];
+    maybeVotesCount = json['maybeVotesCount'];
     user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
 
@@ -170,6 +179,9 @@ class NewsPost {
     data['createdById'] = this.createdById;
     data['likeCount'] = this.likeCount;
     data['isLike'] = this.isLike;
+    data['yesVotesCount'] = this.yesVotesCount;
+    data['noVotesCount'] = this.noVotesCount;
+    data['maybeVotesCount'] = this.maybeVotesCount;
     if (this.user != null) {
       data['user'] = this.user!.toJson();
     }

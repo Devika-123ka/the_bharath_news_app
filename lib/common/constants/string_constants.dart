@@ -115,7 +115,7 @@ class StringConstants {
   static const String step3 = "step3";
   static const String selectFeedType = "selectFeedType";
   static const String newFeedorpol = "newFeedorpol";
-  static const String selectStage = "selectStage";
+  static const String selectState = "selectState";
   static const String andhraPradesh = "andhraPradesh";
   static const String telangana = "telangana";
   static const String telanganaOrAndhraPradesh = "telanganaOrAndhraPradesh";
@@ -157,4 +157,24 @@ class StringConstants {
   static const String postCreatedSuccessfully='postCreatedSuccessfully';
   static const String PostPollwewillverifyandactivateandpublishIfyourposthaveanyunwantedinformationitwillnotpublishandinactive='PostPollwewillverifyandactivateandpublishIfyourposthaveanyunwantedinformationitwillnotpublishandinactive';
   static const String noLikes='noLikes';
+  static const String noNotifications='noNotifications';
+  static const String by='by';
+  static const String setBackgroundImage='setBackgroundImage';
+  static const String contactUs='contactUs';
+  static const String logOut='logOut';
+  static const String termsAndConditions='termsAndConditions';
+  static const String searchNEWS='searchNEWS';
+  static const String pleaseSelectFeedType='pleaseSelectFeedType';
+  static const String pleaseSelectState='pleaseSelectState';
+  static const String pleaseSelectDistrict='pleaseSelectDistrict';
+  static const String pleaseSelectCategory='pleaseSelectCategory';
+  static const String profileUpdatedSuccessfully='profileUpdatedSuccessfully';
+  static const String youCanEditAnytimeIfYouNeed='youCanEditAnytimeIfYouNeed';
+  static const String pleaseSelectAnOptionFromBelowToGetTheImage='pleaseSelectAnOptionFromBelowToGetTheImage';
+  static const String camera='camera';
+  static const String gallery='gallery';
+  static const String loadingPleaseWait='loadingPleaseWait';
+  static const String areYourSureYouWantToLogout='areYourSureYouWantToLogout';
+  static const String oK='oK';
+  static const String cancel='cancel';
 }

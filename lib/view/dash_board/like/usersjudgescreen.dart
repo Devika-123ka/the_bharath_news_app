@@ -5,13 +5,21 @@ import '../../../core/api_mixin.dart';
 
 class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
   const BottomUsersJudge({super.key,
-  required this.stringscolor,
-  required this.numberscolor,
+  required this.nostringscolor,
+  required this.nonumberscolor,
+  required this.yesstringscolor,
+  required this.yesnumberscolor,
+  required this.maybestringscolor,
+  required this.maybenumberscolor,
   required this.yescount,
   required this.maybecount,
   required this.nocount});
-final Color stringscolor;
-final Color numberscolor;
+final Color nostringscolor;
+final Color nonumberscolor;
+final Color maybestringscolor;
+final Color maybenumberscolor;
+final Color yesstringscolor;
+final Color yesnumberscolor;
 final int yescount;
 final int nocount;
 final int maybecount;
@@ -32,9 +40,9 @@ final int maybecount;
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             pollsoptions(
-                data: "Yes!", number: yescount, ),
-            pollsoptions(data: "Maybe!", number: maybecount,),
-            pollsoptions(data:"No!" , number: nocount,stringcolor: stringscolor,numbercolors: numberscolor
+                data: "Yes!", number: yescount,stringcolor:yesstringscolor,numbercolors:yesnumberscolor   ),
+            pollsoptions(data: "Maybe!", number: maybecount,stringcolor: maybestringscolor,numbercolors:maybenumberscolor),
+            pollsoptions(data:"No!" , number: nocount,stringcolor: nostringscolor,numbercolors: nonumberscolor
                )
           ],
         ),
@@ -43,7 +51,7 @@ final int maybecount;
   }
 
   Widget pollsoptions(
-      {required data, required number, Color? stringcolor, Color? numbercolors}) {
+      {required data, required int number, Color? stringcolor, Color? numbercolors}) {
     return Row(
       children: [
         Text(
@@ -54,7 +62,7 @@ final int maybecount;
               fontWeight: FontWeight.w500),
         ),
         addHorizontal(10),
-        Text(number,
+        Text("${number}",
             style: TextStyle(color: numbercolors ?? AppColors.app_text_color)),
       ],
     );

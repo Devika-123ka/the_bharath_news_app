@@ -92,7 +92,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                       },
                     )),
             addVertical(10),
-            titleHeading(StringConstants.selectStage.t(context)),
+            titleHeading(StringConstants.selectState.t(context)),
             addVertical(8),
             ValueListenableBuilder(
                 valueListenable: addStatesViewmodel.statevalueNotifier,
@@ -105,7 +105,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                                 value: e.state,
                               ))
                           .toList(),
-                      hintText: StringConstants.selectStage.t(context),
+                      hintText: StringConstants.selectState.t(context),
                       onChanged: (v) {
                         addStatesViewmodel.statevalueNotifier.value =
                             v as String?;

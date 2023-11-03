@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:the_bharat_news_app/common/constants/app_colors.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import 'package:the_bharat_news_app/core/api_mixin.dart';
 import 'package:the_bharat_news_app/view/widget/appbar_widget.dart';
 import 'package:the_bharat_news_app/view/widget/text_field.dart';
@@ -11,7 +13,7 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers{
   Widget build(BuildContext context) {
   return Scaffold(
     backgroundColor: AppColors.app_bgcolor,
-    appBar: AppBarWidget(title: 'Search NEWS'),
+    appBar: AppBarWidget(title: StringConstants.searchNEWS.t(context)),
     body: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -21,7 +23,7 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers{
                         isfilled: true,
                         fillcolor: AppColors.white,
                         keyboardType: TextInputType.name,
-                        hintText: 'Search',
+                        hintText: StringConstants.search.t(context),
                         hintstyle: TextStyles.body2(
                             color: AppColors.app_text_color.withOpacity(0.6)),
                         prefixIcon: Row(

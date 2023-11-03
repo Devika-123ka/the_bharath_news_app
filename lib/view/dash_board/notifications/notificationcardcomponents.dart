@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -92,7 +94,7 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                     RichText(
                         text: TextSpan(children: [
                       TextSpan(
-                        text: "By  ",
+                        text: StringConstants.by.t(context),
                         style: TextStyles.body1(
                             fontWeight: FontWeight.normal,
                             color: AppColors.app_text_color,

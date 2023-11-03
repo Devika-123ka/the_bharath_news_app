@@ -153,9 +153,28 @@
     "proceed":"Proceed",
     "postCreatedSuccessfully":"Post Created Successfully",
     "PostPollwewillverifyandactivateandpublishIfyourposthaveanyunwantedinformationitwillnotpublishandinactive":"Post / Poll, we will verify and activate and publish. If your post have any unwanted information it will not publish and inactive",
-    "noLikes":"No likes"
-    
-    
+    "noLikes":"No likes",
+    "noNotifications":"No Notifications",
+    "by":"By  ",
+    "setBackgroundImage":"Set background image",
+    "contactUs":"Contact Us",
+    "logOut":"Log Out",
+    "termsAndConditions":"Terms And Conditions",
+    "searchNEWS":"Search NEWS",
+    "pleaseSelectFeedType":"Please select feed type",
+    "pleaseSelectState":"Please select state",
+    "pleaseSelectDistrict":"Please select district",
+    "pleaseSelectCategory":"Please select category",
+    "kYCUpdatedSuccessfully":"KYC updated Successfully",
+   "profileUpdatedSuccessfully":"Profile Updated Successfully",
+   "youCanEditAnytimeIfYouNeed":"You can edit anytime if you need.",
+   "pleaseSelectAnOptionFromBelowToGetTheImage":"Please select an option from below to get the image",
+   "camera":"Camera",
+   "gallery":"Gallery",
+   "loadingPleaseWait":"Loading,please wait...",
+   "areYourSureYouWantToLogout":"Are your sure you want to logout?",
+   "oK":"OK",
+   "cancel":"Cancel"
 
   
     
