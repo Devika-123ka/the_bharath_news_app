@@ -12,7 +12,6 @@ class BottomContent extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        
         width: getSize(context).width * 0.92,
         height: getSize(context).height * 0.08,
         color: AppColors.white,
