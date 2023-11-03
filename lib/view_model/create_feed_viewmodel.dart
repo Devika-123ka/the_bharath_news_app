@@ -56,6 +56,24 @@ class CreateFeedViewModel extends ChangeNotifier {
       } else {}
     } catch (e) {}
   }
+  //  selectVideos() async{
+  //    FilePickerResult? result=  await FilePicker.platform.pickFiles(
+  //      type: FileType.video,
+  //      allowMultiple: false,
+  //    );
+  // }
+  // selectVideo() async {
+  //   FilePickerResult? result = await FilePicker.platform.pickFiles(
+  //     type: FileType.video,
+  //     allowMultiple: false,
+  //   );
+  //   if (result != null) {
+  //     final videoFile = result.files.single.bytes;
+  //     _videoBytesNotifier.value = videoFile;
+  //     // _videoPlayerController =
+  //     //     VideoPlayerController.contentUri(videoFile as Uri);
+  //   }
+  // }
 
   Future uploadFeedImg(BuildContext context) async {
     Loaders.circularShowLoader(context);

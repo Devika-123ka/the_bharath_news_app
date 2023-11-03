@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
@@ -11,6 +10,7 @@ import '../add_feed/add_feed_screen.dart';
 import '../like/like_screens.dart';
 import '../notifications/notification_screen.dart';
 import '../profile/profile_screen.dart';
+import 'feed_like_share_component.dart';
 
 // ignore: must_be_immutable
 class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
@@ -85,7 +85,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
                 ),
               ],
             )
-          : SizedBox(),
+          : FeedLikeShareComponent(hours: '23hrs', likescount: 'Likes',),
       body: screens[currentScreenIndex],
     );
   }

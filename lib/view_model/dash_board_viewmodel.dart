@@ -24,7 +24,7 @@ class DashBoardViewModel extends ChangeNotifier {
     getAllFeeds();
   }
   void toggleBottomNavigationBar() {
-    isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
+    isBottomNavigationBarVisible=!isBottomNavigationBarVisible;
     notifyListeners();
     print(isBottomNavigationBarVisible);
   }

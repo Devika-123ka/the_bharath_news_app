@@ -77,4 +77,7 @@ class constantData {
 
   static const List<dynamic> gender = ["Male", "Female", "Other"];
   static const List<String> thumbnailtype = ["Image", "Video"];
+
+  static const List<String> reportsData=["Report NEWS","Not NEWS","Copyright","Sexual content", "Violent or repulsive content",
+ " Hateful or abusive content", "Harmful or dangerous acts","Misinformation","Child abuse","Legal issue" ,"Promotes terrorism","Spam or misleading"];
 }
