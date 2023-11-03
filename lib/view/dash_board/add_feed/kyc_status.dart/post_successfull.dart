@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../core/api_mixin.dart';
@@ -15,8 +17,8 @@ class PostCreatedSuccessScreen extends StatelessWidget with BaseContextHelpers{
    return SafeArea(
      child: Scaffold(
       backgroundColor: AppColors.white,
-      body: DialogueBoxComponent(title:'Post Created Successfully',
-       subtitle: 'Post / Poll, we will verify and activate and publish. If your post have any unwanted information it will not publish and inactive.',
+      body: DialogueBoxComponent(title:StringConstants.postCreatedSuccessfully.t(context),
+       subtitle: StringConstants.PostPollwewillverifyandactivateandpublishIfyourposthaveanyunwantedinformationitwillnotpublishandinactive.t(context),
       images: ImageConstants.kycSuccessful,
       )
      ),

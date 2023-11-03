@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/string_constants.dart';
-import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../view_model/all_feeds_viewmodel.dart';
 import '../../../widget/button.dart';
@@ -81,7 +80,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
           builder: (context, value, child) => selecteButtonNotifier.value == 0
               ? Expanded(
                   child: allFeedViewModel.pollsActiveList.isEmpty
-                      ? Center(child: Text("No Data Found"))
+                      ? Center(child: Text(StringConstants.noDataFound.t(context)))
                       : ListView.builder(
                           itemCount:
                               allFeedViewModel.pollsActiveList.length,
@@ -103,14 +102,17 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                                   bottomRightRadius: Radius.circular(20),
                                   notification_update_time:
                                       Jiffy.parse(obj.createdAt ?? '')
-                                          .fromNow()),
+                                          .fromNow(),
+                                  activeyescount: obj.yesVotesCount??0,
+                                  activemaybecount: obj.maybeVotesCount??0,
+                                  activenocount: obj.noVotesCount??0),
                             );
                           }),
                         ),
                 )
               : Expanded(
                   child: allFeedViewModel.pollsInActiveList.isEmpty
-                      ? Center(child: Text("No Data Found"))
+                      ? Center(child: Text(StringConstants.noDataFound.t(context)))
                       : ListView.builder(
                           itemCount:
                               allFeedViewModel.pollsInActiveList.length,
@@ -132,7 +134,10 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                                   bottomRightRadius: Radius.circular(20),
                                   notification_update_time:
                                       Jiffy.parse(obj.createdAt ?? '')
-                                          .fromNow()),
+                                          .fromNow(),
+                                  inactiveyescount: obj.yesVotesCount??0,
+                                  inactivemaybecount: obj.maybeVotesCount??0,
+                                  inactivenocount:  obj.noVotesCount??0),
                             );
                           }),
                         ),

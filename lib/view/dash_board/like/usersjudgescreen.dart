@@ -4,10 +4,28 @@ import '../../../common/constants/app_colors.dart';
 import '../../../core/api_mixin.dart';
 
 class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
-  const BottomUsersJudge({super.key});
-
+  const BottomUsersJudge({super.key,
+  required this.nostringscolor,
+  required this.nonumberscolor,
+  required this.yesstringscolor,
+  required this.yesnumberscolor,
+  required this.maybestringscolor,
+  required this.maybenumberscolor,
+  required this.yescount,
+  required this.maybecount,
+  required this.nocount});
+final Color nostringscolor;
+final Color nonumberscolor;
+final Color maybestringscolor;
+final Color maybenumberscolor;
+final Color yesstringscolor;
+final Color yesnumberscolor;
+final int yescount;
+final int nocount;
+final int maybecount;
   @override
   Widget build(BuildContext context) {
+
     return Container(
       height: getSize(context).height * 0.08,
       width: getSize(context).width * 0.9,
@@ -22,11 +40,10 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             pollsoptions(
-                "Yes!", "0", AppColors.border_color, AppColors.app_text_color),
-            pollsoptions("Maybe!", "0", AppColors.border_color,
-                AppColors.app_text_color),
-            pollsoptions("No!", '0', AppColors.app_text_color,
-                AppColors.app_primary_color)
+                data: "Yes!", number: yescount,stringcolor:yesstringscolor,numbercolors:yesnumberscolor   ),
+            pollsoptions(data: "Maybe!", number: maybecount,stringcolor: maybestringscolor,numbercolors:maybenumberscolor),
+            pollsoptions(data:"No!" , number: nocount,stringcolor: nostringscolor,numbercolors: nonumberscolor
+               )
           ],
         ),
       ),
@@ -34,7 +51,7 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
   }
 
   Widget pollsoptions(
-      String data, String number, Color? stringcolor, Color? numbercolors) {
+      {required data, required int number, Color? stringcolor, Color? numbercolors}) {
     return Row(
       children: [
         Text(
@@ -45,7 +62,7 @@ class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
               fontWeight: FontWeight.w500),
         ),
         addHorizontal(10),
-        Text(number,
+        Text("${number}",
             style: TextStyle(color: numbercolors ?? AppColors.app_text_color)),
       ],
     );

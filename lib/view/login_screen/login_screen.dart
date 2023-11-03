@@ -152,7 +152,7 @@ class LoginScreen extends StatelessWidget
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => WedViewScreen(
-                                            title: 'Terms And Conditions',
+                                            title: StringConstants.termsAndConditions.t(context),
                                             uri:
                                                 ApiConstants.termsandconditions,
                                           )));

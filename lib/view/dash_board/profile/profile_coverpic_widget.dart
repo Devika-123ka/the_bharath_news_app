@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
@@ -53,7 +55,7 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                           child: Align(
                             alignment: Alignment.topLeft,
                             child: Text(
-                              'Set background image',
+                              StringConstants.setBackgroundImage.t(context),
                               style: TextStyles.caption2(
                                   color: AppColors.app_text_color
                                       .withOpacity(0.5)),

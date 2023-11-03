@@ -31,7 +31,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
         },
         child: notificationviewmodel.notificationList.isEmpty
             ? Center(
-                child: Text('No Notifications'),
+                child: Text(StringConstants.noNotifications.t(context)),
               )
         : ListView.builder(
         itemCount: notificationviewmodel.notificationList.length,
@@ -51,6 +51,9 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
               bottomLiftRadius: Radius.circular(20),
               bottomRightRadius: Radius.circular(20),
               notification_update_time: Jiffy.parse(objj.createdAt??'').fromNow(),
+              yescount: objj.newsPost?.yesVotesCount??0,
+              maybecount: objj.newsPost?.maybeVotesCount??0,
+              nocount: objj.newsPost?.noVotesCount??0,
             ),
           );
         }),

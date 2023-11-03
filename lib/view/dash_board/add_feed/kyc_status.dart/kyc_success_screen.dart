@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../widget/button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/text_styles.dart';
@@ -40,12 +42,12 @@ class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
                     ),
                     addVertical(15),
                     Text(
-                      'KYC Verified Successfully',
+                      StringConstants.kYCVerifiedSuccessfully.t(context),
                       style: TextStyles.body1(
                           fontWeight: FontWeight.bold, fontSize: 20),
                     ),
                     Text(
-                      'Your Aadhaar card verify, Now your journalist profile is active now you can start posting the NEWS and Poll.',
+                      StringConstants.yourAadhaarcardverifyNowyourjournalistprofileisactivenowyoucanstartpostingtheNEWSandPoll.t(context),
                       style: TextStyles.body2(
                           fontSize: 14,
                           fontWeight: FontWeight.normal,
@@ -54,19 +56,19 @@ class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
                     ),
                     addVertical(10),
                     Button(
-                        text: 'Proceed', width: getSize(context).width * 0.4,
+                        text: StringConstants.proceed.t(context), width: getSize(context).width * 0.4,
                         onPressed: () {
                           _kycDetailsVm.kycRoleTypeUpdate(context);
                         },),
                     addVertical(15),
                     RichText(
                       text: TextSpan(
-                        text: 'Need help? Email: ',
+                        text: StringConstants.needHelpContactUs.t(context),
                         style: TextStyles.body4(
                             color: AppColors.app_text_color.withOpacity(0.9)),
                         children: <TextSpan>[
                           TextSpan(
-                            text: "help@thebharatnews.in",
+                            text: StringConstants.helpthebharatnewsin.t(context),
                             style: TextStyles.body4(
                                 fontSize: 12,
                                 color: AppColors.app_primary_color),

@@ -41,7 +41,7 @@ class _ResendOtpTimerState extends State<ResendOtpTimer> {
           },
           child: Text(
             enableResend
-                ? 'Resend code'
+                ? StringConstants.resendCode.t(context)
                 : '00:${secondsRemaining.toString().padLeft(2, "0")}',
             style: TextStyles.body4(
                 color: AppColors.blue,

@@ -1,6 +1,8 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../../common/constants/app_colors.dart';
 
@@ -21,7 +23,7 @@ class LoadingWidget extends StatelessWidget {
         SizedBox(
           width: 20,
         ),
-        Text(message ?? "Loading,please wait...")
+        Text(message ?? StringConstants.loadingPleaseWait.t(context))
       ],
     ));
   }

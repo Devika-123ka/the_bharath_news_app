@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -33,7 +35,7 @@ class CameraBottomSheetDesign extends StatelessWidget with BaseContextHelpers {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                'Please select an option from below to get the image',
+                StringConstants.pleaseSelectAnOptionFromBelowToGetTheImage.t(context),
                 style: TextStyles.subtitle(),
                 textAlign: TextAlign.center,
               ),
@@ -60,12 +62,12 @@ class CameraBottomSheetDesign extends StatelessWidget with BaseContextHelpers {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Camera',
+                    StringConstants.camera.t(context),
                     style: TextStyles.body1(),
                   ),
                   addHorizontal(50),
                   Text(
-                    'Gallery',
+                    StringConstants.gallery.t(context),
                     style: TextStyles.body1(),
                   )
                 ],
