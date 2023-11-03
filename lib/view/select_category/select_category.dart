@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/extenstions/string_extenstions.dart';
@@ -20,6 +19,7 @@ class SelectedCategory extends StatelessWidget with BaseContextHelpers {
     'Health',
   ];
   TextEditingController searchController = TextEditingController();
+  Set<String> selectedItems = Set<String>();
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +58,12 @@ class SelectedCategory extends StatelessWidget with BaseContextHelpers {
                           value: obj,
                           groupValue: value,
                           onChanged: (selectedObj) {
-                            selectedCategory.value = selectedObj!;
+                           selectedCategory.value = selectedObj!;
+                          /* if (selectedItems.contains(item)) {
+                                 selectedItems.remove(item);
+                                      } else {
+                           selectedItems.add(item);
+                             }*/
                           },
                         ),
                       );

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../common/constants/route_constant.dart';
 import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
@@ -45,11 +47,11 @@ class KycDetailsUpdate extends ChangeNotifier {
       print(result.message);
       message = result.message ?? "";
       sucessAlertPopUp(context,
-          title: 'KYC updated Successfully',
+          title: StringConstants.kYCVerifiedSuccessfully.t(context),
           subtitle:
-              'We will verify your Aadhaar card and we will update you soon to active your journalist profile.',
-          richtext1: 'Need help? Email: ',
-          richText2: 'help@thebharatnews.in', backNavigtion: () {
+              StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile,
+          richtext1: StringConstants.needhelpEmail.t(context),
+          richText2: StringConstants.helpthebharatnewsin.t(context), backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
       });
       getProfileDetails();

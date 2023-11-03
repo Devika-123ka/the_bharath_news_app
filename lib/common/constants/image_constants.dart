@@ -26,6 +26,9 @@ class ImageConstants {
   static const String gallerylogo = 'assets/png/Component 306 – 1.png';
   static const String profilegallerylogo = 'assets/png/gallerylogo.png';
   static const String loaderimage = "assets/png/noimageloader.png";
+  static const String dislikeloge='assets/png/Symbols.png';
+  static const String yesvotelogo="assets/png/yesicon.png";
+  static const String maybevotelogo="assets/png/maybeicon.png";
 
   // SVG
   static const String englishlang = "assets/svg/englishlang.svg";

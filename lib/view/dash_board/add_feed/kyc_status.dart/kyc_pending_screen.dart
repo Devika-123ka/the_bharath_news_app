@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../widget/alert_dialogue_box_component.dart';
 import '../../../../common/constants/image_constants.dart';
@@ -9,11 +11,11 @@ class KycPendingScreen extends StatelessWidget with BaseContextHelpers{
   Widget build(BuildContext context) {
    return SafeArea(
      child: Scaffold(
-      body: DialogueBoxComponent(title:'Your KYC pending',
-       subtitle: "We will verify your Aadhaar card and we will update you soon to active your journalist profile.",
+      body: DialogueBoxComponent(title:StringConstants.yourKYCPending.t(context),
+       subtitle: StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
       images: ImageConstants.kycpendinglogo,
-      richtext1:'Need help? Email:',
-      richText2: 'help@thebharatnews.in', )
+      richtext1:StringConstants.needhelpEmail.t(context),
+      richText2: StringConstants.helpthebharatnewsin.t(context), )
      ),
    );
   }

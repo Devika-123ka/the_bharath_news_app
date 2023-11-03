@@ -1,11 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 import '../../core/api_mixin.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/text_styles.dart';
+import '../../view_model/all_feeds_viewmodel.dart';
 import '../dash_board/like/usersjudgescreen.dart';
 
 class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
@@ -20,7 +21,10 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
       this.placeHolder,
       required this.notification_update_time,
       required this.bottomLiftRadius,
-      required this.bottomRightRadius});
+      required this.bottomRightRadius,
+      required this.activeyescount,
+      required this.activemaybecount,
+      required this.activenocount});
 
   final String notificationTitle;
   final String writerName;
@@ -32,8 +36,12 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
   final String notification_update_time;
   final Radius bottomRightRadius;
   final Radius bottomLiftRadius;
+  final int activeyescount;
+  final int activenocount;
+  final int activemaybecount;
   @override
   Widget build(BuildContext context) {
+    final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: 18,
@@ -110,28 +118,20 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                         Row(
                           children: [
                             Image.asset(
-                              favoriteImage,
-                              height: getSize(context).height * 0.02,
-                              width: getSize(context).height * 0.02,
-                            ),
-                            addHorizontal(2),
-                            Text(like),
-                            Spacer(),
-                            Image.asset(
                               timeImage,
                               height: getSize(context).height * 0.02,
                               width: getSize(context).height * 0.02,
                             ),
-                            addHorizontal(2),
+                            addHorizontal(8),
                             Text(notification_update_time),
-                            addHorizontal(2),
+                            Spacer(),
                             SvgPicture.asset(
                               ImageConstants.checkcircle,
                               fit: BoxFit.fitWidth,
                               height: getSize(context).height * 0.02,
                               width: getSize(context).height * 0.02,
                             ),
-                            
+                             addHorizontal(5),
                           ],
                         ),
                       ],
@@ -140,7 +140,21 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                 ],
               ),
             ),
-            BottomUsersJudge(),
+        Column(
+              children: allFeedViewModel.pollsActiveList.map((e) => e.feedType=="Poll"?
+              BottomUsersJudge(nostringscolor:e.feedType=='Poll'? AppColors.app_primary_color:AppColors.border_color,
+                nonumberscolor:e.feedType=='Poll'? AppColors.app_primary_color:AppColors.app_text_color ,
+                maybenumberscolor: e.feedType=='Poll'? AppColors.app_primary_color:AppColors.app_text_color ,
+                maybestringscolor: e.feedType=='Poll'? AppColors.app_primary_color:AppColors.border_color ,
+                yesnumberscolor: e.feedType=='Poll'? AppColors.app_primary_color:AppColors.app_text_color ,
+                yesstringscolor: e.feedType=='Poll'? AppColors.app_primary_color:AppColors.border_color  ,
+                yescount: activeyescount,
+                nocount: activenocount,
+                maybecount: activemaybecount,):SizedBox()
+              ,).toList(),
+                
+              
+            ),
           ],
         ),
       ),

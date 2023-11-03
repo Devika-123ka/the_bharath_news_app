@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/feed_creating_process/preview_screen.dart';
-import 'package:the_bharat_news_app/view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
-
+import 'view/dash_board/add_feed/feed_creating_process/preview_screen.dart';
+import 'view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
+import 'view/search_screen/searchscreen.dart';
 import 'common/constants/route_constant.dart';
 import 'view/dash_board/add_feed/all_feed/created_feed_screen.dart';
 import 'view/dash_board/add_feed/all_feed/feed_creating_screen.dart';
@@ -50,6 +50,8 @@ class Routes {
       RouteList.newFeed: (context) => PreviewScreen(),
       RouteList.postCreatedSuccessScreen: (context) =>
           PostCreatedSuccessScreen(),
+      RouteList.searchScreen: (context) => SearchScreen(),
+          
     };
   }
 }

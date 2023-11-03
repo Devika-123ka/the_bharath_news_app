@@ -1,16 +1,12 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-
 import 'package:provider/provider.dart';
-
 import '../utils/alert_dialog.dart';
 import '../utils/loaders.dart';
-
 import '../data/local_storage.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/sent_otp_entity.dart';
 import '../models/Entity/verify_otp_entity.dart';
-
 import '../repository/auth_repository.dart';
 import 'dash_board_viewmodel.dart';
 import 'likes_view_model.dart';

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../common/constants/image_constants.dart';
@@ -11,11 +13,11 @@ class KycBlockedScreen extends StatelessWidget with BaseContextHelpers{
    return SafeArea(
      child: Scaffold(
       backgroundColor: AppColors.white,
-      body: DialogueBoxComponent(title:'Your Account is Blocked',
-       subtitle:  "Your account got blocked due to unwanted news posted in the application.",
+      body: DialogueBoxComponent(title:StringConstants.yourAccountisBlocked.t(context),
+       subtitle:  StringConstants.YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication.t(context),
       images: ImageConstants.accountblockedlogo,
-      richtext1:'Need help? Email:',
-      richText2: 'help@thebharatnews.in', )
+      richtext1:StringConstants.needHelpContactUs.t(context),
+      richText2: StringConstants.helpthebharatnewsin.t(context), )
      ),
    );
   }

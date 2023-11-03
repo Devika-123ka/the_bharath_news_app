@@ -174,7 +174,7 @@ class ProfileScreen extends StatelessWidget
                                               value: e,
                                             ))
                                         .toList(),
-                                    hintText: "Select Gender",
+                                    hintText: StringConstants.selectGender.t(context),
                                     onChanged: (v) {
                                       profileViewModel.genderNotifier.value =
                                           v as String?;
@@ -225,17 +225,17 @@ class ProfileScreen extends StatelessWidget
                                         )));
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
-                          _listTile('Contact Us', () {
+                          _listTile(StringConstants.contactUs.t(context), () {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: 'Contact Us',
+                                          title: StringConstants.contactUs.t(context),
                                           uri: ApiConstants.contactUs,
                                         )));
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
-                          _listTile("Log Out", () {
+                          _listTile(StringConstants.logOut.t(context), () {
                             profileViewModel.imageFileList.clear();
                             profileViewModel.coverImgList.clear();
                             logoutWidget(context);

@@ -113,7 +113,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                                 Icons.favorite_outline_outlined,
                                 color: AppColors.app_text_color,
                               ),
-                        addHorizontal(8),
+                        addHorizontal(6),
                         Text(like),
                         Spacer(),
                         Image.asset(
@@ -121,7 +121,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                           height: getSize(context).height * 0.02,
                           width: getSize(context).height * 0.02,
                         ),
-                        addHorizontal(8),
+                        addHorizontal(6),
                         Text(notification_update_time),
                         addHorizontal(8),
                         SvgPicture.asset(

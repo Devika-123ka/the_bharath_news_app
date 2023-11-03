@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/string_constants.dart';
-import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../view_model/all_feeds_viewmodel.dart';
 import '../../../widget/active_feeds_component.dart';
@@ -78,7 +77,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
         builder: (context, value, child) => selecteButtonNotifier.value == 0
             ? Expanded(
                 child: allFeedViewModel.feedNewsActiveList.isEmpty
-                    ? Center(child: Text("No Data Found"))
+                    ? Center(child: Text(StringConstants.noDataFound.t(context)))
                     : ListView.builder(
                         itemCount: allFeedViewModel.feedNewsActiveList.length,
                         itemBuilder: ((context, index) {
@@ -92,7 +91,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                                 writerName:
                                     '${obj.user?.displayName ?? ''} ',
                                 isLike: obj.isLike ?? false,
-                                like: '${obj.likeCount} like',
+                                like: '${obj.likeCount} like(s)',
                                 timeImage: ImageConstants.clockpng,
                                 gallery: obj.thumbNail ?? '',
                                 placeHolder: '',
@@ -106,7 +105,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
               )
             : Expanded(
                 child: allFeedViewModel.feedNewsInActiveList.isEmpty
-                    ? Center(child: Text("No Data Found"))
+                    ? Center(child: Text(StringConstants.noDataFound.t(context)))
                     : ListView.builder(
                         itemCount: allFeedViewModel.feedNewsInActiveList.length,
                         itemBuilder: ((context, index) {
@@ -120,7 +119,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                                 writerName:
                                     '${obj.user?.displayName ?? ''} ',
                                 favoriteImage: ImageConstants.redheart,
-                                like: '${obj.likeCount} like',
+                                like: '${obj.likeCount} like(s)',
                                 timeImage: ImageConstants.clockpng,
                                 gallery: obj.thumbNail ?? '',
                                 placeHolder: '',

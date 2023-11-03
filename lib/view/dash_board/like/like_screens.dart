@@ -39,7 +39,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
         },
         child: likesViewModel.likeList.isEmpty
             ? Center(
-                child: Text('No likes'),
+                child: Text(StringConstants.noLikes.t(context)),
               )
             : ListView.builder(
                 itemCount: likesViewModel.likeList.length,

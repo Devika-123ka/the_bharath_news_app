@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../../../../utils/sucess_alert_dialog.dart';
 import '../feed_components.dart/image_picker.dart';
@@ -11,7 +12,6 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
-import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../widget/appbar_widget.dart';
 import '../../../widget/drop_down_component.dart';
@@ -46,21 +46,21 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                         AppColors.app_primary_color,
                         '1',
                         AppColors.app_primary_color,
-                        'Step 1'),
+                        StringConstants.stepOne.t(context)),
                     stepper(
                         AppColors.white,
                         AppColors.app_primary_color,
                         AppColors.app_primary_color,
                         '2',
                         AppColors.app_primary_color,
-                        'Step 2'),
+                        StringConstants.stepTwo.t(context)),
                     stepper(
                         AppColors.border_color.withOpacity(0.3),
                         AppColors.circular_avatar_color,
                         AppColors.border_color.withOpacity(0.3),
                         '3',
                         AppColors.circular_avatar_color,
-                        'Step 3'),
+                        StringConstants.stepThree.t(context)),
                   ],
                 ),
                 addVertical(15),
@@ -119,7 +119,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                     Button(
                       width: (getSize(context).width * 0.4),
                       buttonHeight: (getSize(context).height * 0.06),
-                      text: 'Back',
+                      text: StringConstants.back.t(context),
                       btnTxtColor: value == 0
                           ? AppColors.white
                           : AppColors.app_primary_color,
@@ -137,7 +137,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                       width: (getSize(context).width * 0.4),
                       buttonHeight: (getSize(context).height * 0.06),
                       fontSize: 16,
-                      text: 'Next',
+                      text: StringConstants.next.t(context),
                       btnTxtColor: value == 1
                           ? AppColors.white
                           : AppColors.app_primary_color,
@@ -149,7 +149,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                         selecteButtonNotifier.value = 1;
                         if (createFeedViewmodel.feedImageList.isEmpty) {
                           showSnackBarMessage(
-                              context, "Please select thumbnail");
+                              context, StringConstants.Pleaseselectthumbnail.t(context));
                         } else {
                           createFeedViewmodel.uploadFeedImg(context);
                         }
@@ -173,7 +173,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
             NewFeedThumbnail(),
             addVertical(14),
             FeedVideo(
-              linktitle: 'Link',
+              linktitle: StringConstants.link.t(context),
             ),
           ],
         );

@@ -48,6 +48,9 @@ class ActiveResponse {
   int? sharesCount;
   bool? isLike;
   User? user;
+  int? yesVotesCount;
+  int? noVotesCount;
+  int? maybeVotesCount;
 
   ActiveResponse(
       {this.id,
@@ -65,7 +68,11 @@ class ActiveResponse {
       this.likeCount,
       this.sharesCount,
       this.isLike,
-      this.user});
+       this.yesVotesCount,
+      this.noVotesCount,
+      this.maybeVotesCount,
+      this.user,
+       });
 
   ActiveResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -83,6 +90,9 @@ class ActiveResponse {
     likeCount = json['likeCount'];
     sharesCount = json['sharesCount'];
     isLike = json['isLike'];
+     yesVotesCount = json['yesVotesCount'];
+    noVotesCount = json['noVotesCount'];
+    maybeVotesCount = json['maybeVotesCount'];
     user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
 
@@ -103,6 +113,9 @@ class ActiveResponse {
     data['likeCount'] = this.likeCount;
     data['sharesCount'] = this.sharesCount;
     data['isLike'] = this.isLike;
+     data['yesVotesCount'] = this.yesVotesCount;
+    data['noVotesCount'] = this.noVotesCount;
+    data['maybeVotesCount'] = this.maybeVotesCount;
     if (this.user != null) {
       data['user'] = this.user!.toJson();
     }
