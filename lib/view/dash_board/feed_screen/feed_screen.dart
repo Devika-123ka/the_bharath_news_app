@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view/dash_board/feed_screen/ads_screen.dart';
 import 'package:the_bharat_news_app/view/widget/header_component.dart';
 import 'package:the_bharat_news_app/view_model/profile_view_model.dart';
+import 'package:the_bharat_news_app/view_model/report_view_model.dart';
 import 'package:url_launcher/link.dart';
 
 import '../../../common/constants/app_colors.dart';
@@ -16,6 +17,9 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     final _profileViewModel = Provider.of<ProfileViewModel>(context);
+    int selectedIndex = 0; 
+    final obj = _dashBoardViewModel.newsData[selectedIndex];
+     
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
@@ -24,7 +28,11 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
           title: _dashBoardViewModel.isBottomNavigationBarVisible
               ? null
               : HeaderComponent(
-                  username:_dashBoardViewModel.newsData.first.user?.displayName??"",
+                 username:obj.user?.displayName??"",
+          //        _dashBoardViewModel.newsData.isNotEmpty && selectedIndex < _dashBoardViewModel.newsData.length
+          // ? _dashBoardViewModel.newsData[selectedIndex].user?.displayName ?? ""
+          // : "",
+                 // username:_dashBoardViewModel.newsData.first.user?.displayName ?? "",
                   userdp: _profileViewModel.profilePic??"",
                 ),
         ),
@@ -56,7 +64,8 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       isLike: e.isLike ?? false,
                       postId: e.id,
                     ))
-              .toList(),
+    .toList(),
+
         ),
       ),
     );

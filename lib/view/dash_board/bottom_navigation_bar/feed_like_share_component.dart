@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-import 'package:the_bharat_news_app/utils/alert_dialog.dart';
-import 'package:the_bharat_news_app/view/dash_board/bottom_navigation_bar/report_popup_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/report_view_model.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../core/api_mixin.dart';
+import '../../../utils/alert_dialog.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 
 class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final String hours;
@@ -15,6 +17,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
+      final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Container(
@@ -41,6 +44,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                           children: [
                             InkWell(
                               onTap: () {
+                             //Provider.of<ReportViewModel>(context).reportslist(context,_dashBoardViewModel.newsData.first.id??"");
                                reportPopUp(context);
                               },
                               child: Text(

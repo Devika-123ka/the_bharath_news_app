@@ -46,7 +46,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     child: const CircularProgressIndicator(
                         color: AppColors.app_primary_color)),
                 errorWidget: (context, url, error) => new Image.asset(
-                  ImageConstants.loaderimage,
+                  ImageConstants.logo,
                   fit: BoxFit.fitHeight,
                   width: 0.3,
                 ),
@@ -82,20 +82,6 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                               : SvgPicture.asset(
                                   ImageConstants.backgroundlike)),
                     )
-                    // CircleAvatar(
-                    //   radius: 24,
-                    //   backgroundColor: AppColors.app_bgcolor,
-                    //   child: isLike
-                    //      ?
-                    //       Icon(
-                    //           Icons.favorite,
-                    //           color: AppColors.app_primary_color,
-                    //         )
-                    //       : Icon(
-                    //           Icons.favorite_outline_outlined,
-                    //           color: AppColors.app_text_color,
-                    //         ),
-                    // )
                     ))
           ],
         ),
