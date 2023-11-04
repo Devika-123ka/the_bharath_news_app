@@ -1,10 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/string_constants.dart';
 import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import 'package:the_bharat_news_app/view/widget/polls_useropinion.dart';
-import 'package:the_bharat_news_app/view_model/get_my_polls_viewmodel.dart';
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -14,34 +12,25 @@ import '../dash_board/like/usersjudgescreen.dart';
 class PollsComponent extends StatelessWidget with BaseContextHelpers {
   const PollsComponent(
       {super.key,
-      required this.notificationTitle,
+      required this.pollTitle,
       required this.writerName,
-      required this.useropinionlogo,
-      required this.useropininontext,
       required this.postedtime,
-      required this.timeicon,
       required this.gallery,
-      required this.bottomLiftRadius,
-      required this.bottomRightRadius,
       required this.activeyescount,
       required this.activemaybecount,
-      required this.activenocount});
+      required this.activenocount,
+      required this.voteType});
 
-  final String notificationTitle;
+  final String pollTitle;
   final String writerName;
-  final String useropininontext;
-  final String useropinionlogo;
-  final String timeicon;
   final String postedtime;
   final String gallery;
-  final Radius bottomRightRadius;
-  final Radius bottomLiftRadius;
   final int activeyescount;
   final int activenocount;
   final int activemaybecount;
+  final String voteType;
   @override
   Widget build(BuildContext context) {
-    final pollsviewmodel = Provider.of<PollsViewModel>(context);
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: 18,
@@ -53,8 +42,8 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
             borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(20),
                 topRight: Radius.circular(20),
-                bottomLeft: bottomLiftRadius,
-                bottomRight: bottomRightRadius)),
+                bottomLeft: Radius.circular(0),
+                bottomRight: Radius.circular(0))),
         child: Column(
           children: [
             Padding(
@@ -74,8 +63,9 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
                         child: CachedNetworkImage(
                           fit: BoxFit.fitHeight,
                           imageUrl: gallery,
-                          placeholder: (context, url) =>
-                              Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
+                          placeholder: (context, url) => Center(
+                              child: const CircularProgressIndicator(
+                                  color: AppColors.app_primary_color)),
                           errorWidget: (context, url, error) => new Image.asset(
                             ImageConstants.loaderimage,
                             fit: BoxFit.cover,
@@ -92,7 +82,7 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
                       children: [
                         Text(
                           maxLines: 2,
-                          notificationTitle,
+                          pollTitle,
                           style: TextStyles.body1(
                               fontWeight: FontWeight.normal,
                               color: AppColors.app_text_color,
@@ -115,33 +105,48 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
                                   fontSize: 16))
                         ])),
                         addVertical(10),
-                       PollUserOpinionComponent(
-                        useropinionlogo: useropinionlogo,
-                        useropininontext: useropininontext,
-                        timeicon: timeicon,
-                        postedtime: postedtime,
-                       )
+                        PollUserOpinionComponent(
+                          useropinionlogo: voteType == 'Yes'
+                              ? ImageConstants.yesvotelogo
+                              : voteType == 'Maybe'
+                                  ? ImageConstants.maybevotelogo
+                                  : ImageConstants.dislikeloge,
+                          useropininontext: voteType,
+                          timeicon: ImageConstants.clockpng,
+                          postedtime: postedtime,
+                        )
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-        /* BottomUsersJudge(//nostringscolor:voteType=="No"? AppColors.app_primary_color:AppColors.border_color,
-                nonumberscolor:voteType=="No"? AppColors.app_primary_color:AppColors.app_text_color ,
-                maybenumberscolor: voteType=="Maybe"? AppColors.app_primary_color:AppColors.app_text_color ,
-               // maybestringscolor: voteType=="Maybe"? AppColors.app_primary_color:AppColors.border_color ,
-                yesnumberscolor: voteType=="Yes"? AppColors.app_primary_color:AppColors.app_text_color ,
-              //  yesstringscolor: voteType=="Yes"? AppColors.app_primary_color:AppColors.border_color  ,
-                yescount: activeyescount,
-                nocount: activenocount,
-                maybecount: activemaybecount,)*/
+            BottomUsersJudge(
+              nostringscolor: voteType == "No"
+                  ? AppColors.app_primary_color
+                  : AppColors.border_color,
+              nonumberscolor: voteType == "No"
+                  ? AppColors.app_primary_color
+                  : AppColors.app_text_color,
+              maybenumberscolor: voteType == "Maybe"
+                  ? AppColors.app_primary_color
+                  : AppColors.app_text_color,
+              maybestringscolor: voteType == "Maybe"
+                  ? AppColors.app_primary_color
+                  : AppColors.border_color,
+              yesnumberscolor: voteType == "Yes"
+                  ? AppColors.app_primary_color
+                  : AppColors.app_text_color,
+              yesstringscolor: voteType == "Yes"
+                  ? AppColors.app_primary_color
+                  : AppColors.border_color,
+              yescount: activeyescount,
+              nocount: activenocount,
+              maybecount: activemaybecount,
+            )
           ],
         ),
       ),
-
     );
   }
-  
 }
-

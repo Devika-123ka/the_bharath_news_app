@@ -17,14 +17,10 @@ class PollsViewModel extends ChangeNotifier {
     final usersId = await LocalStorage.getUserId();
     final result = await pollsRepository.GetMyPollsList(
       PollsEntity(
-        createdById:"61151df1-b824-4f47-86af-3e1f56b8fc70",
-        feedType:'Poll' ,
-        page:"1" ,
-        size: "100"
-      ),
+          createdById: usersId, feedType: 'Poll', page: "1", size: "100"),
     );
     if (result.status == 200) {
-      pollsList=result.response??[];
+      pollsList = result.response ?? [];
     }
     notifyListeners();
   }

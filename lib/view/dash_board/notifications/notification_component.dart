@@ -127,7 +127,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               fontSize: 16),
                         ),                       
                         addVertical(10),
-                        Row(
+                       /* Row(
                           children: notificationviewmodel.notificationList.map((e) => e.newsPost?.feedType=="Poll"?
                            FavoriteAndTime(
                               favoriteImage: favoriteImage,
@@ -141,7 +141,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                           ).toList(),
                            
                           
-                        ),
+                        ),*/
                         addVertical(10)
                       ],
                     ),
@@ -149,7 +149,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                 ],
               ),
             ),
-            Column(children:
+           /* Column(children:
             notificationviewmodel.notificationList.map((e) => e.newsPost?.feedType=='Poll'?                                                        
             BottomUsersJudge(nostringscolor:e.newsPost?.isNoVote==true?AppColors.app_primary_color:AppColors.border_color,
             nonumberscolor:e.newsPost?.isNoVote==true?AppColors.app_primary_color:AppColors.app_text_color,
@@ -161,7 +161,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
             nocount:nocount??0,
             maybecount: maybecount??0,):SizedBox()
             ).toList(),
-            )          
+            ) */         
           ],
         ),     
       ),   
