@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/report_view_model.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -102,6 +103,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           enableFeedback: false,
           onTap: () {
             dashBoardViewModel.toggleBottomNavigationBar();
+            Provider.of<ReportViewModel>(context,listen: false).postId = postId;
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),

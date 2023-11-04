@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/report_view_model.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../utils/alert_dialog.dart';
@@ -10,14 +10,11 @@ import '../../../common/constants/text_styles.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 
 class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
-  final String hours;
-  final String likescount;
-  const FeedLikeShareComponent(
-      {super.key, required this.hours, required this.likescount});
+  const FeedLikeShareComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
-      final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Container(
@@ -34,8 +31,15 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              rowWidget(ImageConstants.clockpng, hours, context),
-              rowWidget(ImageConstants.favoriteicon, likescount, context),
+              rowWidget(
+                  ImageConstants.clockpng,
+                  Jiffy.parse(_dashBoardViewModel.currentFeed?.createdAt ?? '')
+                      .fromNow(),
+                  context),
+              rowWidget(
+                  ImageConstants.favoriteicon,
+                  '${_dashBoardViewModel.currentFeed?.likeCount ?? ''} Like(s)',
+                  context),
               rowWidget(ImageConstants.share, "Share", context),
               PopupMenuButton(
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
@@ -44,8 +48,8 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                           children: [
                             InkWell(
                               onTap: () {
-                             //Provider.of<ReportViewModel>(context).reportslist(context,_dashBoardViewModel.newsData.first.id??"");
-                               reportPopUp(context);
+                                //Provider.of<ReportViewModel>(context).reportslist(context,_dashBoardViewModel.newsData.first.id??"");
+                                reportPopUp(context);
                               },
                               child: Text(
                                 "Reporter",

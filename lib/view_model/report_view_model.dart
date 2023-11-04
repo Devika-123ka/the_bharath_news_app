@@ -8,27 +8,27 @@ import '../repository/reports_repository.dart';
 
 class ReportViewModel extends ChangeNotifier {
   final Reportrepository = ReportRepository();
-final ValueNotifier<String> selectedReports = ValueNotifier<String>('');
- List<NewsResponse> response = [];
-  Future<void> reportslist(BuildContext context ) async {
+
+  String? postId;
+
+  final ValueNotifier<String> selectedReports = ValueNotifier<String>('');
+  List<NewsResponse> response = [];
+  Future<void> reportslist(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
     final result = await Reportrepository.reportFeeds(ReportEntity(
-      postId: "postId",
-      userId: userId,
-      reason: "",
-      description: "",
-      reportType: selectedReports.value
-    ));
+        postId: postId,
+        userId: userId,
+        reason: "",
+        description: "",
+        reportType: selectedReports.value));
     print(result);
     Loaders.circularHideLoader(context);
-    if(result.status == 200){
-     toastmessage(result.message ?? "");
-     Navigator.pop(context);
-    }
-    else{
-      toastmessage(result.message ??"");
+    if (result.status == 200) {
+      toastmessage(result.message ?? "");
+      Navigator.pop(context);
+    } else {
+      toastmessage(result.message ?? "");
     }
   }
-
 }
