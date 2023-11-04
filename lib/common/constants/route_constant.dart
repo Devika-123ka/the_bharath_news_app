@@ -29,5 +29,7 @@ class RouteList {
     static const String newFeed = '/newFeed';
     static const String postCreatedSuccessScreen = '/postCreatedSuccessScreen';
     static const String searchScreen = '/searchScreen';
+    static const String voteComponent= '/voteComponent';
+     static const String userVoteComponent= '/userVoteComponent';
 
 }

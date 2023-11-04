@@ -10,6 +10,7 @@ import 'view_model/auth_view_model.dart';
 import 'view_model/create_feed_viewmodel.dart';
 import 'view_model/all_feeds_viewmodel.dart';
 import 'view_model/dash_board_viewmodel.dart';
+import 'view_model/get_my_polls_viewmodel.dart';
 import 'view_model/kyc_detail_update_viewmodel.dart';
 import 'view_model/likes_view_model.dart';
 import 'view_model/notification_viewmodel.dart';
@@ -40,6 +41,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => KycDetailsUpdate()),
         ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
         ChangeNotifierProvider(create: (context) => NotificationViewModel()),
+        ChangeNotifierProvider(create: (context) => PollsViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat",

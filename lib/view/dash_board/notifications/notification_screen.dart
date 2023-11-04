@@ -54,6 +54,10 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
               yescount: objj.newsPost?.yesVotesCount??0,
               maybecount: objj.newsPost?.maybeVotesCount??0,
               nocount: objj.newsPost?.noVotesCount??0,
+              useropinionlogo:ImageConstants.clockpng ,
+              useropininontext: ImageConstants.clockpng,
+              postedtime:Jiffy.parse(objj.createdAt ?? '') .fromNow(),
+              timeicon:ImageConstants.clockpng ,
             ),
           );
         }),

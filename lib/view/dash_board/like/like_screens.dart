@@ -3,7 +3,6 @@ import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common/extenstions/string_extenstions.dart';
-import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../core/api_mixin.dart';
@@ -20,20 +19,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
     BuildContext context,
   ) {
     final likesViewModel = Provider.of<LikesViewModel>(context);
-    return Scaffold(
-      backgroundColor: AppColors.slidercolor.withOpacity(0.3),
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: AppColors.white,
-        elevation: 0.5,
-        title: Padding(
-          padding: const EdgeInsets.only(top: 23, bottom: 21, left: 20),
-          child: Text(
-            StringConstants.allLiked.t(context),
-          ),
-        ),
-      ),
-      body: RefreshIndicator(
+    return  RefreshIndicator(
         onRefresh: () {
           return likesViewModel.getMyLikesList();
         },
@@ -63,7 +49,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
                   );
                 }),
               ),
-      ),
-    );
+      );
+    
   }
 }

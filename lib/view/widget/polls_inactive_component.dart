@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../dash_board/like/usersjudgescreen.dart';
 
@@ -17,7 +19,6 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
       required this.like,
       required this.timeImage,
       required this.gallery,
-      this.placeHolder,
       required this.notification_update_time,
       required this.bottomLiftRadius,
       required this.bottomRightRadius,
@@ -31,7 +32,6 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
   final String like;
   final String timeImage;
   final String gallery;
-  final String? placeHolder;
   final String notification_update_time;
   final Radius bottomRightRadius;
   final Radius bottomLiftRadius;
@@ -97,7 +97,7 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
                         RichText(
                             text: TextSpan(children: [
                           TextSpan(
-                            text: "By  ",
+                            text: StringConstants.by.t(context),
                             style: TextStyles.body1(
                                 fontWeight: FontWeight.normal,
                                 color: AppColors.app_text_color,
