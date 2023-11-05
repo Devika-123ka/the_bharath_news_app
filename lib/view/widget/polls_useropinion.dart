@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
+import '../../core/api_mixin.dart';
 
 class PollUserOpinionComponent extends StatelessWidget with BaseContextHelpers {
   const PollUserOpinionComponent(

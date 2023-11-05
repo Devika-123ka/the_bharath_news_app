@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';

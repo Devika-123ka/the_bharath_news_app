@@ -1,10 +1,7 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../data/language.dart';
-import '../data/local_storage.dart';
 
 class AppLocalizations {
   final Locale locale;

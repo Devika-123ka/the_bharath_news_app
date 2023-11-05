@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-
+import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/text_styles.dart';

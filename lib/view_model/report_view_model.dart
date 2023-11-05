@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/models/response/all_news_resp.dart';
+import '../models/response/all_news_resp.dart';
 import '../models/Entity/report_entity.dart';
 import '../utils/alert_dialog.dart';
 import '../utils/loaders.dart';
