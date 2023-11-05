@@ -26,7 +26,7 @@ class ProfileViewModel extends ChangeNotifier {
   List<XFile> coverImgList = [];
   String? profilePic;
   String? coverPic;
-
+  bool isFormProfile = false;
   ProfileViewModel() {
     getProfileDetails();
   }
