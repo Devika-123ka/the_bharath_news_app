@@ -12,6 +12,7 @@ import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
+import 'user_vote_component.dart';
 
 class FeedContent extends StatelessWidget with BaseContextHelpers {
   FeedContent(
@@ -184,7 +185,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                           ],
                         ),
                       )
-                    : Text("fkfkdlg,fg,l")
+                    : UserVoteComponent()
                 : SizedBox(),
         addVertical(10),
       ],
