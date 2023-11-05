@@ -83,8 +83,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                               ? SvgPicture.asset(ImageConstants.colorbglike)
                               : SvgPicture.asset(
                                   ImageConstants.backgroundlike)),
-                    )
-                    ))
+                    )))
           ],
         ),
         addVertical(30),
@@ -104,7 +103,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           enableFeedback: false,
           onTap: () {
             dashBoardViewModel.toggleBottomNavigationBar();
-            Provider.of<ReportViewModel>(context,listen: false).postId = postId;
+            Provider.of<ReportViewModel>(context, listen: false).postId =
+                postId;
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -119,64 +119,73 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ),
         ),
         Spacer(),
-        dashBoardViewModel.currentFeed?.feedType =="Feed"?
-        dashBoardViewModel.isBottomNavigationBarVisible?
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Color.fromRGBO(0, 0, 0, 0.16),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: Center(
-                    child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 9, vertical: 1.5),
-                  child: Text(
-                    StringConstants.postBy.t(context),
-                    style: TextStyles.caption2(color: AppColors.border_color),
-                    textAlign: TextAlign.center,
-                  ),
-                )),
-              ),
-              addHorizontal(10),
-              Text(
-                feedWriterName,
-                style: TextStyles.caption2(color: AppColors.border_color),
-              )
-            ],
-          ),
-        ):FeedLikeShareComponent():dashBoardViewModel.currentFeed?.feedType == "Poll"?
-         dashBoardViewModel.isBottomNavigationBarVisible? Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Color.fromRGBO(0, 0, 0, 0.16),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: Center(
-                    child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 9, vertical: 1.5),
-                  child: Text(
-                    StringConstants.postBy.t(context),
-                    style: TextStyles.caption2(color: AppColors.border_color),
-                    textAlign: TextAlign.center,
-                  ),
-                )),
-              ),
-              addHorizontal(10),
-              Text(
-                feedWriterName,
-                style: TextStyles.caption2(color: AppColors.border_color),
-              )
-            ],
-          ),
-        ):Text("fkfkdlg,fg,l"):SizedBox(),
+        dashBoardViewModel.currentFeed?.feedType == "Feed"
+            ? dashBoardViewModel.isBottomNavigationBarVisible
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Color.fromRGBO(0, 0, 0, 0.16),
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                          child: Center(
+                              child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 9, vertical: 1.5),
+                            child: Text(
+                              StringConstants.postBy.t(context),
+                              style: TextStyles.caption2(
+                                  color: AppColors.border_color),
+                              textAlign: TextAlign.center,
+                            ),
+                          )),
+                        ),
+                        addHorizontal(10),
+                        Text(
+                          feedWriterName,
+                          style: TextStyles.caption2(
+                              color: AppColors.border_color),
+                        )
+                      ],
+                    ),
+                  )
+                : FeedLikeShareComponent()
+            : dashBoardViewModel.currentFeed?.feedType == "Poll"
+                ? dashBoardViewModel.isBottomNavigationBarVisible
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Color.fromRGBO(0, 0, 0, 0.16),
+                                borderRadius: BorderRadius.circular(50),
+                              ),
+                              child: Center(
+                                  child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 9, vertical: 1.5),
+                                child: Text(
+                                  StringConstants.postBy.t(context),
+                                  style: TextStyles.caption2(
+                                      color: AppColors.border_color),
+                                  textAlign: TextAlign.center,
+                                ),
+                              )),
+                            ),
+                            addHorizontal(10),
+                            Text(
+                              feedWriterName,
+                              style: TextStyles.caption2(
+                                  color: AppColors.border_color),
+                            )
+                          ],
+                        ),
+                      )
+                    : Text("fkfkdlg,fg,l")
+                : SizedBox(),
         addVertical(10),
       ],
     );
