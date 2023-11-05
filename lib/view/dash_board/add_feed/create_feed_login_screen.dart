@@ -21,7 +21,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
           child: Column(
             children: [
               Spacer(),
-              Image.asset(ImageConstants.createfeedlogo,width: getSize(context).width*0.5,),
+              Image.asset(ImageConstants.logo,width: getSize(context).width*0.5,),
               addVertical(12),
               Text(
                 StringConstants.createFeedCaption.t(context),

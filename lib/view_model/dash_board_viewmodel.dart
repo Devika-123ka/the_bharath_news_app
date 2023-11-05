@@ -19,7 +19,7 @@ class DashBoardViewModel extends ChangeNotifier {
   int screenIndex = 2;
   int get fetchCurrentScreenIndex => screenIndex;
   List<NewsResponse> newsData = [];
-
+  NewsResponse? currentFeed;
   DashBoardViewModel() {
     getAllFeeds();
   }

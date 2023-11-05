@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/report_view_model.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -46,7 +47,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     child: const CircularProgressIndicator(
                         color: AppColors.app_primary_color)),
                 errorWidget: (context, url, error) => new Image.asset(
-                  ImageConstants.loaderimage,
+                  ImageConstants.logo,
                   fit: BoxFit.fitHeight,
                   width: 0.3,
                 ),
@@ -82,20 +83,6 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                               : SvgPicture.asset(
                                   ImageConstants.backgroundlike)),
                     )
-                    // CircleAvatar(
-                    //   radius: 24,
-                    //   backgroundColor: AppColors.app_bgcolor,
-                    //   child: isLike
-                    //      ?
-                    //       Icon(
-                    //           Icons.favorite,
-                    //           color: AppColors.app_primary_color,
-                    //         )
-                    //       : Icon(
-                    //           Icons.favorite_outline_outlined,
-                    //           color: AppColors.app_text_color,
-                    //         ),
-                    // )
                     ))
           ],
         ),
@@ -116,6 +103,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           enableFeedback: false,
           onTap: () {
             dashBoardViewModel.toggleBottomNavigationBar();
+            Provider.of<ReportViewModel>(context,listen: false).postId = postId;
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
