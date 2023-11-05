@@ -26,6 +26,9 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       required this.time,
       this.feedType,
       required this.voteType,
+      required this.yesCount,
+      required this.maybeCount,
+      required this.noCount,
       this.postId});
   final String title;
   final String derscription;
@@ -34,9 +37,12 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   final bool isLike;
   final String? postId;
   final String? feedType;
-   final int likeCount;
-   final String time;
-   final String voteType;
+  final int likeCount;
+  final String time;
+  final String voteType;
+  final int yesCount;
+  final int maybeCount;
+  final int noCount;
 
   @override
   Widget build(BuildContext context) {
@@ -163,9 +169,9 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     ),
                   )
                 : FeedLikeShareComponent(
-                  time: time,
-                  likeCount: likeCount,
-                )
+                    time: time,
+                    likeCount: likeCount,
+                  )
             : feedType == "Poll"
                 ? dashBoardViewModel.isBottomNavigationBarVisible
                     ? Padding(
@@ -201,6 +207,9 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     : UserVoteComponent(
                         postId: postId,
                         voteType: voteType,
+                        yesCount: yesCount,
+                        maybeCount: maybeCount,
+                        noCount: noCount,
                       )
                 : SizedBox(),
         addVertical(10),
