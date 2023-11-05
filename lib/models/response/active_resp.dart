@@ -46,14 +46,14 @@ class ActiveResponse {
   String? createdAt;
   int? likeCount;
   int? sharesCount;
-  bool? isLike;
-  User? user;
+ dynamic isLike;
   int? yesVotesCount;
   int? noVotesCount;
   int? maybeVotesCount;
-  bool? isMayBeVote;
-  bool? isYesVote;
-  bool? isNoVote;
+  dynamic isMayBeVote;
+  dynamic isYesVote;
+  dynamic isNoVote;
+  User? user;
 
   ActiveResponse(
       {this.id,
@@ -71,14 +71,13 @@ class ActiveResponse {
       this.likeCount,
       this.sharesCount,
       this.isLike,
-       this.yesVotesCount,
+      this.yesVotesCount,
       this.noVotesCount,
       this.maybeVotesCount,
       this.isMayBeVote,
       this.isYesVote,
       this.isNoVote,
-      this.user,
-       });
+      this.user});
 
   ActiveResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -96,7 +95,7 @@ class ActiveResponse {
     likeCount = json['likeCount'];
     sharesCount = json['sharesCount'];
     isLike = json['isLike'];
-     yesVotesCount = json['yesVotesCount'];
+    yesVotesCount = json['yesVotesCount'];
     noVotesCount = json['noVotesCount'];
     maybeVotesCount = json['maybeVotesCount'];
     isMayBeVote = json['isMayBeVote'];
@@ -122,7 +121,7 @@ class ActiveResponse {
     data['likeCount'] = this.likeCount;
     data['sharesCount'] = this.sharesCount;
     data['isLike'] = this.isLike;
-     data['yesVotesCount'] = this.yesVotesCount;
+    data['yesVotesCount'] = this.yesVotesCount;
     data['noVotesCount'] = this.noVotesCount;
     data['maybeVotesCount'] = this.maybeVotesCount;
     data['isMayBeVote'] = this.isMayBeVote;
@@ -141,8 +140,15 @@ class User {
   String? lastName;
   String? id;
   String? displayName;
+  String? profileImage;
 
-  User({this.email, this.firstName, this.lastName, this.id, this.displayName});
+  User(
+      {this.email,
+      this.firstName,
+      this.lastName,
+      this.id,
+      this.displayName,
+      this.profileImage});
 
   User.fromJson(Map<String, dynamic> json) {
     email = json['email'];
@@ -150,6 +156,7 @@ class User {
     lastName = json['LastName'];
     id = json['id'];
     displayName = json['displayName'];
+    profileImage = json['profileImage'];
   }
 
   Map<String, dynamic> toJson() {
@@ -159,9 +166,7 @@ class User {
     data['LastName'] = this.lastName;
     data['id'] = this.id;
     data['displayName'] = this.displayName;
+    data['profileImage'] = this.profileImage;
     return data;
   }
 }
-
-
-

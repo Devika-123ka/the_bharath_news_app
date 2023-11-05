@@ -86,7 +86,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
                 ),
               ],
             )
-          : FeedLikeShareComponent(hours: '23hrs', likescount: 'Likes',),
+          : FeedLikeShareComponent(),
       body: screens[currentScreenIndex],
     );
   }

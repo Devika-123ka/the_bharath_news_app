@@ -1,20 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/models/response/all_news_resp.dart';
 import '../models/Entity/report_entity.dart';
+import '../utils/alert_dialog.dart';
 import '../utils/loaders.dart';
-
 import '../data/local_storage.dart';
 import '../repository/reports_repository.dart';
 
 class ReportViewModel extends ChangeNotifier {
   final Reportrepository = ReportRepository();
 
+  String? postId;
+
+  final ValueNotifier<String> selectedReports = ValueNotifier<String>('');
+  List<NewsResponse> response = [];
   Future<void> reportslist(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
     final result = await Reportrepository.reportFeeds(ReportEntity(
-      postId: "",
-      userId: userId,
-      reason: ""
-    ));
+        postId: postId,
+        userId: userId,
+        reason: "",
+        description: "",
+        reportType: selectedReports.value));
+    print(result);
+    Loaders.circularHideLoader(context);
+    if (result.status == 200) {
+      toastmessage(result.message ?? "");
+      Navigator.pop(context);
+    } else {
+      toastmessage(result.message ?? "");
+    }
   }
 }

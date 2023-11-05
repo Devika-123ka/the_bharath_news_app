@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-import 'package:the_bharat_news_app/utils/alert_dialog.dart';
-import 'package:the_bharat_news_app/view/dash_board/bottom_navigation_bar/report_popup_screen.dart';
+import 'package:jiffy/jiffy.dart';
+import 'package:provider/provider.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../core/api_mixin.dart';
+import '../../../utils/alert_dialog.dart';
 
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 
 class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
-  final String hours;
-  final String likescount;
-  const FeedLikeShareComponent(
-      {super.key, required this.hours, required this.likescount});
+  const FeedLikeShareComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final createdAt = _dashBoardViewModel.currentFeed?.createdAt ?? '';
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Container(
@@ -31,8 +32,17 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              rowWidget(ImageConstants.clockpng, hours, context),
-              rowWidget(ImageConstants.favoriteicon, likescount, context),
+              rowWidget(
+                 ImageConstants.clockpng,
+                  createdAt.isNotEmpty
+                      ? Jiffy.parse(createdAt).fromNow()
+                      : "",
+                 
+                  context),
+              rowWidget(
+                  ImageConstants.favoriteicon,
+                  '${_dashBoardViewModel.currentFeed?.likeCount ?? ''} Like(s)',
+                  context),
               rowWidget(ImageConstants.share, "Share", context),
               PopupMenuButton(
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
@@ -41,7 +51,8 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                           children: [
                             InkWell(
                               onTap: () {
-                               reportPopUp(context);
+                                //Provider.of<ReportViewModel>(context).reportslist(context,_dashBoardViewModel.newsData.first.id??"");
+                                reportPopUp(context);
                               },
                               child: Text(
                                 "Reporter",

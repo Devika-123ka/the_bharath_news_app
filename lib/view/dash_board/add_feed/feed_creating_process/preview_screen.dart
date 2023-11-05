@@ -15,7 +15,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final viewmodel = Provider.of<CreateFeedViewModel>(context);
-
+   // final createFeedViewmodel = Provider.of<CreateFeedViewModel>(context);
     return SafeArea(
       child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
@@ -25,7 +25,8 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
               Container(
                   width: double.infinity,
                   height: getSize(context).height * 0.30,
-                  child: Image.network(
+                  child:
+                  Image.network(
                     viewmodel.feedPic ?? '',
                     height: getSize(context).height * 0.30,
                     width: getSize(context).width * 0.8,
