@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../widget/header_component.dart';
 import 'ads_screen.dart';
 import 'package:url_launcher/link.dart';
 
@@ -14,16 +15,23 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-
     return SafeArea(
       child: Scaffold(
+        appBar: AppBar(
+          toolbarHeight: 60,
+          backgroundColor: AppColors.black,
+          title:
+           _dashBoardViewModel.isBottomNavigationBarVisible
+              ? null
+              : HeaderComponent(),
+        ),
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
           onPageChanged: (value) {
             final feed = _dashBoardViewModel.newsData[value];
             Provider.of<ReportViewModel>(context, listen: false).postId =
                 feed.id;
-                _dashBoardViewModel.currentFeed = feed;
+            _dashBoardViewModel.currentFeed = feed;
             // call the viewd post api
           },
           scrollDirection: Axis.vertical,

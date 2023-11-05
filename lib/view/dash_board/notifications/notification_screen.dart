@@ -26,6 +26,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers{
         child: Text( StringConstants.allNotification.t(context),),
       ),),
       body:RefreshIndicator(
+        color: AppColors.app_primary_color,
         onRefresh: () {
           return notificationviewmodel.getMyNotification();
         },

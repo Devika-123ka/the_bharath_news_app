@@ -15,6 +15,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final createdAt = _dashBoardViewModel.currentFeed?.createdAt ?? '';
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Container(
@@ -32,9 +33,11 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               rowWidget(
-                  ImageConstants.clockpng,
-                  Jiffy.parse(_dashBoardViewModel.currentFeed?.createdAt ?? '')
-                      .fromNow(),
+                 ImageConstants.clockpng,
+                  createdAt.isNotEmpty
+                      ? Jiffy.parse(createdAt).fromNow()
+                      : "",
+                 
                   context),
               rowWidget(
                   ImageConstants.favoriteicon,

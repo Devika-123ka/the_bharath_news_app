@@ -34,6 +34,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
         ),
       ),
       body: RefreshIndicator(
+        color: AppColors.app_primary_color,
         onRefresh: () {
           return likesViewModel.getMyLikesList();
         },
