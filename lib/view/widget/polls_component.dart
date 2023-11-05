@@ -107,10 +107,10 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
                         addVertical(10),
                         PollUserOpinionComponent(
                           useropinionlogo: voteType == 'Yes'
-                              ? ImageConstants.yesvotelogo
+                              ? ImageConstants.yes
                               : voteType == 'Maybe'
-                                  ? ImageConstants.maybevotelogo
-                                  : ImageConstants.dislikeloge,
+                                  ? ImageConstants.maybe
+                                  : ImageConstants.no,
                           useropininontext: voteType,
                           timeicon: ImageConstants.clockpng,
                           postedtime: postedtime,

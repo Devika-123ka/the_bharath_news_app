@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -65,8 +66,8 @@ class VoteComponent extends StatelessWidget with BaseContextHelpers{
                               children: [
                                 Text('Vote Now',style:TextStyles.body4(fontWeight: FontWeight.w500) ,),
                                 addVertical(6),
-                                Image.asset(
-                                  ImageConstants.yesvotelogo,
+                                SvgPicture.asset(
+                                  ImageConstants.yes,
                                   color: AppColors.app_text_color,
                                   fit: BoxFit.fitWidth,
                                 height: getSize(context).height * 0.03,
