@@ -97,7 +97,6 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                                   like: '${obj.likeCount} like',
                                   timeImage: ImageConstants.clockpng,
                                   gallery: obj.thumbNail ?? '',
-                                  placeHolder: '',
                                   bottomLiftRadius: Radius.circular(20),
                                   bottomRightRadius: Radius.circular(20),
                                   notification_update_time:
@@ -129,7 +128,6 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                                   like: '${obj.likeCount} like',
                                   timeImage: ImageConstants.clockpng,
                                   gallery: obj.thumbNail ?? '',
-                                  placeHolder: '',
                                   bottomLiftRadius: Radius.circular(20),
                                   bottomRightRadius: Radius.circular(20),
                                   notification_update_time:

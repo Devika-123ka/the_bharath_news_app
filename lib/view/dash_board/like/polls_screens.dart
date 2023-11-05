@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import '../notifications/notificationcardcomponents.dart';
-import 'usersjudgescreen.dart';
-import '../../../common/constants/constantdata.dart';
+import 'package:jiffy/jiffy.dart';
+import 'package:provider/provider.dart';
+import '../../../view_model/likes_view_model.dart';
+import '../../widget/polls_component.dart';
 import '../../../core/api_mixin.dart';
 
 class PollScreens extends StatelessWidget with BaseContextHelpers {
@@ -11,26 +12,34 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-        itemCount: constantData.NotificationTitle.length,
-        itemBuilder: (context, index) {
-          return Column(
-            children: [
-              NotificationCard(
-                  notificationTitle: constantData.NotificationTitle[index],
-                  writerName: constantData.WriterName[index],
-                  favoriteImage: constantData.FavoriteImage[index],
-                  likes: constantData.Likes[index],
-                  timeImage: constantData.TimeImage[index],
-                  gallery: constantData.newsimage[index],
-                  bottomLiftRadius: Radius.circular(0),
-                  bottomRightRadius: Radius.circular(0),
-                  placeHolder: "",
-                  notification_update_time: constantData.UpdateTime[index]),
-             // BottomUsersJudge(stringscolor: Colors.black,numberscolor: Colors.black12,yescount: 0,maybecount: 0,nocount: 0),
-              addVertical(15)
-            ],
-          );
-        });
+    final pollsviewmodel = Provider.of<LikesViewModel>(context);
+    return RefreshIndicator(
+      onRefresh: () {
+        return pollsviewmodel.getMyPolls();
+      },
+      child: pollsviewmodel.pollsList.isEmpty
+          ? Center(
+              child: Text('No polls'),
+            )
+          : ListView.builder(
+              itemCount: pollsviewmodel.pollsList.length,
+              itemBuilder: (context, index) {
+                final obj = pollsviewmodel.pollsList[index];
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  child: PollsComponent(
+                    pollTitle: obj.newsPost?.title ?? '',
+                    writerName: obj.newsPost?.user?.displayName ?? "",
+                    gallery: obj.newsPost?.thumbNail ?? "",
+                    voteType: obj.voteType ?? '',
+                    activemaybecount: obj.newsPost?.maybeVotesCount ?? 0,
+                    activenocount: obj.newsPost?.noVotesCount ?? 0,
+                    activeyescount: obj.newsPost?.yesVotesCount ?? 0,
+                    postedtime:
+                        Jiffy.parse(obj.newsPost?.createdAt ?? '').fromNow(),
+                  ),
+                );
+              }),
+    );
   }
 }

@@ -5,20 +5,20 @@ import '../../../core/api_mixin.dart';
 
 class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
   const BottomUsersJudge({super.key,
-  required this.nostringscolor,
+   this.nostringscolor,
   required this.nonumberscolor,
-  required this.yesstringscolor,
+   this.yesstringscolor,
   required this.yesnumberscolor,
-  required this.maybestringscolor,
+   this.maybestringscolor,
   required this.maybenumberscolor,
   required this.yescount,
   required this.maybecount,
   required this.nocount});
-final Color nostringscolor;
+final Color ?nostringscolor;
 final Color nonumberscolor;
-final Color maybestringscolor;
+final Color? maybestringscolor;
 final Color maybenumberscolor;
-final Color yesstringscolor;
+final Color? yesstringscolor;
 final Color yesnumberscolor;
 final int yescount;
 final int nocount;
