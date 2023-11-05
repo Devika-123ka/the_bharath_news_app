@@ -1,5 +1,7 @@
+import '../models/Entity/add_vote_entity.dart';
 import '../models/Entity/all_news_entity.dart';
 import '../models/Entity/like_entity.dart';
+import '../models/response/add_vote_resp.dart';
 import '../models/response/all_news_resp.dart';
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
@@ -24,6 +26,12 @@ class FeedRepository {
     final response = await baseCilent.postCall(ApiConstants.deleteLikeEndPoint,
         payload: likeEntity.toJson());
     return LikeResponse.fromJson(response);
+  }
+  
+  Future<AddVoteResp> addvote(AddVoteEntity addVoteEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.addVoteEndPoint,
+        payload: addVoteEntity.toJson());
+    return AddVoteResp.fromJson(response);
   }
 }
 

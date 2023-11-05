@@ -52,6 +52,7 @@ class  NewsResponse {
   dynamic isMayBeVote;
   dynamic isYesVote;
   dynamic isNoVote;
+  String? voteType;
   User? user;
 
   NewsResponse(
@@ -76,6 +77,7 @@ class  NewsResponse {
       this.isMayBeVote,
       this.isYesVote,
       this.isNoVote,
+      this.voteType,
       this.user});
 
   NewsResponse.fromJson(Map<String, dynamic> json) {
@@ -100,6 +102,7 @@ class  NewsResponse {
     isMayBeVote = json['isMayBeVote'];
     isYesVote = json['isYesVote'];
     isNoVote = json['isNoVote'];
+    voteType = json['voteType'];
     user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
 
@@ -126,6 +129,7 @@ class  NewsResponse {
     data['isMayBeVote'] = this.isMayBeVote;
     data['isYesVote'] = this.isYesVote;
     data['isNoVote'] = this.isNoVote;
+    data['voteType'] = this.voteType;
     if (this.user != null) {
       data['user'] = this.user!.toJson();
     }
