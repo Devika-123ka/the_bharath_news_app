@@ -17,14 +17,14 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(
-          toolbarHeight: 60,
-          backgroundColor: AppColors.black,
-          title:
-           _dashBoardViewModel.isBottomNavigationBarVisible
-              ? null
-              : HeaderComponent(),
-        ),
+        // appBar: AppBar(
+        //   toolbarHeight: 60,
+        //   backgroundColor: AppColors.black,
+        //   title:
+        //    _dashBoardViewModel.isBottomNavigationBarVisible
+        //       ? null
+        //       : HeaderComponent(),
+        // ),
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
           onPageChanged: (value) {
@@ -35,7 +35,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             // call the viewd post api
           },
           scrollDirection: Axis.vertical,
-          children: _dashBoardViewModel.newsData
+          children:_dashBoardViewModel.newsData
               .map((e) => e.feedType == "Ads"
                   ? Link(
                       target: LinkTarget.self,
@@ -60,6 +60,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       postId: e.id,
                     ))
               .toList(),
+            
         ),
       ),
     );

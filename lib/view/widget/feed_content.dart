@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/dash_board/bottom_navigation_bar/feed_like_share_component.dart';
 import 'package:the_bharat_news_app/view_model/report_view_model.dart';
 
 import '../../common/constants/app_colors.dart';
@@ -118,6 +119,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ),
         ),
         Spacer(),
+        dashBoardViewModel.currentFeed?.feedType =="Feed"?
+        dashBoardViewModel.isBottomNavigationBarVisible?
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
@@ -145,7 +148,35 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
               )
             ],
           ),
-        ),
+        ):FeedLikeShareComponent():dashBoardViewModel.currentFeed?.feedType == "Poll"?
+         dashBoardViewModel.isBottomNavigationBarVisible? Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: Color.fromRGBO(0, 0, 0, 0.16),
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: Center(
+                    child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 1.5),
+                  child: Text(
+                    StringConstants.postBy.t(context),
+                    style: TextStyles.caption2(color: AppColors.border_color),
+                    textAlign: TextAlign.center,
+                  ),
+                )),
+              ),
+              addHorizontal(10),
+              Text(
+                feedWriterName,
+                style: TextStyles.caption2(color: AppColors.border_color),
+              )
+            ],
+          ),
+        ):Text("fkfkdlg,fg,l"):SizedBox(),
         addVertical(10),
       ],
     );

@@ -46,7 +46,7 @@ class Routes {
       RouteList.selectCategory: (context) => SelectedCategory(),
       RouteList.selectDistricts: (context) => SelectDistrictsScreen(),
       RouteList.selectlanguagesScreen: (context) => SelectlanguagesScreen(),
-      RouteList.feedScreen: (context) => LikeAndShareButton(),
+      // RouteList.feedScreen: (context) => LikeAndShareButton(),
       RouteList.newFeed: (context) => PreviewScreen(),
       RouteList.postCreatedSuccessScreen: (context) =>
           PostCreatedSuccessScreen(),

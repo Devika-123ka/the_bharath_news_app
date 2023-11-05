@@ -17,12 +17,12 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     final createdAt = _dashBoardViewModel.currentFeed?.createdAt ?? '';
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       child: Container(
         decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
-                blurRadius: 1,
+                blurRadius: 0.5,
               )
             ],
             borderRadius: BorderRadius.circular(25),
@@ -30,14 +30,12 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
         child: Padding(
           padding: const EdgeInsets.all(4.0),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              addHorizontal(5),
               rowWidget(
-                 ImageConstants.clockpng,
-                  createdAt.isNotEmpty
-                      ? Jiffy.parse(createdAt).fromNow()
-                      : "",
-                 
+                  ImageConstants.clockpng,
+                  createdAt.isNotEmpty ? Jiffy.parse(createdAt).fromNow() : "",
                   context),
               rowWidget(
                   ImageConstants.favoriteicon,
@@ -51,7 +49,6 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                           children: [
                             InkWell(
                               onTap: () {
-                                //Provider.of<ReportViewModel>(context).reportslist(context,_dashBoardViewModel.newsData.first.id??"");
                                 reportPopUp(context);
                               },
                               child: Text(
