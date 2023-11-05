@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-import '../../widget/header_component.dart';
 import 'ads_screen.dart';
 import 'package:url_launcher/link.dart';
 
@@ -17,14 +17,6 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(
-          toolbarHeight: 60,
-          backgroundColor: AppColors.black,
-          title:
-           _dashBoardViewModel.isBottomNavigationBarVisible
-              ? null
-              : HeaderComponent(),
-        ),
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
           onPageChanged: (value) {
@@ -35,7 +27,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             // call the viewd post api
           },
           scrollDirection: Axis.vertical,
-          children: _dashBoardViewModel.newsData
+          children:_dashBoardViewModel.newsData
               .map((e) => e.feedType == "Ads"
                   ? Link(
                       target: LinkTarget.self,
@@ -58,8 +50,13 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       feedWriterName: e.user?.displayName ?? '',
                       isLike: e.isLike ?? false,
                       postId: e.id,
+                      feedType: e.feedType,
+                      time: Jiffy.parse(e.createdAt ?? '').fromNow(),
+                      likeCount: e.likeCount ?? 0,
+                      voteType: e.voteType ?? '',
                     ))
               .toList(),
+            
         ),
       ),
     );
