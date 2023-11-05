@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../core/api_mixin.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:the_bharat_news_app/core/api_mixin.dart';
 
 class PollUserOpinionComponent extends StatelessWidget with BaseContextHelpers {
   const PollUserOpinionComponent(
@@ -16,10 +17,8 @@ class PollUserOpinionComponent extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset(
+       SvgPicture.asset(
           useropinionlogo,
-          height: getSize(context).height * 0.02,
-          width: getSize(context).height * 0.02,
         ),
         addHorizontal(8),
         Text(useropininontext),

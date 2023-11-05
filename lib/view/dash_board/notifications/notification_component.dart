@@ -116,11 +116,11 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                         ),                       
                         addVertical(10),
                               FavoriteAndTime(
-                              favoriteImage:feedtype=="Feed"? ImageConstants.redheart:isyesvote == true
-                              ? ImageConstants.yesvotelogo
+                              favoriteImage:feedtype=="Feed"? ImageConstants.colorlike:isyesvote == true
+                              ? ImageConstants.yes
                               :  ismaybevote== true
-                                  ? ImageConstants.maybevotelogo
-                                  : ImageConstants.dislikeloge,
+                                  ? ImageConstants.maybe
+                                  : ImageConstants.no,
                               likes:feedtype=="Feed"? likes: isyesvote == true
                               ? 'Yes!'
                               :  ismaybevote== true

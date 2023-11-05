@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../models/Entity/add_vote_entity.dart';
+import '../utils/alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
@@ -15,8 +17,9 @@ class DashBoardViewModel extends ChangeNotifier {
   final feedRepository = FeedRepository();
 
   bool isBottomNavigationBarVisible = true;
-
+  bool isVoteNow = false;
   int screenIndex = 2;
+
   int get fetchCurrentScreenIndex => screenIndex;
   List<NewsResponse> newsData = [];
   NewsResponse? currentFeed;
@@ -36,11 +39,6 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   getTheDetails(int index, BuildContext context) {
-    /*
-      Provider.of<DashBoardViewModel>(context,listen: false).getAllFeeds();
-    Provider.of<LikesViewModel>(context,listen: false).GetMyLikesList();
-    Provider.of<ProfileViewModel>(context,listen: false).GetProfileDetails();
-     */
     switch (index) {
       case 0:
         Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
@@ -70,6 +68,12 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future updateThePollVoteType(String votetype, String? pollId) async {
+    final post = newsData.firstWhere((p) => p.id == pollId);
+    post.voteType = votetype;
+    notifyListeners();
+  }
+
   Future<void> getAllFeeds() async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
@@ -95,6 +99,22 @@ class DashBoardViewModel extends ChangeNotifier {
     final result = await feedRepository
         .deleteLike(LikeEntity(postId: postId, createdById: userId));
     if (result.status == 200) {}
+    notifyListeners();
+  }
+
+  Future<void> addVotes(String? voteType,String? postId) async {
+    final userId = await LocalStorage.getUserId();
+    final result = await feedRepository.addvote(AddVoteEntity(
+       createdById: userId,
+       postId: postId,
+       voteType: voteType,
+       ));
+    if (result.status == 200) {
+      updateThePollVoteType(voteType ?? '',postId);
+      toastmessage(result.message ?? "");
+      print(result.message);
+      print(result);
+    }
     notifyListeners();
   }
 }

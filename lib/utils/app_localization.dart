@@ -4,14 +4,19 @@ import 'package:flutter/services.dart';
 import '../data/language.dart';
 
 class AppLocalizations {
-  final Locale locale;
+  AppLocalizations();
+  static final AppLocalizations _instance = AppLocalizations._internal();
+  AppLocalizations? _current;
 
-  AppLocalizations(this.locale);
+  AppLocalizations._internal();
 
   static AppLocalizations? of(context) =>
       Localizations.of<AppLocalizations>(context, AppLocalizations);
 
-  late Map<String, String> _localizedStrings;
+  Map<String, String> _localizedStrings = {};
+  Map<String, String> _telugulocalizedStrings = {};
+  String curretnLang = "en";
+
   var en = 'assets/languages/en.json';
   var te = 'assets/languages/te.json';
 
@@ -29,14 +34,18 @@ class AppLocalizations {
     final jsonString = await rootBundle.loadString(te);
     final Map<String, dynamic> jsonMap = json.decode(jsonString);
 
-    _localizedStrings =
+    _telugulocalizedStrings =
         jsonMap.map((key, value) => MapEntry(key, value.toString()));
 
     return true;
   }
 
   String? translate(String key) {
-    return _localizedStrings[key];
+    if (curretnLang == "te") {
+      return _telugulocalizedStrings[key];
+    } else {
+      return _localizedStrings[key];
+    }
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -56,11 +65,13 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   Future<AppLocalizations> load(Locale locale) async {
- //   final getLanguage = await LocalStorage.getLanguage();
-    AppLocalizations localizations = AppLocalizations(locale);
-    await locale.languageCode == 'te' ? localizations.teluguJson() : localizations.englishJson();
-    return localizations;
-}
+    // AppLocalizations localizations = AppLocalizations(locale);
+    AppLocalizations._instance.curretnLang = locale.languageCode;
+    await locale.languageCode == 'te'
+        ? AppLocalizations._instance.teluguJson()
+        : AppLocalizations._instance.englishJson();
+    return AppLocalizations._instance;
+  }
 
   // Future<AppLocalizations> teluguload(Locale locale) async {
   //   AppLocalizations localizations = AppLocalizations(locale);
@@ -70,5 +81,5 @@ class _AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   bool shouldReload(covariant LocalizationsDelegate<AppLocalizations> old) =>
-      true;
+      false;
 }

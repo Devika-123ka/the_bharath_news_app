@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/widget/user_vote_component.dart';
-import 'package:the_bharat_news_app/view/widget/vote_component.dart';
 import 'view/dash_board/add_feed/feed_creating_process/preview_screen.dart';
 import 'view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
 import 'view/search_screen/searchscreen.dart';
@@ -15,7 +13,6 @@ import 'view/dash_board/add_feed/feed_creating_process/create_step3_screen.dart'
 import 'view/dash_board/add_feed/kyc_screen.dart';
 import 'view/dash_board/bottom_navigation_bar/bottom_navigation_bar_screen.dart';
 import 'view/dash_board/feed_screen/feed_screen.dart';
-import 'view/dash_board/like_share/LikeAndShareButton.dart';
 import 'view/dash_board/profile/profile_screen.dart';
 import 'view/login_screen/login_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
@@ -48,14 +45,10 @@ class Routes {
       RouteList.selectCategory: (context) => SelectedCategory(),
       RouteList.selectDistricts: (context) => SelectDistrictsScreen(),
       RouteList.selectlanguagesScreen: (context) => SelectlanguagesScreen(),
-      RouteList.feedScreen: (context) => LikeAndShareButton(),
       RouteList.newFeed: (context) => PreviewScreen(),
       RouteList.postCreatedSuccessScreen: (context) =>
           PostCreatedSuccessScreen(),
       RouteList.searchScreen: (context) => SearchScreen(),
-      RouteList.voteComponent: (context) => VoteComponent(),
-       RouteList.userVoteComponent: (context) => UserVoteComponent(),
-          
     };
   }
 }

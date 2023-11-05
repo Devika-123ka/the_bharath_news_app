@@ -23,7 +23,8 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
            padding: const EdgeInsets.only(top: 10,bottom: 10),
            child: CircleAvatar(
             radius: 20,
-            child: ClipOval(child: Image.network(_dashBoardViewModel.currentFeed?.user?.profileImage??"",fit: BoxFit.cover,width: double.infinity,)),
+            child: ClipOval(child: 
+            Image.network(_dashBoardViewModel.currentFeed?.user?.profileImage??"",fit: BoxFit.cover,width: double.infinity,)),
            ),
          ),
         addHorizontal(8),
