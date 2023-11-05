@@ -42,8 +42,8 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
             borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(20),
                 topRight: Radius.circular(20),
-                bottomLeft: Radius.circular(0),
-                bottomRight: Radius.circular(0))),
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(20))),
         child: Column(
           children: [
             Padding(

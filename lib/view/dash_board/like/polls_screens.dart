@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/get_my_polls_viewmodel.dart';
+import '../../../view_model/likes_view_model.dart';
 import '../../widget/polls_component.dart';
 import '../../../core/api_mixin.dart';
 
@@ -12,7 +12,7 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    final pollsviewmodel = Provider.of<PollsViewModel>(context);
+    final pollsviewmodel = Provider.of<LikesViewModel>(context);
     return RefreshIndicator(
       onRefresh: () {
         return pollsviewmodel.getMyPolls();
