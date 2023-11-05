@@ -21,8 +21,13 @@ class ApiConstants {
   static const String profileUpdate = "user/profileUpdate";
   static const String getProfile = "user/getProfileDetails";
   static const String getAllMyLikes = "news/getAllMyLikes";
-  static const String getMyPostsActiveAndInActive = "news/getMyPostsActiveAndInActive";
-  static const String addFeedEndPoint= "news/postAdding";
-  static const String notificationEndPoint='notifications/getAllNotifications';
+  static const String getMyPostsActiveAndInActive =
+      "news/getMyPostsActiveAndInActive";
+  static const String addFeedEndPoint = "news/postAdding";
+  static const String notificationEndPoint =
+      'notifications/getAllNotifications';
   static const String reportEndpoint = "reports/reportsAdding";
+  static const String getFollowedEndPoint = "news/getMyFollwers";
+  static const String getMyPollsEndPoint = "news/getMyPolls";
+  static const String addVoteEndPoint="news/votesAddingToFeed";
 }
