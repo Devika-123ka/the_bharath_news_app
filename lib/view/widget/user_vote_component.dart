@@ -13,12 +13,21 @@ import '../../view_model/dash_board_viewmodel.dart';
 class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
   final String? postId;
   final String voteType;
-  const UserVoteComponent({super.key, this.postId, required this.voteType});
+  final int yesCount;
+  final int maybeCount;
+  final int noCount;
+  const UserVoteComponent(
+      {super.key,
+      this.postId,
+      required this.voteType,
+      required this.yesCount,
+      required this.maybeCount,
+      required this.noCount});
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(15)),
@@ -33,13 +42,14 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                 borderRadius: BorderRadius.all(Radius.circular(15))),
             color: AppColors.white,
             child: Padding(
-              padding: const EdgeInsets.all(10.0),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   votebutton(
-                    StringConstants.Yes.t(context),
+                    voteType == '' ? "Yes!" : '$yesCount',
                     ImageConstants.yes,
+                    voteType == 'Yes' ? 'My Vote' : '',
                     onTap: () {
                       voteType == ''
                           ? _dashBoardViewModel.addVotes('Yes', postId)
@@ -47,8 +57,9 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                     },
                   ),
                   votebutton(
-                    StringConstants.Maybe.t(context),
+                    voteType == '' ? "Maybe!" : '$maybeCount',
                     ImageConstants.maybe,
+                    voteType == 'Maybe' ? 'My Vote' : '',
                     onTap: () {
                       voteType == ''
                           ? _dashBoardViewModel.addVotes('Maybe', postId)
@@ -56,8 +67,9 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                     },
                   ),
                   votebutton(
-                    StringConstants.No.t(context),
+                    voteType == '' ? "No!" : '$noCount',
                     ImageConstants.no,
+                    voteType == 'No' ? 'My Vote' : '',
                     onTap: () {
                       voteType == ''
                           ? _dashBoardViewModel.addVotes('No', postId)
@@ -71,7 +83,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
     );
   }
 
-  votebutton(String icontext, String icon, {Function()? onTap}) {
+  votebutton(String icontext, String icon, String myVote, {Function()? onTap}) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
@@ -80,10 +92,12 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
       child: Column(
         children: [
           Text(icontext, style: TextStyles.body2(fontWeight: FontWeight.w500)),
-          addVertical(10),
+          addVertical(2),
           SvgPicture.asset(
             icon,
           ),
+          addVertical(2),
+          myVote == '' ? SizedBox() : Text(myVote)
         ],
       ),
     );

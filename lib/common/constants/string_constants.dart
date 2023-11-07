@@ -52,7 +52,7 @@ class StringConstants {
   static const String dob = "dob";
   static const String changeLanguage = "changeLanguage";
   static const String english = "english";
-  static const String selectGender ="selectGender";
+  static const String selectGender = "selectGender";
   static const String setBackGround = "setBackGround";
   static const String fAQ = "fAQ";
   static const String submit = "submit";

@@ -27,7 +27,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             // call the viewd post api
           },
           scrollDirection: Axis.vertical,
-          children:_dashBoardViewModel.newsData
+          children: _dashBoardViewModel.newsData
               .map((e) => e.feedType == "Ads"
                   ? Link(
                       target: LinkTarget.self,
@@ -54,9 +54,11 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       time: Jiffy.parse(e.createdAt ?? '').fromNow(),
                       likeCount: e.likeCount ?? 0,
                       voteType: e.voteType ?? '',
+                      yesCount: e.yesVotesCount ?? 0,
+                      maybeCount: e.maybeVotesCount ?? 0,
+                      noCount: e.noVotesCount ?? 0,
                     ))
               .toList(),
-            
         ),
       ),
     );

@@ -196,15 +196,15 @@ class ProfileScreen extends StatelessWidget
                               ),
                             ),
                           ),
-                           addVertical(20),
+                            addVertical(20),
                           titleHeading(
                             StringConstants.changeLanguage.t(context),
                           ),
                           _listTile(StringConstants.english.t(context), () {
-                             Navigator.pushNamed(
-                                 context, RouteList.selectlanguagesScreen);   
+                            profileViewModel.isFormProfile = true;
+                            Navigator.pushNamed(
+                                context, RouteList.selectlanguagesScreen);
                           }, Icons.keyboard_arrow_right,context),
-                        
                           addVertical(20),
                           _listTile(StringConstants.aboutUs.t(context), () {
                             Navigator.push(

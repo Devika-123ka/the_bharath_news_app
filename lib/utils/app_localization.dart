@@ -6,7 +6,7 @@ import '../data/language.dart';
 class AppLocalizations {
   AppLocalizations();
   static final AppLocalizations _instance = AppLocalizations._internal();
-  AppLocalizations? _current;
+  //AppLocalizations? current;
 
   AppLocalizations._internal();
 
