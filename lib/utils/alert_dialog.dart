@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
 import 'package:the_bharat_news_app/common/constants/text_styles.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../common/constants/app_colors.dart';
 import '../view/dash_board/bottom_navigation_bar/report_popup_screen.dart';
@@ -36,7 +38,7 @@ return showDialog(context: context, builder: (_){
                   onPressed: () async {
                    Navigator.pop(context);
                   },
-                  child: Text('Undo Changes',style: TextStyles.body2(color: AppColors.blue),)),
+                  child: Text(StringConstants.undoChanges.t(context),style: TextStyles.body2(color: AppColors.blue),)),
             ),]
     
   );
@@ -47,7 +49,7 @@ return showDialog(context: context, builder: (_){
 reportPopUp(BuildContext context){
 return showDialog(context: context, builder: (_){
   return  AlertDialog(
-    title: Text("Report News"),
+    title: Text(StringConstants.reportNews.t(context)),
      content:ReportPopUpScreen()
      );
 });

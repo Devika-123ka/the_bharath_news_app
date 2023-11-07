@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
@@ -29,6 +31,7 @@ class ReportPopUpScreen extends StatelessWidget with BaseContextHelpers {
                         textColor: AppColors.app_text_color,
                         title: Text(obj),
                         leading: Radio(
+                          activeColor: AppColors.app_text_color,
                           value: obj,
                           groupValue: value,
                           onChanged: (selectedObj) {
@@ -42,7 +45,7 @@ class ReportPopUpScreen extends StatelessWidget with BaseContextHelpers {
                 }),
           ),
           Text(
-            "If you are the copyright owner of this video and believe that it has been uploaded without your permission, please follow these directions to submit a copyright infringement notice.",
+            StringConstants.aboutReportNews.t(context),
             style: TextStyles.body2(
                 fontSize: 12, color: AppColors.error_message_color),
           ),
@@ -54,15 +57,16 @@ class ReportPopUpScreen extends StatelessWidget with BaseContextHelpers {
                     Navigator.pop(context);
                   },
                   child: Text(
-                    "Cancle",
+                    StringConstants.cancel.t(context),
                     style: TextStyles.body2(color: AppColors.blue),
+            
                   )),
               TextButton(
                   onPressed: () {
                     reportviewModel.reportslist(context);
                   },
                   child: Text(
-                    "Report",
+                    StringConstants.report.t(context),
                     style: TextStyles.body2(color: AppColors.blue),
                   ))
             ],

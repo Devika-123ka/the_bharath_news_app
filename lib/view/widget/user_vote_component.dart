@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
@@ -36,7 +38,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   votebutton(
-                    "Yes!",
+                    StringConstants.Yes.t(context),
                     ImageConstants.yes,
                     onTap: () {
                       voteType == ''
@@ -45,7 +47,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                     },
                   ),
                   votebutton(
-                    "Maybe!",
+                    StringConstants.Maybe.t(context),
                     ImageConstants.maybe,
                     onTap: () {
                       voteType == ''
@@ -54,7 +56,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                     },
                   ),
                   votebutton(
-                    "No!",
+                    StringConstants.No.t(context),
                     ImageConstants.no,
                     onTap: () {
                       voteType == ''

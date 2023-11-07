@@ -21,6 +21,8 @@ class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
       children: [
         SvgPicture.asset(
           favoriteImage,
+          height: getSize(context).height * 0.02,
+          width: getSize(context).height * 0.02,
         ),
         addHorizontal(3),
         Text(likes),

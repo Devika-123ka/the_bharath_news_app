@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
@@ -195,14 +196,15 @@ class ProfileScreen extends StatelessWidget
                               ),
                             ),
                           ),
-                          /*  addVertical(20),
+                           addVertical(20),
                           titleHeading(
                             StringConstants.changeLanguage.t(context),
                           ),
                           _listTile(StringConstants.english.t(context), () {
-                            // Navigator.pushNamed(
-                            //     context, RouteList.selectlanguagesScreen);
-                          }, Icons.keyboard_arrow_right),*/
+                             Navigator.pushNamed(
+                                 context, RouteList.selectlanguagesScreen);   
+                          }, Icons.keyboard_arrow_right,context),
+                        
                           addVertical(20),
                           _listTile(StringConstants.aboutUs.t(context), () {
                             Navigator.push(

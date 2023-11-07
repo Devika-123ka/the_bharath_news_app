@@ -105,14 +105,16 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                     addVertical(10),
                     Row(
                       children: [
-                        isLike
+                        isLike==true
                             ? Icon(
                                 Icons.favorite,
                                 color: AppColors.app_primary_color,
+                                size: getSize(context).height * 0.02,
                               )
                             : Icon(
                                 Icons.favorite_outline_outlined,
                                 color: AppColors.app_text_color,
+                                size: getSize(context).height * 0.02,
                               ),
                         addHorizontal(6),
                         Text(like),

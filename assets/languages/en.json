@@ -54,7 +54,7 @@
     "submit":"Submit",
     "notifications":"Notifications",
     "followed":"Followed",
-    "liked":"liked",
+    "liked":"Liked",
     "setBackGround":"Set backgroung image",
     "polls":"Polls",
     "notificationTitle":"The countdown to the final  battle of 2023 has begun with ",
@@ -95,7 +95,7 @@
   "english":"English",
   "video":"Video",
   "videowithThumbnail":"Video with Thumbnail",
-  "pngandjpeg":"png and jpeg",
+  "pngandjpeg":".PNG Or .JPEG",
   "placeholderimage":"Placeholder image",
   "widthheight":"Width: 1136 x height: 800",
   "note":"Note: Make sure the image quality must\n be good otherwise feed will be rejected.",
@@ -128,7 +128,7 @@
     "poll":"Poll",
     "telangana":"Telangana",
     "andhraPradesh":"Andhra Pradesh",
-    "allLiked":"All Liked",
+    "allLiked":"All Likes",
     "allNotification":"All Notifications",
     "noDataFound":"No Data Found",
     "create":"Create",
@@ -174,9 +174,18 @@
    "loadingPleaseWait":"Loading,please wait...",
    "areYourSureYouWantToLogout":"Are your sure you want to logout?",
    "oK":"OK",
-   "cancel":"Cancel"
-
+   "cancel":"Cancel",
+   "Yes":"Yes!",
+   "Maybe":"Maybe!",
+   "No":"No!",
+  "noFollowers":"No Followers",
+  "likess":"Like(s)",
+  "report":"Report",
+  "dontRecommend":"Don’t recommend",
+  "weWontRecommendYouNEWSAndVideosFromThisChannelAgain":"We won’t recommend you NEWS and Videos from this channel again",
+  "reportNews":"Report News",
+  "aboutReportNews":"If you are the copyright owner of this video and believe that it has been uploaded without your permission, please follow these directions to submit a copyright infringement notice.",
+  "undoChanges":"Undo Changes"
   
-    
-    
+   
 }

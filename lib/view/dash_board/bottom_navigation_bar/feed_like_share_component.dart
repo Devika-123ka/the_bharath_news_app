@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../utils/alert_dialog.dart';
@@ -36,9 +38,9 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                   context),
               rowWidget(
                   ImageConstants.favoriteicon,
-                  '$likeCount Like(s)',
+                  '$likeCount ${StringConstants.likess.t(context)}',
                   context),
-              rowWidget(ImageConstants.share, "Share", context),
+              rowWidget(ImageConstants.share, StringConstants.share.t(context), context),
               PopupMenuButton(
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                         PopupMenuItem(
@@ -49,7 +51,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                                 reportPopUp(context);
                               },
                               child: Text(
-                                "Reporter",
+                                StringConstants.report.t(context),
                                 style: TextStyles.body4(
                                     color: AppColors.menutextcolor),
                               ),
@@ -62,10 +64,10 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                             InkWell(
                               onTap: () {
                                 dontrecomendedPopUp(context,
-                                    "We won’t recommend you NEWS and Videos from this channel again");
+                                    StringConstants.weWontRecommendYouNEWSAndVideosFromThisChannelAgain.t(context));
                               },
                               child: Text(
-                                "Don’t recommend",
+                                StringConstants.dontRecommend.t(context),
                                 style: TextStyles.body4(
                                     color: AppColors.menutextcolor),
                               ),

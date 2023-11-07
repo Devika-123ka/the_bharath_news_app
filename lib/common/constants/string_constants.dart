@@ -177,4 +177,16 @@ class StringConstants {
   static const String areYourSureYouWantToLogout='areYourSureYouWantToLogout';
   static const String oK='oK';
   static const String cancel='cancel';
+  static const String Yes='Yes';
+  static const String Maybe='Maybe';
+  static const String No='No';
+  static const String noFollowers='noFollowers';
+  static const String likess='likess';
+  static const String report='report';
+  static const String dontRecommend='dontRecommend';
+  static const String weWontRecommendYouNEWSAndVideosFromThisChannelAgain="weWontRecommendYouNEWSAndVideosFromThisChannelAgain";
+  static const String reportNews='reportNews';
+  static const String aboutReportNews="aboutReportNews";
+  static const String undoChanges="undoChanges";
+  
 }

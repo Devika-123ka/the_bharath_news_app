@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../core/api_mixin.dart';
 
@@ -39,9 +41,9 @@ final int maybecount;
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             pollsoptions(
-                data: "Yes!", number: yescount,stringcolor:yesstringscolor,numbercolors:yesnumberscolor   ),
-            pollsoptions(data: "Maybe!", number: maybecount,stringcolor: maybestringscolor,numbercolors:maybenumberscolor),
-            pollsoptions(data:"No!" , number: nocount,stringcolor: nostringscolor,numbercolors: nonumberscolor
+                data: StringConstants.Yes.t(context), number: yescount,stringcolor:yesstringscolor,numbercolors:yesnumberscolor   ),
+            pollsoptions(data: StringConstants.Maybe.t(context), number: maybecount,stringcolor: maybestringscolor,numbercolors:maybenumberscolor),
+            pollsoptions(data:StringConstants.No.t(context) , number: nocount,stringcolor: nostringscolor,numbercolors: nonumberscolor
                )
           ],
         ),

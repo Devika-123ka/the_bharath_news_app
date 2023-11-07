@@ -118,7 +118,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                                 obj.title ?? '',
                                 writerName:
                                     '${obj.user?.displayName ?? ''} ',
-                                favoriteImage: ImageConstants.redheart,
+                                favoriteImage: ImageConstants.favoriteicon,
                                 like: '${obj.likeCount} like(s)',
                                 timeImage: ImageConstants.clockpng,
                                 gallery: obj.thumbNail ?? '',

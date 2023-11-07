@@ -41,7 +41,6 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
   final int activemaybecount;
   @override
   Widget build(BuildContext context) {
-    final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: 18,
@@ -141,21 +140,15 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                 ],
               ),
             ),
-        Column(
-              children: allFeedViewModel.pollsActiveList.map((e) => e.feedType=="Poll"?
-              BottomUsersJudge(nostringscolor:e.isNoVote==true? AppColors.app_primary_color:AppColors.border_color,
-                nonumberscolor:e.isNoVote==true? AppColors.app_primary_color:AppColors.app_text_color ,
-                maybenumberscolor: e.isMayBeVote==true? AppColors.app_primary_color:AppColors.app_text_color ,
-                maybestringscolor: e.isMayBeVote==true? AppColors.app_primary_color:AppColors.border_color ,
-                yesnumberscolor: e.isYesVote==true? AppColors.app_primary_color:AppColors.app_text_color ,
-                yesstringscolor: e.isYesVote==true? AppColors.app_primary_color:AppColors.border_color  ,
-                yescount: activeyescount,
-                nocount: activenocount,
-                maybecount: activemaybecount,):SizedBox()
-              ,).toList(),
-                
-              
-            ),
+       BottomUsersJudge(nostringscolor:AppColors.border_color,
+            nonumberscolor:AppColors.app_text_color,
+            yesstringscolor:AppColors.border_color ,
+            yesnumberscolor:AppColors.app_text_color ,
+            maybestringscolor: AppColors.border_color,
+            maybenumberscolor: AppColors.app_text_color,
+             yescount: activeyescount,
+            nocount: activenocount,
+            maybecount: activemaybecount,),
           ],
         ),
       ),

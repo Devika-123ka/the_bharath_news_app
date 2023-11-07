@@ -19,6 +19,8 @@ class PollUserOpinionComponent extends StatelessWidget with BaseContextHelpers {
       children: [
        SvgPicture.asset(
           useropinionlogo,
+          height: getSize(context).height * 0.02,
+          width: getSize(context).height * 0.02,
         ),
         addHorizontal(8),
         Text(useropininontext),
