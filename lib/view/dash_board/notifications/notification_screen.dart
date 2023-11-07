@@ -29,6 +29,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
           ),
         ),
         body: RefreshIndicator(
+          color: AppColors.app_primary_color,
           onRefresh: () {
             return notificationviewmodel.getMyNotification();
           },
@@ -46,7 +47,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
                         displayname: objj.likedByDetails?.displayName ?? '',
                         message: objj.message ?? '',
                         content: objj.newsPost?.content ?? '',
-                        likes: '${objj.newsPost?.likeCount} like(s)',
+                        likes: '${objj.newsPost?.likeCount} likes',
                         timeImage: ImageConstants.clockpng,
                         gallery: objj.newsPost?.thumbNail ?? '',
                         placeHolder: '',
@@ -55,9 +56,9 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
                         yescount: objj.newsPost?.yesVotesCount ?? 0,
                         maybecount: objj.newsPost?.maybeVotesCount ?? 0,
                         nocount: objj.newsPost?.noVotesCount ?? 0,
-                       feedtype: objj.newsPost?.feedType??"",
-                       ismaybevote: objj.newsPost?.isMayBeVote??false,
-                       isyesvote: objj.newsPost?.isYesVote??false,
+                        feedtype: objj.newsPost?.feedType ?? "",
+                        ismaybevote: objj.newsPost?.isMayBeVote ?? false,
+                        isyesvote: objj.newsPost?.isYesVote ?? false,
                       ),
                     );
                   }),

@@ -23,6 +23,7 @@ mixin ValidationMixins {
       String errortext = 'Enter vaild  mobile number';
       return errortext;
     }
+
     return null;
   }
 
@@ -45,21 +46,24 @@ mixin ValidationMixins {
     }
     return null;
   }
-   String? isvalidNumberOfWords(value) {
+
+  String? isvalidNumberOfWords(value) {
     if (value!.isEmpty) {
       return "please enter text";
-    }else if(!validNumberOfWords(value)){
-    String errortext = 'Enter only 20 words';
+    } else if (!validNumberOfWords(value)) {
+      String errortext = 'Enter only 20 words';
       return errortext;
     }
     return null;
   }
-String? validateDateOfBirth(value) {
+
+  String? validateDateOfBirth(value) {
     if (value!.isEmpty) {
       return "Please enter your Date of Birth";
     }
     return null;
   }
+
   String? validateAddress(value) {
     if (value!.isEmpty) {
       return "Please enter your Address";
