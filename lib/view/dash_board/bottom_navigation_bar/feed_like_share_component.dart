@@ -7,9 +7,10 @@ import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
 
 class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
-   final int likeCount;
-   final String time;
-  const FeedLikeShareComponent({super.key,required this.likeCount,required this.time});
+  final int likeCount;
+  final String time;
+  const FeedLikeShareComponent(
+      {super.key, required this.likeCount, required this.time});
 
   @override
   Widget build(BuildContext context) {
@@ -30,14 +31,9 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               addHorizontal(5),
+              rowWidget(ImageConstants.clockpng, time, context),
               rowWidget(
-                  ImageConstants.clockpng,
-                  time,
-                  context),
-              rowWidget(
-                  ImageConstants.favoriteicon,
-                  '$likeCount Like(s)',
-                  context),
+                  ImageConstants.favoriteicon, '$likeCount Like(s)', context),
               rowWidget(ImageConstants.share, "Share", context),
               PopupMenuButton(
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
