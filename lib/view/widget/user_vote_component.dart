@@ -26,7 +26,8 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-    return Padding(
+    return 
+    Padding(
       padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
       child: Container(
         decoration: BoxDecoration(
