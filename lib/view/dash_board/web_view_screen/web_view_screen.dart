@@ -29,6 +29,9 @@ class WedViewScreen extends StatelessWidget {
               },
               onLoadError: (controller, url, code, message) {
                 print("Error: $message");
+                 print("urlError: $url");
+                  print("codeError: $code");
+
               },
             ),
           ],
