@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
@@ -39,6 +41,14 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                   context),
               rowWidget(ImageConstants.share, StringConstants.share.t(context), context),
               PopupMenuButton(
+                  onSelected: ( selecteditems) {
+                    if (selecteditems == 1) {
+                      reportPopUp(context);
+                    } else if (selecteditems == 2) {
+                      dontrecomendedPopUp(context, 'We won’t recommend you NEWS and Videos from this channel again');
+                    }
+                    Navigator.pop(context);
+                  },
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                         PopupMenuItem(
                             child: InkWell(

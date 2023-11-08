@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
+import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../view_model/likes_view_model.dart';
 import '../notifications/notificationcardcomponents.dart';
@@ -19,6 +20,7 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
   ) {
      final followedViewModel = Provider.of<LikesViewModel>(context);
     return RefreshIndicator(
+      color: AppColors.app_primary_color,
       onRefresh: () {
           return followedViewModel.getMyFollowers();
         },

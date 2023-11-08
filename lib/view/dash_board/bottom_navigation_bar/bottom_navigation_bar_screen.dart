@@ -36,7 +36,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
               showSelectedLabels: false,
               currentIndex: currentScreenIndex,
               onTap: (value) =>
-                  _dashBoardViewModel.updateScreenIndex(value, context),
+                  _dashBoardViewModel.updateScreenIndex(value, context), 
               items: [
                 BottomNavigationBarItem(
                   label: '',
