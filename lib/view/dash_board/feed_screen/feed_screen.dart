@@ -3,7 +3,6 @@ import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 import 'ads_screen.dart';
 import 'package:url_launcher/link.dart';
-
 import '../../../common/constants/app_colors.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
@@ -30,7 +29,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
           children: _dashBoardViewModel.newsData
               .map((e) => e.feedType == "Ads"
                   ? Link(
-                      target: LinkTarget.self,
+                      target: LinkTarget.defaultTarget,
                       uri: Uri.parse(e.youTubeUrl ?? ""),
                       builder: (BuildContext context,
                               Future<void> Function()? followLink) =>

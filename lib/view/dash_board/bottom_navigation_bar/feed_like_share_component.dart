@@ -1,8 +1,11 @@
+
+
 import 'package:flutter/material.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../utils/alert_dialog.dart';
-
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
 
@@ -33,41 +36,44 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
               addHorizontal(5),
               rowWidget(ImageConstants.clockpng, time, context),
               rowWidget(
-                  ImageConstants.favoriteicon, '$likeCount Like(s)', context),
-              rowWidget(ImageConstants.share, "Share", context),
+                  ImageConstants.favoriteicon,
+                  '$likeCount ${StringConstants.likess.t(context)}',
+                  context),
+              rowWidget(ImageConstants.share, StringConstants.share.t(context), context),
               PopupMenuButton(
+                  onSelected: ( selecteditems) {
+                    if (selecteditems == 1) {
+                      reportPopUp(context);
+                    } else if (selecteditems == 2) {
+                      dontrecomendedPopUp(context, 'We won’t recommend you NEWS and Videos from this channel again');
+                    }
+                    Navigator.pop(context);
+                  },
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                         PopupMenuItem(
-                            child: Row(
-                          children: [
-                            InkWell(
+                            child: InkWell(
                               onTap: () {
                                 reportPopUp(context);
                               },
                               child: Text(
-                                "Reporter",
+                                StringConstants.report.t(context),
                                 style: TextStyles.body4(
                                     color: AppColors.menutextcolor),
                               ),
-                            ),
-                          ],
-                        )),
+                            )),
                         PopupMenuItem(
-                            child: Row(
-                          children: [
-                            InkWell(
+                            child: InkWell(
                               onTap: () {
                                 dontrecomendedPopUp(context,
-                                    "We won’t recommend you NEWS and Videos from this channel again");
+                                    StringConstants.weWontRecommendYouNEWSAndVideosFromThisChannelAgain.t(context));
                               },
                               child: Text(
-                                "Don’t recommend",
+                                StringConstants.dontRecommend.t(context),
                                 style: TextStyles.body4(
-                                    color: AppColors.menutextcolor),
+                                    color: AppColors.menutextcolor),textAlign: TextAlign.center,
+
                               ),
-                            ),
-                          ],
-                        )),
+                            )),
                       ])
             ],
           ),

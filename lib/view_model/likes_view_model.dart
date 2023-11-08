@@ -31,7 +31,7 @@ Future<void> getMyLikesList() async {
       ),
     );
     if (result.status == 200) {
-      likeList = result.response ?? [];
+      likeList = result.response ?? []; 
     }
     notifyListeners();
   }

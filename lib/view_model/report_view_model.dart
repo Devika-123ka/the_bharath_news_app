@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/models/response/all_news_resp.dart';
+import '../models/response/all_news_resp.dart';
 import '../models/Entity/report_entity.dart';
-import '../utils/alert_dialog.dart';
 import '../utils/loaders.dart';
 import '../data/local_storage.dart';
 import '../repository/reports_repository.dart';
+import '../utils/sucess_alert_dialog.dart';
 
 class ReportViewModel extends ChangeNotifier {
   final Reportrepository = ReportRepository();
@@ -25,10 +25,10 @@ class ReportViewModel extends ChangeNotifier {
     print(result);
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      toastmessage(result.message ?? "");
+      showSnackBarMessage(context, result.message ?? "");
       Navigator.pop(context);
     } else {
-      toastmessage(result.message ?? "");
+      showSnackBarMessage(context, result.message ?? "");
     }
   }
 }

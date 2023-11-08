@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../utils/sucess_alert_dialog.dart';
 import '../utils/alert_dialog.dart';
 import '../utils/loaders.dart';
 import '../data/local_storage.dart';
@@ -15,8 +16,17 @@ import 'profile_view_model.dart';
 class AuthViewModel with ChangeNotifier {
   final _authRepository = AuthRepository();
   TextEditingController phonenoController = TextEditingController();
+  final FocusNode focusNode = FocusNode();
 
+  bool get isKeyboardHidden => phonenoController.text.length == 10;
   String? otpValue;
+    void checkAndHideKeyboard() {
+    if (isKeyboardHidden) {
+      focusNode.unfocus();
+    }
+    notifyListeners();
+  }
+
   Future<void> otpSent(BuildContext context) async {
    // LoadersWigdet.Gfload();
     Loaders.circularShowLoader(context);
@@ -25,7 +35,8 @@ class AuthViewModel with ChangeNotifier {
         .sentOtp(SentOtpEntity(phoneNumber: phonenoController.text));
           Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      toastmessage(result.message ?? "");
+     // toastmessage(result.message ?? "");
+      showSnackBarMessage(context,  result.message ?? "");
       Navigator.pushNamed(context, RouteList.otpScreen);
     } else {
        alertPopup(context, result.message ?? "");
@@ -40,7 +51,7 @@ class AuthViewModel with ChangeNotifier {
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       phonenoController.clear();
-     toastmessage(result.message ?? "");
+     showSnackBarMessage(context,  result.message ?? "");
       Navigator.pushNamedAndRemoveUntil(
           context, RouteList.homeScreen, (route) => false);
       await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');

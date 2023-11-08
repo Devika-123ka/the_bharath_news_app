@@ -188,7 +188,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 9, vertical: 1.5),
                                 child: Text(
-                                  StringConstants.postBy.t(context),
+                                  'Poll by',
                                   style: TextStyles.caption2(
                                       color: AppColors.border_color),
                                   textAlign: TextAlign.center,

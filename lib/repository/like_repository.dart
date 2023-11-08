@@ -1,9 +1,7 @@
-
 import '../models/Entity/followed_entity.dart';
 import '../models/Entity/get_my_polls_entity.dart';
 import '../models/response/followed_resp.dart';
 import '../models/response/get_likes_res.dart';
-
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
 import '../models/Entity/get_likes_entity.dart';

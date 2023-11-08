@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/dash_board/like/like_main_screen.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 import '../feed_screen/feed_screen.dart';
 import '../add_feed/add_feed_screen.dart';
-import '../like/like_tab_screen.dart';
 import '../notifications/notification_screen.dart';
 import '../profile/profile_screen.dart';
 
@@ -17,7 +17,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
   BottomNavigationHome({super.key});
 
   List<dynamic> screens = [
-    LikeScreen(),
+    AllLikedScreen(),
     AddFeedScreen(),
     FeedScreen(),
     NotificationScreen(),
@@ -36,7 +36,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
               showSelectedLabels: false,
               currentIndex: currentScreenIndex,
               onTap: (value) =>
-                  _dashBoardViewModel.updateScreenIndex(value, context),
+                  _dashBoardViewModel.updateScreenIndex(value, context), 
               items: [
                 BottomNavigationBarItem(
                   label: '',

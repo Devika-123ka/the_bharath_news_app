@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-
+import '../../../common/constants/app_colors.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
@@ -20,6 +20,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
   ) {
     final likesViewModel = Provider.of<LikesViewModel>(context);
     return  RefreshIndicator(
+      color: AppColors.app_primary_color,
         onRefresh: () {
           return likesViewModel.getMyLikesList();
         },
@@ -36,8 +37,8 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
                     child: NotificationCard(
                         notificationTitle: obj.newsPost?.title ?? '',
                         writerName: obj.newsPost?.user?.displayName ?? '',
-                        favoriteImage: ImageConstants.redheart,
-                        likes: '${obj.newsPost?.likeCount} like(s)',
+                        favoriteImage: ImageConstants.colorlike,
+                        likes: '${obj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
                         timeImage: ImageConstants.clockpng,
                         gallery: obj.newsPost?.thumbNail ?? '',
                         placeHolder: '',
