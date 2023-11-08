@@ -58,6 +58,7 @@ dependencies:
   #fluttertoast: ^8.2.3
   cached_network_image: ^3.3.0
   url_launcher: ^6.2.1
+  flutter_local_notifications: ^16.1.0
   firebase_crashlytics: ^3.4.3
 flutter_native_splash:
   android_gravity: fill
