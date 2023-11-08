@@ -11,8 +11,15 @@ FormData convertMapToFormData(Map<String, dynamic> payload) {
 
 void showSnackBarMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-    backgroundColor: Theme.of(context).colorScheme.primary,
-    content: Text(message, style: TextStyles.body4()),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+    dismissDirection: DismissDirection.up,
+     margin: EdgeInsets.only(
+          bottom: MediaQuery.of(context).size.height - 140,
+          left: 10,
+          right: 10),
+    
+     backgroundColor:AppColors.blue,
+    content: Center(child: Text(message, style: TextStyles.body2(color: AppColors.white))),
     behavior: SnackBarBehavior.floating,
   ));
 }

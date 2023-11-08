@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:the_bharat_news_app/common/constants/text_styles.dart';
-
+import '../common/constants/text_styles.dart';
 import '../common/constants/app_colors.dart';
 import '../view/dash_board/bottom_navigation_bar/report_popup_screen.dart';
 
@@ -22,14 +20,14 @@ alertPopup(BuildContext context, String message) {
       });
 }
 
-toastmessage(String message) {
-  return Fluttertoast.showToast(
-      fontSize: 16,
-      backgroundColor: AppColors.blue,
-      textColor: AppColors.white,
-      msg: message,
-      gravity: ToastGravity.TOP);
-}
+// toastmessage(String message) {
+//   return Fluttertoast.showToast(
+//       fontSize: 16,
+//       backgroundColor: AppColors.blue,
+//       textColor: AppColors.white,
+//       msg: message,
+//       gravity: ToastGravity.TOP);
+// }
 
 dontrecomendedPopUp(BuildContext context, String message) {
   return showDialog(

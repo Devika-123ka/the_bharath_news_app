@@ -29,6 +29,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
       padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
       child: Container(
         decoration: BoxDecoration(
+          color: AppColors.white,
             borderRadius: BorderRadius.all(Radius.circular(15)),
             boxShadow: [
               BoxShadow(
@@ -36,48 +37,44 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                 color: AppColors.border_color.withOpacity(0.1),
               )
             ]),
-        child: Card(
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(15))),
-            color: AppColors.white,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  votebutton(
-                    voteType == '' ? "Yes!" : '$yesCount',
-                    ImageConstants.yes,
-                    voteType == 'Yes' ? 'My Vote' : '',
-                    onTap: () {
-                      voteType == ''
-                          ? _dashBoardViewModel.addVotes('Yes', postId)
-                          : null;
-                    },
-                  ),
-                  votebutton(
-                    voteType == '' ? "Maybe!" : '$maybeCount',
-                    ImageConstants.maybe,
-                    voteType == 'Maybe' ? 'My Vote' : '',
-                    onTap: () {
-                      voteType == ''
-                          ? _dashBoardViewModel.addVotes('Maybe', postId)
-                          : null;
-                    },
-                  ),
-                  votebutton(
-                    voteType == '' ? "No!" : '$noCount',
-                    ImageConstants.no,
-                    voteType == 'No' ? 'My Vote' : '',
-                    onTap: () {
-                      voteType == ''
-                          ? _dashBoardViewModel.addVotes('No', postId)
-                          : null;
-                    },
-                  )
-                ],
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              votebutton(
+                voteType == '' ? "Yes!" : '$yesCount',
+                ImageConstants.yes,
+                voteType == 'Yes' ? 'My Vote' : '',
+                onTap: () {
+                  voteType == ''
+                      ? _dashBoardViewModel.addVotes('Yes', postId,context)
+                      : null;
+                },
               ),
-            )),
+              votebutton(
+                voteType == '' ? "Maybe!" : '$maybeCount',
+                ImageConstants.maybe,
+                voteType == 'Maybe' ? 'My Vote' : '',
+                onTap: () {
+                  voteType == ''
+                      ? _dashBoardViewModel.addVotes('Maybe', postId,context)
+                      : null;
+                },
+              ),
+              votebutton(
+                voteType == '' ? "No!" : '$noCount',
+                ImageConstants.no,
+                voteType == 'No' ? 'My Vote' : '',
+                onTap: () {
+                  voteType == ''
+                      ? _dashBoardViewModel.addVotes('No', postId,context)
+                      : null;
+                },
+              )
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -96,7 +93,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
             icon,
           ),
           addVertical(2),
-          myVote == '' ? SizedBox() : Text(myVote)
+          myVote == '' ? SizedBox() : Text(myVote,style: TextStyles.caption2(color: AppColors.app_text_color.withOpacity(0.5)),)
         ],
       ),
     );
