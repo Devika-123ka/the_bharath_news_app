@@ -10,7 +10,7 @@ class AdsScreen extends StatelessWidget {
       body: Container(
         child: Image.network(
           addImageUrl,
-          fit: BoxFit.fitHeight,
+          fit: BoxFit.contain,
           height: double.infinity,
           width: double.infinity,
           alignment: Alignment.center,

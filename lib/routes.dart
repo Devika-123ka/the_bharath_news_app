@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/dash_board/like/like_main_screen.dart';
 import 'view/dash_board/add_feed/feed_creating_process/preview_screen.dart';
 import 'view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
 import 'view/search_screen/searchscreen.dart';
@@ -49,6 +50,7 @@ class Routes {
       RouteList.postCreatedSuccessScreen: (context) =>
           PostCreatedSuccessScreen(),
       RouteList.searchScreen: (context) => SearchScreen(),
+      RouteList.allLikedScreen: (context) => AllLikedScreen(),
     };
   }
 }

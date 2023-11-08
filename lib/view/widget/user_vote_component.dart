@@ -47,7 +47,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   votebutton(
-                    voteType == '' ? "Yes!" : '$yesCount',
+                    voteType == '' ? StringConstants.Yes.t(context) : '$yesCount',
                     ImageConstants.yes,
                     voteType == 'Yes' ? 'My Vote' : '',
                     onTap: () {
@@ -57,7 +57,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                     },
                   ),
                   votebutton(
-                    voteType == '' ? "Maybe!" : '$maybeCount',
+                    voteType == '' ? StringConstants.Maybe.t(context) : '$maybeCount',
                     ImageConstants.maybe,
                     voteType == 'Maybe' ? 'My Vote' : '',
                     onTap: () {
@@ -67,7 +67,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                     },
                   ),
                   votebutton(
-                    voteType == '' ? "No!" : '$noCount',
+                    voteType == '' ? StringConstants.No.t(context) : '$noCount',
                     ImageConstants.no,
                     voteType == 'No' ? 'My Vote' : '',
                     onTap: () {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/dash_board/like/like_main_screen.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
@@ -17,7 +18,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
   BottomNavigationHome({super.key});
 
   List<dynamic> screens = [
-    LikeScreen(),
+    AllLikedScreen(),
     AddFeedScreen(),
     FeedScreen(),
     NotificationScreen(),

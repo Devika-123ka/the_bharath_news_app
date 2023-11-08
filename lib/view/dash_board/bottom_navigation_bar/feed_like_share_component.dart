@@ -44,9 +44,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
               PopupMenuButton(
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                         PopupMenuItem(
-                            child: Row(
-                          children: [
-                            InkWell(
+                            child: InkWell(
                               onTap: () {
                                 reportPopUp(context);
                               },
@@ -55,13 +53,9 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                                 style: TextStyles.body4(
                                     color: AppColors.menutextcolor),
                               ),
-                            ),
-                          ],
-                        )),
+                            )),
                         PopupMenuItem(
-                            child: Row(
-                          children: [
-                            InkWell(
+                            child: InkWell(
                               onTap: () {
                                 dontrecomendedPopUp(context,
                                     StringConstants.weWontRecommendYouNEWSAndVideosFromThisChannelAgain.t(context));
@@ -69,11 +63,10 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                               child: Text(
                                 StringConstants.dontRecommend.t(context),
                                 style: TextStyles.body4(
-                                    color: AppColors.menutextcolor),
+                                    color: AppColors.menutextcolor),textAlign: TextAlign.center,
+
                               ),
-                            ),
-                          ],
-                        )),
+                            )),
                       ])
             ],
           ),

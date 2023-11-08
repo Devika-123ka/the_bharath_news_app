@@ -74,7 +74,7 @@ class FeedStepThree extends StatelessWidget
                 ),
                 addVertical(20),
                 title(
-                  StringConstants.contentFeedOrPoll.t(context),
+                  "Title-New Post/Poll",
                 ),
                 addVertical(8),
                 Stack(children: [
@@ -107,7 +107,7 @@ class FeedStepThree extends StatelessWidget
                       child: Text(StringConstants.twentywords.t(context)))
                 ]),
                 addVertical(20),
-                title(StringConstants.feedContentNewsOrPost.t(context)),
+                title('Content-New Post/Poll'),
                 addVertical(8),
                 Stack(children: [
                   InputTextField(

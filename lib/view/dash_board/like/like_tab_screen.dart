@@ -17,12 +17,14 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          elevation: 0,
+          toolbarHeight: 16,
+          automaticallyImplyLeading: false,
+          elevation: 0,    
           bottom: TabBar(
             labelPadding: EdgeInsets.all(8),
             indicatorColor: AppColors.app_primary_color,
             labelColor: AppColors.black,
-            dividerColor: AppColors.slidercolor.withOpacity(0.3),
+            dividerColor: AppColors.app_bgcolor,
             indicatorSize: TabBarIndicatorSize.tab,
             unselectedLabelColor: AppColors.app_text_color,
             unselectedLabelStyle: TextStyles.body1(),
@@ -39,14 +41,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
               ),
             ],
           ),
-          title: Padding(
-            padding: const EdgeInsets.only(left: 15),
-            child: Text(
-              StringConstants.allLiked.t(context),
-              style: TextStyles.subtitle(),
-            ),
-          ),
-          backgroundColor: AppColors.slidercolor.withOpacity(0.3),
+          backgroundColor: AppColors.app_bgcolor,
         ),
         body: 
             TabBarView(
@@ -71,7 +66,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
             ),
           ],
         ),
-        backgroundColor: AppColors.slidercolor.withOpacity(0.3),
+        backgroundColor: AppColors.app_bgcolor,
       ),
     );
   }

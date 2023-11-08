@@ -188,5 +188,5 @@ class StringConstants {
   static const String reportNews='reportNews';
   static const String aboutReportNews="aboutReportNews";
   static const String undoChanges="undoChanges";
-  
+  static const String apply="apply";
 }
