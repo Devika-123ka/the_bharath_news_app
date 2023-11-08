@@ -27,7 +27,7 @@ class DashBoardViewModel extends ChangeNotifier {
     getAllFeeds();
   }
   void toggleBottomNavigationBar() {
-    isBottomNavigationBarVisible=!isBottomNavigationBarVisible;
+    isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
     print(isBottomNavigationBarVisible);
   }
@@ -46,17 +46,19 @@ class DashBoardViewModel extends ChangeNotifier {
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
             .getProfileDetails();
-            Provider.of<AllFeedsViewModel>(context, listen: false)
+        Provider.of<AllFeedsViewModel>(context, listen: false)
             .getCreateNewsActive();
         break;
       case 2:
         getAllFeeds();
         break;
       case 3:
-      Provider.of<NotificationViewModel>(context,listen: false).getMyNotification();
+        Provider.of<NotificationViewModel>(context, listen: false)
+            .getMyNotification();
         break;
       case 4:
-      Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
+        Provider.of<ProfileViewModel>(context, listen: false)
+            .getProfileDetails();
         break;
       default:
     }
@@ -65,12 +67,16 @@ class DashBoardViewModel extends ChangeNotifier {
   Future updateTheNewsFeedLike(bool isIncrement, String? FeedId) async {
     final post = newsData.firstWhere((p) => p.id == FeedId);
     post.isLike = isIncrement ? true : false;
+    post.likeCount = isIncrement ? post.likeCount! + 1 : post.likeCount! - 1;
     notifyListeners();
   }
 
   Future updateThePollVoteType(String votetype, String? pollId) async {
     final post = newsData.firstWhere((p) => p.id == pollId);
     post.voteType = votetype;
+    post.yesVotesCount = votetype == 'Yes' ? post.yesVotesCount! + 1 : post.yesVotesCount;
+    post.maybeVotesCount = votetype == 'Maybe' ? post.maybeVotesCount! + 1 : post.maybeVotesCount;
+    post.noVotesCount = votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount; 
     notifyListeners();
   }
 
@@ -102,15 +108,15 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addVotes(String? voteType,String? postId) async {
+  Future<void> addVotes(String? voteType, String? postId) async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.addvote(AddVoteEntity(
-       createdById: userId,
-       postId: postId,
-       voteType: voteType,
-       ));
+      createdById: userId,
+      postId: postId,
+      voteType: voteType,
+    ));
     if (result.status == 200) {
-      updateThePollVoteType(voteType ?? '',postId);
+      updateThePollVoteType(voteType ?? '', postId);
       toastmessage(result.message ?? "");
       print(result.message);
       print(result);
