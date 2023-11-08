@@ -50,7 +50,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                 ),
                 addVertical(25),
                 Padding(
-                  padding: const EdgeInsets.only(left: 20,bottom: 12),
+                  padding: const EdgeInsets.only(left: 20, bottom: 12),
                   child: Text(
                     StringConstants.verifyotp.t(context),
                     style: TextStyles.subtitle(),
@@ -73,14 +73,13 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                         ),
                         addVertical(20),
                         PinCodeTextField(
-                         // focusNode: _otpFocusNode,
+                          // focusNode: _otpFocusNode,
                           cursorColor: AppColors.border_color,
                           pastedTextStyle: TextStyles.body4(
                               color: AppColors.border_color, fontSize: 32),
                           textStyle: TextStyles.body4(
                               color: AppColors.border_color, fontSize: 30),
-                          enablePinAutofill: false,
-                          
+                          enablePinAutofill: true,
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           appContext: context,
                           inputFormatters: [

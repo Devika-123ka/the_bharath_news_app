@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/Entity/add_vote_entity.dart';
 import '../utils/alert_dialog.dart';
+import '../utils/sucess_alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
@@ -108,7 +109,7 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addVotes(String? voteType, String? postId) async {
+  Future<void> addVotes(String? voteType, String? postId,context) async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.addvote(AddVoteEntity(
       createdById: userId,
@@ -117,7 +118,7 @@ class DashBoardViewModel extends ChangeNotifier {
     ));
     if (result.status == 200) {
       updateThePollVoteType(voteType ?? '', postId);
-      toastmessage(result.message ?? "");
+     showSnackBarMessage(context,  result.message ?? "");
       print(result.message);
       print(result);
     }

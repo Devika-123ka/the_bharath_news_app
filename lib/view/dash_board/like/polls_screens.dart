@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
+import '../../../common/constants/app_colors.dart';
 import '../../../view_model/likes_view_model.dart';
 import '../../widget/polls_component.dart';
 import '../../../core/api_mixin.dart';
@@ -14,6 +15,7 @@ class PollScreens extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     final pollsviewmodel = Provider.of<LikesViewModel>(context);
     return RefreshIndicator(
+      color: AppColors.app_primary_color,
       onRefresh: () {
         return pollsviewmodel.getMyPolls();
       },

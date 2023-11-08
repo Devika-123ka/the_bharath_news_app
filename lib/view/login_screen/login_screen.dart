@@ -53,6 +53,10 @@ class LoginScreen extends StatelessWidget
                       Padding(
                         padding: EdgeInsets.only(right: 30),
                         child: InputTextField(
+                          onChange: (value) {
+                            viewModel.checkAndHideKeyboard();
+                          },
+                          focusNode: viewModel.focusNode,
                           fillcolor: AppColors.white,
                           validator: validatePhoneNumber,
                           controller: viewModel.phonenoController,
@@ -107,8 +111,7 @@ class LoginScreen extends StatelessWidget
                               style: TextStyles.body2(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 16,
-                                  color: AppColors.app_text_color
-                                      ),
+                                  color: AppColors.app_text_color),
                             ),
                           ],
                         ),
@@ -132,9 +135,9 @@ class LoginScreen extends StatelessWidget
                                   fontSize: 16,
                                   fontWeight: FontWeight.w400,
                                   decoration: TextDecoration.underline,
-                                  color: AppColors.app_text_color.withOpacity(0.9),
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.9),
                                   decorationColor: AppColors.sub_title_color),
-                            
                             ),
                           ),
                           Padding(
@@ -152,18 +155,23 @@ class LoginScreen extends StatelessWidget
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => WedViewScreen(
-                                            title: StringConstants.termsAndConditions.t(context),
+                                            title: StringConstants
+                                                .termsAndConditions
+                                                .t(context),
                                             uri:
                                                 ApiConstants.termsandconditions,
                                           )));
                             },
-                            child: Text(StringConstants.termsofUse.t(context),
-                                style: TextStyles.body4(
+                            child: Text(
+                              StringConstants.termsofUse.t(context),
+                              style: TextStyles.body4(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w400,
                                   decoration: TextDecoration.underline,
-                                  color: AppColors.app_text_color.withOpacity(0.9),
-                                  decorationColor: AppColors.sub_title_color),),
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.9),
+                                  decorationColor: AppColors.sub_title_color),
+                            ),
                           ),
                         ],
                       ),

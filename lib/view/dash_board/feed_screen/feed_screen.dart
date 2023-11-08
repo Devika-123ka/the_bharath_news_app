@@ -30,7 +30,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
           children: _dashBoardViewModel.newsData
               .map((e) => e.feedType == "Ads"
                   ? Link(
-                      target: LinkTarget.self,
+                      target: LinkTarget.defaultTarget,
                       uri: Uri.parse(e.youTubeUrl ?? ""),
                       builder: (BuildContext context,
                               Future<void> Function()? followLink) =>
