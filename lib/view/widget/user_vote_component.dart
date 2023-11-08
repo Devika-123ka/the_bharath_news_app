@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';

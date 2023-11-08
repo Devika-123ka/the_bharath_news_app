@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-import 'package:the_bharat_news_app/view/widget/polls_useropinion.dart';
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
+import 'polls_useropinion.dart';
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -111,7 +111,11 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
                               : voteType == 'Maybe'
                                   ? ImageConstants.maybe
                                   : ImageConstants.no,
-                          useropininontext: voteType,
+                          useropininontext: voteType == 'Yes'
+                              ? StringConstants.Yes.t(context)
+                              : voteType == 'Maybe'
+                                  ? StringConstants.Maybe.t(context)
+                                  : StringConstants.No.t(context),
                           timeicon: ImageConstants.clockpng,
                           postedtime: postedtime,
                         )

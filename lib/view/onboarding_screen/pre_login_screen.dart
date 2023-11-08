@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/string_constants.dart';

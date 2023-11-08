@@ -112,7 +112,7 @@ class InActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                           height: getSize(context).height * 0.02,
                           width: getSize(context).height * 0.02,
                         ),
-                        addHorizontal(5),
+                        addHorizontal(4),
                         Text(notification_update_time),
                         addHorizontal(getSize(context).width * 0.02),
                         Spacer(),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../common/constants/string_constants.dart';
 import '../common/constants/text_styles.dart';
 import '../common/constants/app_colors.dart';
 import '../view/dash_board/bottom_navigation_bar/report_popup_screen.dart';
@@ -72,7 +74,8 @@ reportPopUp(BuildContext context) {
       builder: (_) {
         return AlertDialog(
           contentPadding: EdgeInsets.all(8),
-            title: Text("Report News"),
+            title: Text(StringConstants.reportNews.t(context)),
             content: ReportPopUpScreen());
       });
 }
+

@@ -3,7 +3,6 @@ import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 import 'ads_screen.dart';
 import 'package:url_launcher/link.dart';
-
 import '../../../common/constants/app_colors.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/dash_board_viewmodel.dart';

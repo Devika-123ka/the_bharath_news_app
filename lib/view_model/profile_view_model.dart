@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../common/constants/string_constants.dart';
+import '../common/extenstions/string_extenstions.dart';
 import '../core/enums.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../models/Entity/profile_entity.dart';

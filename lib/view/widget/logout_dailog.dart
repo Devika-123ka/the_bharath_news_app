@@ -1,6 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/text_styles.dart';
@@ -11,7 +10,7 @@ Future<void> logoutWidget(BuildContext context) {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text('Are your sure you want to logout?'),
+          title: Text('Are your sure you want to logout?',style:TextStyles.body1() ,),
           actions: [
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
