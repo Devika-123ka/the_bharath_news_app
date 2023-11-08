@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../view_model/likes_view_model.dart';
 import '../notifications/notificationcardcomponents.dart';
@@ -22,7 +24,7 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
         },
         child: followedViewModel.followedList.isEmpty
             ? Center(
-                child: Text('No Followers'),
+                child: Text(StringConstants.noFollowers.t(context)),
               )
        :ListView.builder(
         itemCount: followedViewModel.followedList.length,
@@ -34,7 +36,7 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
                 notificationTitle: obj.newsPost?.title??"",
                 writerName: obj.followerByDetails?.displayName??"",
                 favoriteImage: ImageConstants.favoriteicon,
-                likes: '${obj.newsPost?.likeCount} like(s)',
+                likes: '${obj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
                 timeImage: ImageConstants.clockpng,
                 gallery: obj.newsPost?.thumbNail??"",
                 placeHolder: '',

@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
@@ -122,10 +124,10 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                                   ? ImageConstants.maybe
                                   : ImageConstants.no,
                               likes:feedtype=="Feed"? likes: isyesvote == true
-                              ? 'Yes!'
+                              ? StringConstants.Yes.t(context)
                               :  ismaybevote== true
-                                  ? 'Maybe!'
-                                  : "No!",
+                                  ? StringConstants.Maybe.t(context)
+                                  : StringConstants.No.t(context),
                               timeImage: timeImage,
                               notification_update_time: notification_update_time,
                               ),                  

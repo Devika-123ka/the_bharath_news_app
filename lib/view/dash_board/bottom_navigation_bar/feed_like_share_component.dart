@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../utils/alert_dialog.dart';
-
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
 
@@ -34,10 +33,6 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             children: [
               addHorizontal(5),
               rowWidget(ImageConstants.clockpng, time, context),
-              rowWidget(
-                  ImageConstants.clockpng,
-                  time,
-                  context),
               rowWidget(
                   ImageConstants.favoriteicon,
                   '$likeCount ${StringConstants.likess.t(context)}',

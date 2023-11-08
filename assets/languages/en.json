@@ -66,10 +66,10 @@
     "createFeedCaption":"The Bharat NEWS offers you a great\n opportunity to be the VOICE OF BHARAT.",
     "joinNow":"Join Now",
     "createFeedOrPoll":"Create Feed/Poll",
-    "contentFeedOrPoll":"Content - Title / Poll",
+    "contentFeedOrPoll":"Title-New Post/Poll",
     "enterYourFeedTilte":"Please submit a maximum of 20 words",
     "twentywords":"20 Words",
-    "feedContentNewsOrPost":"Feed Content - News Post / Poll",
+    "feedContentNewsOrPost":"Content-New Post/Poll",
     "enterYourFeedContentHere":"Please submit a maximum of 60 words",
     "sixtyWords":"60 Words",
    "preview":"Preview",
@@ -179,14 +179,16 @@
    "Maybe":"Maybe!",
    "No":"No!",
   "noFollowers":"No Followers",
-  "likess":"Like(s)",
+  "likess":"Likes",
   "report":"Report",
   "dontRecommend":"Don’t recommend",
   "weWontRecommendYouNEWSAndVideosFromThisChannelAgain":"We won’t recommend you NEWS and Videos from this channel again",
   "reportNews":"Report News",
   "aboutReportNews":"If you are the copyright owner of this video and believe that it has been uploaded without your permission, please follow these directions to submit a copyright infringement notice.",
   "undoChanges":"Undo Changes",
-  "apply":"Apply"
+  "apply":"Apply",
+  "noPolls":"No polls",
+  "myVote":"My Vote"
   
    
 }

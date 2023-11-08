@@ -8,7 +8,6 @@ import '../../../core/api_mixin.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
 import '../feed_screen/feed_screen.dart';
 import '../add_feed/add_feed_screen.dart';
-import '../like/like_tab_screen.dart';
 import '../notifications/notification_screen.dart';
 import '../profile/profile_screen.dart';
 

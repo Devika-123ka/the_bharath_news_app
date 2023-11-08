@@ -111,7 +111,11 @@ class PollsComponent extends StatelessWidget with BaseContextHelpers {
                               : voteType == 'Maybe'
                                   ? ImageConstants.maybe
                                   : ImageConstants.no,
-                          useropininontext: voteType,
+                          useropininontext: voteType == 'Yes'
+                              ? StringConstants.Yes.t(context)
+                              : voteType == 'Maybe'
+                                  ? StringConstants.Maybe.t(context)
+                                  : StringConstants.No.t(context),
                           timeicon: ImageConstants.clockpng,
                           postedtime: postedtime,
                         )

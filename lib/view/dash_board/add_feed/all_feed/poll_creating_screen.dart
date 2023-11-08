@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/string_constants.dart';
@@ -94,7 +94,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                                   writerName:
                                       obj.user?.displayName ?? '',
                                   favoriteImage: ImageConstants.redheart,
-                                  like: '${obj.likeCount} like',
+                                  like: '${obj.likeCount} ${StringConstants.likess.t(context)}',
                                   timeImage: ImageConstants.clockpng,
                                   gallery: obj.thumbNail ?? '',
                                   bottomLiftRadius: Radius.circular(20),
@@ -125,7 +125,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                                   writerName:
                                        obj.user?.displayName ?? '',
                                   favoriteImage: ImageConstants.redheart,
-                                  like: '${obj.likeCount} like',
+                                  like: '${obj.likeCount} ${StringConstants.likess.t(context)}',
                                   timeImage: ImageConstants.clockpng,
                                   gallery: obj.thumbNail ?? '',
                                   bottomLiftRadius: Radius.circular(20),

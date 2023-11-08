@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import '../../data/local_storage.dart';
 import '../../common/constants/route_constant.dart';

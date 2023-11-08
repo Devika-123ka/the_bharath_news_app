@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -50,7 +49,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                   votebutton(
                     voteType == '' ? StringConstants.Yes.t(context) : '$yesCount',
                     ImageConstants.yes,
-                    voteType == 'Yes' ? 'My Vote' : '',
+                    voteType == 'Yes' ? StringConstants.myVote.t(context) : '',
                     onTap: () {
                       voteType == ''
                           ? _dashBoardViewModel.addVotes('Yes', postId)
@@ -60,7 +59,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                   votebutton(
                     voteType == '' ? StringConstants.Maybe.t(context) : '$maybeCount',
                     ImageConstants.maybe,
-                    voteType == 'Maybe' ? 'My Vote' : '',
+                    voteType == 'Maybe' ? StringConstants.myVote.t(context) : '',
                     onTap: () {
                       voteType == ''
                           ? _dashBoardViewModel.addVotes('Maybe', postId)
@@ -70,7 +69,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                   votebutton(
                     voteType == '' ? StringConstants.No.t(context) : '$noCount',
                     ImageConstants.no,
-                    voteType == 'No' ? 'My Vote' : '',
+                    voteType == 'No' ? StringConstants.myVote.t(context) : '',
                     onTap: () {
                       voteType == ''
                           ? _dashBoardViewModel.addVotes('No', postId)

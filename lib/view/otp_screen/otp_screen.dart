@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/string_constants.dart';

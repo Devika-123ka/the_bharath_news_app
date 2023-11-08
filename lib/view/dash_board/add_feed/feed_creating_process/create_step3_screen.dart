@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/validations/validate_mixin.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
@@ -74,7 +74,7 @@ class FeedStepThree extends StatelessWidget
                 ),
                 addVertical(20),
                 title(
-                  "Title-New Post/Poll",
+                  StringConstants.contentFeedOrPoll.t(context),
                 ),
                 addVertical(8),
                 Stack(children: [
@@ -107,7 +107,7 @@ class FeedStepThree extends StatelessWidget
                       child: Text(StringConstants.twentywords.t(context)))
                 ]),
                 addVertical(20),
-                title('Content-New Post/Poll'),
+                title(StringConstants.feedContentNewsOrPost.t(context)),
                 addVertical(8),
                 Stack(children: [
                   InputTextField(
