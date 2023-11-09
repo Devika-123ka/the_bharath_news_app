@@ -4,16 +4,12 @@ import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print('Handling a background message: ${message.messageId}');
-}
-
 class FirebasePushNotifications {
   final firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin notificationsPlugin =
       FlutterLocalNotificationsPlugin();
   final InitializationSettings initializationSettings = InitializationSettings(
-    android: AndroidInitializationSettings("@mipmap/launcher_icon"),
+    android: AndroidInitializationSettings("@mipmap/ic_launcher"),
   );
   final StreamController<ReceivedNotification>
       didReceiveLocalNotificationStream =
@@ -22,20 +18,30 @@ class FirebasePushNotifications {
     android: AndroidNotificationDetails("crusoe_notification", "crusoe",
         importance: Importance.max, priority: Priority.high),
   );
+
+  static Future<void> firebaseMessagingBackgroundHandler(
+      RemoteMessage message) async {
+    print('Handling a background message: ${message.messageId}');
+  }
+
   Future<void> initNotifications() async {
     await firebaseMessaging.requestPermission();
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
     FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
         alert: true, badge: true, sound: true);
-    notificationsPlugin.initialize(
-      initializationSettings,
-      onDidReceiveBackgroundNotificationResponse: (details) {
-        print("on background detials ${details.payload}");
-      },
-      onDidReceiveNotificationResponse: (details) {
-        print("on didRecive ${details.payload}");
-      },
-    );
+    notificationsPlugin.initialize(initializationSettings,
+        onDidReceiveNotificationResponse:
+            (NotificationResponse notificationResponse) {
+      switch (notificationResponse.notificationResponseType) {
+        case NotificationResponseType.selectedNotification:
+          //selectNotificationStream.add(notificationResponse.payload);
+          onTapNotification(notificationResponse.payload);
+          break;
+        case NotificationResponseType.selectedNotificationAction:
+          onTapNotification(notificationResponse.payload);
+          break;
+      }
+    });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       print('A new onMessageOpenedApp event was published!');
@@ -44,13 +50,17 @@ class FirebasePushNotifications {
     });
 
     FirebaseMessaging.onMessage.listen((event) {
-      print("message received $event");
+      print("event message $event");
       display(remoteMessage: event);
     });
-    
   }
 
-  Future onTapNotification(String? payload) async {}
+  Future onTapNotification(String? payload) async {
+    Map data = json.decode(payload!);
+    print("on tap data $data");
+    final infoData = data["info"] ?? {};
+    
+  }
 
   Future<void> display({required RemoteMessage remoteMessage}) async {
     try {
