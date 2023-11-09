@@ -147,7 +147,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                                 Navigator.pushNamed(
                                     context, RouteList.loginScreen);
                                 FirebaseMessaging.instance
-                                    .subscribeToTopic("TheBharat");
+                                    .subscribeToTopic("TheBharatTest");
                               },
                             ),
                     ),
