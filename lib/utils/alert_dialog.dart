@@ -50,7 +50,7 @@ dontrecomendedPopUp(BuildContext context, String message) {
                           //  Navigator.pop(context);
                         },
                         child: Text(
-                          'YES',
+                          StringConstants.yess.t(context),
                           style: TextStyles.body2(color: AppColors.blue),
                         )),
                     TextButton(
@@ -58,7 +58,7 @@ dontrecomendedPopUp(BuildContext context, String message) {
                           Navigator.pop(context);
                         },
                         child: Text(
-                          'No',
+                          StringConstants.Noo.t(context),
                           style: TextStyles.body2(color: AppColors.blue),
                         )),
                   ],

@@ -31,7 +31,7 @@ mixin ValidationMixins {
     if (value!.isEmpty) {
       return "Please enter your email";
     } else if (!checkEmailValidation(value)) {
-      return 'Enter vaild email adress';
+      return 'Enter vaild email';
     }
     return null;
   }
