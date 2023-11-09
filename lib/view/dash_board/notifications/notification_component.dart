@@ -22,6 +22,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
       this.yescount,
       this.maybecount,
       this.nocount,
+      required this.isnovote,
       required this.feedtype,
       required this.notification_update_time,
       required this.isyesvote,
@@ -39,6 +40,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
   final int? maybecount;
   final int isyesvote;
   final int ismaybevote;
+  final int isnovote;
   final String feedtype;
   final String notification_update_time;
   @override
@@ -122,12 +124,12 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               ? ImageConstants.yes
                               :  ismaybevote!= 0
                                   ? ImageConstants.maybe
-                                  : ImageConstants.no,
+                                  :isnovote!=0 ? ImageConstants.no:ImageConstants.checkcircle,
                               likes:feedtype=="Feed"? likes: isyesvote !=0 
                               ? StringConstants.Yes.t(context)
                               :  ismaybevote!=0 
                                   ? StringConstants.Maybe.t(context)
-                                  : StringConstants.No.t(context),
+                                  :isnovote!=0 ? StringConstants.No.t(context):"NO VOTES",
                               timeImage: timeImage,
                               notification_update_time: notification_update_time,
                               ),                  

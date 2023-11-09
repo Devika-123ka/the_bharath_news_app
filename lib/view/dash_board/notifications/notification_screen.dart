@@ -61,7 +61,7 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
                         feedtype: objj.newsPost?.feedType ?? "",
                         ismaybevote: objj.newsPost?.isMayBeVote ??0 ,
                         isyesvote: objj.newsPost?.isYesVote ?? 0,
-                        
+                        isnovote: objj.newsPost?.isNoVote??0,
                       ),
                     );
                   }),
