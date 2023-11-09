@@ -44,9 +44,9 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               votebutton(
-                voteType == '' ? "Yes!" : '$yesCount',
+                voteType == '' ? StringConstants.Yes.t(context) : '$yesCount',
                 ImageConstants.yes,
-                voteType == 'Yes' ? 'My Vote' : '',
+                voteType == 'Yes' ? StringConstants.myVote.t(context) : '',
                 onTap: () {
                   voteType == ''
                       ? _dashBoardViewModel.addVotes('Yes', postId,context)
@@ -54,9 +54,9 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                 },
               ),
               votebutton(
-                voteType == '' ? "Maybe!" : '$maybeCount',
+                voteType == '' ? StringConstants.Maybe.t(context) : '$maybeCount',
                 ImageConstants.maybe,
-                voteType == 'Maybe' ? 'My Vote' : '',
+                voteType == 'Maybe' ? StringConstants.myVote.t(context) : '',
                 onTap: () {
                   voteType == ''
                       ? _dashBoardViewModel.addVotes('Maybe', postId,context)
@@ -64,9 +64,9 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
                 },
               ),
               votebutton(
-                voteType == '' ? "No!" : '$noCount',
+                voteType == '' ? StringConstants.No.t(context) : '$noCount',
                 ImageConstants.no,
-                voteType == 'No' ? 'My Vote' : '',
+                voteType == 'No' ? StringConstants.myVote.t(context) : '',
                 onTap: () {
                   voteType == ''
                       ? _dashBoardViewModel.addVotes('No', postId,context)

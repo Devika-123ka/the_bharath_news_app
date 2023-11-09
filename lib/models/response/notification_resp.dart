@@ -127,9 +127,9 @@ class NewsPost {
   int? yesVotesCount;
   int? noVotesCount;
   int? maybeVotesCount;
-  bool? isMayBeVote;
-  bool? isYesVote;
-  bool? isNoVote;
+  dynamic isMayBeVote;
+  dynamic isYesVote;
+  dynamic isNoVote;
   User? user;
 
   NewsPost(

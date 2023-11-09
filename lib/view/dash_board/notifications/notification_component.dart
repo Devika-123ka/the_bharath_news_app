@@ -22,6 +22,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
       this.yescount,
       this.maybecount,
       this.nocount,
+      required this.isnovote,
       required this.feedtype,
       required this.notification_update_time,
       required this.isyesvote,
@@ -37,8 +38,9 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
   final int ?yescount;
   final int? nocount;
   final int? maybecount;
-  final bool isyesvote;
-  final bool ismaybevote;
+  final int isyesvote;
+  final int ismaybevote;
+  final int isnovote;
   final String feedtype;
   final String notification_update_time;
   @override
@@ -118,16 +120,16 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                         ),                       
                         addVertical(10),
                               FavoriteAndTime(
-                              favoriteImage:feedtype=="Feed"? ImageConstants.colorlike:isyesvote == true
+                              favoriteImage:feedtype=="Feed"? ImageConstants.colorlike:isyesvote != 0
                               ? ImageConstants.yes
-                              :  ismaybevote== true
+                              :  ismaybevote!= 0
                                   ? ImageConstants.maybe
-                                  : ImageConstants.no,
-                              likes:feedtype=="Feed"? likes: isyesvote == true
+                                  :isnovote!=0 ? ImageConstants.no:ImageConstants.checkcircle,
+                              likes:feedtype=="Feed"? likes: isyesvote !=0 
                               ? StringConstants.Yes.t(context)
-                              :  ismaybevote== true
+                              :  ismaybevote!=0 
                                   ? StringConstants.Maybe.t(context)
-                                  : StringConstants.No.t(context),
+                                  :isnovote!=0 ? StringConstants.No.t(context):"NO VOTES",
                               timeImage: timeImage,
                               notification_update_time: notification_update_time,
                               ),                  
