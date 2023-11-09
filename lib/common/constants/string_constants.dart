@@ -191,4 +191,32 @@ class StringConstants {
   static const String apply="apply";
   static const String noPolls="noPolls";
   static const String myVote="myVote";
+  static const String pleaseEnterYourName="pleaseEnterYourName";
+ static const String pleaseEnteryourMobileNumber="pleaseEnteryourMobileNumber";
+ static const String pleaseEnterYourEmail="pleaseEnterYourEmail";
+ static const String enterVaildEmail="enterVaildEmail";
+ static const String pleaseenteryourAadharNumber="pleaseenteryourAadharNumber";
+ static const String enterVaildAadharNumber="enterVaildAadharNumber";
+ static const String pleaseenteryourDateofBirth="pleaseenteryourDateofBirth";
+ static const String pleaseenteryourAddress="pleaseenteryourAddress";
+ static const String yess='yess';
+ static const String Noo='Noo';
+ static const String pollBy='pollBy';
+ static const String feed='feed';
+ static const String male='male';
+ static const String female='female';
+ static const String other='other';
+ static const String reportNEWS='reportNEWS';
+ static const String notNEWS='notNEWS';
+ static const String copyright='copyright';
+ static const String sexualContent='sexualContent';
+ static const String violentOrRepulsiveContent='violentOrRepulsiveContent';
+ static const String hatefulorAbusiveContent='hatefulorAbusiveContent';
+ static const String harmfulOrDangerousActs='harmfulOrDangerousActs';
+ static const String misInformation='misInformation';
+ static const String childAbuse='childAbuse';
+ static const String legalIssue='legalIssue';
+ static const String promotesTerrorism='promotesTerrorism';
+ static const String spamOrMisleading='spamOrMisleading';
+ 
 }

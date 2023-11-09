@@ -43,7 +43,11 @@ class FirebasePushNotifications {
       onTapNotification(json.encode(message.data));
     });
 
-    FirebaseMessaging.onMessage.listen((event) {});
+    FirebaseMessaging.onMessage.listen((event) {
+      print("message received $event");
+      display(remoteMessage: event);
+    });
+    
   }
 
   Future onTapNotification(String? payload) async {}
