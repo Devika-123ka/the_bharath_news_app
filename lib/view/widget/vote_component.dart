@@ -8,7 +8,8 @@ import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
 
 class VoteComponent extends StatelessWidget with BaseContextHelpers {
-  const VoteComponent({super.key});
+  final Function()? onTap;
+  const VoteComponent({super.key, this.onTap});
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
@@ -63,10 +64,17 @@ class VoteComponent extends StatelessWidget with BaseContextHelpers {
                           )
                         ]),
                     child: InkWell(
-                      onTap: () {
-                        _dashBoardViewModel.isVoteNow = true;
-                        print('vote value  ${_dashBoardViewModel.isVoteNow}');
-                      },
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      enableFeedback: false,
+                      onTap: onTap ??
+                          () {
+                            _dashBoardViewModel.voteNowUpdate(true);
+                            Provider.of<DashBoardViewModel>(context,
+                                listen: false);
+                            print(
+                                'vote value  ${_dashBoardViewModel.isVoteNow}');
+                          },
                       child: CircleAvatar(
                         backgroundColor: AppColors.white,
                         radius: 42,

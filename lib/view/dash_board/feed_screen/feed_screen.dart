@@ -24,6 +24,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             Provider.of<ReportViewModel>(context, listen: false).postId =
                 feed.id;
             _dashBoardViewModel.currentFeed = feed;
+            _dashBoardViewModel.voteNowUpdate(false);
             // call the viewd post api
           },
           scrollDirection: Axis.vertical,
