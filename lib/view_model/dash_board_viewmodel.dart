@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/Entity/add_vote_entity.dart';
-import '../utils/alert_dialog.dart';
 import '../utils/sucess_alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
@@ -67,6 +66,10 @@ class DashBoardViewModel extends ChangeNotifier {
       default:
     }
   }
+  voteNowUpdate(bool votenow){
+    isVoteNow = votenow;
+    notifyListeners();
+  }
 
   Future updateTheNewsFeedLike(bool isIncrement, String? FeedId) async {
     final post = newsData.firstWhere((p) => p.id == FeedId);
@@ -122,8 +125,6 @@ class DashBoardViewModel extends ChangeNotifier {
     if (result.status == 200) {
       updateThePollVoteType(voteType ?? '', postId);
      showSnackBarMessage(context,  result.message ?? "");
-      print(result.message);
-      print(result);
     }
     notifyListeners();
   }

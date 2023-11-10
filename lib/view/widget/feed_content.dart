@@ -13,7 +13,9 @@ import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
+import 'vote_component.dart';
 
+// ignore: must_be_immutable
 class FeedContent extends StatelessWidget with BaseContextHelpers {
   FeedContent(
       {super.key,
@@ -204,13 +206,20 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                           ],
                         ),
                       )
-                    : UserVoteComponent(
-                        postId: postId,
-                        voteType: voteType,
-                        yesCount: yesCount,
-                        maybeCount: maybeCount,
-                        noCount: noCount,
-                      )
+                    : voteType == ''
+                        ? dashBoardViewModel.isVoteNow
+                            ? UserVoteComponent(
+                                postId: postId,
+                                voteType: voteType,
+                                yesCount: yesCount,
+                                maybeCount: maybeCount,
+                                noCount: noCount,
+                              )
+                            : VoteComponent()
+                        : FeedLikeShareComponent(
+                            time: time,
+                            likeCount: likeCount,
+                          )
                 : SizedBox(),
         addVertical(10),
       ],
