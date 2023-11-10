@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/Entity/add_vote_entity.dart';
-import '../utils/alert_dialog.dart';
 import '../utils/sucess_alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
@@ -87,7 +86,7 @@ class DashBoardViewModel extends ChangeNotifier {
   Future<void> getAllFeeds() async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: '1', size: '150', createdById: userId));
+    AllNewsEntity(page: '1', size: '150', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }

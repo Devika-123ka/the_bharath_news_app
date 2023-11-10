@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
@@ -50,7 +51,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       isLike: e.isLike ?? false,
                       postId: e.id,
                       feedType: e.feedType,
-                      time: Jiffy.parse(e.createdAt ?? '').fromNow(),
+                      time: Jiffy.parse(e.createdAt ?? '').fromNow().toLocale().toString(),
                       likeCount: e.likeCount ?? 0,
                       voteType: e.voteType ?? '',
                       yesCount: e.yesVotesCount ?? 0,

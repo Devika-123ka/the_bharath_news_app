@@ -26,6 +26,9 @@ class CreateFeedViewModel extends ChangeNotifier {
   ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
+  ValueNotifier<List<String>?> preferedstatevalueNotifier = ValueNotifier([]);
+  ValueNotifier<List<String>?> prefereddistvalueNotifier = ValueNotifier([]);
+  ValueNotifier<List<String>?> preferedcategoryvalueNotifier = ValueNotifier([]);
   String? selectedState;
   DateTime createdtime = DateTime.now();
   List<AddStatesResponse> statesData = [];
