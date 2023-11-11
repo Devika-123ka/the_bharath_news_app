@@ -90,7 +90,7 @@ class DashBoardViewModel extends ChangeNotifier {
   Future<void> getAllFeeds() async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: '1', size: '150', createdById: userId));
+    AllNewsEntity(page: '1', size: '150', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }

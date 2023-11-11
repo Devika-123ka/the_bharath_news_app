@@ -1,7 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-
-
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 
@@ -25,7 +23,7 @@ class AdsScreen extends StatelessWidget {
                   errorWidget: (context, url, error) => new Image.asset(
                     ImageConstants.logo,
                     fit: BoxFit.contain,
-                    //idth: 0.3,
+                    //width: 0.3,
                     // height: double.infinity,
                   ),
                 ),

@@ -32,5 +32,8 @@ class RouteList {
     static const String voteComponent= '/voteComponent';
     static const String userVoteComponent= '/userVoteComponent';
     static const String allLikedScreen= '/allLikedScreen';
+    static const String selectState= '/selectState';
+    static const String selectNewsPreference= '/selectNewsPreference';
+    
 
 }

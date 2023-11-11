@@ -70,7 +70,8 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                         height: getSize(context).height * 0.30,
                         width: double.infinity,
                       ),
-                    )),
+                    )
+                    ),
         ),
         Positioned(
           bottom: -44,
@@ -119,8 +120,9 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                               width: 100,
                               height: 100,
                               fit: BoxFit.cover),
-                        ),
-                      )),
+                        ),                     
+                      ),                  
+                      ),
           ),
         ),
        /* Positioned(

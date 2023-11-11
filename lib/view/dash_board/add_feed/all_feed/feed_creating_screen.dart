@@ -32,7 +32,7 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
           child: FloatingActionButton.extended(
             onPressed: () {
             Navigator.pushNamed(context, RouteList.feedStepOne);
-            
+           
             },
             icon: Icon(
               Icons.edit_outlined,

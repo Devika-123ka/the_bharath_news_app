@@ -42,6 +42,7 @@ class  NewsResponse {
   String? feedType;
   String? stage;
   String? createdAt;
+  String? updatedAt;
   String? district;
   int? likeCount;
   int? sharesCount;
@@ -70,6 +71,7 @@ class  NewsResponse {
       this.district,
       this.likeCount,
       this.sharesCount,
+      this.updatedAt,
       this.isLike,
       this.yesVotesCount,
       this.noVotesCount,
@@ -91,7 +93,8 @@ class  NewsResponse {
     category = json['category'];
     feedType = json['feedType'];
     stage = json['stage'];
-    createdAt = json['createdAt'];
+  createdAt = json['createdAt'];
+    updatedAt= json['updatedAt'];
     district = json['district'];
     likeCount = json['likeCount'];
     sharesCount = json['sharesCount'];
@@ -119,6 +122,7 @@ class  NewsResponse {
     data['feedType'] = this.feedType;
     data['stage'] = this.stage;
     data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.createdAt;
     data['district'] = this.district;
     data['likeCount'] = this.likeCount;
     data['sharesCount'] = this.sharesCount;
