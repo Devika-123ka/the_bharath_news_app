@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../common/constants/app_colors.dart';
+import '../../../view_model/terms_viewmodel.dart';
 import '../../widget/appbar_widget.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
@@ -11,10 +13,11 @@ class WedViewScreen extends StatelessWidget {
 
   double progress = 0;
 
-  late InAppWebViewController inAppWebViewController;
+ // late InAppWebViewController inAppWebViewController;
 
   @override
   Widget build(BuildContext context) {
+      final teremviewModel = Provider.of<TermsViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBarWidget(title: title),
@@ -22,15 +25,20 @@ class WedViewScreen extends StatelessWidget {
           children: [
             InAppWebView(
               initialUrlRequest: URLRequest(
-                url: Uri.parse(uri),
+                url: Uri.parse(Uri.encodeFull(uri)),
               ),
+            
               onWebViewCreated: (controller) {
-                inAppWebViewController = controller;
+                teremviewModel.inAppWebViewController = controller;
+                print("Erroruriljdnc${Uri.encodeFull(uri)}}");
+//teremviewModel.termslistscreen(context);
+               
               },
               onLoadError: (controller, url, code, message) {
                 print("Error: $message");
                  print("urlError: $url");
                   print("codeError: $code");
+                 teremviewModel.termslistscreen(context);
 
               },
             ),
