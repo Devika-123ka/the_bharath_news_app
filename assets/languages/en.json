@@ -215,8 +215,10 @@
   "childAbuse":"Child abuse",
   "legalIssue":"Legal issue",
   "promotesTerrorism":"Promotes terrorism",
-  "spamOrMisleading":"Spam or misleading"
-  
+  "spamOrMisleading":"Spam or misleading",
+  "voiceOfBharathPoll":"Voice Of Bharath Poll",
+  "participateInThispolltomakeyourvoiceknown":"Participate in this poll to\nmake your voice known.",
+  "voteNow":"Vote Now"
   
    
 }

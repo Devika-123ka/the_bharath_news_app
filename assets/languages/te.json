@@ -222,7 +222,10 @@
        "legalIssue":"చట్టపరమైన సమస్య", 
        "promotesTerrorism":"తీవ్రవాదాన్ని ప్రోత్సహిస్తుంది", 
        "spamOrMisleading":"స్పామ్ లేదా తప్పుదారి పట్టించేది",
-       "videowithThumbnail":"వీడియో లేదా సూక్ష్మచిత్రం"
+       "videowithThumbnail":"వీడియో లేదా సూక్ష్మచిత్రం",
+       "voiceOfBharathPoll":"భరత్ పోల్ స్వరం",
+       "participateInThispolltomakeyourvoiceknown":"మీ ‌స్వరాన్ని తెలియజేయడానికి\nఈ పోల్‌లో పాల్గొనండి."
+       
       
     }
     

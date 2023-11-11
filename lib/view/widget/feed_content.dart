@@ -216,10 +216,17 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                                 noCount: noCount,
                               )
                             : VoteComponent()
-                        : FeedLikeShareComponent(
+                        : UserVoteComponent(
+                                postId: postId,
+                                voteType: voteType,
+                                yesCount: yesCount,
+                                maybeCount: maybeCount,
+                                noCount: noCount,
+                              )
+                         /*FeedLikeShareComponent(
                             time: time,
                             likeCount: likeCount,
-                          )
+                          )*/
                 : SizedBox(),
         addVertical(10),
       ],

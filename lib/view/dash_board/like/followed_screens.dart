@@ -32,12 +32,12 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
         itemCount: followedViewModel.followedList.length,
         itemBuilder: ((context, index) {
           final obj = followedViewModel.followedList[index];
-          return Padding(
+          return obj.newsPost?.feedType=='Feed'? Padding(
             padding: const EdgeInsets.symmetric(vertical: 7),
             child: NotificationCard(
                 notificationTitle: obj.newsPost?.title??"",
                 writerName: obj.followerByDetails?.displayName??"",
-                favoriteImage: ImageConstants.favoriteicon,
+                favoriteImage: ImageConstants.like,
                 likes: '${obj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
                 timeImage: ImageConstants.clockpng,
                 gallery: obj.newsPost?.thumbNail??"",
@@ -46,7 +46,7 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
                 bottomRightRadius: Radius.circular(20),
                 notification_update_time: Jiffy.parse(obj.newsPost?.createdAt ?? '')
                                 .fromNow()),
-          );
+          ):SizedBox();
         }),
       ),
     );
