@@ -1,16 +1,15 @@
-/*import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:provider/provider.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../core/api_mixin.dart';
-import '../../../view_model/dropdown_view_model.dart';
 import '../../widget/appbar_widget.dart';
 import '../../widget/button.dart';
-import '../../widget/drop_down_component.dart';
+import '../../widget/text_field.dart';
 
 class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   const SelectNewsPreference({super.key});
@@ -35,64 +34,25 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectRegional.t(context),
             ),
             addVertical(8),
-             ValueListenableBuilder(valueListenable:dropdownviewModel.statevalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.state.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.selectDistricts.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
-                                  onChanged: (v) { 
-                                    dropdownviewModel.statevalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
-          
+           dropdown(context, hinttext: StringConstants.selectState.t(context), onTap: (){
+           Navigator.pushNamed(context, RouteList.selectState);
+           }),
             addVertical(10),
             titleHeading(
               StringConstants.selectDistricts.t(context),
             ),
-            addVertical(8),
-             ValueListenableBuilder(valueListenable:dropdownviewModel.distvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.district.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e),value: e,)).toList(), 
-                         hintText: StringConstants.hanamkondahyderabad.t(context),
-                         hintstyle: TextStyles.body2(
-                                  color: AppColors.app_text_color,
-                                  fontSize: 14), 
-                                  onChanged: (v) { 
-                                    dropdownviewModel.distvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
-           
+            addVertical(8), 
+            dropdown(context, hinttext: StringConstants.selectDistricts.t(context), onTap: (){
+              Navigator.pushNamed(context, RouteList.selectDistricts);
+            }),
             addVertical(10),
             titleHeading(
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
-             ValueListenableBuilder(valueListenable:dropdownviewModel.categoryvalueNotifier ,
-                         builder: (context,value,child)=>
-                         
-                        CustomDropDown(
-                          value:value,
-                          items: dropdownviewModel.categotyList.map((e) =>
-                         DropdownMenuItem<String>(child: Text(e,style: TextStyles.body2()),value: e,)).toList(), 
-                         hintText: "Select Category",
-                        
-                                  onChanged: (v) { 
-                                    dropdownviewModel.categoryvalueNotifier.value=v as String?;
-                                   },
-                        )
-                        ),
+            dropdown(context, hinttext: StringConstants.selectCategory.t(context), onTap: (){
+               Navigator.pushNamed(context, RouteList.selectCategory);
+            }),
             Spacer(),
             Center(
               child: Button(
@@ -119,6 +79,22 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       ),
     );
   }
+  Widget dropdown(BuildContext context,{required hinttext,required Function() onTap}){
+    return InputTextField(
+      isfilled: true,
+      readOnly: true,
+      fillcolor: AppColors.white,
+      hintText: hinttext,
+      hintstyle: 
+          TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.5)),
+      contentPadding:EdgeInsets.symmetric(horizontal: 20),
+          onTap:onTap,
+      suffixIcon: Icon(Icons.keyboard_arrow_right),
+      enableBorderColor:AppColors.white,
+    );
+  }
+
+  }
 
   Widget titleHeading(String title) {
     return Padding(
@@ -129,4 +105,4 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       
     );
   }
-}*/
+

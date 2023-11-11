@@ -37,7 +37,12 @@ class _DateOfBirthComponent extends State<DateOfBirthComponent> {
       controller: widget.dateofbirthcontroller,
       isfilled: true,
       readOnly: true,
-      validator: widget.validateDateOfBirth,
+      validator:  (value) {
+    if (value!.isEmpty) {
+      return StringConstants.pleaseenteryourDateofBirth.t(context);
+    }
+    return null;
+  },
       fillcolor: widget.fillcolor ?? AppColors.app_bgcolor,
       keyboardType: TextInputType.datetime,
       hintText: StringConstants.dateOfBirth.t(context),

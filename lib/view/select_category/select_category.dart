@@ -59,11 +59,6 @@ class SelectedCategory extends StatelessWidget with BaseContextHelpers {
                           groupValue: value,
                           onChanged: (selectedObj) {
                            selectedCategory.value = selectedObj!;
-                          /* if (selectedItems.contains(item)) {
-                                 selectedItems.remove(item);
-                                      } else {
-                           selectedItems.add(item);
-                             }*/
                           },
                         ),
                       );

@@ -190,7 +190,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 9, vertical: 1.5),
                                 child: Text(
-                                  'Poll by',
+                                  StringConstants.pollBy.t(context),
                                   style: TextStyles.caption2(
                                       color: AppColors.border_color),
                                   textAlign: TextAlign.center,
@@ -216,10 +216,17 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                                 noCount: noCount,
                               )
                             : VoteComponent()
-                        : FeedLikeShareComponent(
+                        : UserVoteComponent(
+                                postId: postId,
+                                voteType: voteType,
+                                yesCount: yesCount,
+                                maybeCount: maybeCount,
+                                noCount: noCount,
+                              )
+                         /*FeedLikeShareComponent(
                             time: time,
                             likeCount: likeCount,
-                          )
+                          )*/
                 : SizedBox(),
         addVertical(10),
       ],
