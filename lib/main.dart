@@ -1,6 +1,10 @@
+import 'dart:ui';
+
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'view_model/report_view_model.dart';
 import 'common/constants/route_constant.dart';
 import 'firebase_options.dart';
 import 'news_app.dart';
@@ -15,13 +19,19 @@ import 'view_model/likes_view_model.dart';
 import 'view_model/notification_viewmodel.dart';
 import 'view_model/profile_view_model.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-
   await FirebasePushNotifications().initNotifications();
+   FlutterError.onError = (errorDetails) {
+   FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+    };
+    PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
   runApp(const MyApp());
 }
 
@@ -40,6 +50,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => KycDetailsUpdate()),
         ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
         ChangeNotifierProvider(create: (context) => NotificationViewModel()),
+        ChangeNotifierProvider(create: (context) => ReportViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat",

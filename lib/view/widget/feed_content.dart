@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
+import '../dash_board/bottom_navigation_bar/feed_like_share_component.dart';
+import 'user_vote_component.dart';
+import '../../view_model/report_view_model.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/string_constants.dart';
@@ -10,7 +13,9 @@ import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
+import 'vote_component.dart';
 
+// ignore: must_be_immutable
 class FeedContent extends StatelessWidget with BaseContextHelpers {
   FeedContent(
       {super.key,
@@ -19,6 +24,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       required this.news_image,
       required this.feedWriterName,
       required this.isLike,
+      required this.likeCount,
+      required this.time,
+      this.feedType,
+      required this.voteType,
+      required this.yesCount,
+      required this.maybeCount,
+      required this.noCount,
       this.postId});
   final String title;
   final String derscription;
@@ -26,6 +38,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   final String feedWriterName;
   final bool isLike;
   final String? postId;
+  final String? feedType;
+  final int likeCount;
+  final String time;
+  final String voteType;
+  final int yesCount;
+  final int maybeCount;
+  final int noCount;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +65,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     child: const CircularProgressIndicator(
                         color: AppColors.app_primary_color)),
                 errorWidget: (context, url, error) => new Image.asset(
-                  ImageConstants.loaderimage,
+                  ImageConstants.logo,
                   fit: BoxFit.fitHeight,
                   width: 0.3,
                 ),
@@ -55,48 +74,35 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                 color: Colors.grey,
               ),
             ),
-            Positioned(
-                bottom: -22,
-                right: 22,
-                child: Container(
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.app_bgcolor,
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 2,
-                          )
-                        ]),
-                    child: InkWell(
-                      splashColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      enableFeedback: false,
-                      onTap: () {
-                        isLike
-                            ? dashBoardViewModel.newsUnLike(postId)
-                            : dashBoardViewModel.newsLike(postId);
-                      },
-                      child: Center(
-                          child: isLike
-                              ? SvgPicture.asset(ImageConstants.colorbglike)
-                              : SvgPicture.asset(
-                                  ImageConstants.backgroundlike)),
-                    )
-                    // CircleAvatar(
-                    //   radius: 24,
-                    //   backgroundColor: AppColors.app_bgcolor,
-                    //   child: isLike
-                    //      ?
-                    //       Icon(
-                    //           Icons.favorite,
-                    //           color: AppColors.app_primary_color,
-                    //         )
-                    //       : Icon(
-                    //           Icons.favorite_outline_outlined,
-                    //           color: AppColors.app_text_color,
-                    //         ),
-                    // )
-                    ))
+            feedType == 'Feed'
+                ? Positioned(
+                    bottom: -22,
+                    right: 22,
+                    child: Container(
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.app_bgcolor,
+                            boxShadow: [
+                              BoxShadow(
+                                blurRadius: 2,
+                              )
+                            ]),
+                        child: InkWell(
+                          splashColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          enableFeedback: false,
+                          onTap: () {
+                            isLike
+                                ? dashBoardViewModel.newsUnLike(postId)
+                                : dashBoardViewModel.newsLike(postId);
+                          },
+                          child: Center(
+                              child: isLike
+                                  ? SvgPicture.asset(ImageConstants.colorbglike)
+                                  : SvgPicture.asset(
+                                      ImageConstants.backgroundlike)),
+                        )))
+                : SizedBox()
           ],
         ),
         addVertical(30),
@@ -116,6 +122,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           enableFeedback: false,
           onTap: () {
             dashBoardViewModel.toggleBottomNavigationBar();
+            Provider.of<ReportViewModel>(context, listen: false).postId =
+                postId;
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -130,34 +138,96 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ),
         ),
         Spacer(),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Color.fromRGBO(0, 0, 0, 0.16),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: Center(
-                    child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 9, vertical: 1.5),
-                  child: Text(
-                    StringConstants.postBy.t(context),
-                    style: TextStyles.caption2(color: AppColors.border_color),
-                    textAlign: TextAlign.center,
-                  ),
-                )),
-              ),
-              addHorizontal(10),
-              Text(
-                feedWriterName,
-                style: TextStyles.caption2(color: AppColors.border_color),
-              )
-            ],
-          ),
-        ),
+        feedType == "Feed"
+            ? dashBoardViewModel.isBottomNavigationBarVisible
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Color.fromRGBO(0, 0, 0, 0.16),
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                          child: Center(
+                              child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 9, vertical: 1.5),
+                            child: Text(
+                              StringConstants.postBy.t(context),
+                              style: TextStyles.caption2(
+                                  color: AppColors.border_color),
+                              textAlign: TextAlign.center,
+                            ),
+                          )),
+                        ),
+                        addHorizontal(10),
+                        Text(
+                          feedWriterName,
+                          style: TextStyles.caption2(
+                              color: AppColors.border_color),
+                        )
+                      ],
+                    ),
+                  )
+                : FeedLikeShareComponent(
+                    time: time,
+                    likeCount: likeCount,
+                  )
+            : feedType == "Poll"
+                ? dashBoardViewModel.isBottomNavigationBarVisible
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Color.fromRGBO(0, 0, 0, 0.16),
+                                borderRadius: BorderRadius.circular(50),
+                              ),
+                              child: Center(
+                                  child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 9, vertical: 1.5),
+                                child: Text(
+                                  StringConstants.pollBy.t(context),
+                                  style: TextStyles.caption2(
+                                      color: AppColors.border_color),
+                                  textAlign: TextAlign.center,
+                                ),
+                              )),
+                            ),
+                            addHorizontal(10),
+                            Text(
+                              feedWriterName,
+                              style: TextStyles.caption2(
+                                  color: AppColors.border_color),
+                            )
+                          ],
+                        ),
+                      )
+                    : voteType == ''
+                        ? dashBoardViewModel.isVoteNow
+                            ? UserVoteComponent(
+                                postId: postId,
+                                voteType: voteType,
+                                yesCount: yesCount,
+                                maybeCount: maybeCount,
+                                noCount: noCount,
+                              )
+                            : VoteComponent()
+                        : UserVoteComponent(
+                                postId: postId,
+                                voteType: voteType,
+                                yesCount: yesCount,
+                                maybeCount: maybeCount,
+                                noCount: noCount,
+                              )
+                         /*FeedLikeShareComponent(
+                            time: time,
+                            likeCount: likeCount,
+                          )*/
+                : SizedBox(),
         addVertical(10),
       ],
     );

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
@@ -31,8 +31,8 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
           height: getSize(context).height * 0.06,
           child: FloatingActionButton.extended(
             onPressed: () {
-              Navigator.pushNamed(context, RouteList.feedStepOne);
-             // Navigator.pushNamed(context, RouteList.searchScreen);
+            Navigator.pushNamed(context, RouteList.feedStepOne);
+           
             },
             icon: Icon(
               Icons.edit_outlined,

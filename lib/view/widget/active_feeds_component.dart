@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 
 import '../../common/constants/app_colors.dart';
@@ -64,7 +66,8 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                       placeholder: (context, url) =>
                           Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
                       errorWidget: (context, url, error) => new Image.asset(
-                        ImageConstants.loaderimage,
+                        ImageConstants.logo,
+                         width: 0.3,
                         fit: BoxFit.fitHeight,
                       ),
                     ),
@@ -88,7 +91,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                     RichText(
                         text: TextSpan(children: [
                       TextSpan(
-                        text: "By  ",
+                        text: StringConstants.by.t(context),
                         style: TextStyles.body1(
                             fontWeight: FontWeight.normal,
                             color: AppColors.app_text_color,
@@ -104,16 +107,19 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                     addVertical(10),
                     Row(
                       children: [
-                        isLike
+                        isLike==true
                             ? Icon(
                                 Icons.favorite,
                                 color: AppColors.app_primary_color,
+                                size: getSize(context).height* 0.028,
+                                
                               )
                             : Icon(
                                 Icons.favorite_outline_outlined,
                                 color: AppColors.app_text_color,
+                                size: getSize(context).height * 0.028,
                               ),
-                        addHorizontal(6),
+                        addHorizontal(1),
                         Text(like),
                         Spacer(),
                         Image.asset(
@@ -121,7 +127,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                           height: getSize(context).height * 0.02,
                           width: getSize(context).height * 0.02,
                         ),
-                        addHorizontal(6),
+                        addHorizontal(1),
                         Text(notification_update_time),
                         addHorizontal(8),
                         SvgPicture.asset(

@@ -1,8 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
@@ -69,7 +68,7 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                         color: AppColors.app_primary_color,
                       )),
                       errorWidget: (context, url, error) => new Image.asset(
-                        ImageConstants.loaderimage,
+                        ImageConstants.logo,
                         width: 0.3,
                         fit: BoxFit.fitHeight,
                       ),

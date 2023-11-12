@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../common/constants/string_constants.dart';
+import '../common/extenstions/string_extenstions.dart';
 import '../common/constants/route_constant.dart';
 import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
@@ -65,10 +65,10 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-      kycstatus = result.response?.kycStatus ?? "";
+     kycstatus = result.response?.kycStatus ?? "";
       if (result.response?.roleType == 'Reporter') {
         if (result.response?.kycStatus == 'Rejected') {
-        kycstatus = result.response?.kycStatus ?? '';
+       kycstatus = result.response?.kycStatus ?? '';
         } else {
          kycstatus = result.response?.roleType ?? '';
         }

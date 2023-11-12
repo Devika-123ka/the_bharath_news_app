@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:jiffy/jiffy.dart';
+import 'package:provider/provider.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
+import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/image_constants.dart';
+import '../../../view_model/likes_view_model.dart';
 import '../notifications/notificationcardcomponents.dart';
-import '../../../common/constants/constantdata.dart';
 import '../../../core/api_mixin.dart';
 
 class FollowedScreens extends StatelessWidget with BaseContextHelpers {
@@ -12,24 +18,37 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
   Widget build(
     BuildContext context,
   ) {
-    return ListView.builder(
-      itemCount: constantData.NotificationTitle.length,
-      itemBuilder: ((context, index) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          child: NotificationCard(
-              notificationTitle: constantData.NotificationTitle[index],
-              writerName: constantData.WriterName[index],
-              favoriteImage: constantData.redFavoriteIcon[index],
-              likes: constantData.Likes[index],
-              timeImage: constantData.TimeImage[index],
-              gallery: constantData.gallery[index],
-              placeHolder: constantData.PlaceHolder[index],
-              bottomLiftRadius: Radius.circular(20),
-              bottomRightRadius: Radius.circular(20),
-              notification_update_time: constantData.UpdateTime[index]),
-        );
-      }),
+     final followedViewModel = Provider.of<LikesViewModel>(context);
+    return RefreshIndicator(
+      color: AppColors.app_primary_color,
+      onRefresh: () {
+          return followedViewModel.getMyFollowers();
+        },
+        child: followedViewModel.followedList.isEmpty
+            ? Center(
+                child: Text(StringConstants.noFollowers.t(context)),
+              )
+       :ListView.builder(
+        itemCount: followedViewModel.followedList.length,
+        itemBuilder: ((context, index) {
+          final obj = followedViewModel.followedList[index];
+          return obj.newsPost?.feedType=='Feed'? Padding(
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: NotificationCard(
+                notificationTitle: obj.newsPost?.title??"",
+                writerName: obj.followerByDetails?.displayName??"",
+                favoriteImage: ImageConstants.like,
+                likes: '${obj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
+                timeImage: ImageConstants.clockpng,
+                gallery: obj.newsPost?.thumbNail??"",
+                placeHolder: '',
+                bottomLiftRadius: Radius.circular(20),
+                bottomRightRadius: Radius.circular(20),
+                notification_update_time: Jiffy.parse(obj.newsPost?.createdAt ?? '')
+                                .fromNow()),
+          ):SizedBox();
+        }),
+      ),
     );
   }
 }

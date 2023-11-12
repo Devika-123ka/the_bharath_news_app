@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
-
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../core/api_mixin.dart';
 
 class BottomUsersJudge extends StatelessWidget with BaseContextHelpers {
   const BottomUsersJudge({super.key,
-  required this.nostringscolor,
+   this.nostringscolor,
   required this.nonumberscolor,
-  required this.yesstringscolor,
+   this.yesstringscolor,
   required this.yesnumberscolor,
-  required this.maybestringscolor,
+   this.maybestringscolor,
   required this.maybenumberscolor,
   required this.yescount,
   required this.maybecount,
   required this.nocount});
-final Color nostringscolor;
+final Color ?nostringscolor;
 final Color nonumberscolor;
-final Color maybestringscolor;
+final Color? maybestringscolor;
 final Color maybenumberscolor;
-final Color yesstringscolor;
+final Color? yesstringscolor;
 final Color yesnumberscolor;
 final int yescount;
 final int nocount;
@@ -40,9 +41,9 @@ final int maybecount;
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             pollsoptions(
-                data: "Yes!", number: yescount,stringcolor:yesstringscolor,numbercolors:yesnumberscolor   ),
-            pollsoptions(data: "Maybe!", number: maybecount,stringcolor: maybestringscolor,numbercolors:maybenumberscolor),
-            pollsoptions(data:"No!" , number: nocount,stringcolor: nostringscolor,numbercolors: nonumberscolor
+                data: StringConstants.Yes.t(context), number: yescount,stringcolor:yesstringscolor,numbercolors:yesnumberscolor   ),
+            pollsoptions(data: StringConstants.Maybe.t(context), number: maybecount,stringcolor: maybestringscolor,numbercolors:maybenumberscolor),
+            pollsoptions(data:StringConstants.No.t(context) , number: nocount,stringcolor: nostringscolor,numbercolors: nonumberscolor
                )
           ],
         ),

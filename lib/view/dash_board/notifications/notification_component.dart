@@ -1,12 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
-import '../../../view_model/notification_viewmodel.dart';
 import '../like/usersjudgescreen.dart';
 import 'favorite_and_upload.dart';
 
@@ -16,34 +15,36 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
       required this.displayname,
       required this.message,
       required this.content,
-      required this.favoriteImage,
       required this.likes,
       required this.timeImage,
       required this.gallery,
       this.placeHolder,
-      required this.notification_update_time,
-      required this.bottomLiftRadius,
-      required this.bottomRightRadius,
       this.yescount,
       this.maybecount,
-      this.nocount});
+      this.nocount,
+      required this.isnovote,
+      required this.feedtype,
+      required this.notification_update_time,
+      required this.isyesvote,
+      required this.ismaybevote
+});
   final String displayname;
   final String message;
   final String content;
-  final String favoriteImage;
   final String likes;
   final String timeImage;
   final String gallery;
   final String? placeHolder;
-  final String notification_update_time;
-  final Radius bottomRightRadius;
-  final Radius bottomLiftRadius;
   final int ?yescount;
   final int? nocount;
   final int? maybecount;
+  final int isyesvote;
+  final int ismaybevote;
+  final int isnovote;
+  final String feedtype;
+  final String notification_update_time;
   @override
   Widget build(BuildContext context) {
-     final notificationviewmodel=Provider.of<NotificationViewModel>(context);
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: 18,
@@ -55,8 +56,8 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
             borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(20),
                 topRight: Radius.circular(20),
-                bottomLeft: bottomLiftRadius,
-                bottomRight: bottomRightRadius)),
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(20),)),
         child: Column(
           children: [
             Padding(
@@ -81,7 +82,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                             color: AppColors.app_primary_color,
                           )),
                           errorWidget: (context, url, error) => new Image.asset(
-                            ImageConstants.loaderimage,
+                            ImageConstants.logo,
                             width: 0.3,
                             fit: BoxFit.fitHeight,
                           ),
@@ -118,12 +119,20 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               fontSize: 16),
                         ),                       
                         addVertical(10),
-                        FavoriteAndTime(
-                          favoriteImage: favoriteImage,
-                          likes: likes,
-                          timeImage: timeImage,
-                          notification_update_time: notification_update_time,
-                        ),
+                              FavoriteAndTime(
+                              favoriteImage:feedtype=="Feed"? ImageConstants.colorlike:isyesvote != 0
+                              ? ImageConstants.yes
+                              :  ismaybevote!= 0
+                                  ? ImageConstants.maybe
+                                  :isnovote!=0 ? ImageConstants.no:ImageConstants.checkcircle,
+                              likes:feedtype=="Feed"? likes: isyesvote !=0 
+                              ? StringConstants.Yes.t(context)
+                              :  ismaybevote!=0 
+                                  ? StringConstants.Maybe.t(context)
+                                  :isnovote!=0 ? StringConstants.No.t(context):"NO VOTES",
+                              timeImage: timeImage,
+                              notification_update_time: notification_update_time,
+                              ),                  
                         addVertical(10)
                       ],
                     ),
@@ -131,19 +140,16 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                 ],
               ),
             ),
-            Column(children:
-            notificationviewmodel.notificationList.map((e) => e.newsPost?.feedType=='Poll'?                                                        
-            BottomUsersJudge(nostringscolor:e.newsPost?.isLike=='true'?AppColors.app_primary_color:AppColors.border_color,
-            nonumberscolor:e.newsPost?.isLike=='true'?AppColors.app_primary_color:AppColors.app_text_color,
-            maybenumberscolor:e.newsPost?.isLike=='true'?AppColors.app_primary_color:AppColors.app_text_color,
-            maybestringscolor:e.newsPost?.isLike=='true'?AppColors.app_primary_color:AppColors.border_color,
-            yesnumberscolor:e.newsPost?.isLike=='true'?AppColors.app_primary_color:AppColors.app_text_color,
-            yesstringscolor:e.newsPost?.isLike=='true'?AppColors.app_primary_color:AppColors.border_color,
+            feedtype=="Poll"?                                                                    
+            BottomUsersJudge(nostringscolor:AppColors.border_color,
+            nonumberscolor:AppColors.app_text_color,
+            maybenumberscolor:AppColors.app_text_color,
+            maybestringscolor:AppColors.border_color,
+            yesnumberscolor:AppColors.app_text_color,
+            yesstringscolor:AppColors.border_color,
             yescount:yescount??0,
             nocount:nocount??0,
-            maybecount: maybecount??0,):SizedBox()
-            ).toList(),
-            )          
+            maybecount: maybecount??0,):SizedBox()            
           ],
         ),     
       ),   

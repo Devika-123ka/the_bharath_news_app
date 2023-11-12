@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/widget/text_field.dart';
-
+import '../widget/text_field.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -53,8 +52,21 @@ class LoginScreen extends StatelessWidget
                       Padding(
                         padding: EdgeInsets.only(right: 30),
                         child: InputTextField(
+                          onChange: (value) {
+                            viewModel.checkAndHideKeyboard();
+                          },
+                          focusNode: viewModel.focusNode,
                           fillcolor: AppColors.white,
-                          validator: validatePhoneNumber,
+                          validator:(value) {
+                                 if (value!.isEmpty) {
+                                 return  StringConstants.pleaseEnterYourMobileNumber.t(context);
+                              } else if ( RegExp('^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}\$')
+                                  .hasMatch(value)) {
+                               
+                            return null;
+                             }
+                              return StringConstants.enterVaildMobileNumber.t(context);
+                             } ,
                           controller: viewModel.phonenoController,
                           inputFormatters: [
                             LengthLimitingTextInputFormatter(10),
@@ -107,8 +119,7 @@ class LoginScreen extends StatelessWidget
                               style: TextStyles.body2(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 16,
-                                  color: AppColors.app_text_color
-                                      ),
+                                  color: AppColors.app_text_color),
                             ),
                           ],
                         ),
@@ -132,9 +143,9 @@ class LoginScreen extends StatelessWidget
                                   fontSize: 16,
                                   fontWeight: FontWeight.w400,
                                   decoration: TextDecoration.underline,
-                                  color: AppColors.app_text_color.withOpacity(0.9),
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.9),
                                   decorationColor: AppColors.sub_title_color),
-                            
                             ),
                           ),
                           Padding(
@@ -152,18 +163,23 @@ class LoginScreen extends StatelessWidget
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => WedViewScreen(
-                                            title: StringConstants.termsAndConditions.t(context),
+                                            title: StringConstants
+                                                .termsAndConditions
+                                                .t(context),
                                             uri:
                                                 ApiConstants.termsandconditions,
                                           )));
                             },
-                            child: Text(StringConstants.termsofUse.t(context),
-                                style: TextStyles.body4(
+                            child: Text(
+                              StringConstants.termsofUse.t(context),
+                              style: TextStyles.body4(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w400,
                                   decoration: TextDecoration.underline,
-                                  color: AppColors.app_text_color.withOpacity(0.9),
-                                  decorationColor: AppColors.sub_title_color),),
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.9),
+                                  decorationColor: AppColors.sub_title_color),
+                            ),
                           ),
                         ],
                       ),

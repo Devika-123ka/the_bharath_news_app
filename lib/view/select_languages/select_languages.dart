@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 import '../../utils/app_localization.dart';
 import '../../common/constants/app_colors.dart';
@@ -10,6 +11,8 @@ import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
+import '../../view_model/dash_board_viewmodel.dart';
+import '../../view_model/profile_view_model.dart';
 import '../widget/button.dart';
 
 class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
@@ -19,6 +22,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
+    final profileViewModel = Provider.of<ProfileViewModel>(context);
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.white,
@@ -99,8 +103,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                           borderRadius: BorderRadius.circular(10),
                           onPressed: () async {
                             AppLocalizations.delegate.load(Locale('en'));
-                            // await LocalStorage.setLanguage('en');
-                             selecteButtonNotifier.value = 0;
+                            selecteButtonNotifier.value = 0;
                           },
                         ),
                         addHorizontal(5),
@@ -115,24 +118,38 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                           borderRadius: BorderRadius.circular(10),
                           onPressed: () async {
                             AppLocalizations.delegate.load(Locale('te'));
-                            // await LocalStorage.setLanguage('te');
-                             selecteButtonNotifier.value = 1;
+                            selecteButtonNotifier.value = 1;
                           },
                         ),
                       ],
                     ),
                     addVertical(30),
                     Center(
-                      child: Button(
-                        width: getSize(context).width * 0.6,
-                        buttonHeight: getSize(context).height * 0.06,
-                        text: StringConstants.getStarted.t(context),
-                        onPressed: () {
-                          Navigator.pushNamed(context, RouteList.loginScreen);
-                          FirebaseMessaging.instance
-                              .subscribeToTopic("TheBharat");
-                        },
-                      ),
+                      child: profileViewModel.isFormProfile
+                          ? Button(
+                              width: getSize(context).width * 0.6,
+                              buttonHeight: getSize(context).height * 0.06,
+                              text: StringConstants.apply.t(context),
+                              onPressed: () {
+                                Navigator.pushNamedAndRemoveUntil(context,
+                                    RouteList.homeScreen, (route) => false);
+                                Provider.of<DashBoardViewModel>(context,
+                                        listen: false)
+                                    .screenIndex = 2;
+                                profileViewModel.isFormProfile = false;
+                              },
+                            )
+                          : Button(
+                              width: getSize(context).width * 0.6,
+                              buttonHeight: getSize(context).height * 0.06,
+                              text: StringConstants.getStarted.t(context),
+                              onPressed: () {
+                                Navigator.pushNamed(
+                                    context, RouteList.loginScreen);
+                                FirebaseMessaging.instance
+                                    .subscribeToTopic("TheBharat");
+                              },
+                            ),
                     ),
                   ],
                 ),

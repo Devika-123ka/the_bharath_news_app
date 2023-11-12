@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../models/Entity/add_vote_entity.dart';
+import '../utils/sucess_alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
@@ -15,16 +17,17 @@ class DashBoardViewModel extends ChangeNotifier {
   final feedRepository = FeedRepository();
 
   bool isBottomNavigationBarVisible = true;
-
+  bool isVoteNow = false;
   int screenIndex = 2;
+
   int get fetchCurrentScreenIndex => screenIndex;
   List<NewsResponse> newsData = [];
-
+  NewsResponse? currentFeed;
   DashBoardViewModel() {
     getAllFeeds();
   }
   void toggleBottomNavigationBar() {
-    isBottomNavigationBarVisible=!isBottomNavigationBarVisible;
+    isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
     print(isBottomNavigationBarVisible);
   }
@@ -36,44 +39,58 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   getTheDetails(int index, BuildContext context) {
-    /*
-      Provider.of<DashBoardViewModel>(context,listen: false).getAllFeeds();
-    Provider.of<LikesViewModel>(context,listen: false).GetMyLikesList();
-    Provider.of<ProfileViewModel>(context,listen: false).GetProfileDetails();
-     */
     switch (index) {
       case 0:
         Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
+        Provider.of<LikesViewModel>(context, listen: false).getMyPolls();
+        Provider.of<LikesViewModel>(context, listen: false).getMyFollowers();
+        
         break;
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
             .getProfileDetails();
-            Provider.of<AllFeedsViewModel>(context, listen: false)
+        Provider.of<AllFeedsViewModel>(context, listen: false)
             .getCreateNewsActive();
         break;
       case 2:
         getAllFeeds();
         break;
       case 3:
-      Provider.of<NotificationViewModel>(context,listen: false).getMyNotification();
+        Provider.of<NotificationViewModel>(context, listen: false)
+            .getMyNotification();
         break;
       case 4:
-      Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
+        Provider.of<ProfileViewModel>(context, listen: false)
+            .getProfileDetails();
         break;
       default:
     }
+  }
+  voteNowUpdate(bool votenow){
+    isVoteNow = votenow;
+    notifyListeners();
   }
 
   Future updateTheNewsFeedLike(bool isIncrement, String? FeedId) async {
     final post = newsData.firstWhere((p) => p.id == FeedId);
     post.isLike = isIncrement ? true : false;
+    post.likeCount = isIncrement ? post.likeCount! + 1 : post.likeCount! - 1;
+    notifyListeners();
+  }
+
+  Future updateThePollVoteType(String votetype, String? pollId) async {
+    final post = newsData.firstWhere((p) => p.id == pollId);
+    post.voteType = votetype;
+    post.yesVotesCount = votetype == 'Yes' ? post.yesVotesCount! + 1 : post.yesVotesCount;
+    post.maybeVotesCount = votetype == 'Maybe' ? post.maybeVotesCount! + 1 : post.maybeVotesCount;
+    post.noVotesCount = votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount; 
     notifyListeners();
   }
 
   Future<void> getAllFeeds() async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: '1', size: '150', createdById: userId));
+    AllNewsEntity(page: '1', size: '150', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
@@ -95,6 +112,20 @@ class DashBoardViewModel extends ChangeNotifier {
     final result = await feedRepository
         .deleteLike(LikeEntity(postId: postId, createdById: userId));
     if (result.status == 200) {}
+    notifyListeners();
+  }
+
+  Future<void> addVotes(String? voteType, String? postId,context) async {
+    final userId = await LocalStorage.getUserId();
+    final result = await feedRepository.addvote(AddVoteEntity(
+      createdById: userId,
+      postId: postId,
+      voteType: voteType,
+    ));
+    if (result.status == 200) {
+      updateThePollVoteType(voteType ?? '', postId);
+     showSnackBarMessage(context,  result.message ?? "");
+    }
     notifyListeners();
   }
 }

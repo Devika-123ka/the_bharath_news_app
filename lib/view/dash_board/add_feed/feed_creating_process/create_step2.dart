@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-
+import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../utils/sucess_alert_dialog.dart';
 import '../feed_components.dart/image_picker.dart';
 import '../feed_components.dart/video_picker.dart';
@@ -98,6 +97,7 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                 ValueListenableBuilder(
                     valueListenable: createFeedViewmodel.contentTypeNotifier,
                     builder: (context, value, child) {
+                     // return selectimg(createFeedViewmodel,context);
                       return selectImageType(context, createFeedViewmodel);
                     }),
                 addVertical(14),
@@ -148,8 +148,8 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                       onPressed: () {
                         selecteButtonNotifier.value = 1;
                         if (createFeedViewmodel.feedImageList.isEmpty) {
-                          showSnackBarMessage(
-                              context, StringConstants.Pleaseselectthumbnail.t(context));
+                          showSnackBarMessage(context,
+                              StringConstants.Pleaseselectthumbnail.t(context));
                         } else {
                           createFeedViewmodel.uploadFeedImg(context);
                         }
@@ -163,6 +163,24 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
     );
   }
 
+  // selectimg(CreateFeedViewModel addStatesViewmodel, BuildContext context) {
+  //   if (addStatesViewmodel.contentTypeNotifier.value == "Image") {
+       
+  //    return Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           NewFeedThumbnail(),
+  //         ],
+  //       );
+  //    // NewFeedThumbnail();
+  //   } else {
+  //    return InputTextField();
+  //     // FeedVideo(
+  //     //   linktitle: StringConstants.youtubeVideoLink.t(context),
+  //     // );
+  //   }
+  // }
+
   selectImageType(
       BuildContext context, CreateFeedViewModel addStatesViewmodel) {
     switch (addStatesViewmodel.contentTypeNotifier.value) {
@@ -171,18 +189,18 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             NewFeedThumbnail(),
-            addVertical(14),
-            FeedVideo(
-              linktitle: StringConstants.link.t(context),
-            ),
+            // addVertical(14),
+            // FeedVideo(
+            //   linktitle: StringConstants.link.t(context),
+            // ),
           ],
         );
       case 'Video':
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            NewFeedThumbnail(),
-            addVertical(14),
+            // NewFeedThumbnail(),
+            // addVertical(14),
             FeedVideo(
               linktitle: StringConstants.youtubeVideoLink.t(context),
             ),
@@ -197,10 +215,10 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
               onTap: () {},
             ),
             addVertical(14),
-            FeedVideo(
-              readOnly: true,
-              linktitle: StringConstants.youtubeVideoLink.t(context),
-            ),
+            // FeedVideo(
+            //   readOnly: true,
+            //   linktitle: StringConstants.youtubeVideoLink.t(context),
+            // ),
           ],
         );
     }

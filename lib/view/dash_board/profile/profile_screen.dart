@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
@@ -64,7 +65,16 @@ class ProfileScreen extends StatelessWidget
                           ),
                           InputTextField(
                             controller: profileViewModel.nameController,
-                            validator: validateFirstName,
+                            validator: (value) {
+                              if (value!.isEmpty) {
+                                return StringConstants.pleaseEnterYourName
+                                    .t(context);
+                              } else if (RegExp('[a-zA-Z]').hasMatch(value)) {
+                                return null;
+                              }
+                              return StringConstants.pleaseEnterYourName
+                                  .t(context);
+                            },
                             isfilled: true,
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.name,
@@ -130,7 +140,17 @@ class ProfileScreen extends StatelessWidget
                           titleHeading(StringConstants.email.t(context)),
                           InputTextField(
                             controller: profileViewModel.emailController,
-                            validator: validateemail,
+                            validator: (value) {
+                              if (value!.isEmpty) {
+                                return StringConstants.pleaseEnterYourEmail
+                                    .t(context);
+                              } else if (RegExp(
+                                      r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+                                  .hasMatch(value)) {
+                                return null;
+                              }
+                              return StringConstants.enterVaildEmail.t(context);
+                            },
                             isfilled: true,
                             fillcolor: AppColors.app_bgcolor,
                             keyboardType: TextInputType.emailAddress,
@@ -174,7 +194,8 @@ class ProfileScreen extends StatelessWidget
                                               value: e,
                                             ))
                                         .toList(),
-                                    hintText: StringConstants.selectGender.t(context),
+                                    hintText:
+                                        StringConstants.selectGender.t(context),
                                     onChanged: (v) {
                                       profileViewModel.genderNotifier.value =
                                           v as String?;
@@ -182,7 +203,9 @@ class ProfileScreen extends StatelessWidget
                                   )),
                           addVertical(10),
                           titleHeading(StringConstants.dob.t(context)),
-                           DateOfBirthComponent(dateofbirthcontroller: profileViewModel.dateOfBirthController),
+                          DateOfBirthComponent(
+                              dateofbirthcontroller:
+                                  profileViewModel.dateOfBirthController),
                           addVertical(20),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -195,14 +218,15 @@ class ProfileScreen extends StatelessWidget
                               ),
                             ),
                           ),
-                          /*  addVertical(20),
+                          addVertical(20),
                           titleHeading(
                             StringConstants.changeLanguage.t(context),
                           ),
                           _listTile(StringConstants.english.t(context), () {
-                            // Navigator.pushNamed(
-                            //     context, RouteList.selectlanguagesScreen);
-                          }, Icons.keyboard_arrow_right),*/
+                            profileViewModel.isFormProfile = true;
+                            Navigator.pushNamed(
+                                context, RouteList.selectlanguagesScreen);
+                          }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.aboutUs.t(context), () {
                             Navigator.push(
@@ -230,7 +254,8 @@ class ProfileScreen extends StatelessWidget
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => WedViewScreen(
-                                          title: StringConstants.contactUs.t(context),
+                                          title: StringConstants.contactUs
+                                              .t(context),
                                           uri: ApiConstants.contactUs,
                                         )));
                           }, Icons.keyboard_arrow_right, context),
@@ -263,7 +288,6 @@ class ProfileScreen extends StatelessWidget
           },
         ));
   }
-
 
   Widget _listTile(
       String title, Function()? onTap, IconData? icon, BuildContext context) {
@@ -304,4 +328,3 @@ class ProfileScreen extends StatelessWidget
     );
   }
 }
-    

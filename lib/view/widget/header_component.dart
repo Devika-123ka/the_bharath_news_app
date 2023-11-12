@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/app_colors.dart';
 import 'package:the_bharat_news_app/common/constants/text_styles.dart';
 import 'package:the_bharat_news_app/core/api_mixin.dart';
 
+import '../../view_model/dash_board_viewmodel.dart';
+
 class HeaderComponent extends StatelessWidget with BaseContextHelpers {
-  final String username;
-  final String userdp;
-  const HeaderComponent({super.key,required this.username, required this.userdp});
+ 
+  const HeaderComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
+     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Container(
  
        child: Padding(
@@ -20,11 +23,12 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
            padding: const EdgeInsets.only(top: 10,bottom: 10),
            child: CircleAvatar(
             radius: 20,
-            child: ClipOval(child: Image.network(userdp,fit: BoxFit.cover,width: double.infinity,)),
+            child: ClipOval(child: 
+            Image.network(_dashBoardViewModel.currentFeed?.user?.profileImage??"",fit: BoxFit.cover,width: double.infinity,)),
            ),
          ),
         addHorizontal(8),
-         Text(username,style: TextStyles.body3(fontWeight: FontWeight.w400,color: AppColors.error_message_color),),
+         Text(_dashBoardViewModel.currentFeed?.user?.displayName??"",style: TextStyles.body3(fontWeight: FontWeight.w400,color: AppColors.error_message_color),),
          Spacer(),
          Icon(Icons.search,color: AppColors.white,),
              PopupMenuButton(

@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';

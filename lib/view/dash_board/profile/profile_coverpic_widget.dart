@@ -2,8 +2,8 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../../common/constants/string_constants.dart';
+import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
@@ -70,7 +70,8 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                         height: getSize(context).height * 0.30,
                         width: double.infinity,
                       ),
-                    )),
+                    )
+                    ),
         ),
         Positioned(
           bottom: -44,
@@ -119,8 +120,9 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                               width: 100,
                               height: 100,
                               fit: BoxFit.cover),
-                        ),
-                      )),
+                        ),                     
+                      ),                  
+                      ),
           ),
         ),
        /* Positioned(

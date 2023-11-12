@@ -41,8 +41,19 @@ class  NewsResponse {
   String? category;
   String? feedType;
   String? stage;
-  bool? isLike;
   String? createdAt;
+  String? updatedAt;
+  String? district;
+  int? likeCount;
+  int? sharesCount;
+  bool? isLike;
+  int? yesVotesCount;
+  int? noVotesCount;
+  int? maybeVotesCount;
+  dynamic isMayBeVote;
+  dynamic isYesVote;
+  dynamic isNoVote;
+  String? voteType;
   User? user;
 
   NewsResponse(
@@ -56,8 +67,19 @@ class  NewsResponse {
       this.category,
       this.feedType,
       this.stage,
-      this.isLike,
       this.createdAt,
+      this.district,
+      this.likeCount,
+      this.sharesCount,
+      this.updatedAt,
+      this.isLike,
+      this.yesVotesCount,
+      this.noVotesCount,
+      this.maybeVotesCount,
+      this.isMayBeVote,
+      this.isYesVote,
+      this.isNoVote,
+      this.voteType,
       this.user});
 
   NewsResponse.fromJson(Map<String, dynamic> json) {
@@ -71,8 +93,19 @@ class  NewsResponse {
     category = json['category'];
     feedType = json['feedType'];
     stage = json['stage'];
+  createdAt = json['createdAt'];
+    updatedAt= json['updatedAt'];
+    district = json['district'];
+    likeCount = json['likeCount'];
+    sharesCount = json['sharesCount'];
     isLike = json['isLike'];
-    createdAt = json['createdAt'];
+    yesVotesCount = json['yesVotesCount'];
+    noVotesCount = json['noVotesCount'];
+    maybeVotesCount = json['maybeVotesCount'];
+    isMayBeVote = json['isMayBeVote'];
+    isYesVote = json['isYesVote'];
+    isNoVote = json['isNoVote'];
+    voteType = json['voteType'];
     user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
 
@@ -88,8 +121,19 @@ class  NewsResponse {
     data['category'] = this.category;
     data['feedType'] = this.feedType;
     data['stage'] = this.stage;
-    data['isLike'] = this.isLike;
     data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.createdAt;
+    data['district'] = this.district;
+    data['likeCount'] = this.likeCount;
+    data['sharesCount'] = this.sharesCount;
+    data['isLike'] = this.isLike;
+    data['yesVotesCount'] = this.yesVotesCount;
+    data['noVotesCount'] = this.noVotesCount;
+    data['maybeVotesCount'] = this.maybeVotesCount;
+    data['isMayBeVote'] = this.isMayBeVote;
+    data['isYesVote'] = this.isYesVote;
+    data['isNoVote'] = this.isNoVote;
+    data['voteType'] = this.voteType;
     if (this.user != null) {
       data['user'] = this.user!.toJson();
     }
@@ -103,8 +147,15 @@ class User {
   String? lastName;
   String? id;
   String? displayName;
+  String? profileImage;
 
-  User({this.email, this.firstName, this.lastName, this.id,this.displayName});
+  User(
+      {this.email,
+      this.firstName,
+      this.lastName,
+      this.id,
+      this.displayName,
+      this.profileImage});
 
   User.fromJson(Map<String, dynamic> json) {
     email = json['email'];
@@ -112,6 +163,7 @@ class User {
     lastName = json['LastName'];
     id = json['id'];
     displayName = json['displayName'];
+    profileImage = json['profileImage'];
   }
 
   Map<String, dynamic> toJson() {
@@ -121,6 +173,7 @@ class User {
     data['LastName'] = this.lastName;
     data['id'] = this.id;
     data['displayName'] = this.displayName;
+    data['profileImage'] = this.profileImage;
     return data;
   }
 }
