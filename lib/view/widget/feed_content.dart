@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
+import 'youtube_video_component.dart';
 import '../dash_board/bottom_navigation_bar/feed_like_share_component.dart';
 import 'user_vote_component.dart';
 import '../../view_model/report_view_model.dart';
@@ -27,10 +27,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       required this.likeCount,
       required this.time,
       this.feedType,
+      this.contenttype,
+      required this.videourl,
       required this.voteType,
       required this.yesCount,
       required this.maybeCount,
       required this.noCount,
+      
       this.postId});
   final String title;
   final String derscription;
@@ -39,6 +42,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   final bool isLike;
   final String? postId;
   final String? feedType;
+  final String? contenttype;
+  final String videourl;
   final int likeCount;
   final String time;
   final String voteType;
@@ -58,7 +63,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
             Container(
               width: double.infinity,
               height: getSize(context).height * 0.32,
-              child: CachedNetworkImage(
+              child:contenttype=="Image"?
+               CachedNetworkImage(
                 fit: BoxFit.fitHeight,
                 imageUrl: news_image,
                 placeholder: (context, url) => Center(
@@ -69,7 +75,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                   fit: BoxFit.fitHeight,
                   width: 0.3,
                 ),
-              ),
+              ):youtubeFeedVideos(videoURL: videourl),
               decoration: BoxDecoration(
                 color: Colors.grey,
               ),

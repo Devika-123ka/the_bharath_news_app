@@ -26,6 +26,7 @@ class ProfileViewModel extends ChangeNotifier {
   List<XFile> coverImgList = [];
   String? profilePic;
   String? coverPic;
+  String ?kyc;
   bool isFormProfile = false;
   ProfileViewModel() {
     getProfileDetails();
@@ -101,6 +102,7 @@ class ProfileViewModel extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
 
     if (result.status == 200) {
+
       emailController.text = result.response?.email ?? "";
       nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
@@ -110,6 +112,7 @@ class ProfileViewModel extends ChangeNotifier {
           : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
       coverPic = result.response?.coverImage ?? '';
+      kyc=result.response?.kycStatus??'';
     }
     notifyListeners();
   }

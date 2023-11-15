@@ -16,7 +16,7 @@ class _FeedVideosState extends State<FeedVideos> {
   @override
   void initState() {
     final videoId=YoutubePlayer.convertUrlToId(videoURL);
-    _controller=YoutubePlayerController(initialVideoId: videoId!,flags: YoutubePlayerFlags(
+    _controller=YoutubePlayerController(initialVideoId: videoId!,flags:YoutubePlayerFlags(
       autoPlay: false,
       hideControls: false,
      startAt: 0, 
