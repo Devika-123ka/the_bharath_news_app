@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-import 'package:the_bharat_news_app/view/widget/youtube_video_component.dart';
+import '../../../../common/constants/string_constants.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
+import '../../../widget/youtube_video_component.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';
@@ -26,13 +26,15 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
               Container(
                   width: double.infinity,
                   height: getSize(context).height * 0.30,
-                  child:createFeedViewmodel.feedTypeNotifier.value=="Image"?
-                  Image.network(
-                    viewmodel.feedPic ?? '',
-                    height: getSize(context).height * 0.30,
-                    width: getSize(context).width * 0.8,
-                    fit: BoxFit.cover,
-                  ):youtubeFeedVideos(videoURL: createFeedViewmodel.youtubeurl.text)),
+                  child: createFeedViewmodel.feedTypeNotifier.value == "Image"
+                      ? Image.network(
+                          viewmodel.feedPic ?? '',
+                          height: getSize(context).height * 0.30,
+                          width: getSize(context).width * 0.8,
+                          fit: BoxFit.cover,
+                        )
+                      : youtubeFeedVideos(
+                          videoURL: createFeedViewmodel.youtubeurl.text)),
               addVertical(30),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -80,9 +82,9 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(30),
                           onPressed: () {
-                            selecteButtonNotifier.value = 0;
                             Navigator.pushNamed(
                                 context, RouteList.feedStepThree);
+                            selecteButtonNotifier.value = 0;
                           },
                         ),
                         addHorizontal(5),
