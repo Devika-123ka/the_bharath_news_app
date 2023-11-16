@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -123,7 +125,25 @@ class KycScreen extends StatelessWidget
                 ),
                 InputTextField(
                   controller: kycdetailviewmodel.adarNoController,
-                  validator: isValidAadharNumber,
+                  onChange: (value) {
+                               kycdetailviewmodel.adarNoController.value = TextEditingValue(
+                                        text: _formatAadharNumber(value),
+                  selection: TextSelection.collapsed(offset: _formatAadharNumber(value).length),
+                );
+                            },
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      String errortext = StringConstants
+                          .pleaseenteryourAadharNumber
+                          .t(context);
+                      return errortext;
+                    } else if (RegExp(
+                            r'^[2-9]{1}[0-9]{3}\\s[0-9]{4}\\s[0-9]{4}$')
+                        .hasMatch(value)) {
+                      return null;
+                    }
+                    return StringConstants.enterVaildAadharNumber.t(context);
+                  },
                   isfilled: true,
                   fillcolor: AppColors.white,
                   inputFormatters: [
@@ -142,7 +162,18 @@ class KycScreen extends StatelessWidget
                 addVertical(8),
                 InputTextField(
                   controller: kycdetailviewmodel.displayNameController,
-                  validator: validateFirstName,
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return StringConstants.pleaseEnterYourName;
+                    } else if (RegExp('[a-zA-Z]').hasMatch(value)) {
+                     // if(value.length==4){
+                     // value.split('');
+                      //}
+                      return null;
+                    }
+
+                    return StringConstants.pleaseEnterYourName.t(context);
+                  },
                   inputFormatters: [
                     LengthLimitingTextInputFormatter(30),
                   ],
@@ -171,11 +202,14 @@ class KycScreen extends StatelessWidget
                 addVertical(15),
                 title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
-                DateOfBirthComponent(dateofbirthcontroller: kycdetailviewmodel.dateOfBirthController,
-                fillcolor: AppColors.white,
-                enablebordercolor: AppColors.white,
-                hintstyle: TextStyles.body2(color: AppColors.sub_title_color.withOpacity(0.4)),
-                contentpadding: EdgeInsets.only(left: 20)),
+                DateOfBirthComponent(
+                    dateofbirthcontroller:
+                        kycdetailviewmodel.dateOfBirthController,
+                    fillcolor: AppColors.white,
+                    enablebordercolor: AppColors.white,
+                    hintstyle: TextStyles.body2(
+                        color: AppColors.sub_title_color.withOpacity(0.4)),
+                    contentpadding: EdgeInsets.only(left: 20)),
                 addVertical(15),
                 title(StringConstants.genderasperAadhaarcard.t(context)),
                 addVertical(8),
@@ -202,7 +236,12 @@ class KycScreen extends StatelessWidget
                 addVertical(8),
                 InputTextField(
                   controller: kycdetailviewmodel.addressController,
-                  validator: validateAddress,
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return StringConstants.pleaseenteryourAddress.t(context);
+                    }
+                    return null;
+                  },
                   isfilled: true,
                   fillcolor: AppColors.white,
                   keyboardType: TextInputType.name,
@@ -223,12 +262,24 @@ class KycScreen extends StatelessWidget
           onPressed: () {
             if (_formKey.currentState!.validate()) {
               kycdetailviewmodel.addallKycDetails(context);
-         
+
               // Navigator.pushNamed(context, RouteList.feedStepOne);
-             }
+            }
           },
         ));
   }
+   String _formatAadharNumber(String input) {
+    input = input.replaceAll(RegExp(r'\D'), ''); // Remove non-digit characters
+    final regex = RegExp(r'^(\d{0,4})(\d{0,4})(\d{0,4})(\d{0,4})');
+    input = input.replaceAllMapped(
+      regex,
+      (Match match) {
+        return "${match[1]} ${match[2]} ${match[3]} ${match[4]}";
+      },
+    );
+    return input.trim();
+  }
+
 
   Widget title(String text) {
     return Padding(

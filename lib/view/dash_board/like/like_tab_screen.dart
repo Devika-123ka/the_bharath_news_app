@@ -26,8 +26,9 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
             labelColor: AppColors.black,
             dividerColor: AppColors.app_bgcolor,
             indicatorSize: TabBarIndicatorSize.tab,
-            unselectedLabelColor: AppColors.app_text_color,
-            unselectedLabelStyle: TextStyles.body1(),
+            unselectedLabelColor:
+                      AppColors.app_text_color.withOpacity(0.6),
+                  unselectedLabelStyle: TextStyles.body2(),
             labelStyle: TextStyles.body1(),
             tabs: [
               Tab(

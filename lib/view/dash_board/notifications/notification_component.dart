@@ -68,7 +68,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20)),
-                    color: AppColors.white,
+                    color: AppColors.app_bgcolor,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                       child: SizedBox(
@@ -81,7 +81,13 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               child: const CircularProgressIndicator(
                             color: AppColors.app_primary_color,
                           )),
-                          errorWidget: (context, url, error) => Center(child: Center(child: new Text("No Image")))
+                          errorWidget: (context, url, error) => Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: new Image.asset(
+                              ImageConstants.gallery,
+                              fit: BoxFit.fitWidth,
+                            ),
+                          ),
                         ),
                       ),
                     ),

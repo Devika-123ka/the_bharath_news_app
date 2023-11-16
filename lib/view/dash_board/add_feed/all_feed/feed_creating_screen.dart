@@ -22,32 +22,35 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
               style: TextStyles.subtitle(),
             ),
           ),
-          backgroundColor: AppColors.white,
-          automaticallyImplyLeading: false,
-        ),
-        body: FeedAndPollCreateScreen(),
-        floatingActionButton: SizedBox(
-          width: getSize(context).width * 0.3,
-          height: getSize(context).height * 0.06,
-          child: FloatingActionButton.extended(
-            onPressed: () {
-            Navigator.pushNamed(context, RouteList.feedStepOne);
-            
-            },
-            icon: Icon(
-              Icons.edit_outlined,
-              color: AppColors.white,
-            ),
-            label: Text(
-              StringConstants.create.t(context),
-              style: TextStyles.body1(color: AppColors.white),
-            ),
-            backgroundColor: AppColors.app_primary_color,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        
+        backgroundColor: AppColors.white,
+        automaticallyImplyLeading: false,
+      ),
+      body: FeedAndPollCreateScreen(),
+      floatingActionButton: SizedBox(
+        width: getSize(context).width * 0.3,
+        height: getSize(context).height * 0.06,
+        child: FloatingActionButton.extended(
+          onPressed: () {
+          Navigator.pushNamed(context, RouteList.feedStepOne);
+         // Navigator.pushNamed(context, RouteList.faqScreen);
+        // Navigator.pushNamed(context, RouteList.selectState);
+          // Navigator.pushNamed(context, RouteList.selectStatePreference);
+          },
+          icon: Icon(
+            Icons.edit_outlined,
+            color: AppColors.white,
           ),
+          label: Text(
+            StringConstants.create.t(context),
+            style: TextStyles.body1(color: AppColors.white),
+          ),
+          backgroundColor: AppColors.app_primary_color,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         ),
       ),
+    )
     );
   }
 }

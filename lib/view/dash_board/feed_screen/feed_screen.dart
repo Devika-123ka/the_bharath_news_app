@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +26,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                 feed.id;
             _dashBoardViewModel.currentFeed = feed;
           _dashBoardViewModel.createFeedView(feed.id);
+            _dashBoardViewModel.voteNowUpdate(false);
             // call the viewd post api
           },
           scrollDirection: Axis.vertical,
@@ -52,12 +54,14 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       isLike: e.isLike ?? false,
                       postId: e.id,
                       feedType: e.feedType,
-                      time: Jiffy.parse(e.createdAt ?? '').fromNow(),
+                      time: Jiffy.parse(e.createdAt ?? '').fromNow().toLocale().toString(),
                       likeCount: e.likeCount ?? 0,
                       voteType: e.voteType ?? '',
                       yesCount: e.yesVotesCount ?? 0,
                       maybeCount: e.maybeVotesCount ?? 0,
                       noCount: e.noVotesCount ?? 0,
+                      contenttype: e.contentType??"",
+                      videourl: e.youTubeUrl??'',
                     ))
               .toList(),
         ),

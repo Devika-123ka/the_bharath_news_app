@@ -218,5 +218,8 @@ class StringConstants {
  static const String legalIssue='legalIssue';
  static const String promotesTerrorism='promotesTerrorism';
  static const String spamOrMisleading='spamOrMisleading';
+ static const String voiceOfBharathPoll='voiceOfBharathPoll';
+ static const String participateInThispolltomakeyourvoiceknown='participateInThispolltomakeyourvoiceknown';
+ static const String voteNow='voteNow';
  
 }

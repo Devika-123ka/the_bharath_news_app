@@ -1,14 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:provider/provider.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/text_styles.dart';
-import '../../view_model/all_feeds_viewmodel.dart';
 import '../dash_board/like/usersjudgescreen.dart';
 
 class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
@@ -64,7 +62,7 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20)),
-                    color: AppColors.white,
+                    color: AppColors.app_bgcolor,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                       child: SizedBox(
@@ -75,7 +73,13 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                           imageUrl: gallery,
                           placeholder: (context, url) =>
                               Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
-                          errorWidget: (context, url, error) => new Center(child: Text("No Image"),)
+                          errorWidget: (context, url, error) => Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: new Image.asset(
+                              ImageConstants.gallery,
+                              fit: BoxFit.fitWidth,
+                            ),
+                          ),
                         ),
                       ),
                     ),

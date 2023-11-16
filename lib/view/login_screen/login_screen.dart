@@ -59,7 +59,16 @@ class LoginScreen extends StatelessWidget
                           },
                           focusNode: viewModel.focusNode,
                           fillcolor: AppColors.white,
-                          validator: validatePhoneNumber,
+                          validator:(value) {
+                                 if (value!.isEmpty) {
+                                 return  StringConstants.pleaseEnterYourMobileNumber.t(context);
+                              } else if ( RegExp('^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}\$')
+                                  .hasMatch(value)) {
+                               
+                            return null;
+                             }
+                              return StringConstants.enterVaildMobileNumber.t(context);
+                             } ,
                           controller: viewModel.phonenoController,
                           inputFormatters: [
                             LengthLimitingTextInputFormatter(10),

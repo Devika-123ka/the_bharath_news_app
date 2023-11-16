@@ -35,7 +35,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
             boxShadow: [
               BoxShadow(
                 blurRadius: 1,
-                color: AppColors.border_color.withOpacity(0.1),
+                color: AppColors.border_color,
               )
             ]),
         child: Padding(
@@ -87,14 +87,17 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
       enableFeedback: false,
       onTap: onTap,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          
           Text(icontext, style: TextStyles.body2(fontWeight: FontWeight.w500)),
           addVertical(2),
           SvgPicture.asset(
             icon,
           ),
           addVertical(2),
-          myVote == '' ? SizedBox() : Text(myVote,style: TextStyles.caption2(color: AppColors.app_text_color.withOpacity(0.5)),)
+          myVote == '' ? SizedBox(height: 18,) : Text(myVote,style: TextStyles.caption2(color: AppColors.app_text_color.withOpacity(0.5)),)
         ],
       ),
     );

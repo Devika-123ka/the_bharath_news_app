@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/text_styles.dart';
@@ -8,7 +10,8 @@ import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
 
 class VoteComponent extends StatelessWidget with BaseContextHelpers {
-  const VoteComponent({super.key});
+  final Function()? onTap;
+  const VoteComponent({super.key, this.onTap});
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
@@ -35,15 +38,17 @@ class VoteComponent extends StatelessWidget with BaseContextHelpers {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Voice Of Bharath Poll',
+                      StringConstants.voiceOfBharathPoll.t(context),
                       style: TextStyles.body2(
                           fontWeight: FontWeight.w500, color: AppColors.blue),
                     ),
                     addVertical(8),
                     Text(
-                      'Participate in this poll to\n make your voice known.',
+                      StringConstants.participateInThispolltomakeyourvoiceknown.t(context),
                       style: TextStyles.body4(),
                     )
                   ],
@@ -63,10 +68,17 @@ class VoteComponent extends StatelessWidget with BaseContextHelpers {
                           )
                         ]),
                     child: InkWell(
-                      onTap: () {
-                        _dashBoardViewModel.isVoteNow = true;
-                        print('vote value  ${_dashBoardViewModel.isVoteNow}');
-                      },
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      enableFeedback: false,
+                      onTap: onTap ??
+                          () {
+                            _dashBoardViewModel.voteNowUpdate(true);
+                            Provider.of<DashBoardViewModel>(context,
+                                listen: false);
+                            print(
+                                'vote value  ${_dashBoardViewModel.isVoteNow}');
+                          },
                       child: CircleAvatar(
                         backgroundColor: AppColors.white,
                         radius: 42,
