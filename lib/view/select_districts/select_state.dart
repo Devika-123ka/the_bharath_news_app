@@ -55,6 +55,7 @@ class SelectedState extends StatelessWidget with BaseContextHelpers {
                         textColor: AppColors.app_text_color,
                         title: Text(obj.state??""),
                         trailing: Radio(
+                          hoverColor: AppColors.app_secondary_color,
                           value:obj ,
                           groupValue: preferedstatevalueNotifierValues!.isNotEmpty? preferedstatevalueNotifierValues.last: null,
                           onChanged: (value) {

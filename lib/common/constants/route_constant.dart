@@ -35,6 +35,7 @@ class RouteList {
     static const String selectState= '/selectState';
     static const String faqScreen= '/faqScreen';
     static const String selectNewsPreference= '/selectNewsPreference';
+    static const String selectStatePreference= '/selectStatePreference';
     
 
 }

@@ -70,10 +70,25 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                 placeholder: (context, url) => Center(
                     child: const CircularProgressIndicator(
                         color: AppColors.app_primary_color)),
-                errorWidget: (context, url, error) => new Image.asset(
-                  ImageConstants.logo,
-                  fit: BoxFit.fitHeight,
-                  width: 0.3,
+                errorWidget: (context, url, error) => Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 60,vertical: 30),
+                        child: new Image.asset(
+                          ImageConstants.logo,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                    Text('Image not loaded',
+                    style: TextStyles.body2(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      color:AppColors.white ),)
+                    ],
+                  ),
                 ),
               ):youtubeFeedVideos(videoURL: videourl),
               decoration: BoxDecoration(

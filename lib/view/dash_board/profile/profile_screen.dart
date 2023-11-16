@@ -217,7 +217,7 @@ class ProfileScreen extends StatelessWidget
                                    readOnly: true,
                                    canRequestFocus: false,
                                   fillcolor: AppColors.app_bgcolor,
-                                  hintText: "Aadhar Verified",
+                                  hintText: "Aadhaar Verified",
                                  hintstyle: TextStyles.body4(color:Colors.green.withOpacity(0.8)),
                                  contentPadding:EdgeInsets.symmetric(horizontal: 20),
                                  suffixIcon:Padding(

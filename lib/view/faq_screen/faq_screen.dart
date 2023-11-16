@@ -19,7 +19,7 @@ class FaqScreen extends StatelessWidget with BaseContextHelpers{
         itemBuilder: (context, index) {
         return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
-                child: FaqComponent(question: 'user need to enter his/her name ?', answer: 'Devika Rani')
+                child: FaqComponent(question: 'user need to enter his/her name ?', answer: 'Devika Rani',index: index,)
               );
       },),
     ),
