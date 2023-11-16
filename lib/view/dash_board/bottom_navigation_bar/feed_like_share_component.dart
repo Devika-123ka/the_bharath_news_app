@@ -1,6 +1,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
@@ -39,7 +40,11 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                   ImageConstants.favoriteicon,
                   '$likeCount ${StringConstants.likess.t(context)}',
                   context),
-              rowWidget(ImageConstants.share, StringConstants.share.t(context), context),
+              InkWell(
+                onTap: () {
+                  Share.share("The Bharar");
+                },
+                child: rowWidget(ImageConstants.share, StringConstants.share.t(context), context)),
               PopupMenuButton(
                   onSelected: ( selecteditems) {
                     if (selecteditems == 1) {
