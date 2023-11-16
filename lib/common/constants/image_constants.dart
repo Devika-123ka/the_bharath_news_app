@@ -55,4 +55,5 @@ class ImageConstants {
   static const String maybe="assets/svg/maybe.svg";
   static const String  no ="assets/svg/no.svg";
   static const String  yes = "assets/svg/yes.svg";
+  static const String noimage='assets/svg/no_image.svg';
 }

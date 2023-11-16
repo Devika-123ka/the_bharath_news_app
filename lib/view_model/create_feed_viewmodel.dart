@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:the_bharat_news_app/models/Entity/adding_preferences_entity.dart';
 import '../common/constants/string_constants.dart';
 import '../common/extenstions/string_extenstions.dart';
 import '../core/enums.dart';
@@ -182,5 +183,18 @@ class CreateFeedViewModel extends ChangeNotifier {
       feedImageList.clear();
     }
     notifyListeners();
+  }
+  Future<void> addPreferences(BuildContext context) async{
+    final userId = await LocalStorage.getUserId();
+    final result = await createFeedRepository.addPreference(AddPreferenceEntity(
+   // category:,
+   // districts: ,
+   // state: ,
+    userId: userId,
+    )    
+    );
+    if (result.status == 200){
+      print(result.message);
+    }
   }
 }
