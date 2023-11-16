@@ -17,7 +17,6 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(),
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
           onPageChanged: (value) {
@@ -60,8 +59,8 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       yesCount: e.yesVotesCount ?? 0,
                       maybeCount: e.maybeVotesCount ?? 0,
                       noCount: e.noVotesCount ?? 0,
-                      contenttype: e.contentType??"",
-                      videourl: e.youTubeUrl??'',
+                      contenttype: e.contentType ?? "",
+                      videourl: e.youTubeUrl ?? '',
                     ))
               .toList(),
         ),
