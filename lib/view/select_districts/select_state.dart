@@ -50,25 +50,35 @@ class SelectedState extends StatelessWidget with BaseContextHelpers {
                   final obj = addingpreferenceviewmodel.statesData[index];
                   return ValueListenableBuilder(
                     valueListenable: addingpreferenceviewmodel.preferedstatevalueNotifier,
-                    builder: (context, preferedstatevalueNotifierValues,_) {   
+                    builder: (context, value,child) {   
+                      final bool isSelected =
+                        addingpreferenceviewmodel.preferedstatevalueNotifier.value!.contains(obj.state);
                       return ListTile(
                         textColor: AppColors.app_text_color,
                         title: Text(obj.state??""),
                         trailing: Radio(
-                          hoverColor: AppColors.app_secondary_color,
-                          value:obj ,
-                          groupValue: preferedstatevalueNotifierValues!.isNotEmpty? preferedstatevalueNotifierValues.last: null,
+                          hoverColor: AppColors.app_text_color,
+                          value:obj.state ,
+                          groupValue: isSelected ? obj.state : null,
                           onChanged: (value) {
-                           if (preferedstatevalueNotifierValues.contains(value)) {
-                              preferedstatevalueNotifierValues.remove(value);
+                           if (isSelected) {
+                              addingpreferenceviewmodel.preferedstatevalueNotifier.value!.remove(value);
                               print('removed');
                             } else {
-                             preferedstatevalueNotifierValues.add(preferedstatevalueNotifierValues.first);
-                             print('added');
+                              addingpreferenceviewmodel.preferedstatevalueNotifier.value!.add(value.toString());
+                                     print('added');   
                                }
-                            addingpreferenceviewmodel. preferedstatevalueNotifier.value = List.from(preferedstatevalueNotifierValues);
                           },
                         ),
+                         onTap: () {
+              if (isSelected) {
+               addingpreferenceviewmodel.preferedstatevalueNotifier.value!.remove(obj);
+                print('removed');
+              } else { 
+                  addingpreferenceviewmodel.preferedstatevalueNotifier.value!.add(obj.toString());
+                  print('added');
+              }
+            },
                       );
                     },
                   );

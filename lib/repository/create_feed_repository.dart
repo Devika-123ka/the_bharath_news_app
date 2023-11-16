@@ -1,3 +1,4 @@
+import '../models/Entity/adding_preferences_entity.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../models/Entity/add_feed_entity.dart';
 import '../models/response/add_news_resp.dart';
@@ -6,6 +7,7 @@ import '../core/base_api_cilent.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/response/add_categories_resp.dart';
 import '../models/response/add_states_resp.dart';
+import '../models/response/adding_preference_resp.dart';
 import '../models/response/kyc_details_resp.dart';
 
 class CreateFeedRepository {
@@ -44,5 +46,11 @@ class CreateFeedRepository {
         ApiConstants.addKycDetailsEndPoint,
         payload: kycRoleTypeEntity.toJson());
     return KycUserDetailsResp.fromJson(response);
+  }
+
+  Future<AddPreferenceResp> addPreference(AddPreferenceEntity addPreferenceEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.addPreferenceEndPoint,
+        payload: addPreferenceEntity.toJson());
+    return AddPreferenceResp.fromJson(response);
   }
 }

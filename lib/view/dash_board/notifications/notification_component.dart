@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
@@ -83,8 +84,8 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                           )),
                           errorWidget: (context, url, error) => Padding(
                             padding: const EdgeInsets.all(10),
-                            child: new Image.asset(
-                              ImageConstants.gallery,
+                            child: new SvgPicture.asset(
+                              ImageConstants.noimage,
                               fit: BoxFit.fitWidth,
                             ),
                           ),
