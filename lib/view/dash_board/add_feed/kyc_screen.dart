@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -123,6 +125,12 @@ class KycScreen extends StatelessWidget
                 ),
                 InputTextField(
                   controller: kycdetailviewmodel.adarNoController,
+                  onChange: (value) {
+                               kycdetailviewmodel.adarNoController.value = TextEditingValue(
+                                        text: _formatAadharNumber(value),
+                  selection: TextSelection.collapsed(offset: _formatAadharNumber(value).length),
+                );
+                            },
                   validator: (value) {
                     if (value!.isEmpty) {
                       String errortext = StringConstants
@@ -158,6 +166,9 @@ class KycScreen extends StatelessWidget
                     if (value!.isEmpty) {
                       return StringConstants.pleaseEnterYourName;
                     } else if (RegExp('[a-zA-Z]').hasMatch(value)) {
+                     // if(value.length==4){
+                     // value.split('');
+                      //}
                       return null;
                     }
 
@@ -257,6 +268,18 @@ class KycScreen extends StatelessWidget
           },
         ));
   }
+   String _formatAadharNumber(String input) {
+    input = input.replaceAll(RegExp(r'\D'), ''); // Remove non-digit characters
+    final regex = RegExp(r'^(\d{0,4})(\d{0,4})(\d{0,4})(\d{0,4})');
+    input = input.replaceAllMapped(
+      regex,
+      (Match match) {
+        return "${match[1]} ${match[2]} ${match[3]} ${match[4]}";
+      },
+    );
+    return input.trim();
+  }
+
 
   Widget title(String text) {
     return Padding(

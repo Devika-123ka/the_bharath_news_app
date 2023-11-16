@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/validations/validate_mixin.dart';
 import '../../../../common/constants/route_constant.dart';
@@ -19,6 +20,8 @@ class FeedStepThree extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final feedcontentviewmodel = Provider.of<CreateFeedViewModel>(context);
+     YoutubePlayerController? _controller = YoutubePlayerController(initialVideoId:feedcontentviewmodel.youtubeurl.text);
+    _controller.pause();
     final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,

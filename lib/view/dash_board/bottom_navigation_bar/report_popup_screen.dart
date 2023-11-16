@@ -6,7 +6,6 @@ import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/report_view_model.dart';
-
 import '../../../common/constants/app_colors.dart';
 
 class ReportPopUpScreen extends StatelessWidget with BaseContextHelpers {

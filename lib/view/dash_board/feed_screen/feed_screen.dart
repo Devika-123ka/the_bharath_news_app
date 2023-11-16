@@ -58,6 +58,8 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                       yesCount: e.yesVotesCount ?? 0,
                       maybeCount: e.maybeVotesCount ?? 0,
                       noCount: e.noVotesCount ?? 0,
+                      contenttype: e.contentType??"",
+                      videourl: e.youTubeUrl??'',
                     ))
               .toList(),
         ),

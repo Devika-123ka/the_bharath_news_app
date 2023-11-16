@@ -19,7 +19,6 @@ class DashBoardViewModel extends ChangeNotifier {
   bool isBottomNavigationBarVisible = true;
   bool isVoteNow = false;
   int screenIndex = 2;
-
   int get fetchCurrentScreenIndex => screenIndex;
   List<NewsResponse> newsData = [];
   NewsResponse? currentFeed;
@@ -44,7 +43,7 @@ class DashBoardViewModel extends ChangeNotifier {
         Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
         Provider.of<LikesViewModel>(context, listen: false).getMyPolls();
         Provider.of<LikesViewModel>(context, listen: false).getMyFollowers();
-        
+
         break;
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
@@ -66,7 +65,8 @@ class DashBoardViewModel extends ChangeNotifier {
       default:
     }
   }
-  voteNowUpdate(bool votenow){
+
+  voteNowUpdate(bool votenow) {
     isVoteNow = votenow;
     notifyListeners();
   }
@@ -81,16 +81,19 @@ class DashBoardViewModel extends ChangeNotifier {
   Future updateThePollVoteType(String votetype, String? pollId) async {
     final post = newsData.firstWhere((p) => p.id == pollId);
     post.voteType = votetype;
-    post.yesVotesCount = votetype == 'Yes' ? post.yesVotesCount! + 1 : post.yesVotesCount;
-    post.maybeVotesCount = votetype == 'Maybe' ? post.maybeVotesCount! + 1 : post.maybeVotesCount;
-    post.noVotesCount = votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount; 
+    post.yesVotesCount =
+        votetype == 'Yes' ? post.yesVotesCount! + 1 : post.yesVotesCount;
+    post.maybeVotesCount =
+        votetype == 'Maybe' ? post.maybeVotesCount! + 1 : post.maybeVotesCount;
+    post.noVotesCount =
+        votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount;
     notifyListeners();
   }
 
   Future<void> getAllFeeds() async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
-    AllNewsEntity(page: '1', size: '150', createdById: userId));
+        AllNewsEntity(page: '1', size: '150', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
@@ -115,7 +118,7 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addVotes(String? voteType, String? postId,context) async {
+  Future<void> addVotes(String? voteType, String? postId, context) async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.addvote(AddVoteEntity(
       createdById: userId,
@@ -124,7 +127,7 @@ class DashBoardViewModel extends ChangeNotifier {
     ));
     if (result.status == 200) {
       updateThePollVoteType(voteType ?? '', postId);
-     showSnackBarMessage(context,  result.message ?? "");
+      showSnackBarMessage(context, result.message ?? "");
     }
     notifyListeners();
   }

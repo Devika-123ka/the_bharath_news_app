@@ -45,23 +45,26 @@ class SelectedState extends StatelessWidget with BaseContextHelpers {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: addingpreferenceviewmodel.districtdata.length,
+                itemCount: addingpreferenceviewmodel.statesData.length,
                 itemBuilder: (context, index) {
-                  final obj = addingpreferenceviewmodel.districtdata[index];
+                  final obj = addingpreferenceviewmodel.statesData[index];
                   return ValueListenableBuilder(
                     valueListenable: addingpreferenceviewmodel.preferedstatevalueNotifier,
                     builder: (context, preferedstatevalueNotifierValues,_) {   
                       return ListTile(
                         textColor: AppColors.app_text_color,
-                        title: Text(obj),
+                        title: Text(obj.state??""),
                         trailing: Radio(
+                          hoverColor: AppColors.app_secondary_color,
                           value:obj ,
                           groupValue: preferedstatevalueNotifierValues!.isNotEmpty? preferedstatevalueNotifierValues.last: null,
                           onChanged: (value) {
                            if (preferedstatevalueNotifierValues.contains(value)) {
                               preferedstatevalueNotifierValues.remove(value);
+                              print('removed');
                             } else {
-                              preferedstatevalueNotifierValues.add(value!);
+                             preferedstatevalueNotifierValues.add(preferedstatevalueNotifierValues.first);
+                             print('added');
                                }
                             addingpreferenceviewmodel. preferedstatevalueNotifier.value = List.from(preferedstatevalueNotifierValues);
                           },

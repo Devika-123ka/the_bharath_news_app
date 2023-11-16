@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
+import 'youtube_video_component.dart';
 import '../dash_board/bottom_navigation_bar/feed_like_share_component.dart';
 import 'user_vote_component.dart';
 import '../../view_model/report_view_model.dart';
@@ -27,10 +27,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       required this.likeCount,
       required this.time,
       this.feedType,
+      this.contenttype,
+      required this.videourl,
       required this.voteType,
       required this.yesCount,
       required this.maybeCount,
       required this.noCount,
+      
       this.postId});
   final String title;
   final String derscription;
@@ -39,6 +42,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   final bool isLike;
   final String? postId;
   final String? feedType;
+  final String? contenttype;
+  final String videourl;
   final int likeCount;
   final String time;
   final String voteType;
@@ -58,18 +63,34 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
             Container(
               width: double.infinity,
               height: getSize(context).height * 0.32,
-              child: CachedNetworkImage(
+              child:contenttype=="Image"?
+               CachedNetworkImage(
                 fit: BoxFit.fitHeight,
                 imageUrl: news_image,
                 placeholder: (context, url) => Center(
                     child: const CircularProgressIndicator(
                         color: AppColors.app_primary_color)),
-                errorWidget: (context, url, error) => new Image.asset(
-                  ImageConstants.logo,
-                  fit: BoxFit.fitHeight,
-                  width: 0.3,
+                errorWidget: (context, url, error) => Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 60,vertical: 30),
+                        child: new Image.asset(
+                          ImageConstants.logo,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                    Text('Image not loaded',
+                    style: TextStyles.body2(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      color:AppColors.white ),)
+                    ],
+                  ),
                 ),
-              ),
+              ):youtubeFeedVideos(videoURL: videourl),
               decoration: BoxDecoration(
                 color: Colors.grey,
               ),
