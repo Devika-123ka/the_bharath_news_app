@@ -42,7 +42,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                   context),
               InkWell(
                 onTap: () {
-                  Share.share("The Bharar");
+                  Share.share("The Bharat");
                 },
                 child: rowWidget(ImageConstants.share, StringConstants.share.t(context), context)),
               PopupMenuButton(
