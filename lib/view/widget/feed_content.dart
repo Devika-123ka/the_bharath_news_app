@@ -35,6 +35,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       required this.yesCount,
       required this.maybeCount,
       required this.noCount,
+      required this.prfPic,
+      required this.displayName,
       this.postId});
   final String title;
   final String derscription;
@@ -51,6 +53,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   final int yesCount;
   final int maybeCount;
   final int noCount;
+  final String prfPic;
+  final String displayName;
 
   @override
   Widget build(BuildContext context) {
@@ -59,8 +63,14 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         dashBoardViewModel.isBottomNavigationBarVisible
-            ? HeaderComponent(prfPic: '',displayName: '',)
-            : addVertical(50),
+            ? Container(
+                color: AppColors.black,
+                height: 58,
+              )
+            : HeaderComponent(
+                prfPic: prfPic,
+                displayName: displayName,
+              ),
         Stack(
           clipBehavior: Clip.none,
           children: [

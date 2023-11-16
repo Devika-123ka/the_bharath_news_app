@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
@@ -20,7 +21,7 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
         child: Row(
           children: [
             CircleAvatar(
-              radius: 20,
+              radius: 18,
               child: ClipOval(
                   child: Image.network(
                 prfPic,
@@ -36,9 +37,14 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                   color: AppColors.error_message_color),
             ),
             Spacer(),
-            Icon(
-              Icons.search,
-              color: AppColors.white,
+            InkWell(
+              onTap: () {
+                Navigator.pushNamed(context, RouteList.searchScreen);
+              },
+              child: Icon(
+                Icons.search,
+                color: AppColors.white,
+              ),
             ),
             PopupMenuButton(
                 color: AppColors.white,
