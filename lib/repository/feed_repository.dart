@@ -1,3 +1,6 @@
+import 'package:the_bharat_news_app/models/Entity/news_search_entity.dart';
+import 'package:the_bharat_news_app/models/response/news_search_resp.dart';
+
 import '../models/Entity/add_vote_entity.dart';
 import '../models/Entity/all_news_entity.dart';
 import '../models/Entity/feed_view_entity.dart';
@@ -39,6 +42,11 @@ class FeedRepository {
     final response = await baseCilent.postCall(ApiConstants.feedViewEndPoint,
         payload: feedViewEntity.toJson());
     return FeedViewResp.fromJson(response);
+  }
+   Future<SearchNewsResp> searchNews(NewsSearchEntity newsSearchEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.searchNewsEndpoint,
+        payload: newsSearchEntity.toJson());
+    return SearchNewsResp.fromJson(response);
   }
   
 }

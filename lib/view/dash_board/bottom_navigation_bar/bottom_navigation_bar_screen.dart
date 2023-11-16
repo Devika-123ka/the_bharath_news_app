@@ -6,7 +6,6 @@ import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/dash_board_viewmodel.dart';
-import '../../../view_model/notification_viewmodel.dart';
 import '../feed_screen/feed_screen.dart';
 import '../add_feed/add_feed_screen.dart';
 import '../notifications/notification_screen.dart';
@@ -28,7 +27,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-   final notificationviewmodel = Provider.of<NotificationViewModel>(context);
+    // final notificationviewmodel = Provider.of<NotificationViewModel>(context);
     int currentScreenIndex = _dashBoardViewModel.fetchCurrentScreenIndex;
     return Scaffold(
       bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible
