@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+
+import 'header_component.dart';
 import 'youtube_video_component.dart';
 import '../dash_board/bottom_navigation_bar/feed_like_share_component.dart';
 import 'user_vote_component.dart';
@@ -33,7 +35,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
       required this.yesCount,
       required this.maybeCount,
       required this.noCount,
-      
+      required this.prfPic,
+      required this.displayName,
       this.postId});
   final String title;
   final String derscription;
@@ -50,6 +53,8 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   final int yesCount;
   final int maybeCount;
   final int noCount;
+  final String prfPic;
+  final String displayName;
 
   @override
   Widget build(BuildContext context) {
@@ -57,40 +62,53 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        dashBoardViewModel.isBottomNavigationBarVisible
+            ? Container(
+                color: AppColors.black,
+                height: 58,
+              )
+            : HeaderComponent(
+                prfPic: prfPic,
+                displayName: displayName,
+              ),
         Stack(
           clipBehavior: Clip.none,
           children: [
             Container(
               width: double.infinity,
               height: getSize(context).height * 0.32,
-              child:contenttype=="Image"?
-               CachedNetworkImage(
-                fit: BoxFit.fitHeight,
-                imageUrl: news_image,
-                placeholder: (context, url) => Center(
-                    child: const CircularProgressIndicator(
-                        color: AppColors.app_primary_color)),
-                errorWidget: (context, url, error) => Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 60,vertical: 30),
-                        child: new Image.asset(
-                          ImageConstants.logo,
-                          fit: BoxFit.fitWidth,
+              child: contenttype == "Image"
+                  ? CachedNetworkImage(
+                      fit: BoxFit.fitHeight,
+                      imageUrl: news_image,
+                      placeholder: (context, url) => Center(
+                          child: const CircularProgressIndicator(
+                              color: AppColors.app_primary_color)),
+                      errorWidget: (context, url, error) => Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 60, vertical: 30),
+                              child: new Image.asset(
+                                ImageConstants.logo,
+                                fit: BoxFit.fitWidth,
+                              ),
+                            ),
+                            Text(
+                              'No Image',
+                              style: TextStyles.body2(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.white),
+                            )
+                          ],
                         ),
                       ),
-                    Text('No Image',
-                    style: TextStyles.body2(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                      color:AppColors.white ),)
-                    ],
-                  ),
-                ),
-              ):youtubeFeedVideos(videoURL: videourl),
+                    )
+                  : youtubeFeedVideos(videoURL: videourl),
               decoration: BoxDecoration(
                 color: Colors.grey,
               ),
@@ -238,13 +256,13 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                               )
                             : VoteComponent()
                         : UserVoteComponent(
-                                postId: postId,
-                                voteType: voteType,
-                                yesCount: yesCount,
-                                maybeCount: maybeCount,
-                                noCount: noCount,
-                              )
-                         /*FeedLikeShareComponent(
+                            postId: postId,
+                            voteType: voteType,
+                            yesCount: yesCount,
+                            maybeCount: maybeCount,
+                            noCount: noCount,
+                          )
+                /*FeedLikeShareComponent(
                             time: time,
                             likeCount: likeCount,
                           )*/

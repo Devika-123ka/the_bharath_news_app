@@ -16,7 +16,7 @@ class _FeedVideosState extends State<youtubeFeedVideos> {
   void initState() {
     final videoId = YoutubePlayer.convertUrlToId(widget.videoURL);
     _controller = YoutubePlayerController(
-      initialVideoId: videoId!,
+      initialVideoId: videoId ?? '',
       flags: YoutubePlayerFlags(autoPlay: false, mute: false),
     );
     super.initState();

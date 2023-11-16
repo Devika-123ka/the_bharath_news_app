@@ -15,8 +15,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
   final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(1);
   @override
   Widget build(BuildContext context) {
-    final viewmodel = Provider.of<CreateFeedViewModel>(context);
-    final createFeedViewmodel = Provider.of<CreateFeedViewModel>(context);
+    final viewModel = Provider.of<CreateFeedViewModel>(context);
     return SafeArea(
       child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
@@ -26,20 +25,20 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
               Container(
                   width: double.infinity,
                   height: getSize(context).height * 0.30,
-                  child: createFeedViewmodel.feedTypeNotifier.value == "Image"
+                  child: viewModel.contentTypeNotifier.value == "Image"
                       ? Image.network(
-                          viewmodel.feedPic ?? '',
+                          viewModel.feedPic ?? '',
                           height: getSize(context).height * 0.30,
                           width: getSize(context).width * 0.8,
                           fit: BoxFit.cover,
                         )
                       : youtubeFeedVideos(
-                          videoURL: createFeedViewmodel.youtubeurl.text)),
+                          videoURL: viewModel.youtubeurl.text)),
               addVertical(30),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
-                  viewmodel.createFeedTitle.text,
+                  viewModel.createFeedTitle.text,
                   style: TextStyles.body2(
                       fontWeight: FontWeight.w500, color: AppColors.black),
                 ),
@@ -48,7 +47,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
-                  viewmodel.createFeedSubTitle.text,
+                  viewModel.createFeedSubTitle.text,
                   style: TextStyles.body2(
                       fontSize: 16,
                       color: AppColors.black.withOpacity(0.8),
@@ -102,7 +101,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                           borderRadius: BorderRadius.circular(30),
                           onPressed: () {
                             selecteButtonNotifier.value = 1;
-                            viewmodel.addNews(context);
+                            viewModel.addNews(context);
                           },
                         ),
                       ],
