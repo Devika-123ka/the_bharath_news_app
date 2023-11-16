@@ -12,15 +12,17 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Padding(
-          padding: const EdgeInsets.all(30),
-          child: Text(
-            StringConstants.allFeeds.t(context),
-            style: TextStyles.subtitle(),
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Padding(
+            padding: const EdgeInsets.only(left: 15),
+            child: Text(
+              StringConstants.allFeeds.t(context),
+              style: TextStyles.subtitle(),
+            ),
           ),
-        ),
+        
         backgroundColor: AppColors.white,
         automaticallyImplyLeading: false,
       ),
@@ -48,6 +50,7 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         ),
       ),
+    )
     );
   }
 }

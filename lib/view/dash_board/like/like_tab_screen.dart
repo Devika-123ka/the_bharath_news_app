@@ -17,11 +17,11 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-        
+          toolbarHeight: 3,
           automaticallyImplyLeading: false,
-          elevation: 0,    
-          flexibleSpace: TabBar(
-            labelPadding: EdgeInsets.all(8),
+          elevation: 0,
+          bottom: TabBar(
+           // labelPadding: EdgeInsets.all(8),
             indicatorColor: AppColors.app_primary_color,
             labelColor: AppColors.black,
             dividerColor: AppColors.app_bgcolor,
@@ -44,24 +44,23 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
           ),
           backgroundColor: AppColors.app_bgcolor,
         ),
-        body: 
-            TabBarView(
+        body: TabBarView(
           children: [
             Column(
               children: [
-                addVertical(20),
+               // addVertical(20),
                 Expanded(child: LikedFeedScreens()),
               ],
             ),
             Column(
               children: [
-                addVertical(20),
+               // addVertical(20),
                 Expanded(child: FollowedScreens()),
               ],
             ),
             Column(
               children: [
-                addVertical(20),
+                //addVertical(20),
                 Expanded(child: PollScreens()),
               ],
             ),

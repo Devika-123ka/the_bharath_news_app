@@ -347,5 +347,9 @@ class ProfileScreen extends StatelessWidget
       ],
     );
   }
-    }
-
+}
+// Contact US
+// About US
+// terms
+// Privacy Policy
+// FAQ
