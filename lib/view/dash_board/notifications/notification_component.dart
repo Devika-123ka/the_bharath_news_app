@@ -81,11 +81,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               child: const CircularProgressIndicator(
                             color: AppColors.app_primary_color,
                           )),
-                          errorWidget: (context, url, error) => new Image.asset(
-                            ImageConstants.logo,
-                            width: 0.3,
-                            fit: BoxFit.fitHeight,
-                          ),
+                          errorWidget: (context, url, error) => Center(child: Center(child: new Text("No Image")))
                         ),
                       ),
                     ),

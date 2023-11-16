@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/models/Entity/feed_view_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
-import '../utils/alert_dialog.dart';
 import '../utils/sucess_alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
@@ -13,14 +13,12 @@ import '../models/Entity/like_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../repository/feed_repository.dart';
 import 'profile_view_model.dart';
-
 class DashBoardViewModel extends ChangeNotifier {
   final feedRepository = FeedRepository();
 
   bool isBottomNavigationBarVisible = true;
   bool isVoteNow = false;
   int screenIndex = 2;
-
   int get fetchCurrentScreenIndex => screenIndex;
   List<NewsResponse> newsData = [];
   NewsResponse? currentFeed;
@@ -127,4 +125,13 @@ class DashBoardViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
+  Future<void> createFeedView(String? postId) async{
+final userId= await LocalStorage.getUserId();
+final result = await feedRepository.feedView(FeedViewEntity(createdById: userId,postId:postId));
+if(result.status== 200){
+  notifyListeners();
+}
+
+  }
+
 }

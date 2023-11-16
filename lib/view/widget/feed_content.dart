@@ -62,10 +62,17 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                 placeholder: (context, url) => Center(
                     child: const CircularProgressIndicator(
                         color: AppColors.app_primary_color)),
-                errorWidget: (context, url, error) => new Image.asset(
-                  ImageConstants.logo,
-                  fit: BoxFit.fitHeight,
-                  width: 0.3,
+                errorWidget: (context, url, error) => Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      ImageConstants.noImaageLoader,
+                      width:getSize(context).width*0.7
+                    ),
+                    addVertical(12),
+                    Text("No Image",style: TextStyles.body1(fontSize: 20,fontWeight: FontWeight.w500,color: AppColors.white),)
+                  ],
                 ),
               ),
               decoration: BoxDecoration(

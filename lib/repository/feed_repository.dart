@@ -1,10 +1,12 @@
 import '../models/Entity/add_vote_entity.dart';
 import '../models/Entity/all_news_entity.dart';
+import '../models/Entity/feed_view_entity.dart';
 import '../models/Entity/like_entity.dart';
 import '../models/response/add_vote_resp.dart';
 import '../models/response/all_news_resp.dart';
 import '../core/api_constants.dart';
 import '../core/base_api_cilent.dart';
+import '../models/response/feed_view_resp.dart';
 import '../models/response/like_res.dart';
 
 class FeedRepository {
@@ -32,6 +34,11 @@ class FeedRepository {
     final response = await baseCilent.postCall(ApiConstants.addVoteEndPoint,
         payload: addVoteEntity.toJson());
     return AddVoteResp.fromJson(response);
+  }
+   Future<FeedViewResp> feedView(FeedViewEntity feedViewEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.feedViewEndPoint,
+        payload: feedViewEntity.toJson());
+    return FeedViewResp.fromJson(response);
   }
 }
 

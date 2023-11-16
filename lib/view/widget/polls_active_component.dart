@@ -75,11 +75,7 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                           imageUrl: gallery,
                           placeholder: (context, url) =>
                               Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
-                          errorWidget: (context, url, error) => new Image.asset(
-                            ImageConstants.logo,
-                             width: 0.3,
-                            fit: BoxFit.cover,
-                          ),
+                          errorWidget: (context, url, error) => new Center(child: Text("No Image"),)
                         ),
                       ),
                     ),

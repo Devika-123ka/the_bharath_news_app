@@ -16,6 +16,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return SafeArea(
       child: Scaffold(
+        appBar: AppBar(),
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
           onPageChanged: (value) {
@@ -23,6 +24,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             Provider.of<ReportViewModel>(context, listen: false).postId =
                 feed.id;
             _dashBoardViewModel.currentFeed = feed;
+          _dashBoardViewModel.createFeedView(feed.id);
             // call the viewd post api
           },
           scrollDirection: Axis.vertical,

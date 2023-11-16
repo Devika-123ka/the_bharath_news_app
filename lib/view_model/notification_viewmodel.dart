@@ -5,6 +5,7 @@ import '../repository/notification_repository.dart';
 import '../data/local_storage.dart';
 
 class NotificationViewModel extends ChangeNotifier {
+   bool hasNotification = false;
   NotificationViewModel() {
     getMyNotification();
   }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../core/api_mixin.dart';
 import 'favorite_and_upload.dart';
@@ -67,11 +66,7 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                           child: const CircularProgressIndicator(
                         color: AppColors.app_primary_color,
                       )),
-                      errorWidget: (context, url, error) => new Image.asset(
-                        ImageConstants.logo,
-                        width: 0.3,
-                        fit: BoxFit.fitHeight,
-                      ),
+                      errorWidget: (context, url, error) => Center(child: new Text("No Image"))
                     ),
                   ),
                 ),

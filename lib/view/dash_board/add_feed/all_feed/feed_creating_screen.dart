@@ -16,7 +16,7 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
       child: Scaffold(
         appBar: AppBar(
           title: Padding(
-            padding: const EdgeInsets.all(30),
+            padding: const EdgeInsets.only(left: 15),
             child: Text(
               StringConstants.allFeeds.t(context),
               style: TextStyles.subtitle(),
