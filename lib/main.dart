@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/terms_viewmodel.dart';
 import 'view_model/report_view_model.dart';
 import 'common/constants/route_constant.dart';
 import 'firebase_options.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
   await FirebasePushNotifications().initNotifications();
    FlutterError.onError = (errorDetails) {
    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+   
     };
     PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
@@ -51,6 +53,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => AllFeedsViewModel()),
         ChangeNotifierProvider(create: (context) => NotificationViewModel()),
         ChangeNotifierProvider(create: (context) => ReportViewModel()),
+         ChangeNotifierProvider(create: (context) => TermsViewModel()),
       ],
       child: MaterialApp(
         title: "The Bharat",

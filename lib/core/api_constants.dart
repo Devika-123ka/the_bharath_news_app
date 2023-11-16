@@ -30,4 +30,6 @@ class ApiConstants {
   static const String getFollowedEndPoint = "news/getMyFollwers";
   static const String getMyPollsEndPoint = "news/getMyPolls";
   static const String addVoteEndPoint="news/votesAddingToFeed";
+  static const String termsendpoint="user/getAppContentWithType";
+  static const String feedViewEndPoint="news/createView";
 }

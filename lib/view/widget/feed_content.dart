@@ -82,7 +82,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                           fit: BoxFit.fitWidth,
                         ),
                       ),
-                    Text('Image not loaded',
+                    Text('No Image',
                     style: TextStyles.body2(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,

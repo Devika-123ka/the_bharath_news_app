@@ -13,6 +13,7 @@ void showSnackBarMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
     dismissDirection: DismissDirection.up,
+    
      margin: EdgeInsets.only(
           bottom: MediaQuery.of(context).size.height - 140,
           left: 10,
