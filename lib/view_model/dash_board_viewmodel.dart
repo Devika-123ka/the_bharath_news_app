@@ -134,7 +134,8 @@ class DashBoardViewModel extends ChangeNotifier {
   Future<void> createFeedView(String? postId) async{
 final userId= await LocalStorage.getUserId();
 final result = await feedRepository.feedView(FeedViewEntity(createdById: userId,postId:postId));
-if(result.status== 200){
+if(result.status== 409){
+  print(result);
   notifyListeners();
 }
 
