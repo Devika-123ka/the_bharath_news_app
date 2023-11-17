@@ -24,7 +24,8 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
-        title: StringConstants.selectCategory.t(context),
+        title: StringConstants.selectState.t(context),
+        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),

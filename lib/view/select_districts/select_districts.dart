@@ -25,7 +25,8 @@ class _SelectDistrictState extends State<SelectDistrict> {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
-        title: StringConstants.selectCategory.t(context),
+        title: StringConstants.selectDistricts.t(context),
+        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
