@@ -50,8 +50,7 @@ class _SelectDistrictState extends State<SelectDistrict> {
                 itemBuilder: (context,index,) {
                   final obj = addingpreferenceviewmodel.multiDistrictData[index];
                   final isselected = addingpreferenceviewmodel
-                      .preferedDistValueNotifier.value
-                      ?.contains(obj);
+                      .preferedDistValueNotifier.value?.contains(obj);
                   return ListTile(
                     title: Text(obj),
                     trailing: isselected ?? false
@@ -62,7 +61,7 @@ class _SelectDistrictState extends State<SelectDistrict> {
                         : Icon(Icons.circle_outlined),
                     onTap: () {
                       setState(() {
-                        if (isselected ?? false) {
+                        if (isselected??false) {
                           addingpreferenceviewmodel
                               .preferedDistValueNotifier.value
                               ?.remove(obj);

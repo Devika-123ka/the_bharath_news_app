@@ -36,8 +36,12 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                initialValue:
-                    addingpreferenceviewmodel.preferedStateValueNotifier.value,
+              controller:TextEditingController(
+                text:  addingpreferenceviewmodel.preferedStateValueNotifier.value!.isNotEmpty?
+                addingpreferenceviewmodel.preferedStateValueNotifier.value!.join(', '):'',
+              ), 
+               // initialValue:
+                    //addingpreferenceviewmodel.preferedStateValueNotifier.value,
                 context,
                 hinttext: StringConstants.selectState.t(context), onTap: () {
               Navigator.pushNamed(context, RouteList.selectStatePreference);
@@ -48,8 +52,12 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                initialValue:
-                    addingpreferenceviewmodel.preferedDistValueNotifier.value,
+              controller: TextEditingController(
+                text:  addingpreferenceviewmodel.preferedDistValueNotifier.value!.isNotEmpty?
+                addingpreferenceviewmodel.preferedDistValueNotifier.value!.join(', '):"",
+              ),
+               // initialValue:
+                 //   addingpreferenceviewmodel.preferedDistValueNotifier.value,
                 context,
                 hinttext: StringConstants.selectDistricts.t(context),
                 onTap: () {
@@ -61,8 +69,12 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                initialValue: addingpreferenceviewmodel
-                    .preferedCategoryValueNotifier.value,
+              controller: TextEditingController(
+                text:  addingpreferenceviewmodel.preferedCategoryValueNotifier.value!.isNotEmpty?
+                addingpreferenceviewmodel.preferedCategoryValueNotifier.value!.join(', '):"",
+              ),
+              //  initialValue: addingpreferenceviewmodel
+                //    .preferedCategoryValueNotifier.value,
                 context,
                 hinttext: StringConstants.selectCategory.t(context), onTap: () {
               Navigator.pushNamed(context, RouteList.selectCategory);
@@ -97,9 +109,9 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   Widget dropdown(BuildContext context,
       {required hinttext,
       required Function() onTap,
-      required,
-      required initialValue}) {
+     required controller}) {
     return InputTextField(
+      controller:  controller,
       // initialValue: initialValue,
       isfilled: true,
       readOnly: true,
