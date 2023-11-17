@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-
 import '../like/like_main_screen.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';

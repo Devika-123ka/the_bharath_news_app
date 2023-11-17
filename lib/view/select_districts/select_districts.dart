@@ -1,65 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
-import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
+import '../../view_model/create_feed_viewmodel.dart';
 import '../widget/appbar_widget.dart';
 import '../widget/bottom_navigation_bar_components.dart';
 import '../widget/text_field.dart';
 
-import '../../common/constants/route_constant.dart';
+class SelectDistrict extends StatefulWidget with BaseContextHelpers {
+  const SelectDistrict({super.key});
+  @override
+  State<SelectDistrict> createState() {
+    return _SelectDistrictState();
+  }
+}
 
-// ignore: must_be_immutable
-class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
-  SelectDistrictsScreen({super.key});
-  final ValueNotifier<String> selectedDistrict = ValueNotifier<String>('');
-  List<String> districts = [
-    'Adilabad',
-    'Bhadradri Kothagudem',
-    'Hyderabad',
-    'Jagtial',
-    'Jangaon',
-    'Jayashankar Bhupalapally',
-    'Jogulamba Gadwal',
-    'Kamareddy',
-    'Karimnagar',
-    'Khammam',
-    'Kumuram Bheem',
-    'Mahabubabad',
-    'Mahabubnagar',
-    'Mancherial',
-    'Medak',
-    'Medchal-Malkajgiri',
-    'Nagarkurnool',
-    'Nalgonda',
-    'Nirmal',
-    'Nizamabad',
-    'Peddapalli',
-    'Rajanna Sircilla',
-    'Rangareddy',
-    'Sangareddy',
-    'Siddipet',
-    'Suryapet',
-    'Vikarabad',
-    'Wanaparthy',
-    'Warangal Rural',
-    'Warangal Urban',
-    'Yadadri Bhuvanagiri',
-  ];
-  TextEditingController searchController = TextEditingController();
-
+class _SelectDistrictState extends State<SelectDistrict> {
   @override
   Widget build(BuildContext context) {
+    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectDistricts.t(context),
+        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         child: Column(
           children: [
-            addVertical(10),
+            SizedBox(
+              height: 10,
+            ),
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.search,
@@ -71,35 +45,45 @@ class SelectDistrictsScreen extends StatelessWidget with BaseContextHelpers {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: districts.length,
-                itemBuilder: (context, index) {
-                  return ValueListenableBuilder<String>(
-                    valueListenable: selectedDistrict,
-                    builder: (context, value, child) {
-                      final obj = districts[index];
-                      return ListTile(
-                        textColor: AppColors.app_text_color,
-                        title: Text(obj),
-                        trailing: Radio(
-                          value: obj,
-                          groupValue: value,
-                          onChanged: (selectedObj) {
-                            selectedDistrict.value = selectedObj!;
-                          },
-                        ),
-                      );
+                itemCount: addingpreferenceviewmodel.multiDistrictData.length,
+                itemBuilder: (context,index,) {
+                  final obj = addingpreferenceviewmodel.multiDistrictData[index];
+                  final isselected = addingpreferenceviewmodel
+                      .preferedDistValueNotifier.value?.contains(obj);
+                  return ListTile(
+                    title: Text(obj),
+                    trailing: isselected ?? false
+                        ? Icon(
+                            Icons.radio_button_on_outlined,
+                            color: AppColors.app_text_color,
+                          )
+                        : Icon(Icons.circle_outlined),
+                    onTap: () {
+                      setState(() {
+                        if (isselected??false) {
+                          addingpreferenceviewmodel
+                              .preferedDistValueNotifier.value
+                              ?.remove(obj);
+                        } else {
+                          addingpreferenceviewmodel
+                              .preferedDistValueNotifier.value
+                              ?.add(obj);
+                        }
+                        print(addingpreferenceviewmodel
+                            .preferedDistValueNotifier.value);
+                      });
                     },
                   );
                 },
               ),
-            ),
+            )
           ],
         ),
       ),
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          Navigator.pushNamed(context, RouteList.selectCategory);
+          Navigator.pop(context);
         },
       ),
     );
