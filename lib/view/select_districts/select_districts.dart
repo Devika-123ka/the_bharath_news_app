@@ -23,7 +23,7 @@ class _SelectDistrictState extends State<SelectDistrict>{
    return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
-        title: StringConstants.selectCategory.t(context),
+        title: StringConstants.selectDistricts.t(context),
         
       ),
       body: Padding(
@@ -45,19 +45,19 @@ class _SelectDistrictState extends State<SelectDistrict>{
                 itemCount: addingpreferenceviewmodel.statesData.length,
                 itemBuilder: (context, index,) {
                   addingpreferenceviewmodel.filterDistricts();
-                    final obj = addingpreferenceviewmodel.districtdata[index];
-                  final  selected=obj;
-                 final isselected=addingpreferenceviewmodel.prefereddistvalueNotifier.value!.contains(selected);
+                    final obj = addingpreferenceviewmodel.statesData[index];
+                  final  selected=obj.districts.toString();
+                 final isselected=addingpreferenceviewmodel.prefereddistvalueNotifier.value?.contains(selected);
                 return ListTile(
                   title: Text(selected??""),
-                  trailing:isselected?  Icon(Icons.radio_button_on_outlined,color:
+                  trailing:isselected!?  Icon(Icons.radio_button_on_outlined,color:
                    AppColors.app_text_color,):Icon(Icons.circle_outlined),
                   onTap: () {
                     setState(() {
                  if(isselected){
-                  addingpreferenceviewmodel.prefereddistvalueNotifier.value!.remove(selected);
+                  addingpreferenceviewmodel.prefereddistvalueNotifier.value?.remove(selected);
                  }else{
-                   addingpreferenceviewmodel.prefereddistvalueNotifier.value!.add(selected);
+                   addingpreferenceviewmodel.prefereddistvalueNotifier.value?.add(selected);
                  }
                   print( addingpreferenceviewmodel.prefereddistvalueNotifier.value); 
                     });

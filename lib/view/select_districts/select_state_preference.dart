@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../core/api_mixin.dart';
@@ -23,7 +23,7 @@ class _SelectStatePreferenceState extends State<SelectStatePreference>{
    return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
-        title: StringConstants.selectCategory.t(context),
+        title: StringConstants.selectState.t(context),
         
       ),
       body: Padding(

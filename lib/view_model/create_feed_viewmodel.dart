@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:the_bharat_news_app/models/Entity/adding_preferences_entity.dart';
+import '../models/Entity/adding_preferences_entity.dart';
 import '../common/constants/string_constants.dart';
 import '../common/extenstions/string_extenstions.dart';
 import '../core/enums.dart';

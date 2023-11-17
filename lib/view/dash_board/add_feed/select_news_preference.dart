@@ -36,7 +36,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectRegional.t(context),
             ),
             addVertical(8),
-           dropdown(initialValue: addingpreferenceviewmodel.preferedstatevalueNotifier.value,
+           dropdown(//initialValue: addingpreferenceviewmodel.preferedstatevalueNotifier.value,
             context, hinttext: StringConstants.selectState.t(context), onTap: (){
            Navigator.pushNamed(context, RouteList.selectStatePreference);
            }),
@@ -45,7 +45,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectDistricts.t(context),
             ),
             addVertical(8), 
-            dropdown(initialValue: addingpreferenceviewmodel.prefereddistvalueNotifier.value,
+            dropdown(//initialValue: addingpreferenceviewmodel.prefereddistvalueNotifier.value,
               context, hinttext: StringConstants.selectDistricts.t(context), onTap: (){
               Navigator.pushNamed(context, RouteList.selectDistricts);
             }),
@@ -54,7 +54,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
-            dropdown(initialValue: addingpreferenceviewmodel.preferedcategoryvalueNotifier.value,
+            dropdown(//initialValue: addingpreferenceviewmodel.preferedcategoryvalueNotifier.value,
               context, hinttext: StringConstants.selectCategory.t(context), onTap: (){
                Navigator.pushNamed(context, RouteList.selectCategory);
             }),
@@ -84,10 +84,10 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       ),
     );
   }
-  Widget dropdown(BuildContext context,{required hinttext,required Function() onTap,required ,required initialValue}){
+  Widget dropdown(BuildContext context,{required hinttext,required Function() onTap,required }){
     return InputTextField(
      
-      initialValue: initialValue,
+      //initialValue: initialValue,
       isfilled: true,
       readOnly: true,
       fillcolor: AppColors.white,
