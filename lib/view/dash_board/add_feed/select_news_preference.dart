@@ -18,12 +18,11 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-   final addingpreferenceviewmodel=Provider.of<CreateFeedViewModel>(context);
+    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectNewsPreference.t(context),
-        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -36,17 +35,24 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectRegional.t(context),
             ),
             addVertical(8),
-           dropdown(initialValue: addingpreferenceviewmodel.preferedstatevalueNotifier.value,
-            context, hinttext: StringConstants.selectState.t(context), onTap: (){
-           Navigator.pushNamed(context, RouteList.selectStatePreference);
-           }),
+            dropdown(
+                initialValue:
+                    addingpreferenceviewmodel.preferedStateValueNotifier.value,
+                context,
+                hinttext: StringConstants.selectState.t(context), onTap: () {
+              Navigator.pushNamed(context, RouteList.selectStatePreference);
+            }),
             addVertical(10),
             titleHeading(
               StringConstants.selectDistricts.t(context),
             ),
-            addVertical(8), 
-            dropdown(initialValue: addingpreferenceviewmodel.prefereddistvalueNotifier.value,
-              context, hinttext: StringConstants.selectDistricts.t(context), onTap: (){
+            addVertical(8),
+            dropdown(
+                initialValue:
+                    addingpreferenceviewmodel.preferedDistValueNotifier.value,
+                context,
+                hinttext: StringConstants.selectDistricts.t(context),
+                onTap: () {
               Navigator.pushNamed(context, RouteList.selectDistricts);
             }),
             addVertical(10),
@@ -54,9 +60,12 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
-            dropdown(initialValue: addingpreferenceviewmodel.preferedcategoryvalueNotifier.value,
-              context, hinttext: StringConstants.selectCategory.t(context), onTap: (){
-               Navigator.pushNamed(context, RouteList.selectCategory);
+            dropdown(
+                initialValue: addingpreferenceviewmodel
+                    .preferedCategoryValueNotifier.value,
+                context,
+                hinttext: StringConstants.selectCategory.t(context), onTap: () {
+              Navigator.pushNamed(context, RouteList.selectCategory);
             }),
             Spacer(),
             Center(
@@ -84,32 +93,34 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       ),
     );
   }
-  Widget dropdown(BuildContext context,{required hinttext,required Function() onTap,required ,required initialValue}){
+
+  Widget dropdown(BuildContext context,
+      {required hinttext,
+      required Function() onTap,
+      required,
+      required initialValue}) {
     return InputTextField(
-     
-      initialValue: initialValue,
+      // initialValue: initialValue,
       isfilled: true,
       readOnly: true,
       fillcolor: AppColors.white,
       hintText: hinttext,
-      hintstyle: 
+      hintstyle:
           TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.5)),
-      contentPadding:EdgeInsets.symmetric(horizontal: 20),
-          onTap:onTap,
+      contentPadding: EdgeInsets.symmetric(horizontal: 20),
+      onTap: onTap,
       suffixIcon: Icon(Icons.keyboard_arrow_right),
-      enableBorderColor:AppColors.white,
+      enableBorderColor: AppColors.white,
     );
   }
+}
 
-  }
-
-  Widget titleHeading(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 8),
-      child: Text(title, style: TextStyles.body2(),
-      
-      ),
-      
-    );
-  }
-
+Widget titleHeading(String title) {
+  return Padding(
+    padding: const EdgeInsets.only(left: 8),
+    child: Text(
+      title,
+      style: TextStyles.body2(),
+    ),
+  );
+}

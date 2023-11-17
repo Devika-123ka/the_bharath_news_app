@@ -22,12 +22,11 @@ class SelectedState extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    final addingpreferenceviewmodel=Provider.of<CreateFeedViewModel>(context);
+    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectCategory.t(context),
-        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -49,36 +48,47 @@ class SelectedState extends StatelessWidget with BaseContextHelpers {
                 itemBuilder: (context, index) {
                   final obj = addingpreferenceviewmodel.statesData[index];
                   return ValueListenableBuilder(
-                    valueListenable: addingpreferenceviewmodel.preferedstatevalueNotifier,
-                    builder: (context, value,child) {   
-                      final bool isSelected =
-                        addingpreferenceviewmodel.preferedstatevalueNotifier.value!.contains(obj.state);
+                    valueListenable:
+                        addingpreferenceviewmodel.preferedStateValueNotifier,
+                    builder: (context, value, child) {
+                      final bool isSelected = addingpreferenceviewmodel
+                          .preferedStateValueNotifier.value!
+                          .contains(obj.state);
                       return ListTile(
                         textColor: AppColors.app_text_color,
-                        title: Text(obj.state??""),
+                        title: Text(obj.state ?? ""),
                         trailing: Radio(
                           hoverColor: AppColors.app_text_color,
-                          value:obj.state ,
+                          value: obj.state,
                           groupValue: isSelected ? obj.state : null,
                           onChanged: (value) {
-                           if (isSelected) {
-                              addingpreferenceviewmodel.preferedstatevalueNotifier.value!.remove(value);
+                            if (isSelected) {
+                              addingpreferenceviewmodel
+                                  .preferedStateValueNotifier.value!
+                                  .remove(value);
                               print('removed');
                             } else {
-                              addingpreferenceviewmodel.preferedstatevalueNotifier.value!.add(value.toString());
-                                     print('added');   
-                               }
+                              addingpreferenceviewmodel
+                                  .preferedStateValueNotifier.value!
+                                  .add(value.toString());
+                              print('added');
+                              
+                            }
                           },
                         ),
-                         onTap: () {
-              if (isSelected) {
-               addingpreferenceviewmodel.preferedstatevalueNotifier.value!.remove(obj);
-                print('removed');
-              } else { 
-                  addingpreferenceviewmodel.preferedstatevalueNotifier.value!.add(obj.toString());
-                  print('added');
-              }
-            },
+                        onTap: () {
+                          if (isSelected) {
+                            addingpreferenceviewmodel
+                                .preferedStateValueNotifier.value!
+                                .remove(obj);
+                            print('removed');
+                          } else {
+                            addingpreferenceviewmodel
+                                .preferedStateValueNotifier.value!
+                                .add(obj.toString());
+                            print('added');
+                          }
+                        },
                       );
                     },
                   );

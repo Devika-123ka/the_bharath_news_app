@@ -9,28 +9,30 @@ import '../widget/appbar_widget.dart';
 import '../widget/bottom_navigation_bar_components.dart';
 import '../widget/text_field.dart';
 
-class SelectCategory extends StatefulWidget with BaseContextHelpers{
+class SelectCategory extends StatefulWidget with BaseContextHelpers {
   const SelectCategory({super.key});
   @override
-  State<SelectCategory>createState(){
+  State<SelectCategory> createState() {
     return _SelectCategoryState();
   }
 }
-class _SelectCategoryState extends State<SelectCategory>{
+
+class _SelectCategoryState extends State<SelectCategory> {
   @override
   Widget build(BuildContext context) {
-    final addingpreferenceviewmodel=Provider.of<CreateFeedViewModel>(context);
-   return Scaffold(
+    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
+    return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectCategory.t(context),
-        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         child: Column(
           children: [
-            SizedBox(height: 10,),
+            SizedBox(
+              height: 10,
+            ),
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.search,
@@ -43,26 +45,41 @@ class _SelectCategoryState extends State<SelectCategory>{
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.categoryData.length,
-                itemBuilder: (context, index,) {
-                    final obj = addingpreferenceviewmodel.categoryData[index];
-                  final  selected=obj.categoryName;
-                 final isselected=addingpreferenceviewmodel.preferedcategoryvalueNotifier.value!.contains(selected);
-                return ListTile(
-                  title: Text(selected??""),
-                  trailing:isselected?  Icon(Icons.radio_button_on_outlined,color:
-                   AppColors.app_text_color,):Icon(Icons.circle_outlined),
-                  onTap: () {
-                    setState(() {
-                 if(isselected){
-                  addingpreferenceviewmodel.preferedcategoryvalueNotifier.value!.remove(selected);
-                 }else{
-                   addingpreferenceviewmodel.preferedcategoryvalueNotifier.value!.add(selected!);
-                 }
-                  print( addingpreferenceviewmodel.preferedcategoryvalueNotifier.value); 
-                    });
-                  },
-                );
-              },),
+                itemBuilder: (
+                  context,
+                  index,
+                ) {
+                  final obj = addingpreferenceviewmodel.categoryData[index];
+                  final selected = obj.categoryName;
+                  final isselected = addingpreferenceviewmodel
+                      .preferedCategoryValueNotifier.value!
+                      .contains(selected);
+                  return ListTile(
+                    title: Text(selected ?? ""),
+                    trailing: isselected
+                        ? Icon(
+                            Icons.radio_button_on_outlined,
+                            color: AppColors.app_text_color,
+                          )
+                        : Icon(Icons.circle_outlined),
+                    onTap: () {
+                      setState(() {
+                        if (isselected) {
+                          addingpreferenceviewmodel
+                              .preferedCategoryValueNotifier.value!
+                              .remove(selected);
+                        } else {
+                          addingpreferenceviewmodel
+                              .preferedCategoryValueNotifier.value!
+                              .add(selected!);
+                        }
+                        print(addingpreferenceviewmodel
+                            .preferedCategoryValueNotifier.value);
+                      });
+                    },
+                  );
+                },
+              ),
             )
           ],
         ),
@@ -70,7 +87,7 @@ class _SelectCategoryState extends State<SelectCategory>{
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-           Navigator.pop(context);
+          Navigator.pop(context);
         },
       ),
     );

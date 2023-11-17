@@ -119,7 +119,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                 valueListenable: addStatesViewmodel.distvalueNotifier,
                 builder: (context, value, child) => CustomDropDown(
                       value: value,
-                      items: addStatesViewmodel.districtdata
+                      items: addStatesViewmodel.districtData
                           .map((e) => DropdownMenuItem<String>(
                                 child: Text(e, style: TextStyles.body2()),
                                 value: e,
