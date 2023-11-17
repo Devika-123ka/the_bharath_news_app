@@ -1,29 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
-import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
+import '../../view_model/create_feed_viewmodel.dart';
 import '../widget/appbar_widget.dart';
 import '../widget/bottom_navigation_bar_components.dart';
 import '../widget/text_field.dart';
 
-// ignore: must_be_immutable
-class SelectedCategory extends StatelessWidget with BaseContextHelpers {
-  SelectedCategory({super.key});
-  final ValueNotifier<String> selectedCategory = ValueNotifier<String>('');
-  List<String> category = [
-    'Politics',
-    'Sports',
-    'Film',
-    'Technology',
-    'Health',
-  ];
-  TextEditingController searchController = TextEditingController();
-  Set<String> selectedItems = Set<String>();
-
+class SelectCategory extends StatefulWidget with BaseContextHelpers{
+  const SelectCategory({super.key});
+  @override
+  State<SelectCategory>createState(){
+    return _SelectCategoryState();
+  }
+}
+class _SelectCategoryState extends State<SelectCategory>{
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final addingpreferenceviewmodel=Provider.of<CreateFeedViewModel>(context);
+   return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectCategory.t(context),
@@ -33,7 +30,7 @@ class SelectedCategory extends StatelessWidget with BaseContextHelpers {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         child: Column(
           children: [
-            addVertical(10),
+            SizedBox(height: 10,),
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.search,
@@ -45,34 +42,36 @@ class SelectedCategory extends StatelessWidget with BaseContextHelpers {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: category.length,
-                itemBuilder: (context, index) {
-                  return ValueListenableBuilder<String>(
-                    valueListenable: selectedCategory,
-                    builder: (context, value, child) {
-                      final obj = category[index];
-                      return ListTile(
-                        textColor: AppColors.app_text_color,
-                        title: Text(obj),
-                        trailing: Radio(
-                          value: obj,
-                          groupValue: value,
-                          onChanged: (selectedObj) {
-                           selectedCategory.value = selectedObj!;
-                          },
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
-            ),
+                itemCount: addingpreferenceviewmodel.categoryData.length,
+                itemBuilder: (context, index,) {
+                    final obj = addingpreferenceviewmodel.categoryData[index];
+                  final  selected=obj.categoryName;
+                 final isselected=addingpreferenceviewmodel.preferedcategoryvalueNotifier.value!.contains(selected);
+                return ListTile(
+                  title: Text(selected??""),
+                  trailing:isselected?  Icon(Icons.radio_button_on_outlined,color:
+                   AppColors.app_text_color,):Icon(Icons.circle_outlined),
+                  onTap: () {
+                    setState(() {
+                 if(isselected){
+                  addingpreferenceviewmodel.preferedcategoryvalueNotifier.value!.remove(selected);
+                 }else{
+                   addingpreferenceviewmodel.preferedcategoryvalueNotifier.value!.add(selected!);
+                 }
+                  print( addingpreferenceviewmodel.preferedcategoryvalueNotifier.value); 
+                    });
+                  },
+                );
+              },),
+            )
           ],
         ),
       ),
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
-        onPressed: () {},
+        onPressed: () {
+           Navigator.pop(context);
+        },
       ),
     );
   }

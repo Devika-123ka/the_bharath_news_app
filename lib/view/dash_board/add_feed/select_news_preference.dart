@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -7,6 +8,7 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../core/api_mixin.dart';
+import '../../../view_model/create_feed_viewmodel.dart';
 import '../../widget/appbar_widget.dart';
 import '../../widget/button.dart';
 import '../../widget/text_field.dart';
@@ -16,7 +18,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-   
+   final addingpreferenceviewmodel=Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
@@ -34,15 +36,17 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectRegional.t(context),
             ),
             addVertical(8),
-           dropdown(context, hinttext: StringConstants.selectState.t(context), onTap: (){
-           Navigator.pushNamed(context, RouteList.selectState);
+           dropdown(initialValue: addingpreferenceviewmodel.preferedstatevalueNotifier.value,
+            context, hinttext: StringConstants.selectState.t(context), onTap: (){
+           Navigator.pushNamed(context, RouteList.selectStatePreference);
            }),
             addVertical(10),
             titleHeading(
               StringConstants.selectDistricts.t(context),
             ),
             addVertical(8), 
-            dropdown(context, hinttext: StringConstants.selectDistricts.t(context), onTap: (){
+            dropdown(initialValue: addingpreferenceviewmodel.prefereddistvalueNotifier.value,
+              context, hinttext: StringConstants.selectDistricts.t(context), onTap: (){
               Navigator.pushNamed(context, RouteList.selectDistricts);
             }),
             addVertical(10),
@@ -50,7 +54,8 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               StringConstants.selectCategory.t(context),
             ),
             addVertical(8),
-            dropdown(context, hinttext: StringConstants.selectCategory.t(context), onTap: (){
+            dropdown(initialValue: addingpreferenceviewmodel.preferedcategoryvalueNotifier.value,
+              context, hinttext: StringConstants.selectCategory.t(context), onTap: (){
                Navigator.pushNamed(context, RouteList.selectCategory);
             }),
             Spacer(),
@@ -79,8 +84,10 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       ),
     );
   }
-  Widget dropdown(BuildContext context,{required hinttext,required Function() onTap}){
+  Widget dropdown(BuildContext context,{required hinttext,required Function() onTap,required ,required initialValue}){
     return InputTextField(
+     
+      initialValue: initialValue,
       isfilled: true,
       readOnly: true,
       fillcolor: AppColors.white,

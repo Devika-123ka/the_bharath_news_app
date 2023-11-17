@@ -32,10 +32,11 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
         height: getSize(context).height * 0.06,
         child: FloatingActionButton.extended(
           onPressed: () {
-          Navigator.pushNamed(context, RouteList.feedStepOne);
+         // Navigator.pushNamed(context, RouteList.feedStepOne);
          // Navigator.pushNamed(context, RouteList.faqScreen);
         // Navigator.pushNamed(context, RouteList.selectState);
-          // Navigator.pushNamed(context, RouteList.selectStatePreference);
+         //Navigator.pushNamed(context, RouteList.selectStatePreference);
+         Navigator.pushNamed(context, RouteList.selectNewsPreference);
           },
           icon: Icon(
             Icons.edit_outlined,
