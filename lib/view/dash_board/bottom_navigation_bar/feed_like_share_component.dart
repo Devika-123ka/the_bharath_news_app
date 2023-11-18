@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../common/constants/string_constants.dart';
@@ -12,9 +10,13 @@ import '../../../common/constants/text_styles.dart';
 
 class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final int likeCount;
+  final String shareUrl;
   final String time;
   const FeedLikeShareComponent(
-      {super.key, required this.likeCount, required this.time});
+      {super.key,
+      required this.likeCount,
+      required this.shareUrl,
+      required this.time});
 
   @override
   Widget build(BuildContext context) {
@@ -36,49 +38,52 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             children: [
               addHorizontal(5),
               rowWidget(ImageConstants.clockpng, time, context),
-              rowWidget(
-                  ImageConstants.favoriteicon,
-                  '$likeCount ${StringConstants.likess.t(context)}',
-                  context),
+              rowWidget(ImageConstants.favoriteicon,
+                  '$likeCount ${StringConstants.likess.t(context)}', context),
               InkWell(
-                onTap: () {
-                  Share.share("The Bharat");
-                },
-                child: rowWidget(ImageConstants.share, StringConstants.share.t(context), context)),
+                  onTap: () {
+                    Share.share(shareUrl);
+                  },
+                  child: rowWidget(ImageConstants.share,
+                      StringConstants.share.t(context), context)),
               PopupMenuButton(
-                  onSelected: ( selecteditems) {
+                  onSelected: (selecteditems) {
                     if (selecteditems == 1) {
                       reportPopUp(context);
                     } else if (selecteditems == 2) {
-                      dontrecomendedPopUp(context, 'We won’t recommend you NEWS and Videos from this channel again');
+                      dontrecomendedPopUp(context,
+                          'We won’t recommend you NEWS and Videos from this channel again');
                     }
                     Navigator.pop(context);
                   },
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                         PopupMenuItem(
                             child: InkWell(
-                              onTap: () {
-                                reportPopUp(context);
-                              },
-                              child: Text(
-                                StringConstants.report.t(context),
-                                style: TextStyles.body4(
-                                    color: AppColors.menutextcolor),
-                              ),
-                            )),
+                          onTap: () {
+                            reportPopUp(context);
+                          },
+                          child: Text(
+                            StringConstants.report.t(context),
+                            style: TextStyles.body4(
+                                color: AppColors.menutextcolor),
+                          ),
+                        )),
                         PopupMenuItem(
                             child: InkWell(
-                              onTap: () {
-                                dontrecomendedPopUp(context,
-                                    StringConstants.weWontRecommendYouNEWSAndVideosFromThisChannelAgain.t(context));
-                              },
-                              child: Text(
-                                StringConstants.dontRecommend.t(context),
-                                style: TextStyles.body4(
-                                    color: AppColors.menutextcolor),textAlign: TextAlign.center,
-
-                              ),
-                            )),
+                          onTap: () {
+                            dontrecomendedPopUp(
+                                context,
+                                StringConstants
+                                    .weWontRecommendYouNEWSAndVideosFromThisChannelAgain
+                                    .t(context));
+                          },
+                          child: Text(
+                            StringConstants.dontRecommend.t(context),
+                            style: TextStyles.body4(
+                                color: AppColors.menutextcolor),
+                            textAlign: TextAlign.center,
+                          ),
+                        )),
                       ])
             ],
           ),

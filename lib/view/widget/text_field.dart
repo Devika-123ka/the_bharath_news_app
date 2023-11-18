@@ -30,11 +30,12 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final Color? titleColor;
   final Color? enableBorderColor;
   final Color? borderColor;
- final  FocusNode? focusNode;
+  final FocusNode? focusNode;
   final bool? readOnly;
   final bool? canRequestFocus;
   final String? initialValue;
   final Function()? onTap;
+  final Function(String?)? onSubmitted;
   const InputTextField(
       {Key? key,
       this.label,
@@ -66,16 +67,18 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       this.readOnly,
       this.initialValue,
       this.canRequestFocus,
-      this.onTap});
+      this.onTap,
+      this.onSubmitted});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      focusNode:focusNode ,
+      focusNode: focusNode,
       canRequestFocus: canRequestFocus ?? true,
       initialValue: initialValue,
       onChanged: onChange,
       onTap: onTap,
+      onFieldSubmitted: onSubmitted,
       style: TextStyles.body3(
           color: AppColors.app_text_color,
           fontWeight: FontWeight.w400,

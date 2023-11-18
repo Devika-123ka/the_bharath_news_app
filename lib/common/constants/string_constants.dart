@@ -57,7 +57,7 @@ class StringConstants {
   static const String fAQ = "fAQ";
   static const String submit = "submit";
   static const String selectDistricts = "selectDistricts";
-  static const String search = "Search";
+  static const String search = "search";
   static const String save = "save";
   static const String selectCategory = "selectCategory";
   static const String createFeedCaption = 'createFeedCaption';

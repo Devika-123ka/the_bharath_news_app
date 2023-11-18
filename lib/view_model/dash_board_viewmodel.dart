@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/models/Entity/feed_view_entity.dart';
-import 'package:the_bharat_news_app/models/Entity/news_search_entity.dart';
+import '../common/constants/route_constant.dart';
+import '../models/Entity/feed_view_entity.dart';
+import '../models/Entity/news_search_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
+import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
@@ -14,6 +16,7 @@ import '../models/Entity/like_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../repository/feed_repository.dart';
 import 'profile_view_model.dart';
+
 class DashBoardViewModel extends ChangeNotifier {
   final feedRepository = FeedRepository();
 
@@ -21,12 +24,14 @@ class DashBoardViewModel extends ChangeNotifier {
   bool isVoteNow = false;
   int screenIndex = 2;
   int get fetchCurrentScreenIndex => screenIndex;
- ValueNotifier<String?> searchController = ValueNotifier(null);
+  TextEditingController searchController = TextEditingController();
   List<NewsResponse> newsData = [];
   NewsResponse? currentFeed;
+  List<String> readTheNewsFeeds = [];
   DashBoardViewModel() {
     getAllFeeds();
   }
+
   void toggleBottomNavigationBar() {
     isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
@@ -93,9 +98,10 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   Future<void> getAllFeeds() async {
+      readTheNewsFeeds.clear();
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: '1', size: '150', createdById: userId));
+        AllNewsEntity(page: '1', size: '200', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
@@ -133,26 +139,37 @@ class DashBoardViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
-  Future<void> createFeedView(String? postId) async{
-final userId= await LocalStorage.getUserId();
-final result = await feedRepository.feedView(FeedViewEntity(createdById: userId,postId:postId));
-if(result.status== 409){
-  print(result);
-  notifyListeners();
-}
- }
- Future<void> searchNewsList() async{
-final userId= await LocalStorage.getUserId();
-final result = await feedRepository.searchNews(NewsSearchEntity(
-  page: "1",
-  size: "100",
-  search: searchController.value,
-  createdById: userId
-));
-if(result.status== 200){
-  print(result);
-  notifyListeners();
-}
- }
 
+  Future<void> readTheNews(String? postId) async {
+    final isRead =
+        readTheNewsFeeds.where((element) => element == postId).toList().isEmpty;
+    final userId = await LocalStorage.getUserId();
+    if (isRead) {
+      readTheNewsFeeds.add(postId ?? '');
+      await feedRepository
+          .feedView(FeedViewEntity(createdById: userId, postId: postId));
+          print('readTheNewsFeeds......................$readTheNewsFeeds');
+    } else {
+      print('isRead.........................');
+    }
+  }
+
+  Future<void> searchNewList(BuildContext context) async {
+    final userId = await LocalStorage.getUserId();
+    Loaders.circularShowLoader(context);
+    final result = await feedRepository.searchNews(NewsSearchEntity(
+        page: "1",
+        size: "100",
+        search: searchController.text,
+        createdById: userId));
+    Loaders.circularHideLoader(context);
+    if (result.status == 200) {
+      newsData.clear();
+      Navigator.pushNamedAndRemoveUntil(
+          context, RouteList.homeScreen, (route) => false);
+      screenIndex = 2;
+      newsData = result.response ?? [];
+    }
+    notifyListeners();
+  }
 }
