@@ -39,6 +39,9 @@ class CreateFeedViewModel extends ChangeNotifier {
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
   TextEditingController youtubeurl = TextEditingController();
+  TextEditingController statePerferenceValues = TextEditingController();
+  TextEditingController districtPerferenceValues = TextEditingController();
+  TextEditingController categoryPerferenceValues = TextEditingController();
   int _wordsNum = 0;
   int maximumwords = 20;
 
@@ -214,5 +217,19 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.message);
     }
+  }
+
+  changePerfernceValues() {
+    statePerferenceValues.text = preferedStateValueNotifier.value!.isNotEmpty
+        ? preferedStateValueNotifier.value!.join(',')
+        : '';
+    districtPerferenceValues.text = preferedDistValueNotifier.value!.isNotEmpty
+        ? preferedDistValueNotifier.value!.join(',')
+        : '';
+    categoryPerferenceValues.text =
+        preferedCategoryValueNotifier.value!.isNotEmpty
+            ? preferedCategoryValueNotifier.value!.join(',')
+            : '';
+    notifyListeners();
   }
 }
