@@ -58,4 +58,5 @@ class ImageConstants {
   static const String  yes = "assets/svg/yes.svg";
   static const String noimage='assets/svg/no_image.svg';
   static const String accountDelete="assets/svg/account_delete.svg";
+  static const String emptyuser= "assets/svg/emptyuser.svg";
 }

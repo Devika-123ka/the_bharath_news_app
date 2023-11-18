@@ -265,13 +265,14 @@ class ProfileScreen extends StatelessWidget
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.fAQ.t(context), () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => WedViewScreen(
-                                          title: StringConstants.fAQ.t(context),
-                                          uri: ApiConstants.fAQ,
-                                        )));
+                            Navigator.pushNamed(context, RouteList.faqScreen);
+                            // Navigator.push(
+                            //     context,
+                            //     MaterialPageRoute(
+                            //         builder: (context) => WedViewScreen(
+                            //               title: StringConstants.fAQ.t(context),
+                            //               uri: ApiConstants.fAQ,
+                            //             )));
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.contactUs.t(context), () {
