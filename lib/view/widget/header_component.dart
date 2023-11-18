@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:the_bharat_news_app/common/constants/image_constants.dart';
 import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 
 import '../../common/constants/app_colors.dart';
@@ -23,7 +25,8 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
             CircleAvatar(
               radius: 18,
               child: ClipOval(
-                  child: Image.network(
+                  child:prfPic.isEmpty?SvgPicture.asset(ImageConstants.emptyuser,fit: BoxFit.cover,width: double.infinity,):
+                   Image.network(
                 prfPic,
                 fit: BoxFit.cover,
                 width: double.infinity,
