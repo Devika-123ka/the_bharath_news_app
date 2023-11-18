@@ -22,12 +22,11 @@ class SelectedState extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
-    final addingpreferenceviewmodel=Provider.of<CreateFeedViewModel>(context);
+    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectCategory.t(context),
-        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -45,27 +44,51 @@ class SelectedState extends StatelessWidget with BaseContextHelpers {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: addingpreferenceviewmodel.districtdata.length,
+                itemCount: addingpreferenceviewmodel.statesData.length,
                 itemBuilder: (context, index) {
-                  final obj = addingpreferenceviewmodel.districtdata[index];
+                  final obj = addingpreferenceviewmodel.statesData[index];
                   return ValueListenableBuilder(
-                    valueListenable: addingpreferenceviewmodel.preferedstatevalueNotifier,
-                    builder: (context, preferedstatevalueNotifierValues,_) {   
+                    valueListenable:
+                        addingpreferenceviewmodel.preferedStateValueNotifier,
+                    builder: (context, value, child) {
+                      final bool isSelected = addingpreferenceviewmodel
+                          .preferedStateValueNotifier.value!
+                          .contains(obj.state);
                       return ListTile(
                         textColor: AppColors.app_text_color,
-                        title: Text(obj),
+                        title: Text(obj.state ?? ""),
                         trailing: Radio(
-                          value:obj ,
-                          groupValue: preferedstatevalueNotifierValues!.isNotEmpty? preferedstatevalueNotifierValues.last: null,
+                          hoverColor: AppColors.app_text_color,
+                          value: obj.state,
+                          groupValue: isSelected ? obj.state : null,
                           onChanged: (value) {
-                           if (preferedstatevalueNotifierValues.contains(value)) {
-                              preferedstatevalueNotifierValues.remove(value);
+                            if (isSelected) {
+                              addingpreferenceviewmodel
+                                  .preferedStateValueNotifier.value!
+                                  .remove(value);
+                              print('removed');
                             } else {
-                              preferedstatevalueNotifierValues.add(value!);
-                               }
-                            addingpreferenceviewmodel. preferedstatevalueNotifier.value = List.from(preferedstatevalueNotifierValues);
+                              addingpreferenceviewmodel
+                                  .preferedStateValueNotifier.value!
+                                  .add(value.toString());
+                              print('added');
+                              
+                            }
                           },
                         ),
+                        onTap: () {
+                          if (isSelected) {
+                            addingpreferenceviewmodel
+                                .preferedStateValueNotifier.value!
+                                .remove(obj);
+                            print('removed');
+                          } else {
+                            addingpreferenceviewmodel
+                                .preferedStateValueNotifier.value!
+                                .add(obj.toString());
+                            print('added');
+                          }
+                        },
                       );
                     },
                   );

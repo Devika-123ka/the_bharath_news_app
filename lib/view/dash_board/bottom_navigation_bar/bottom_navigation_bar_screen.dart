@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/dash_board/like/like_main_screen.dart';
+import '../like/like_main_screen.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
@@ -27,6 +27,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    // final notificationviewmodel = Provider.of<NotificationViewModel>(context);
     int currentScreenIndex = _dashBoardViewModel.fetchCurrentScreenIndex;
     return Scaffold(
       bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible

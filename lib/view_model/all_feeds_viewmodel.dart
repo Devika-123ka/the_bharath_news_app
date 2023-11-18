@@ -73,6 +73,7 @@ class AllFeedsViewModel extends ChangeNotifier {
   }
 
   Future<void> getCreatePollsInActive() async {
+
     final userId = await LocalStorage.getUserId();
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
@@ -89,4 +90,5 @@ class AllFeedsViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
+  
 }

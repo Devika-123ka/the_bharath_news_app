@@ -1,5 +1,7 @@
+import '../models/Entity/news_search_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
 import '../models/Entity/all_news_entity.dart';
+import '../models/Entity/feed_view_entity.dart';
 import '../models/Entity/like_entity.dart';
 import '../models/response/add_vote_resp.dart';
 import '../models/response/all_news_resp.dart';
@@ -9,7 +11,7 @@ import '../models/response/like_res.dart';
 
 class FeedRepository {
   final baseCilent = BaseApiClient();
-  
+
   Future<AllNewsResp> allNewsList(AllNewsEntity allNewsEntity) async {
     final response = await baseCilent.postCall(ApiConstants.allNewsEndPoint,
         payload: allNewsEntity.toJson());
@@ -27,14 +29,21 @@ class FeedRepository {
         payload: likeEntity.toJson());
     return LikeResponse.fromJson(response);
   }
-  
+
   Future<AddVoteResp> addvote(AddVoteEntity addVoteEntity) async {
     final response = await baseCilent.postCall(ApiConstants.addVoteEndPoint,
         payload: addVoteEntity.toJson());
     return AddVoteResp.fromJson(response);
   }
+
+  Future<void> feedView(FeedViewEntity feedViewEntity) async {
+    await baseCilent.postCall(ApiConstants.feedViewEndPoint,
+        payload: feedViewEntity.toJson());
+  }
+
+  Future<AllNewsResp> searchNews(NewsSearchEntity newsSearchEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.searchNewsEndpoint,
+        payload: newsSearchEntity.toJson());
+    return AllNewsResp.fromJson(response);
+  }
 }
-
-
-
-

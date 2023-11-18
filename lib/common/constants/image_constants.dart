@@ -24,6 +24,7 @@ class ImageConstants {
   static const String trashlogo = 'assets/png/trash.png';
   static const String gallerylogo = 'assets/png/Component 306 – 1.png';
   static const String profilegallerylogo = 'assets/png/gallerylogo.png';
+   static const String noImaageLoader="assets/png/noimageloader.png";
 
   // SVG
   static const String englishlang = "assets/svg/englishlang.svg";
@@ -55,4 +56,5 @@ class ImageConstants {
   static const String maybe="assets/svg/maybe.svg";
   static const String  no ="assets/svg/no.svg";
   static const String  yes = "assets/svg/yes.svg";
+  static const String noimage='assets/svg/no_image.svg';
 }

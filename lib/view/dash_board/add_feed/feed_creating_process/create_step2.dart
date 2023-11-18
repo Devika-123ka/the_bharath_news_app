@@ -147,12 +147,13 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                       borderRadius: BorderRadius.circular(30),
                       onPressed: () {
                         selecteButtonNotifier.value = 1;
-                        if (createFeedViewmodel.feedImageList.isEmpty) {
-                          showSnackBarMessage(context,
-                              StringConstants.Pleaseselectthumbnail.t(context));
-                        } else {
-                          createFeedViewmodel.uploadFeedImg(context);
-                        }
+                        createFeedViewmodel.contentTypeNotifier.value=='Video'?
+                       Navigator.pushNamed(context, RouteList.feedStepThree) :
+                        createFeedViewmodel.feedImageList.isEmpty?
+                         showSnackBarMessage(context,
+                             StringConstants.Pleaseselectthumbnail.t(context))                      
+                         : createFeedViewmodel.uploadFeedImg(context);
+                    
                       },
                     ),
                   ],

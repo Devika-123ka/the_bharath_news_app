@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../common/constants/route_constant.dart';
+import '../models/Entity/feed_view_entity.dart';
+import '../models/Entity/news_search_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
+import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
@@ -19,13 +23,15 @@ class DashBoardViewModel extends ChangeNotifier {
   bool isBottomNavigationBarVisible = true;
   bool isVoteNow = false;
   int screenIndex = 2;
-
   int get fetchCurrentScreenIndex => screenIndex;
+  TextEditingController searchController = TextEditingController();
   List<NewsResponse> newsData = [];
   NewsResponse? currentFeed;
+  List<String> readTheNewsFeeds = [];
   DashBoardViewModel() {
     getAllFeeds();
   }
+
   void toggleBottomNavigationBar() {
     isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
@@ -44,7 +50,7 @@ class DashBoardViewModel extends ChangeNotifier {
         Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
         Provider.of<LikesViewModel>(context, listen: false).getMyPolls();
         Provider.of<LikesViewModel>(context, listen: false).getMyFollowers();
-        
+
         break;
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
@@ -66,7 +72,8 @@ class DashBoardViewModel extends ChangeNotifier {
       default:
     }
   }
-  voteNowUpdate(bool votenow){
+
+  voteNowUpdate(bool votenow) {
     isVoteNow = votenow;
     notifyListeners();
   }
@@ -81,16 +88,20 @@ class DashBoardViewModel extends ChangeNotifier {
   Future updateThePollVoteType(String votetype, String? pollId) async {
     final post = newsData.firstWhere((p) => p.id == pollId);
     post.voteType = votetype;
-    post.yesVotesCount = votetype == 'Yes' ? post.yesVotesCount! + 1 : post.yesVotesCount;
-    post.maybeVotesCount = votetype == 'Maybe' ? post.maybeVotesCount! + 1 : post.maybeVotesCount;
-    post.noVotesCount = votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount; 
+    post.yesVotesCount =
+        votetype == 'Yes' ? post.yesVotesCount! + 1 : post.yesVotesCount;
+    post.maybeVotesCount =
+        votetype == 'Maybe' ? post.maybeVotesCount! + 1 : post.maybeVotesCount;
+    post.noVotesCount =
+        votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount;
     notifyListeners();
   }
 
   Future<void> getAllFeeds() async {
+      readTheNewsFeeds.clear();
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
-    AllNewsEntity(page: '1', size: '150', createdById: userId));
+        AllNewsEntity(page: '1', size: '200', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
@@ -115,7 +126,7 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addVotes(String? voteType, String? postId,context) async {
+  Future<void> addVotes(String? voteType, String? postId, context) async {
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.addvote(AddVoteEntity(
       createdById: userId,
@@ -124,7 +135,40 @@ class DashBoardViewModel extends ChangeNotifier {
     ));
     if (result.status == 200) {
       updateThePollVoteType(voteType ?? '', postId);
-     showSnackBarMessage(context,  result.message ?? "");
+      showSnackBarMessage(context, result.message ?? "");
+    }
+    notifyListeners();
+  }
+
+  Future<void> readTheNews(String? postId) async {
+    final isRead =
+        readTheNewsFeeds.where((element) => element == postId).toList().isEmpty;
+    final userId = await LocalStorage.getUserId();
+    if (isRead) {
+      readTheNewsFeeds.add(postId ?? '');
+      await feedRepository
+          .feedView(FeedViewEntity(createdById: userId, postId: postId));
+          print('readTheNewsFeeds......................$readTheNewsFeeds');
+    } else {
+      print('isRead.........................');
+    }
+  }
+
+  Future<void> searchNewList(BuildContext context) async {
+    final userId = await LocalStorage.getUserId();
+    Loaders.circularShowLoader(context);
+    final result = await feedRepository.searchNews(NewsSearchEntity(
+        page: "1",
+        size: "100",
+        search: searchController.text,
+        createdById: userId));
+    Loaders.circularHideLoader(context);
+    if (result.status == 200) {
+      newsData.clear();
+      Navigator.pushNamedAndRemoveUntil(
+          context, RouteList.homeScreen, (route) => false);
+      screenIndex = 2;
+      newsData = result.response ?? [];
     }
     notifyListeners();
   }

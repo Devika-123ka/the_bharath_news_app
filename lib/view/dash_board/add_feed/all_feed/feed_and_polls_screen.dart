@@ -19,7 +19,7 @@ class FeedAndPollCreateScreen extends StatelessWidget with BaseContextHelpers {
           automaticallyImplyLeading: false,
           backgroundColor: AppColors.app_bgcolor,
           flexibleSpace: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 0),
             child: Column(
               children: [
                 TabBar(

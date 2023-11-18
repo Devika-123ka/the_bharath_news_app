@@ -70,7 +70,7 @@ class KycDetailsUpdate extends ChangeNotifier {
         if (result.response?.kycStatus == 'Rejected') {
        kycstatus = result.response?.kycStatus ?? '';
         } else {
-         kycstatus = result.response?.roleType ?? '';
+        kycstatus = result.response?.roleType ?? '';
         }
       }
       print(result.response?.roleType ?? "");

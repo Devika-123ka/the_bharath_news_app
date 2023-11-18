@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/terms_viewmodel.dart';
 import '../widget/text_field.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
@@ -23,6 +24,7 @@ class LoginScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<AuthViewModel>(context);
+     final teremviewModel = Provider.of<TermsViewModel>(context);
     return SafeArea(
       child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
@@ -129,14 +131,17 @@ class LoginScreen extends StatelessWidget
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           InkWell(
-                            onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => WedViewScreen(
-                                          title: StringConstants.privacyPolicy
-                                              .t(context),
-                                          uri: ApiConstants.privacyPolicy,
-                                        ))),
+                            onTap: () {
+                   teremviewModel.termslistscreen(context);
+                            },
+                            // Navigator.push(
+                            //     context,
+                            //     MaterialPageRoute(
+                            //         builder: (context) => WedViewScreen(
+                            //               title: StringConstants.privacyPolicy
+                            //                   .t(context),
+                            //               uri: ApiConstants.privacyPolicy,
+                            //             ))),
                             child: Text(
                               StringConstants.privacyPolicy.t(context),
                               style: TextStyles.body4(

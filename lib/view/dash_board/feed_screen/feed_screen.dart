@@ -1,6 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 import 'ads_screen.dart';
 import 'package:url_launcher/link.dart';
@@ -24,6 +22,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             Provider.of<ReportViewModel>(context, listen: false).postId =
                 feed.id;
             _dashBoardViewModel.currentFeed = feed;
+            _dashBoardViewModel.readTheNews(feed.id);
             _dashBoardViewModel.voteNowUpdate(false);
             // call the viewd post api
           },
@@ -44,21 +43,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                                 addImageUrl: e.thumbNail ?? '',
                               )),
                     )
-                  : FeedContent(
-                      title: e.title ?? '',
-                      derscription: e.content ?? '',
-                      news_image: e.thumbNail ?? '',
-                      feedWriterName: e.user?.displayName ?? '',
-                      isLike: e.isLike ?? false,
-                      postId: e.id,
-                      feedType: e.feedType,
-                      time: Jiffy.parse(e.createdAt ?? '').fromNow().toLocale().toString(),
-                      likeCount: e.likeCount ?? 0,
-                      voteType: e.voteType ?? '',
-                      yesCount: e.yesVotesCount ?? 0,
-                      maybeCount: e.maybeVotesCount ?? 0,
-                      noCount: e.noVotesCount ?? 0,
-                    ))
+                  : FeedContent(newsData: e,))
               .toList(),
         ),
       ),

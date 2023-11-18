@@ -61,7 +61,7 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20)),
-                    color: AppColors.white,
+                    color: AppColors.app_bgcolor,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                       child: SizedBox(
@@ -72,10 +72,12 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
                           imageUrl: gallery,
                           placeholder: (context, url) =>
                               Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
-                          errorWidget: (context, url, error) => new Image.asset(
-                            ImageConstants.logo,
-                             width: 0.3,
-                            fit: BoxFit.cover,
+                          errorWidget: (context, url, error) => Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: new SvgPicture.asset(
+                              ImageConstants.noimage,
+                              fit: BoxFit.fitWidth,
+                            ),
                           ),
                         ),
                       ),
