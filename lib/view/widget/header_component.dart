@@ -50,10 +50,13 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                 color: AppColors.white,
                 itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                       PopupMenuItem(
+                          onTap: () => Navigator.pushNamed(
+                              context, RouteList.selectNewsPreference),
                           child: Text(
-                        "Change State",
-                        style: TextStyles.body2(color: AppColors.menutextcolor),
-                      )),
+                            "Change State",
+                            style: TextStyles.body2(
+                                color: AppColors.menutextcolor),
+                          )),
                       PopupMenuItem(
                           child: Text(
                         "Refresh Page",
