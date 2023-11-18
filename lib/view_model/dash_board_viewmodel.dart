@@ -27,9 +27,11 @@ class DashBoardViewModel extends ChangeNotifier {
   TextEditingController searchController = TextEditingController();
   List<NewsResponse> newsData = [];
   NewsResponse? currentFeed;
+  List<String> readTheNewsFeeds = [];
   DashBoardViewModel() {
     getAllFeeds();
   }
+
   void toggleBottomNavigationBar() {
     isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
@@ -96,9 +98,10 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   Future<void> getAllFeeds() async {
+      readTheNewsFeeds.clear();
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: '1', size: '150', createdById: userId));
+        AllNewsEntity(page: '1', size: '200', createdById: userId));
     if (result.status == 200) {
       newsData = result.response ?? [];
     }
@@ -137,13 +140,17 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> createFeedView(String? postId) async {
+  Future<void> readTheNews(String? postId) async {
+    final isRead =
+        readTheNewsFeeds.where((element) => element == postId).toList().isEmpty;
     final userId = await LocalStorage.getUserId();
-    final result = await feedRepository
-        .feedView(FeedViewEntity(createdById: userId, postId: postId));
-    if (result.status == 409) {
-      print(result);
-      notifyListeners();
+    if (isRead) {
+      readTheNewsFeeds.add(postId ?? '');
+      await feedRepository
+          .feedView(FeedViewEntity(createdById: userId, postId: postId));
+          print('readTheNewsFeeds......................$readTheNewsFeeds');
+    } else {
+      print('isRead.........................');
     }
   }
 
@@ -160,9 +167,9 @@ class DashBoardViewModel extends ChangeNotifier {
       newsData.clear();
       Navigator.pushNamedAndRemoveUntil(
           context, RouteList.homeScreen, (route) => false);
-          screenIndex = 2;
+      screenIndex = 2;
       newsData = result.response ?? [];
     }
-      notifyListeners();
+    notifyListeners();
   }
 }
