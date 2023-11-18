@@ -106,7 +106,8 @@ Future<void> deleteSucessAlertPopUp(BuildContext context,
       context: context,
       builder: (_) {
         Future.delayed(Duration(seconds: 3), () async {
-          Navigator.pushNamed(context, RouteList.loginScreen);
+          Navigator.pushNamedAndRemoveUntil(
+                      context, RouteList.loginScreen, (route) => false);
           
         });
         return AlertDialog(

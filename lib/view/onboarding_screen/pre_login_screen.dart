@@ -17,7 +17,7 @@ class PreLoginScreen extends StatelessWidget with BaseContextHelpers {
          
           children: [
           Container(
-               // width: getSize(context).width*0.2,
+               //width: getSize(context).width*0.2,
                 height: (getSize(context).height*0.4)
               ),
           Container(
