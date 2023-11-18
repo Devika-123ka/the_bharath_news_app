@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:the_bharat_news_app/models/Entity/adding_preferences_entity.dart';
+import '../models/Entity/adding_preferences_entity.dart';
 import '../common/constants/string_constants.dart';
 import '../common/extenstions/string_extenstions.dart';
 import '../core/enums.dart';
@@ -27,13 +27,14 @@ class CreateFeedViewModel extends ChangeNotifier {
   ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
   ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
-  ValueNotifier<List<String>?> preferedstatevalueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> prefereddistvalueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> preferedcategoryvalueNotifier = ValueNotifier([]);
+  ValueNotifier<List<String>?> preferedStateValueNotifier = ValueNotifier([]);
+  ValueNotifier<List<String>?> preferedDistValueNotifier = ValueNotifier([]);
+  ValueNotifier<List<String>?> preferedCategoryValueNotifier =
+      ValueNotifier([]);
   String? selectedState;
   DateTime createdtime = DateTime.now();
   List<AddStatesResponse> statesData = [];
-  List<String> districtdata = [];
+  List<String> districtData = [];
   List<CategoryResponse> categoryData = [];
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
@@ -115,11 +116,24 @@ class CreateFeedViewModel extends ChangeNotifier {
   void filterDistricts() {
     statesData.where((element) {
       if (element.state == statevalueNotifier.value) {
-        districtdata = element.districts ?? [];
+        districtData = element.districts ?? [];
         distvalueNotifier.value = null;
       }
       return true;
     }).toList();
+    notifyListeners();
+  }
+
+  List<String> multiDistrictData = [];
+  void filterPerferncesDistricts(int index) {
+    statesData.where((element) {
+      if (element.state == preferedStateValueNotifier.value?[index]) {
+        districtData = element.districts ?? [];
+        preferedDistValueNotifier.value = [];
+      }
+      return true;
+    }).toList();
+    multiDistrictData.addAll(districtData);
     notifyListeners();
   }
 
@@ -134,19 +148,23 @@ class CreateFeedViewModel extends ChangeNotifier {
 
   bool validationDropDown(BuildContext context) {
     if (feedTypeNotifier.value == null) {
-      showSnackBarMessage(context, StringConstants.pleaseSelectFeedType.t(context));
+      showSnackBarMessage(
+          context, StringConstants.pleaseSelectFeedType.t(context));
       return false;
     }
     if (statevalueNotifier.value == null) {
-      showSnackBarMessage(context, StringConstants.pleaseSelectState.t(context));
+      showSnackBarMessage(
+          context, StringConstants.pleaseSelectState.t(context));
       return false;
     }
     if (distvalueNotifier.value == null) {
-      showSnackBarMessage(context, StringConstants.pleaseSelectDistrict.t(context));
+      showSnackBarMessage(
+          context, StringConstants.pleaseSelectDistrict.t(context));
       return false;
     }
     if (categoryvalueNotifier.value == null) {
-      showSnackBarMessage(context, StringConstants.pleaseSelectCategory.t(context));
+      showSnackBarMessage(
+          context, StringConstants.pleaseSelectCategory.t(context));
       return false;
     }
 
@@ -184,16 +202,16 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
-  Future<void> addPreferences(BuildContext context) async{
+
+  Future<void> addPreferences(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     final result = await createFeedRepository.addPreference(AddPreferenceEntity(
-   // category:,
-   // districts: ,
-   // state: ,
-    userId: userId,
-    )    
-    );
-    if (result.status == 200){
+      // category:,
+      // districts: ,
+      // state: ,
+      userId: userId,
+    ));
+    if (result.status == 200) {
       print(result.message);
     }
   }

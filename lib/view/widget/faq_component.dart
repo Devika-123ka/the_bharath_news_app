@@ -3,6 +3,7 @@ import '../../core/api_mixin.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 
+// ignore: must_be_immutable
 class FaqComponent extends StatelessWidget with BaseContextHelpers {
   FaqComponent(
       {super.key,

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:the_bharat_news_app/common/constants/image_constants.dart';
 import 'package:the_bharat_news_app/common/constants/route_constant.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
@@ -53,10 +52,13 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                 color: AppColors.white,
                 itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                       PopupMenuItem(
+                          onTap: () => Navigator.pushNamed(
+                              context, RouteList.selectNewsPreference),
                           child: Text(
-                        "Change State",
-                        style: TextStyles.body2(color: AppColors.menutextcolor),
-                      )),
+                            "Change State",
+                            style: TextStyles.body2(
+                                color: AppColors.menutextcolor),
+                          )),
                       PopupMenuItem(
                           child: Text(
                         "Refresh Page",

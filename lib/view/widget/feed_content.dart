@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/response/all_news_resp.dart';
 import 'header_component.dart';
 import 'youtube_video_component.dart';
 import '../dash_board/bottom_navigation_bar/feed_like_share_component.dart';
@@ -19,42 +21,8 @@ import 'vote_component.dart';
 
 // ignore: must_be_immutable
 class FeedContent extends StatelessWidget with BaseContextHelpers {
-  FeedContent(
-      {super.key,
-      required this.title,
-      required this.derscription,
-      required this.news_image,
-      required this.feedWriterName,
-      required this.isLike,
-      required this.likeCount,
-      required this.time,
-      this.feedType,
-      this.contenttype,
-      required this.videourl,
-      required this.voteType,
-      required this.yesCount,
-      required this.maybeCount,
-      required this.noCount,
-      required this.prfPic,
-      required this.displayName,
-      this.postId});
-  final String title;
-  final String derscription;
-  final String news_image;
-  final String feedWriterName;
-  final bool isLike;
-  final String? postId;
-  final String? feedType;
-  final String? contenttype;
-  final String videourl;
-  final int likeCount;
-  final String time;
-  final String voteType;
-  final int yesCount;
-  final int maybeCount;
-  final int noCount;
-  final String prfPic;
-  final String displayName;
+  FeedContent({super.key, required this.newsData});
+  final NewsResponse newsData;
 
   @override
   Widget build(BuildContext context) {
@@ -62,25 +30,16 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        dashBoardViewModel.isBottomNavigationBarVisible
-            ? Container(
-                color: AppColors.black,
-                height: 58,
-              )
-            : HeaderComponent(
-                prfPic: prfPic,
-                displayName: displayName,
-              ),
         Stack(
           clipBehavior: Clip.none,
           children: [
             Container(
               width: double.infinity,
               height: getSize(context).height * 0.32,
-              child: contenttype == "Image"
+              child: newsData.contentType == "Image"
                   ? CachedNetworkImage(
                       fit: BoxFit.fitHeight,
-                      imageUrl: news_image,
+                      imageUrl: newsData.thumbNail ?? '',
                       placeholder: (context, url) => Center(
                           child: const CircularProgressIndicator(
                               color: AppColors.app_primary_color)),
@@ -108,12 +67,23 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                         ),
                       ),
                     )
-                  : youtubeFeedVideos(videoURL: videourl),
+                  : youtubeFeedVideos(videoURL: newsData.youTubeUrl ?? ''),
               decoration: BoxDecoration(
                 color: Colors.grey,
               ),
             ),
-            feedType == 'Feed'
+            dashBoardViewModel.isBottomNavigationBarVisible
+                ? SizedBox()
+                : Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 1,
+                    child: HeaderComponent(
+                      prfPic: newsData.user?.profileImage ?? '',
+                      displayName: newsData.user?.displayName ?? '',
+                    ),
+                  ),
+            newsData.feedType == 'Feed'
                 ? Positioned(
                     bottom: -22,
                     right: 22,
@@ -131,12 +101,12 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                           highlightColor: Colors.transparent,
                           enableFeedback: false,
                           onTap: () {
-                            isLike
-                                ? dashBoardViewModel.newsUnLike(postId)
-                                : dashBoardViewModel.newsLike(postId);
+                            newsData.isLike ?? false
+                                ? dashBoardViewModel.newsUnLike(newsData.id)
+                                : dashBoardViewModel.newsLike(newsData.id);
                           },
                           child: Center(
-                              child: isLike
+                              child: newsData.isLike ?? false
                                   ? SvgPicture.asset(ImageConstants.colorbglike)
                                   : SvgPicture.asset(
                                       ImageConstants.backgroundlike)),
@@ -148,7 +118,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            title,
+            newsData.title ?? '',
             maxLines: 3,
             style: TextStyles.body2(
                 fontWeight: FontWeight.w600, color: AppColors.black),
@@ -162,12 +132,12 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           onTap: () {
             dashBoardViewModel.toggleBottomNavigationBar();
             Provider.of<ReportViewModel>(context, listen: false).postId =
-                postId;
+                newsData.id;
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              derscription,
+              newsData.content ?? '',
               maxLines: 8,
               style: TextStyles.body2(
                   fontSize: 16,
@@ -177,7 +147,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ),
         ),
         Spacer(),
-        feedType == "Feed"
+        newsData.feedType == "Feed"
             ? dashBoardViewModel.isBottomNavigationBarVisible
                 ? Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -202,7 +172,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                         ),
                         addHorizontal(10),
                         Text(
-                          feedWriterName,
+                          newsData.user?.displayName ?? '',
                           style: TextStyles.caption2(
                               color: AppColors.border_color),
                         )
@@ -210,10 +180,11 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     ),
                   )
                 : FeedLikeShareComponent(
-                    time: time,
-                    likeCount: likeCount,
+                    time: Jiffy.parse(newsData.createdAt ?? '').fromNow(),
+                    shareUrl: newsData.shareUrl ?? '',
+                    likeCount: newsData.likeCount ?? 0,
                   )
-            : feedType == "Poll"
+            : newsData.feedType == "Poll"
                 ? dashBoardViewModel.isBottomNavigationBarVisible
                     ? Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -238,29 +209,29 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                             ),
                             addHorizontal(10),
                             Text(
-                              feedWriterName,
+                              newsData.user?.displayName ?? '',
                               style: TextStyles.caption2(
                                   color: AppColors.border_color),
                             )
                           ],
                         ),
                       )
-                    : voteType == ''
+                    : newsData.voteType == ''
                         ? dashBoardViewModel.isVoteNow
                             ? UserVoteComponent(
-                                postId: postId,
-                                voteType: voteType,
-                                yesCount: yesCount,
-                                maybeCount: maybeCount,
-                                noCount: noCount,
+                                postId: newsData.id,
+                                voteType: newsData.voteType ?? '',
+                                yesCount: newsData.yesVotesCount ?? 0,
+                                maybeCount: newsData.maybeVotesCount ?? 0,
+                                noCount: newsData.noVotesCount ?? 0,
                               )
                             : VoteComponent()
                         : UserVoteComponent(
-                            postId: postId,
-                            voteType: voteType,
-                            yesCount: yesCount,
-                            maybeCount: maybeCount,
-                            noCount: noCount,
+                            postId: newsData.id,
+                            voteType: newsData.voteType ?? '',
+                            yesCount: newsData.yesVotesCount ?? 0,
+                            maybeCount: newsData.maybeVotesCount ?? 0,
+                            noCount: newsData.noVotesCount ?? 0,
                           )
                 /*FeedLikeShareComponent(
                             time: time,

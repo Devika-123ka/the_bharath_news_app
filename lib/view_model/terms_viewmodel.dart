@@ -1,10 +1,6 @@
-import 'dart:convert';
-
-import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../common/extenstions/string_extenstions.dart';
 import '../common/constants/string_constants.dart';
 import '../models/Entity/terms_entity.dart';
 import '../repository/terms_repository.dart';

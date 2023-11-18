@@ -24,6 +24,7 @@ import 'view/onboarding_screen/pre_login_screen.dart';
 import 'view/otp_screen/otp_screen.dart';
 import 'view/select_category/select_category.dart';
 import 'view/select_districts/select_districts.dart';
+import 'view/select_districts/select_state_preference.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
@@ -46,8 +47,8 @@ class Routes {
       RouteList.createdFeed: (context) => CreatedFeed(),
       RouteList.kycScreen: (context) => KycScreen(),
       RouteList.feedScreens: (context) => FeedScreen(),
-      RouteList.selectCategory: (context) => SelectedCategory(),
-      RouteList.selectDistricts: (context) => SelectDistrictsScreen(),
+      RouteList.selectCategory: (context) => SelectCategory(),
+      RouteList.selectDistricts: (context) => SelectDistrict(),
       RouteList.selectState: (context) => SelectedState(),
       RouteList.selectlanguagesScreen: (context) => SelectlanguagesScreen(),
       RouteList.newFeed: (context) => PreviewScreen(),
@@ -57,7 +58,7 @@ class Routes {
       RouteList.allLikedScreen: (context) => AllLikedScreen(),
       RouteList.selectNewsPreference: (context) => SelectNewsPreference(),
        RouteList.faqScreen: (context) => FaqScreen(),
-      // RouteList.selectStatePreference: (context) => SelectStatePreference(),
+      RouteList.selectStatePreference: (context) => SelectStatePreference(),
     };
   }
 }
