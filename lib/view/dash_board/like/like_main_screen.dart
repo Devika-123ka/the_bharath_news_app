@@ -13,6 +13,7 @@ class AllLikedScreen extends StatelessWidget with BaseContextHelpers{
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: AppColors.white,
          title: Padding(
             padding: const EdgeInsets.only(left: 15),
