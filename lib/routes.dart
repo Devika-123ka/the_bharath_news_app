@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/widget/account_delete_component.dart';
 import 'view/dash_board/add_feed/select_news_preference.dart';
 import 'view/dash_board/like/like_main_screen.dart';
 import 'view/faq_screen/faq_screen.dart';
@@ -59,6 +60,8 @@ class Routes {
       RouteList.selectNewsPreference: (context) => SelectNewsPreference(),
        RouteList.faqScreen: (context) => FaqScreen(),
       RouteList.selectStatePreference: (context) => SelectStatePreference(),
+      RouteList.accountDeleteSuccessScreen: (context) =>
+          AccountDeleteSuccessScreen(),
     };
   }
 }

@@ -15,7 +15,6 @@ import '../../widget/text_field.dart';
 
 class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   const SelectNewsPreference({super.key});
-
   @override
   Widget build(BuildContext context) {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
@@ -116,7 +115,6 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
       {required hinttext, required Function() onTap, required controller}) {
     return InputTextField(
       controller: controller,
-      // initialValue: initialValue,
       isfilled: true,
       readOnly: true,
       fillcolor: AppColors.white,
