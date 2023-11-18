@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/models/Entity/dont_recommended_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../models/Entity/report_entity.dart';
 import '../utils/loaders.dart';
@@ -29,6 +30,20 @@ class ReportViewModel extends ChangeNotifier {
       Navigator.pop(context);
     } else {
       showSnackBarMessage(context, result.message ?? "");
+    }
+  }
+   Future<void> dontRecomendedNews(BuildContext context,String? postId) async {
+    final userId = await LocalStorage.getUserId();
+    Loaders.circularShowLoader(context);
+    final result = await Reportrepository.dontRecommnded(DontRecomendedEntity(postId:postId,createdById: userId,reason: "" ));
+    print(result);
+    Loaders.circularHideLoader(context);
+    if (result.status == 409) {
+      showSnackBarMessage(context, result.message ?? "");
+      Navigator.pop(context);
+    } else {
+      showSnackBarMessage(context, result.message ?? "");
+       Navigator.pop(context);
     }
   }
 }

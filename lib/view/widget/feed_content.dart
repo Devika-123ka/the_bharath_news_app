@@ -183,6 +183,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     time: Jiffy.parse(newsData.createdAt ?? '').fromNow(),
                     shareUrl: newsData.shareUrl ?? '',
                     likeCount: newsData.likeCount ?? 0,
+                    postId: newsData.id??"",
                   )
             : newsData.feedType == "Poll"
                 ? dashBoardViewModel.isBottomNavigationBarVisible
