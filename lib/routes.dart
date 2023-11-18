@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'view/dash_board/add_feed/select_news_preference.dart';
+import 'view/select_perfernces/select_news_preference.dart';
 import 'view/dash_board/like/like_main_screen.dart';
 import 'view/faq_screen/faq_screen.dart';
-import 'view/select_districts/select_state.dart';
 import 'view/dash_board/add_feed/feed_creating_process/preview_screen.dart';
 import 'view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
 import 'view/search_screen/searchscreen.dart';
@@ -22,9 +21,9 @@ import 'view/login_screen/login_screen.dart';
 import 'view/onboarding_screen/onboarding_screen.dart';
 import 'view/onboarding_screen/pre_login_screen.dart';
 import 'view/otp_screen/otp_screen.dart';
-import 'view/select_category/select_category.dart';
-import 'view/select_districts/select_districts.dart';
-import 'view/select_districts/select_state_preference.dart';
+import 'view/select_perfernces/select_category.dart';
+import 'view/select_perfernces/select_districts.dart';
+import 'view/select_perfernces/select_state_preference.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 
@@ -49,7 +48,6 @@ class Routes {
       RouteList.feedScreens: (context) => FeedScreen(),
       RouteList.selectCategory: (context) => SelectCategory(),
       RouteList.selectDistricts: (context) => SelectDistrict(),
-      RouteList.selectState: (context) => SelectedState(),
       RouteList.selectlanguagesScreen: (context) => SelectlanguagesScreen(),
       RouteList.newFeed: (context) => PreviewScreen(),
       RouteList.postCreatedSuccessScreen: (context) =>

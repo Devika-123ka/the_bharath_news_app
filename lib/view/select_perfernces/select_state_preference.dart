@@ -9,22 +9,22 @@ import '../widget/appbar_widget.dart';
 import '../widget/bottom_navigation_bar_components.dart';
 import '../widget/text_field.dart';
 
-class SelectDistrict extends StatefulWidget with BaseContextHelpers {
-  const SelectDistrict({super.key});
+class SelectStatePreference extends StatefulWidget with BaseContextHelpers {
+  const SelectStatePreference({super.key});
   @override
-  State<SelectDistrict> createState() {
-    return _SelectDistrictState();
+  State<SelectStatePreference> createState() {
+    return _SelectStatePreferenceState();
   }
 }
 
-class _SelectDistrictState extends State<SelectDistrict> {
+class _SelectStatePreferenceState extends State<SelectStatePreference> {
   @override
   Widget build(BuildContext context) {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
-        title: StringConstants.selectDistricts.t(context),
+        title: StringConstants.selectState.t(context),
         
       ),
       body: Padding(
@@ -45,14 +45,16 @@ class _SelectDistrictState extends State<SelectDistrict> {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: addingpreferenceviewmodel.multiDistrictData.length,
+                itemCount: addingpreferenceviewmodel.statesData.length,
                 itemBuilder: (context,index,) {
-                  final obj = addingpreferenceviewmodel.multiDistrictData[index];
+                  final obj = addingpreferenceviewmodel.statesData[index];
+                  final selected = obj.state;
                   final isselected = addingpreferenceviewmodel
-                      .preferedDistValueNotifier.value?.contains(obj);
+                      .preferedStateValueNotifier.value!
+                      .contains(selected);
                   return ListTile(
-                    title: Text(obj),
-                    trailing: isselected ?? false
+                    title: Text(selected ?? ""),
+                    trailing: isselected
                         ? Icon(
                             Icons.radio_button_on_outlined,
                             color: AppColors.app_text_color,
@@ -60,17 +62,19 @@ class _SelectDistrictState extends State<SelectDistrict> {
                         : Icon(Icons.circle_outlined),
                     onTap: () {
                       setState(() {
-                        if (isselected??false) {
+                        if (isselected) {
                           addingpreferenceviewmodel
-                              .preferedDistValueNotifier.value
-                              ?.remove(obj);
+                              .preferedStateValueNotifier.value!
+                              .remove(selected);
                         } else {
                           addingpreferenceviewmodel
-                              .preferedDistValueNotifier.value
-                              ?.add(obj);
+                              .preferedStateValueNotifier.value!
+                              .add(selected!);
+                          addingpreferenceviewmodel
+                              .filterPerferncesDistricts(index);
                         }
                         print(addingpreferenceviewmodel
-                            .preferedDistValueNotifier.value);
+                            .preferedStateValueNotifier.value);
                       });
                     },
                   );
@@ -83,6 +87,7 @@ class _SelectDistrictState extends State<SelectDistrict> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
+          addingpreferenceviewmodel.changePerfernceValues();
           Navigator.pop(context);
         },
       ),
