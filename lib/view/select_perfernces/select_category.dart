@@ -87,6 +87,7 @@ class _SelectCategoryState extends State<SelectCategory> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
+          addingpreferenceviewmodel.changePerfernceValues();
           Navigator.pop(context);
         },
       ),

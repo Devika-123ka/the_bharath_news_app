@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import '../../../common/constants/route_constant.dart';
-import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/image_constants.dart';
-import '../../../common/constants/string_constants.dart';
-import '../../../common/constants/text_styles.dart';
-import '../../../common/extenstions/string_extenstions.dart';
-import '../../../core/api_mixin.dart';
-import '../../../view_model/create_feed_viewmodel.dart';
-import '../../widget/appbar_widget.dart';
-import '../../widget/button.dart';
-import '../../widget/text_field.dart';
+import '../../common/constants/route_constant.dart';
+import '../../common/constants/app_colors.dart';
+import '../../common/constants/image_constants.dart';
+import '../../common/constants/string_constants.dart';
+import '../../common/constants/text_styles.dart';
+import '../../common/extenstions/string_extenstions.dart';
+import '../../core/api_mixin.dart';
+import '../../view_model/create_feed_viewmodel.dart';
+import '../widget/appbar_widget.dart';
+import '../widget/button.dart';
+import '../widget/text_field.dart';
 
 class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   const SelectNewsPreference({super.key});
@@ -35,14 +35,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                controller: TextEditingController(
-                  text: addingpreferenceviewmodel
-                          .preferedStateValueNotifier.value!.isNotEmpty
-                      ? addingpreferenceviewmodel
-                          .preferedStateValueNotifier.value!
-                          .join(', ')
-                      : '',
-                ),
+                controller: addingpreferenceviewmodel.statePerferenceValues,
                 context,
                 hinttext: StringConstants.selectState.t(context), onTap: () {
               Navigator.pushNamed(context, RouteList.selectStatePreference);
@@ -53,14 +46,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                controller: TextEditingController(
-                  text: addingpreferenceviewmodel
-                          .preferedDistValueNotifier.value!.isNotEmpty
-                      ? addingpreferenceviewmodel
-                          .preferedDistValueNotifier.value!
-                          .join(', ')
-                      : "",
-                ),
+                controller: addingpreferenceviewmodel.districtPerferenceValues,
                 context,
                 hinttext: StringConstants.selectDistricts.t(context),
                 onTap: () {
@@ -72,14 +58,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                controller: TextEditingController(
-                  text: addingpreferenceviewmodel
-                          .preferedCategoryValueNotifier.value!.isNotEmpty
-                      ? addingpreferenceviewmodel
-                          .preferedCategoryValueNotifier.value!
-                          .join(', ')
-                      : "",
-                ),
+                controller: addingpreferenceviewmodel.categoryPerferenceValues,
                 context,
                 hinttext: StringConstants.selectCategory.t(context), onTap: () {
               Navigator.pushNamed(context, RouteList.selectCategory);
