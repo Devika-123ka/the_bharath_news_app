@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import 'notification_component.dart';
 import '../../../view_model/notification_viewmodel.dart';
@@ -50,7 +49,6 @@ class NotificationScreen extends StatelessWidget with BaseContextHelpers {
                         message: objj.message ?? '',
                         content: objj.newsPost?.content ?? '',
                         likes: '${objj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
-                        timeImage: ImageConstants.clockpng,
                         gallery: objj.newsPost?.thumbNail ?? '',
                         placeHolder: '',
                         notification_update_time:

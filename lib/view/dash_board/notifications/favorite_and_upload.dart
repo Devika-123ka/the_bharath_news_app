@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 
 class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
@@ -8,12 +9,10 @@ class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
     super.key,
     required this.favoriteImage,
     required this.likes,
-    required this.timeImage,
     required this.notification_update_time,
   });
   final String favoriteImage;
   final String likes;
-  final String timeImage;
   final String notification_update_time;
   @override
   Widget build(BuildContext context) {
@@ -28,7 +27,7 @@ class FavoriteAndTime extends StatelessWidget with BaseContextHelpers {
         Text(likes),
         Spacer(),
         Image.asset(
-          timeImage,
+          ImageConstants.clockpng,
           height: getSize(context).height * 0.02,
           width: getSize(context).height * 0.02,
         ),

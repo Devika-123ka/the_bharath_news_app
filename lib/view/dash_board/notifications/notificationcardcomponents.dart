@@ -16,7 +16,6 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
       required this.writerName,
       required this.favoriteImage,
       required this.likes,
-      required this.timeImage,
       required this.gallery,
       this.placeHolder,
       required this.notification_update_time,
@@ -26,7 +25,6 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
   final String writerName;
   final String favoriteImage;
   final String likes;
-  final String timeImage;
   final String gallery;
   final String? placeHolder;
   final String notification_update_time;
@@ -113,7 +111,6 @@ class NotificationCard extends StatelessWidget with BaseContextHelpers {
                     FavoriteAndTime(
                       favoriteImage: favoriteImage,
                       likes: likes,
-                      timeImage: timeImage,
                       notification_update_time: notification_update_time,
                     ),
                     addVertical(10)
