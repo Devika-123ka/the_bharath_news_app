@@ -13,11 +13,15 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final int likeCount;
   final String shareUrl;
   final String time;
+  final String? imageurl;
+  final String ?title;
   const FeedLikeShareComponent(
       {super.key,
       required this.likeCount,
       required this.shareUrl,
-      required this.time});
+      required this.time,
+      this.imageurl,
+       this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +51,8 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                       link:Uri.parse("https://thebharat.com") ,
                       uriPrefix: "https://thebharat.page.link/rniX",
                       androidParameters: AndroidParameters(packageName:"com.thebharat.app",
-                      fallbackUrl:Uri.parse("https://play.google.com/store/apps/details?id=com.thebharat.app") ),
+                      fallbackUrl:Uri.parse("https://play.google.com/store/apps/details?id=com.thebharat.app")),
+                      socialMetaTagParameters: SocialMetaTagParameters(imageUrl:Uri.parse(imageurl??""),title: title??"",)
                       );
                     Uri link=await FirebaseDynamicLinks.instance.buildLink(dynamiclinkparms);
                    // print(link);
