@@ -1,3 +1,4 @@
+import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../common/constants/string_constants.dart';
@@ -41,8 +42,17 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
               rowWidget(ImageConstants.favoriteicon,
                   '$likeCount ${StringConstants.likess.t(context)}', context),
               InkWell(
-                  onTap: () {
-                    Share.share(shareUrl);
+                  onTap: ()async {
+                 final dynamiclinkparms= DynamicLinkParameters(
+                      link:Uri.parse("https://thebharat.com") ,
+                      uriPrefix: "https://thebharat.page.link/rniX",
+                      androidParameters: AndroidParameters(packageName:"com.thebharat.app",
+                      fallbackUrl:Uri.parse("https://play.google.com/store/apps/details?id=com.thebharat.app") ),
+                      );
+                    Uri link=await FirebaseDynamicLinks.instance.buildLink(dynamiclinkparms);
+                   // print(link);
+                    Share.share(link.toString());
+                 //   Share.share(shareUrl);
                   },
                   child: rowWidget(ImageConstants.share,
                       StringConstants.share.t(context), context)),
