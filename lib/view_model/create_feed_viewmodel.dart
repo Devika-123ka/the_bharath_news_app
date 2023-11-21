@@ -23,9 +23,9 @@ class CreateFeedViewModel extends ChangeNotifier {
     getAllCategories();
   }
   ValueNotifier<String?> feedTypeNotifier = ValueNotifier(null);
-  ValueNotifier<String?> statevalueNotifier = ValueNotifier(null);
-  ValueNotifier<String?> distvalueNotifier = ValueNotifier(null);
-  ValueNotifier<String?> categoryvalueNotifier = ValueNotifier(null);
+  ValueNotifier<List<String>?> statevalueNotifier = ValueNotifier([]);
+  ValueNotifier<List<String>?> distvalueNotifier = ValueNotifier([]);
+  ValueNotifier<List<String>?> categoryvalueNotifier = ValueNotifier([]);
   ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
   ValueNotifier<List<String>?> preferedStateValueNotifier = ValueNotifier([]);
   ValueNotifier<List<String>?> preferedDistValueNotifier = ValueNotifier([]);
@@ -35,6 +35,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   DateTime createdtime = DateTime.now();
   List<AddStatesResponse> statesData = [];
   List<String> districtData = [];
+  
   List<CategoryResponse> categoryData = [];
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
@@ -42,6 +43,9 @@ class CreateFeedViewModel extends ChangeNotifier {
   TextEditingController statePerferenceValues = TextEditingController();
   TextEditingController districtPerferenceValues = TextEditingController();
   TextEditingController categoryPerferenceValues = TextEditingController();
+   TextEditingController selectedStateValues = TextEditingController();
+  TextEditingController selectedDistrictValues = TextEditingController();
+  TextEditingController selecyedCategoryValues = TextEditingController();
   int _wordsNum = 0;
   int maximumwords = 20;
 
@@ -115,15 +119,19 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
-
-  void filterDistricts() {
+List<String> newsDistrictData= [];
+  void filterDistricts(int index) {
     statesData.where((element) {
-      if (element.state == statevalueNotifier.value) {
+      if (element.state == statevalueNotifier.value?[index]) {
         districtData = element.districts ?? [];
-        distvalueNotifier.value = null;
+        distvalueNotifier.value = [];
       }
       return true;
     }).toList();
+    if(newsDistrictData.contains(districtData)){
+      newsDistrictData.remove(districtData);
+    }
+    newsDistrictData.addAll(districtData);
     notifyListeners();
   }
 
@@ -132,10 +140,14 @@ class CreateFeedViewModel extends ChangeNotifier {
     statesData.where((element) {
       if (element.state == preferedStateValueNotifier.value?[index]) {
         districtData = element.districts ?? [];
+        print(districtData);
         preferedDistValueNotifier.value = [];
       }
       return true;
     }).toList();
+    if(multiDistrictData.contains(districtData)){
+      multiDistrictData.remove(districtData);
+    }
     multiDistrictData.addAll(districtData);
     notifyListeners();
   }
@@ -180,23 +192,26 @@ class CreateFeedViewModel extends ChangeNotifier {
         title: createFeedTitle.text,
         content: createFeedSubTitle.text,
         contentType: contentTypeNotifier.value,
-        stage: statevalueNotifier.value,
+        stage: statevalueNotifier.value!.join(', '),
         feedType: feedTypeNotifier.value,
-        category: categoryvalueNotifier.value,
+        category: categoryvalueNotifier.value!.join(', '),
         createdById: userId,
         thumbNail: feedPic,
         youTubeUrl: youtubeurl.text,
         publishedAt: '$createdtime',
         status: 'InActive',
-        district: distvalueNotifier.value));
+        district: distvalueNotifier.value!.join(', ')));
     if (result.status == 200) {
       print(result.message);
       print(result);
       Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);
       feedTypeNotifier.value = null;
-      statevalueNotifier.value = null;
-      distvalueNotifier.value = null;
-      categoryvalueNotifier.value = null;
+      statevalueNotifier.value = [];
+      distvalueNotifier.value = [];
+      categoryvalueNotifier.value = [];
+      selectedStateValues.clear();
+      selectedDistrictValues.clear();
+      selecyedCategoryValues.clear();
       createFeedTitle.text = '';
       createFeedSubTitle.text = '';
       contentTypeNotifier.value = null;
@@ -209,9 +224,9 @@ class CreateFeedViewModel extends ChangeNotifier {
   Future<void> addPreferences(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     final result = await createFeedRepository.addPreference(AddPreferenceEntity(
-      // category:,
-      // districts: ,
-      // state: ,
+      category: preferedStateValueNotifier.value!.join(','),
+      districts: preferedDistValueNotifier.value!.join(','),
+      state: preferedCategoryValueNotifier.value!.join(','),
       userId: userId,
     ));
     if (result.status == 200) {
@@ -229,6 +244,19 @@ class CreateFeedViewModel extends ChangeNotifier {
     categoryPerferenceValues.text =
         preferedCategoryValueNotifier.value!.isNotEmpty
             ? preferedCategoryValueNotifier.value!.join(',')
+            : '';
+    notifyListeners();
+  }
+   changeSelectedValues() {
+    selectedStateValues.text = statevalueNotifier.value!.isNotEmpty
+        ? statevalueNotifier.value!.join(',')
+        : '';
+   selectedDistrictValues.text = distvalueNotifier.value!.isNotEmpty
+        ? distvalueNotifier.value!.join(',')
+        : '';
+   selecyedCategoryValues.text =
+        categoryvalueNotifier.value!.isNotEmpty
+            ? categoryvalueNotifier.value!.join(',')
             : '';
     notifyListeners();
   }

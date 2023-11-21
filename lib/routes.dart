@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_news_multiselection/category_selection.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_news_multiselection/district_selection.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_news_multiselection/state_selection.dart';
 import 'view/select_perfernces/select_news_preference.dart';
 import 'view/dash_board/like/like_main_screen.dart';
 import 'view/faq_screen/faq_screen.dart';
@@ -60,6 +63,9 @@ class Routes {
       RouteList.selectStatePreference: (context) => SelectStatePreference(),
       RouteList.accountDeleteSuccessScreen: (context) =>
           AccountDeleteSuccessScreen(),
+       RouteList.stateSelection: (context) => StateSelection(),
+       RouteList.districtSelection: (context) => DistrictSelection(),
+       RouteList.categorySelection: (context) => CategorySelection(),
     };
   }
 }

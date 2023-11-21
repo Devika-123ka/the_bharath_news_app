@@ -37,5 +37,8 @@ class RouteList {
     static const String selectNewsPreference= '/selectNewsPreference';
     static const String selectStatePreference= '/selectStatePreference';
     static const String accountDeleteSuccessScreen='/accountDeleteSuccessScreen';
+    static const String stateSelection='/stateSelection';
+    static const String districtSelection='/districtSelection';
+    static const String categorySelection='/categorySelection';
 
 }
