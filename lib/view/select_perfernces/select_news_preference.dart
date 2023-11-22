@@ -21,7 +21,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
-        title: StringConstants.selectNewsPreference.t(context),
+        title: 'Change News Preference',
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -31,7 +31,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
           children: [
             addVertical(10),
             titleHeading(
-              StringConstants.selectRegional.t(context),
+              'Select State',
             ),
             addVertical(8),
             dropdown(

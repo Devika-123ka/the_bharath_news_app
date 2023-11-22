@@ -55,7 +55,7 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                           onTap: () => Navigator.pushNamed(
                               context, RouteList.selectNewsPreference),
                           child: Text(
-                            "Change State",
+                            "Change Preference",
                             style: TextStyles.body2(
                                 color: AppColors.menutextcolor),
                           )),
