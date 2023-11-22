@@ -17,7 +17,6 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
       required this.message,
       required this.content,
       required this.likes,
-      required this.timeImage,
       required this.gallery,
       this.placeHolder,
       this.yescount,
@@ -33,7 +32,6 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
   final String message;
   final String content;
   final String likes;
-  final String timeImage;
   final String gallery;
   final String? placeHolder;
   final int ?yescount;
@@ -133,7 +131,6 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               :  ismaybevote!=0 
                                   ? StringConstants.Maybe.t(context)
                                   :isnovote!=0 ? StringConstants.No.t(context):"NO VOTES",
-                              timeImage: timeImage,
                               notification_update_time: notification_update_time,
                               ),                  
                         addVertical(10)

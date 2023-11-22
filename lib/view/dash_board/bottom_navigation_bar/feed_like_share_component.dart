@@ -1,3 +1,4 @@
+import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -15,12 +16,16 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final String shareUrl;
   final String time;
   final String postId;
+  final String imageurl;
+  final String title;
   const FeedLikeShareComponent(
       {super.key,
       required this.likeCount,
       required this.shareUrl,
       required this.time,
       required this.postId});
+     required this.imageurl,
+      required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +51,19 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
               rowWidget(ImageConstants.favoriteicon,
                   '$likeCount ${StringConstants.likess.t(context)}', context),
               InkWell(
-                  onTap: () {
-                    Share.share(shareUrl);
+                  onTap: ()async {
+                 final dynamiclinkparms= DynamicLinkParameters(
+                      link:Uri.parse("https://thebharat.com") ,
+                      uriPrefix: "https://thebharat.page.link/rniX",
+                      androidParameters: AndroidParameters(packageName:"com.thebharat.app",
+                      fallbackUrl:Uri.parse("https://play.google.com/store/apps/details?id=com.thebharat.app")),
+                     socialMetaTagParameters: SocialMetaTagParameters(imageUrl:Uri.parse("https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg"),title: 'The Bharat',)
+                      );
+                 Uri link=await FirebaseDynamicLinks.instance.buildLink(dynamiclinkparms);
+                 // var link= await  FirebaseDynamicLinks.instance.buildShortLink(dynamiclinkparms);
+                   // print(link);
+                    Share.share(link.toString());
+                 //   Share.share(shareUrl);
                   },
                   child: rowWidget(ImageConstants.share,
                       StringConstants.share.t(context), context)),
@@ -83,8 +99,8 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             ],
           ),
         ),
-      ),
-    );
+      ),);
+    
   }
 
   Widget rowWidget(icon, String name, BuildContext context) {

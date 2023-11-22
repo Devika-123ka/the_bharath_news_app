@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import '../../../view_model/all_feeds_viewmodel.dart';
 import 'ads_screen.dart';
 import 'package:url_launcher/link.dart';
 import '../../../common/constants/app_colors.dart';
@@ -13,6 +15,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
@@ -43,7 +46,16 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                                 addImageUrl: e.thumbNail ?? '',
                               )),
                     )
-                  : FeedContent(newsData: e,))
+                  : GestureDetector(
+                      onHorizontalDragEnd: (details) {
+                        allFeedViewModel.getPostUserFeeds(e.user?.id ?? '');
+                        allFeedViewModel.getPostUserPolls(e.user?.id ?? '');
+                        allFeedViewModel.getPostUserProfile(e.user?.id ?? '');
+                        Navigator.pushNamed(context, RouteList.postUserProfileScreen);
+                      },
+                      child: FeedContent(
+                        newsData: e,
+                      )))
               .toList(),
         ),
       ),

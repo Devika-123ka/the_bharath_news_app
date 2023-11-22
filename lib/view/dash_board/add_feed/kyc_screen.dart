@@ -147,7 +147,7 @@ class KycScreen extends StatelessWidget
                   isfilled: true,
                   fillcolor: AppColors.white,
                   inputFormatters: [
-                    LengthLimitingTextInputFormatter(12),
+                    LengthLimitingTextInputFormatter(14),
                     FilteringTextInputFormatter.digitsOnly
                   ],
                   keyboardType: TextInputType.number,

@@ -18,6 +18,20 @@ class SelectDistrict extends StatefulWidget with BaseContextHelpers {
 }
 
 class _SelectDistrictState extends State<SelectDistrict> {
+  
+ /* void filterList(String query) {
+  if (query.isNotEmpty) {
+    setState(() {
+      final  filteredList = CreateFeedViewModel().multiDistrictData
+          .where((item) => item.toLowerCase().startsWith(query.toLowerCase()))
+          .toList();
+    });
+  } else {
+    setState(() {
+     final filteredList = List<String>.from(CreateFeedViewModel().multiDistrictData);
+    });
+  }
+}*/
   @override
   Widget build(BuildContext context) {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
@@ -37,6 +51,9 @@ class _SelectDistrictState extends State<SelectDistrict> {
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.search,
+             /* onChange: (value) {
+                filterList(value);
+              },*/
               prefixIcon: Icon(
                 Icons.search,
                 size: 30,

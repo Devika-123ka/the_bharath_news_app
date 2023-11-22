@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_news_multiselection/category_selection.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_news_multiselection/district_selection.dart';
+import 'package:the_bharat_news_app/view/dash_board/add_feed/create_news_multiselection/state_selection.dart';
+import 'view/dash_board/feed_screen/right_swipe_screens/post_user_pofile_screen.dart';
 import 'view/select_perfernces/select_news_preference.dart';
 import 'view/dash_board/like/like_main_screen.dart';
 import 'view/faq_screen/faq_screen.dart';
@@ -8,7 +12,7 @@ import 'view/search_screen/searchscreen.dart';
 import 'common/constants/route_constant.dart';
 import 'view/dash_board/add_feed/all_feed/created_feed_screen.dart';
 import 'view/dash_board/add_feed/all_feed/feed_creating_screen.dart';
-import 'view/dash_board/add_feed/all_feed/poll_creating_screen.dart';
+import 'view/dash_board/add_feed/all_feed/created_poll_screen.dart';
 import 'view/dash_board/add_feed/create_feed_login_screen.dart';
 import 'view/dash_board/add_feed/feed_creating_process/create_step1.dart';
 import 'view/dash_board/add_feed/feed_creating_process/create_step2.dart';
@@ -26,6 +30,7 @@ import 'view/select_perfernces/select_districts.dart';
 import 'view/select_perfernces/select_state_preference.dart';
 import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
+import 'view/widget/account_delete_component.dart';
 
 class Routes {
   static Map<String, WidgetBuilder> get routes {
@@ -57,6 +62,12 @@ class Routes {
       RouteList.selectNewsPreference: (context) => SelectNewsPreference(),
        RouteList.faqScreen: (context) => FaqScreen(),
       RouteList.selectStatePreference: (context) => SelectStatePreference(),
+      RouteList.accountDeleteSuccessScreen: (context) =>
+          AccountDeleteSuccessScreen(),
+       RouteList.stateSelection: (context) => StateSelection(),
+       RouteList.districtSelection: (context) => DistrictSelection(),
+       RouteList.categorySelection: (context) => CategorySelection(),
+      RouteList.postUserProfileScreen: (context) => PostUserProfileScreen(),
     };
   }
 }

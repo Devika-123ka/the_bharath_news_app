@@ -180,10 +180,12 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     ),
                   )
                 : FeedLikeShareComponent(
-                    time: Jiffy.parse(newsData.createdAt ?? '').fromNow(),
+                    time: '${Jiffy.parse(newsData.createdAt ?? '').H} hrs ago',
                     shareUrl: newsData.shareUrl ?? '',
                     likeCount: newsData.likeCount ?? 0,
                     postId: newsData.id??"",
+                    imageurl: newsData.thumbNail??'',
+                    title: newsData.title??'',
                   )
             : newsData.feedType == "Poll"
                 ? dashBoardViewModel.isBottomNavigationBarVisible
