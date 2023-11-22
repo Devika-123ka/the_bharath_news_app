@@ -34,4 +34,5 @@ class ApiConstants {
   static const String termsendpoint="user/getAppContentWithType";
   static const String feedViewEndPoint="news/createView";
   static const String searchNewsEndpoint="news/searchNews";
+  static const String accountDeleteEndPoint='user/accountDelete';
 }

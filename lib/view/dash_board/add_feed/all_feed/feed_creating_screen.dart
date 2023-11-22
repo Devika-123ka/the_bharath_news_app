@@ -36,7 +36,7 @@ class FeedCreatingScreen extends StatelessWidget with BaseContextHelpers {
          // Navigator.pushNamed(context, RouteList.faqScreen);
         // Navigator.pushNamed(context, RouteList.selectState);
          //Navigator.pushNamed(context, RouteList.selectStatePreference);
-        // Navigator.pushNamed(context, RouteList.selectNewsPreference);
+       // Navigator.pushNamed(context, RouteList.selectNewsPreference);
           },
           icon: Icon(
             Icons.edit_outlined,

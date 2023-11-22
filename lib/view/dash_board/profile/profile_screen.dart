@@ -292,6 +292,20 @@ class ProfileScreen extends StatelessWidget
                             logoutWidget(context);
                           }, Icons.logout, context),
                           addVertical(20),
+            
+                         InkWell(
+                          focusColor: Colors.transparent,
+                          onTap: () {
+                           Navigator.pushNamed(context, RouteList.accountDeleteSuccessScreen) ;
+                          },
+                           child: Align(
+                              alignment: Alignment.center,
+                               child: Text("Delete my account",
+                               style:TextStyles.body1(color:AppColors.border_color.withOpacity(0.7) ),
+                              ),
+                             ),
+                         ),
+                          addVertical(26),
                         ],
                       ),
                     ),

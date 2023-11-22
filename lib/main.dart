@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/view_model/terms_viewmodel.dart';
@@ -34,6 +35,12 @@ Future<void> main() async {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
       return true;
     };
+    final PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
+      final Uri? deepLink = data?.link;
+
+   if (deepLink != null) {
+  // Extract parameters (title, description, image URL) from the deepLink and use them as needed in your app.
+  }
   runApp(const MyApp());
 }
 

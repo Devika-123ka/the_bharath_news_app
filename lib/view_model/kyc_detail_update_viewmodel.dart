@@ -49,9 +49,9 @@ class KycDetailsUpdate extends ChangeNotifier {
       sucessAlertPopUp(context,
           title: StringConstants.kYCVerifiedSuccessfully.t(context),
           subtitle:
-              StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile,
+              StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
           richtext1: StringConstants.needhelpEmail.t(context),
-          richText2: StringConstants.helpthebharatnewsin.t(context), backNavigtion: () {
+          richText2: StringConstants.helpthebharatnewsinn.t(context), backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
       });
       getProfileDetails();

@@ -1,3 +1,4 @@
+import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../common/constants/string_constants.dart';
@@ -12,11 +13,15 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final int likeCount;
   final String shareUrl;
   final String time;
+  final String imageurl;
+  final String title;
   const FeedLikeShareComponent(
       {super.key,
       required this.likeCount,
       required this.shareUrl,
-      required this.time});
+      required this.time,
+     required this.imageurl,
+      required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -32,62 +37,75 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             borderRadius: BorderRadius.circular(25),
             color: AppColors.footerbgcolor),
         child: Padding(
-          padding: const EdgeInsets.only(right: 4,left: 20),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            rowWidget(ImageConstants.clockpng, time, context),
-            rowWidget(ImageConstants.favoriteicon,
-                '$likeCount ${StringConstants.likess.t(context)}', context),
-            InkWell(
-                onTap: () {
-                  Share.share(shareUrl);
-                },
-                child: rowWidget(ImageConstants.share,
-                    StringConstants.share.t(context), context)),
-            PopupMenuButton(
-                onSelected: (selecteditems) {
-                  if (selecteditems == 1) {
-                    reportPopUp(context);
-                  } else if (selecteditems == 2) {
-                    dontrecomendedPopUp(context,
-                        'We won’t recommend you NEWS and Videos from this channel again');
-                  }
-                  Navigator.pop(context);
-                },
-                itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-                      PopupMenuItem(
-                          child: InkWell(
-                        onTap: () {
-                          reportPopUp(context);
-                        },
-                        child: Text(
-                          StringConstants.report.t(context),
-                          style: TextStyles.body4(
-                              color: AppColors.menutextcolor),
-                        ),
-                      )),
-                      PopupMenuItem(
-                          child: InkWell(
-                        onTap: () {
-                          dontrecomendedPopUp(
-                              context,
-                              StringConstants
-                                  .weWontRecommendYouNEWSAndVideosFromThisChannelAgain
-                                  .t(context));
-                        },
-                        child: Text(
-                          StringConstants.dontRecommend.t(context),
-                          style: TextStyles.body4(
-                              color: AppColors.menutextcolor),
-                          textAlign: TextAlign.center,
-                        ),
-                      )),
-                    ])
-          ],
+          padding: const EdgeInsets.all(4.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              addHorizontal(5),
+              rowWidget(ImageConstants.clockpng, time, context),
+              rowWidget(ImageConstants.favoriteicon,
+                  '$likeCount ${StringConstants.likess.t(context)}', context),
+              InkWell(
+                  onTap: ()async {
+                 final dynamiclinkparms= DynamicLinkParameters(
+                      link:Uri.parse("https://thebharat.com") ,
+                      uriPrefix: "https://thebharat.page.link/rniX",
+                      androidParameters: AndroidParameters(packageName:"com.thebharat.app",
+                      fallbackUrl:Uri.parse("https://play.google.com/store/apps/details?id=com.thebharat.app")),
+                     socialMetaTagParameters: SocialMetaTagParameters(imageUrl:Uri.parse("https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg"),title: 'The Bharat',)
+                      );
+                 Uri link=await FirebaseDynamicLinks.instance.buildLink(dynamiclinkparms);
+                 // var link= await  FirebaseDynamicLinks.instance.buildShortLink(dynamiclinkparms);
+                   // print(link);
+                    Share.share(link.toString());
+                 //   Share.share(shareUrl);
+                  },
+                  child: rowWidget(ImageConstants.share,
+                      StringConstants.share.t(context), context)),
+              PopupMenuButton(
+                  onSelected: (selecteditems) {
+                    if (selecteditems == 1) {
+                      reportPopUp(context);
+                    } else if (selecteditems == 2) {
+                      dontrecomendedPopUp(context,
+                          'We won’t recommend you NEWS and Videos from this channel again');
+                    }
+                    Navigator.pop(context);
+                  },
+                  itemBuilder: (BuildContext context) => <PopupMenuEntry>[
+                        PopupMenuItem(
+                            child: InkWell(
+                          onTap: () {
+                            reportPopUp(context);
+                          },
+                          child: Text(
+                            StringConstants.report.t(context),
+                            style: TextStyles.body4(
+                                color: AppColors.menutextcolor),
+                          ),
+                        )),
+                        PopupMenuItem(
+                            child: InkWell(
+                          onTap: () {
+                            dontrecomendedPopUp(
+                                context,
+                                StringConstants
+                                    .weWontRecommendYouNEWSAndVideosFromThisChannelAgain
+                                    .t(context));
+                          },
+                          child: Text(
+                            StringConstants.dontRecommend.t(context),
+                            style: TextStyles.body4(
+                                color: AppColors.menutextcolor),
+                            textAlign: TextAlign.center,
+                          ),
+                        )),
+                      ])
+            ],
+          ),
         ),
-      ),)
-    );
+      ),);
+    
   }
 
   Widget rowWidget(icon, String name, BuildContext context) {

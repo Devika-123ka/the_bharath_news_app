@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
+import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/string_constants.dart';
+import '../../../../core/api_mixin.dart';
+import '../../../../view_model/create_feed_viewmodel.dart';
+import '../../../widget/appbar_widget.dart';
+import '../../../widget/bottom_navigation_bar_components.dart';
+import '../../../widget/text_field.dart';
+
+class DistrictSelection extends StatefulWidget with BaseContextHelpers {
+  const DistrictSelection({super.key});
+  @override
+  State<DistrictSelection> createState() {
+    return _DistrictSelectionState();
+  }
+}
+
+class _DistrictSelectionState extends State<DistrictSelection> {
+  
+ /* void filterList(String query) {
+  if (query.isNotEmpty) {
+    setState(() {
+      final  filteredList = CreateFeedViewModel().multiDistrictData
+          .where((item) => item.toLowerCase().startsWith(query.toLowerCase()))
+          .toList();
+    });
+  } else {
+    setState(() {
+     final filteredList = List<String>.from(CreateFeedViewModel().multiDistrictData);
+    });
+  }
+}*/
+  @override
+  Widget build(BuildContext context) {
+    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
+    return Scaffold(
+      backgroundColor: AppColors.app_bgcolor,
+      appBar: AppBarWidget(
+        title: StringConstants.selectDistricts.t(context),
+        
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        child: Column(
+          children: [
+            SizedBox(
+              height: 10,
+            ),
+            InputTextField(
+              titleColor: AppColors.app_text_color,
+              hintText: StringConstants.search,
+             /* onChange: (value) {
+                filterList(value);
+              },*/
+              prefixIcon: Icon(
+                Icons.search,
+                size: 30,
+                color: AppColors.searchcolor,
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: addingpreferenceviewmodel.newsDistrictData.length,
+                itemBuilder: (context,index,) {
+                  final obj = addingpreferenceviewmodel.newsDistrictData[index];
+                  final isselected = addingpreferenceviewmodel
+                      .distvalueNotifier.value?.contains(obj);
+                  return ListTile(
+                    title: Text(obj),
+                    trailing: isselected ?? false
+                        ? Icon(
+                            Icons.radio_button_on_outlined,
+                            color: AppColors.app_text_color,
+                          )
+                        : Icon(Icons.circle_outlined),
+                    onTap: () {
+                      setState(() {
+                        if (isselected??false) {
+                          addingpreferenceviewmodel
+                              .distvalueNotifier.value
+                              ?.remove(obj);
+                        } else {
+                          addingpreferenceviewmodel
+                              .distvalueNotifier.value
+                              ?.add(obj);
+                        }
+                        print(addingpreferenceviewmodel
+                            .distvalueNotifier.value);
+                      });
+                    },
+                  );
+                },
+              ),
+            )
+          ],
+        ),
+      ),
+      bottomNavigationBar: BottomNavigationButton(
+        text: StringConstants.save.t(context),
+        onPressed: () {
+          addingpreferenceviewmodel.changeSelectedValues();
+          Navigator.pop(context);
+        },
+      ),
+    );
+  }
+}

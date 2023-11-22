@@ -39,7 +39,7 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
               )
             ]),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.only(top: 16,left: 30,right: 30,bottom: 2),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -92,12 +92,13 @@ class UserVoteComponent extends StatelessWidget with BaseContextHelpers {
         children: [
           
           Text(icontext, style: TextStyles.body2(fontWeight: FontWeight.w500)),
-          addVertical(2),
+          addVertical(8),
           SvgPicture.asset(
             icon,
           ),
-          addVertical(2),
-          myVote == '' ? SizedBox(height: 18,) : Text(myVote,style: TextStyles.caption2(color: AppColors.app_text_color.withOpacity(0.5)),)
+          addVertical(4),
+          myVote == '' ? SizedBox(height: 18,) : Text(myVote,style: TextStyles.caption2(color: AppColors.app_text_color.withOpacity(0.5)),),
+          addVertical(2)
         ],
       ),
     );

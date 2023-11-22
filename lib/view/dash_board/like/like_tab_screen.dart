@@ -17,7 +17,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          toolbarHeight: 3,
+          toolbarHeight: 0.1,
           automaticallyImplyLeading: false,
           elevation: 0,
           bottom: TabBar(
