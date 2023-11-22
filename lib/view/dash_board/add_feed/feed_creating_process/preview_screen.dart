@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/link.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../widget/youtube_video_component.dart';
@@ -32,8 +33,35 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                           width: getSize(context).width * 0.8,
                           fit: BoxFit.cover,
                         )
-                      : youtubeFeedVideos(
-                          videoURL: viewModel.youtubeurl.text)),
+                      : Link(
+                          target: LinkTarget.defaultTarget,
+                          uri: Uri.parse(viewModel.youtubeurl.text),
+                          builder: (BuildContext context,
+                                  Future<void> Function()? followLink) =>
+                              InkWell(
+                                  splashColor: Colors.transparent,
+                                  highlightColor: Colors.transparent,
+                                  enableFeedback: false,
+                                  onTap: followLink,
+                                  child: youtubeFeedVideos(videoURL: viewModel.youtubeurl.text)),
+                        
+                        )
+                  // youtubeFeedVideos(
+                  //     videoURL: viewModel.youtubeurl.text)
+                  ),
+              /*
+                           Link(
+                      target: LinkTarget.defaultTarget,
+                      uri: Uri.parse(viewModel.youtubeurl.text),
+                      builder: (BuildContext context,
+                              Future<void> Function()? followLink) =>
+                          InkWell(
+                              splashColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              enableFeedback: false,
+                              onTap: followLink,
+                              ),
+                    )), */
               addVertical(30),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),

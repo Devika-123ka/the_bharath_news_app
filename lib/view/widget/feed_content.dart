@@ -183,6 +183,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     time: '${Jiffy.parse(newsData.createdAt ?? '').H} hrs ago',
                     shareUrl: newsData.shareUrl ?? '',
                     likeCount: newsData.likeCount ?? 0,
+                    postId: newsData.id??"",
                     imageurl: newsData.thumbNail??'',
                     title: newsData.title??'',
                   )

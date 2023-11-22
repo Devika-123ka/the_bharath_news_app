@@ -225,13 +225,15 @@ List<String> newsDistrictData= [];
   Future<void> addPreferences(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     final result = await createFeedRepository.addPreference(AddPreferenceEntity(
-      category: preferedStateValueNotifier.value!.join(','),
-      districts: preferedDistValueNotifier.value!.join(','),
-      state: preferedCategoryValueNotifier.value!.join(','),
+      category: categoryPerferenceValues.text,
+      districts: districtPerferenceValues.text,
+      state: statePerferenceValues.text,
       userId: userId,
     ));
     if (result.status == 200) {
-      print(result.message);
+     showSnackBarMessage(context,  result.message ?? "");
+      Navigator.pushNamedAndRemoveUntil(
+          context, RouteList.homeScreen, (route) => false);
     }
   }
 

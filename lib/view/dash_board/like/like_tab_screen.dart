@@ -29,7 +29,7 @@ class LikeScreen extends StatelessWidget with BaseContextHelpers {
             unselectedLabelColor:
                       AppColors.app_text_color.withOpacity(0.6),
                   unselectedLabelStyle: TextStyles.body2(),
-            labelStyle: TextStyles.body1(),
+            labelStyle: TextStyles.body3(),
             tabs: [
               Tab(
                 text: (StringConstants.liked.t(context)),
