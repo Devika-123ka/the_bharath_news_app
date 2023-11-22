@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:the_bharat_news_app/models/Entity/account_delete_entity.dart';
 import '../common/constants/string_constants.dart';
@@ -27,7 +28,7 @@ class ProfileViewModel extends ChangeNotifier {
   List<XFile> coverImgList = [];
   String? profilePic;
   String? coverPic;
-  String ?kyc;
+  String? kyc;
   bool isFormProfile = false;
   ProfileViewModel() {
     getProfileDetails();
@@ -46,7 +47,9 @@ class ProfileViewModel extends ChangeNotifier {
         isCoverImg
             ? coverImgList.add(selectedImages)
             : imageFileList.add(selectedImages);
+
         notifyListeners();
+        cropFile(File(selectedImages.path));
       } else {}
     } catch (e) {}
   }
@@ -103,7 +106,6 @@ class ProfileViewModel extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
 
     if (result.status == 200) {
-
       emailController.text = result.response?.email ?? "";
       nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
@@ -113,10 +115,82 @@ class ProfileViewModel extends ChangeNotifier {
           : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
       coverPic = result.response?.coverImage ?? '';
-      kyc=result.response?.kycStatus??'';
+      kyc = result.response?.kycStatus ?? '';
     }
     notifyListeners();
   }
+
+
+  // File? _imageFile;
+
+  // File? get imageFile => _imageFile;
+
+  // void setImageFile(File? imageFile) {
+  //   _imageFile = imageFile;
+  //   notifyListeners();
+  // }
+
+  cropFile(File fileimg) async {
+    if(fileimg != null){
+     final cropimg= await ImageCropper().cropImage(sourcePath: fileimg.path);
+      aspectRatioPresets:
+    [
+      CropAspectRatioPreset.square,
+      CropAspectRatioPreset.ratio3x2,
+      CropAspectRatioPreset.original,
+      CropAspectRatioPreset.ratio4x3,
+      CropAspectRatioPreset.ratio16x9
+    ];
+    uiSettings:
+    [
+      AndroidUiSettings(
+          toolbarTitle: 'Cropper',
+          toolbarColor: Colors.deepOrange,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.original,
+          lockAspectRatio: false),
+      IOSUiSettings(
+        title: 'Cropper',
+      ),
+    ];
+    if(cropimg!= null){
+      
+      fileimg= File(cropimg.path);
+      print("CropImg........${cropimg.path}");
+      print("file......................$fileimg");
+    }else{
+      print("jjjdjldjfdvvsdkdjisdjidjikj");
+       notifyListeners();
+    }
+    notifyListeners();
+    }
+  //   final croppedfile =
+  //       await ImageCropper().cropImage(sourcePath: fileimg.path);
+  //   aspectRatioPresets:
+  //   [
+  //     CropAspectRatioPreset.square,
+  //     CropAspectRatioPreset.ratio3x2,
+  //     CropAspectRatioPreset.original,
+  //     CropAspectRatioPreset.ratio4x3,
+  //     CropAspectRatioPreset.ratio16x9
+  //   ];
+  //   uiSettings:
+  //   [
+  //     AndroidUiSettings(
+  //         toolbarTitle: 'Cropper',
+  //         toolbarColor: Colors.deepOrange,
+  //         toolbarWidgetColor: Colors.white,
+  //         initAspectRatio: CropAspectRatioPreset.original,
+  //         lockAspectRatio: false),
+  //     IOSUiSettings(
+  //       title: 'Cropper',
+  //     ),
+  //   ];
+  //   if(croppedfile!= null){
+  //     fileimg= File(croppedfile.path);
+  //   }
+  //   notifyListeners();
+   }
    Future<void> accountDeletee(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);

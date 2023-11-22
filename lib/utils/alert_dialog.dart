@@ -31,7 +31,7 @@ alertPopup(BuildContext context, String message) {
 //       gravity: ToastGravity.TOP);
 // }
 
-dontrecomendedPopUp(BuildContext context, String message) {
+dontrecomendedPopUp(BuildContext context, String message,Function()? onpress) {
   return showDialog(
       context: context,
       builder: (_) {
@@ -46,9 +46,7 @@ dontrecomendedPopUp(BuildContext context, String message) {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     TextButton(
-                        onPressed: () async {
-                          //  Navigator.pop(context);
-                        },
+                        onPressed: onpress,
                         child: Text(
                           StringConstants.yess.t(context),
                           style: TextStyles.body2(color: AppColors.blue),
