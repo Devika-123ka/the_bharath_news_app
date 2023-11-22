@@ -33,6 +33,7 @@ class CreateFeedViewModel extends ChangeNotifier {
       ValueNotifier([]);
   String? selectedState;
   DateTime createdtime = DateTime.now();
+  bool isChangePreference = false;
   List<AddStatesResponse> statesData = [];
   List<String> districtData = [];
   List<CategoryResponse> categoryData = [];

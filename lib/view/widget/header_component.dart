@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:the_bharat_news_app/common/constants/image_constants.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import 'package:provider/provider.dart';
+
+import '../../common/constants/image_constants.dart';
+import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
+import '../../view_model/create_feed_viewmodel.dart';
 
 class HeaderComponent extends StatelessWidget with BaseContextHelpers {
   final String prfPic;
@@ -57,8 +60,13 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                 color: AppColors.white,
                 itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                       PopupMenuItem(
-                          onTap: () => Navigator.pushNamed(
-                              context, RouteList.selectNewsPreference),
+                          onTap: () {
+                            Provider.of<CreateFeedViewModel>(context,
+                                    listen: false)
+                                .isChangePreference = true;
+                            Navigator.pushNamed(
+                                context, RouteList.selectNewsPreference);
+                          },
                           child: Text(
                             "Change State",
                             style: TextStyles.body2(
