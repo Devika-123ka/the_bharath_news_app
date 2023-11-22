@@ -133,16 +133,20 @@ class KycScreen extends StatelessWidget
                             },
                   validator: (value) {
                     if (value!.isEmpty) {
-                      String errortext = StringConstants
+                      // String errortext = StringConstants
+                      //     .pleaseenteryourAadharNumber
+                      //     .t(context);
+                      return StringConstants
                           .pleaseenteryourAadharNumber
                           .t(context);
-                      return errortext;
                     } else if (RegExp(
                             r'^[2-9]{1}[0-9]{3}\\s[0-9]{4}\\s[0-9]{4}$')
                         .hasMatch(value)) {
                       return null;
+                    } else{
+                       return StringConstants.enterVaildAadharNumber.t(context);
                     }
-                    return StringConstants.enterVaildAadharNumber.t(context);
+                   
                   },
                   isfilled: true,
                   fillcolor: AppColors.white,

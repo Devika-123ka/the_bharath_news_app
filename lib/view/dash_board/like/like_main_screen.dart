@@ -22,7 +22,7 @@ class AllLikedScreen extends StatelessWidget with BaseContextHelpers{
               style: TextStyles.subtitle(),
             ),
           ),
-          automaticallyImplyLeading: false,
+         
       ),
       body:LikeScreen() ,
     );
