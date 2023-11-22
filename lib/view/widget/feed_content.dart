@@ -180,7 +180,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     ),
                   )
                 : FeedLikeShareComponent(
-                    time: Jiffy.parse(newsData.createdAt ?? '').fromNow(),
+                    time: '${Jiffy.parse(newsData.createdAt ?? '').H} hrs ago',
                     shareUrl: newsData.shareUrl ?? '',
                     likeCount: newsData.likeCount ?? 0,
                     imageurl: newsData.thumbNail??'',

@@ -17,7 +17,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   const SelectNewsPreference({super.key});
   @override
   Widget build(BuildContext context) {
-    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
+    final addingPreferenceViewModel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
@@ -35,7 +35,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                controller: addingpreferenceviewmodel.statePerferenceValues,
+                controller: addingPreferenceViewModel.statePerferenceValues,
                 context,
                 hinttext: StringConstants.selectState.t(context), onTap: () {
               Navigator.pushNamed(context, RouteList.selectStatePreference);
@@ -46,7 +46,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                controller: addingpreferenceviewmodel.districtPerferenceValues,
+                controller: addingPreferenceViewModel.districtPerferenceValues,
                 context,
                 hinttext: StringConstants.selectDistricts.t(context),
                 onTap: () {
@@ -58,7 +58,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
             ),
             addVertical(8),
             dropdown(
-                controller: addingpreferenceviewmodel.categoryPerferenceValues,
+                controller: addingPreferenceViewModel.categoryPerferenceValues,
                 context,
                 hinttext: StringConstants.selectCategory.t(context), onTap: () {
               Navigator.pushNamed(context, RouteList.selectCategory);
@@ -68,7 +68,9 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               child: Button(
                 width: getSize(context).width * 0.6,
                 buttonHeight: getSize(context).height * 0.06,
-                text: StringConstants.getStarted.t(context),
+                text: addingPreferenceViewModel.isChangePreference
+                    ? StringConstants.apply.t(context)
+                    : StringConstants.getStarted.t(context),
                 onPressed: () {},
               ),
             ),

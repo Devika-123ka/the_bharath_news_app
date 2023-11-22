@@ -104,8 +104,8 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             ],
           ),
         ),
-      ),
-    );
+      ),);
+    
   }
 
   Widget rowWidget(icon, String name, BuildContext context) {

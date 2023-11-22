@@ -88,7 +88,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                             final obj =
                                 allFeedViewModel.pollsActiveList[index];
                             return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 7),
+                              padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 7),
                               child: PollsAciveComponent(
                                   notificationTitle: obj.title ?? '',
                                   writerName:

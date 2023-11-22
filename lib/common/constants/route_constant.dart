@@ -40,5 +40,6 @@ class RouteList {
     static const String stateSelection='/stateSelection';
     static const String districtSelection='/districtSelection';
     static const String categorySelection='/categorySelection';
+    static const String postUserProfileScreen = '/postUserProfileScreen';
 
 }
