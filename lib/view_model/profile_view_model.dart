@@ -154,10 +154,13 @@ class ProfileViewModel extends ChangeNotifier {
       ),
     ];
     if(cropimg!= null){
+      
       fileimg= File(cropimg.path);
-      print("pick......................$fileimg");
+      print("CropImg........${cropimg.path}");
+      print("file......................$fileimg");
     }else{
       print("jjjdjldjfdvvsdkdjisdjidjikj");
+       notifyListeners();
     }
     notifyListeners();
     }
