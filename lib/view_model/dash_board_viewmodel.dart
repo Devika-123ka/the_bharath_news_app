@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../common/constants/route_constant.dart';
 import '../models/Entity/feed_view_entity.dart';
 import '../models/Entity/news_search_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
@@ -26,6 +25,7 @@ class DashBoardViewModel extends ChangeNotifier {
   int get fetchCurrentScreenIndex => screenIndex;
   TextEditingController searchController = TextEditingController();
   List<NewsResponse> newsData = [];
+  List<NewsResponse> searchData = [];
   NewsResponse? currentFeed;
   List<String> readTheNewsFeeds = [];
   DashBoardViewModel() {
@@ -98,7 +98,7 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   Future<void> getAllFeeds() async {
-      readTheNewsFeeds.clear();
+    readTheNewsFeeds.clear();
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository.allNewsList(
         AllNewsEntity(page: '1', size: '200', createdById: userId));
@@ -148,13 +148,13 @@ class DashBoardViewModel extends ChangeNotifier {
       readTheNewsFeeds.add(postId ?? '');
       await feedRepository
           .feedView(FeedViewEntity(createdById: userId, postId: postId));
-          print('readTheNewsFeeds......................$readTheNewsFeeds');
+      print('readTheNewsFeeds......................$readTheNewsFeeds');
     } else {
       print('isRead.........................');
     }
   }
 
-  Future<void> searchNewList(BuildContext context) async {
+  Future<void> searchNewsList(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
     final result = await feedRepository.searchNews(NewsSearchEntity(
@@ -164,11 +164,12 @@ class DashBoardViewModel extends ChangeNotifier {
         createdById: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      newsData.clear();
-      Navigator.pushNamedAndRemoveUntil(
-          context, RouteList.homeScreen, (route) => false);
-      screenIndex = 2;
-      newsData = result.response ?? [];
+      //  newsData.clear();
+      // Navigator.pushNamedAndRemoveUntil(
+      //     context, RouteList.homeScreen, (route) => false);
+      // screenIndex = 2;
+      searchData = result.response ?? [];
+      // newsData = result.response ?? [];
     }
     notifyListeners();
   }

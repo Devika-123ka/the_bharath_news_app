@@ -5,7 +5,7 @@ import '../../../../common/constants/string_constants.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../core/api_mixin.dart';
 import 'created_feed_screen.dart';
-import 'poll_creating_screen.dart';
+import 'created_poll_screen.dart';
 
 class FeedAndPollCreateScreen extends StatelessWidget with BaseContextHelpers {
   const FeedAndPollCreateScreen({super.key});
