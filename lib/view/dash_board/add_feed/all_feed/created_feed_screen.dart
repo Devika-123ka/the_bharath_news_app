@@ -84,7 +84,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           final obj =
                               allFeedViewModel.feedNewsActiveList[index];
                           return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 7),
+                            padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 7),
                             child: ActiveFeedComponent(
                                 notificationTitle: 
                                 obj.title ?? '',

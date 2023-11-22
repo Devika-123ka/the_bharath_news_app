@@ -24,12 +24,17 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
             CircleAvatar(
               radius: 18,
               child: ClipOval(
-                  child:prfPic.isEmpty?SvgPicture.asset(ImageConstants.emptyuser,fit: BoxFit.cover,width: double.infinity,):
-                   Image.network(
-                prfPic,
-                fit: BoxFit.cover,
-                width: double.infinity,
-              )),
+                  child: prfPic.isEmpty
+                      ? SvgPicture.asset(
+                          ImageConstants.emptyuser,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                        )
+                      : Image.network(
+                          prfPic,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                        )),
             ),
             addHorizontal(8),
             Text(
