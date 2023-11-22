@@ -19,45 +19,53 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
-        body: PageView(
-          onPageChanged: (value) {
-            final feed = _dashBoardViewModel.newsData[value];
-            Provider.of<ReportViewModel>(context, listen: false).postId =
-                feed.id;
-            _dashBoardViewModel.currentFeed = feed;
-            _dashBoardViewModel.readTheNews(feed.id);
-            _dashBoardViewModel.voteNowUpdate(false);
-            // call the viewd post api
-          },
-          scrollDirection: Axis.vertical,
-          children: _dashBoardViewModel.newsData
-              .map((e) => e.feedType == "Ads"
-                  ? Link(
-                      target: LinkTarget.defaultTarget,
-                      uri: Uri.parse(e.youTubeUrl ?? ""),
-                      builder: (BuildContext context,
-                              Future<void> Function()? followLink) =>
-                          InkWell(
-                              splashColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              enableFeedback: false,
-                              onTap: followLink,
-                              child: AdsScreen(
-                                addImageUrl: e.thumbNail ?? '',
-                              )),
-                    )
-                  : GestureDetector(
-                      onHorizontalDragEnd: (details) {
-                        allFeedViewModel.getPostUserFeeds(e.user?.id ?? '');
-                        allFeedViewModel.getPostUserPolls(e.user?.id ?? '');
-                        allFeedViewModel.getPostUserProfile(e.user?.id ?? '');
-                        Navigator.pushNamed(context, RouteList.postUserProfileScreen);
-                      },
-                      child: FeedContent(
-                        newsData: e,
-                      )))
-              .toList(),
-        ),
+        body: _dashBoardViewModel.newsData.isEmpty
+            ? Center(
+                child: Text('No feed or polls'),
+              )
+            : PageView(
+                onPageChanged: (value) {
+                  final feed = _dashBoardViewModel.newsData[value];
+                  Provider.of<ReportViewModel>(context, listen: false).postId =
+                      feed.id;
+                  _dashBoardViewModel.currentFeed = feed;
+                  _dashBoardViewModel.readTheNews(feed.id);
+                  _dashBoardViewModel.voteNowUpdate(false);
+                  // call the viewd post api
+                },
+                scrollDirection: Axis.vertical,
+                children: _dashBoardViewModel.newsData
+                    .map((e) => e.feedType == "Ads"
+                        ? Link(
+                            target: LinkTarget.defaultTarget,
+                            uri: Uri.parse(e.youTubeUrl ?? ""),
+                            builder: (BuildContext context,
+                                    Future<void> Function()? followLink) =>
+                                InkWell(
+                                    splashColor: Colors.transparent,
+                                    highlightColor: Colors.transparent,
+                                    enableFeedback: false,
+                                    onTap: followLink,
+                                    child: AdsScreen(
+                                      addImageUrl: e.thumbNail ?? '',
+                                    )),
+                          )
+                        : GestureDetector(
+                            onHorizontalDragEnd: (details) {
+                              allFeedViewModel
+                                  .getPostUserFeeds(e.user?.id ?? '');
+                              allFeedViewModel
+                                  .getPostUserPolls(e.user?.id ?? '');
+                              allFeedViewModel
+                                  .getPostUserProfile(e.user?.id ?? '');
+                              Navigator.pushNamed(
+                                  context, RouteList.postUserProfileScreen);
+                            },
+                            child: FeedContent(
+                              newsData: e,
+                            )))
+                    .toList(),
+              ),
       ),
     );
   }

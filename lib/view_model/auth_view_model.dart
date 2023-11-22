@@ -53,7 +53,7 @@ class AuthViewModel with ChangeNotifier {
       phonenoController.clear();
      showSnackBarMessage(context,  result.message ?? "");
       Navigator.pushNamedAndRemoveUntil(
-          context, RouteList.homeScreen, (route) => false);
+          context, RouteList.selectNewsPreference, (route) => false);
       await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');
       await LocalStorage.setUserId(result.response?.id ?? '');
       FirebaseMessaging.instance.subscribeToTopic(result.response?.id ?? '');
