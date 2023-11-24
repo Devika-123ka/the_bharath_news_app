@@ -86,8 +86,6 @@ class _StateSelectionState extends State<StateSelection> {
                           addingpreferenceviewmodel
                               .statevalueNotifier.value!
                               .add(selected!);
-                          addingpreferenceviewmodel
-                              .filterDistricts(index);
                         }
                         print(addingpreferenceviewmodel
                             .statevalueNotifier.value);
