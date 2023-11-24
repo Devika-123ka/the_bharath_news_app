@@ -26,6 +26,8 @@ class ApiConstants {
   static const String addFeedEndPoint = "news/postAdding";
   static const String notificationEndPoint =
       'notifications/getAllNotifications';
+  static const String notificationcountEndPoint="notifications/getNotificationsCount";
+  static const String notificationUpdateEndpoint="notifications/statusUpdate";   
   static const String reportEndpoint = "reports/reportsAdding";
   static const String getFollowedEndPoint = "news/getMyFollwers";
   static const String getMyPollsEndPoint = "news/getMyPolls";
