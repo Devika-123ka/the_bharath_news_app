@@ -153,7 +153,7 @@ class DashBoardViewModel extends ChangeNotifier {
       print('isRead.........................');
     }
   }
-
+bool isSearch = false;
   Future<void> searchNewsList(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
@@ -164,12 +164,8 @@ class DashBoardViewModel extends ChangeNotifier {
         createdById: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      //  newsData.clear();
-      // Navigator.pushNamedAndRemoveUntil(
-      //     context, RouteList.homeScreen, (route) => false);
-      // screenIndex = 2;
+      isSearch = true;
       searchData = result.response ?? [];
-      // newsData = result.response ?? [];
     }
     notifyListeners();
   }

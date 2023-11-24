@@ -137,19 +137,21 @@ List<String> newsDistrictData= [];
   }
 
   List<String> multiDistrictData = [];
-  void filterPerferncesDistricts(int index) {
+  void filterPerferncesDistricts() {
     statesData.where((element) {
-      if (element.state == preferedStateValueNotifier.value?[index]) {
+      if (element.state == preferedStateValueNotifier.value?.map((e) => e)) {
         districtData = element.districts ?? [];
+        multiDistrictData = element.districts ?? [];
         print(districtData);
+        print('districtdate...............$multiDistrictData');
         preferedDistValueNotifier.value = [];
       }
       return true;
     }).toList();
-    if(multiDistrictData.contains(districtData)){
-      multiDistrictData.remove(districtData);
-    }
-    multiDistrictData.addAll(districtData);
+    // if(multiDistrictData.contains(districtData)){
+    //   multiDistrictData.remove(districtData);
+    // }
+    // multiDistrictData.addAll(districtData);
     notifyListeners();
   }
 

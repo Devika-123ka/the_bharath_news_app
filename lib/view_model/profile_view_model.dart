@@ -120,7 +120,6 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-
   // File? _imageFile;
 
   // File? get imageFile => _imageFile;
@@ -131,67 +130,65 @@ class ProfileViewModel extends ChangeNotifier {
   // }
 
   cropFile(File fileimg) async {
-    if(fileimg != null){
-     final cropimg= await ImageCropper().cropImage(sourcePath: fileimg.path);
-      aspectRatioPresets:
-    [
-      CropAspectRatioPreset.square,
-      CropAspectRatioPreset.ratio3x2,
-      CropAspectRatioPreset.original,
-      CropAspectRatioPreset.ratio4x3,
-      CropAspectRatioPreset.ratio16x9
-    ];
-    uiSettings:
-    [
-      AndroidUiSettings(
-          toolbarTitle: 'Cropper',
-          toolbarColor: Colors.deepOrange,
-          toolbarWidgetColor: Colors.white,
-          initAspectRatio: CropAspectRatioPreset.original,
-          lockAspectRatio: false),
-      IOSUiSettings(
-        title: 'Cropper',
-      ),
-    ];
-    if(cropimg!= null){
-      
-      fileimg= File(cropimg.path);
-      print("CropImg........${cropimg.path}");
-      print("file......................$fileimg");
-    }else{
-      print("jjjdjldjfdvvsdkdjisdjidjikj");
-       notifyListeners();
+    if (fileimg != null) {
+      final cropimg = await ImageCropper().cropImage(sourcePath: fileimg.path);
+      [
+        CropAspectRatioPreset.square,
+        CropAspectRatioPreset.ratio3x2,
+        CropAspectRatioPreset.original,
+        CropAspectRatioPreset.ratio4x3,
+        CropAspectRatioPreset.ratio16x9
+      ];
+      [
+        AndroidUiSettings(
+            toolbarTitle: 'Cropper',
+            toolbarColor: Colors.deepOrange,
+            toolbarWidgetColor: Colors.white,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false),
+        IOSUiSettings(
+          title: 'Cropper',
+        ),
+      ];
+      if (cropimg != null) {
+        fileimg = File(cropimg.path);
+        print("CropImg........${cropimg.path}");
+        print("file......................$fileimg");
+      } else {
+        print("jjjdjldjfdvvsdkdjisdjidjikj");
+        notifyListeners();
+      }
+      notifyListeners();
     }
-    notifyListeners();
-    }
-  //   final croppedfile =
-  //       await ImageCropper().cropImage(sourcePath: fileimg.path);
-  //   aspectRatioPresets:
-  //   [
-  //     CropAspectRatioPreset.square,
-  //     CropAspectRatioPreset.ratio3x2,
-  //     CropAspectRatioPreset.original,
-  //     CropAspectRatioPreset.ratio4x3,
-  //     CropAspectRatioPreset.ratio16x9
-  //   ];
-  //   uiSettings:
-  //   [
-  //     AndroidUiSettings(
-  //         toolbarTitle: 'Cropper',
-  //         toolbarColor: Colors.deepOrange,
-  //         toolbarWidgetColor: Colors.white,
-  //         initAspectRatio: CropAspectRatioPreset.original,
-  //         lockAspectRatio: false),
-  //     IOSUiSettings(
-  //       title: 'Cropper',
-  //     ),
-  //   ];
-  //   if(croppedfile!= null){
-  //     fileimg= File(croppedfile.path);
-  //   }
-  //   notifyListeners();
-   }
-   Future<void> accountDeletee(BuildContext context) async {
+    //   final croppedfile =
+    //       await ImageCropper().cropImage(sourcePath: fileimg.path);
+    //   aspectRatioPresets:
+    //   [
+    //     CropAspectRatioPreset.square,
+    //     CropAspectRatioPreset.ratio3x2,
+    //     CropAspectRatioPreset.original,
+    //     CropAspectRatioPreset.ratio4x3,
+    //     CropAspectRatioPreset.ratio16x9
+    //   ];
+    //   uiSettings:
+    //   [
+    //     AndroidUiSettings(
+    //         toolbarTitle: 'Cropper',
+    //         toolbarColor: Colors.deepOrange,
+    //         toolbarWidgetColor: Colors.white,
+    //         initAspectRatio: CropAspectRatioPreset.original,
+    //         lockAspectRatio: false),
+    //     IOSUiSettings(
+    //       title: 'Cropper',
+    //     ),
+    //   ];
+    //   if(croppedfile!= null){
+    //     fileimg= File(croppedfile.path);
+    //   }
+    //   notifyListeners();
+  }
+
+  Future<void> accountDeletee(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
     final result = await profileRepository.accountDelete(AccountDeleteEntity(
@@ -208,5 +205,4 @@ class ProfileViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
-
 }

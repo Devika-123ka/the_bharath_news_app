@@ -36,6 +36,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
   final String? initialValue;
   final Function()? onTap;
   final Function(String?)? onSubmitted;
+  final TextInputAction? textInputAction;
   const InputTextField(
       {Key? key,
       this.label,
@@ -68,7 +69,8 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       this.initialValue,
       this.canRequestFocus,
       this.onTap,
-      this.onSubmitted});
+      this.onSubmitted,
+      this.textInputAction});
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +79,7 @@ class InputTextField extends StatelessWidget with BaseContextHelpers {
       canRequestFocus: canRequestFocus ?? true,
       initialValue: initialValue,
       onChanged: onChange,
+      textInputAction: textInputAction,
       onTap: onTap,
       onFieldSubmitted: onSubmitted,
       style: TextStyles.body3(
