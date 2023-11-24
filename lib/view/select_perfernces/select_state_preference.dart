@@ -18,7 +18,7 @@ class SelectStatePreference extends StatefulWidget with BaseContextHelpers {
 }
 
 class _SelectStatePreferenceState extends State<SelectStatePreference> {
- /* void filterList(String query) {
+  /* void filterList(String query) {
   if (query.isNotEmpty) {
     setState(() {
       final  filteredList = CreateFeedViewModel().statesData
@@ -38,7 +38,6 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectState.t(context),
-        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -62,7 +61,7 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.statesData.length,
-                itemBuilder: (context,index,) {
+                itemBuilder: (context,index) {
                   final obj = addingpreferenceviewmodel.statesData[index];
                   final selected = obj.state;
                   final isselected = addingpreferenceviewmodel
@@ -86,8 +85,6 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
                           addingpreferenceviewmodel
                               .preferedStateValueNotifier.value!
                               .add(selected!);
-                          addingpreferenceviewmodel
-                              .filterPerferncesDistricts(index);
                         }
                         print(addingpreferenceviewmodel
                             .preferedStateValueNotifier.value);
@@ -103,6 +100,7 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
+          addingpreferenceviewmodel.filterPerferncesDistricts();
           addingpreferenceviewmodel.changePerfernceValues();
           Navigator.pop(context);
         },

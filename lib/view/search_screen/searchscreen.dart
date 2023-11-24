@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
+
+import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/string_constants.dart';
@@ -19,7 +21,15 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(title: StringConstants.searchNEWS.t(context)),
+      appBar: AppBarWidget(
+        title: StringConstants.searchNEWS.t(context),
+        onTap: () {
+          Navigator.pop(context);
+          _dashBoardViewModel.isSearch = false;
+          _dashBoardViewModel.searchData.clear();
+          _dashBoardViewModel.searchController.clear();
+        },
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
@@ -29,7 +39,8 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
               isfilled: true,
               controller: _dashBoardViewModel.searchController,
               fillcolor: AppColors.white,
-              keyboardType: TextInputType.name,
+              // keyboardType: TextInputType.text,
+              textInputAction: TextInputAction.search,
               hintText: StringConstants.search.t(context),
               hintstyle: TextStyles.body2(
                   color: AppColors.app_text_color.withOpacity(0.6)),
@@ -53,35 +64,45 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
               },
             ),
             addVertical(20),
-            _dashBoardViewModel.searchData.isEmpty
-                ? Center(
-                    child: Text('No search result'),
-                  )
-                : Expanded(
-                    child: ListView.builder(
-                    itemCount: _dashBoardViewModel.searchData.length,
-                    itemBuilder: (context, index) {
-                      final obj = _dashBoardViewModel.searchData[index];
-                      return obj.feedType == 'Ads'
-                          ? SizedBox()
-                          : Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 7),
-                              child: NotificationCard(
-                                  notificationTitle: obj.title ?? "",
-                                  writerName: obj.user?.displayName ?? "",
-                                  favoriteImage: ImageConstants.like,
-                                  likes:
-                                      '${obj.likeCount} ${StringConstants.likess.t(context)}',
-                                  gallery: obj.thumbNail ?? "",
-                                  placeHolder: '',
-                                  bottomLiftRadius: Radius.circular(20),
-                                  bottomRightRadius: Radius.circular(20),
-                                  notification_update_time:
-                                      Jiffy.parse(obj.updatedAt ?? '')
-                                          .fromNow()),
-                            );
-                    },
-                  ))
+            _dashBoardViewModel.isSearch
+                ? _dashBoardViewModel.searchData.isEmpty
+                    ? Center(
+                        child: Text('No search result'),
+                      )
+                    : Expanded(
+                        child: ListView.builder(
+                        itemCount: _dashBoardViewModel.searchData.length,
+                        itemBuilder: (context, index) {
+                          final obj = _dashBoardViewModel.searchData[index];
+                          return obj.feedType == 'Ads'
+                              ? SizedBox()
+                              : InkWell(
+                                  onTap: () {
+                                    _dashBoardViewModel.selectedIndex = index;
+                                    Navigator.pushNamed(
+                                        context, RouteList.searchListScreen);
+                                  },
+                                  child: Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 7),
+                                    child: NotificationCard(
+                                        notificationTitle: obj.title ?? "",
+                                        writerName: obj.user?.displayName ?? "",
+                                        favoriteImage: ImageConstants.like,
+                                        likes:
+                                            '${obj.likeCount} ${StringConstants.likess.t(context)}',
+                                        gallery: obj.thumbNail ?? "",
+                                        placeHolder: '',
+                                        bottomLiftRadius: Radius.circular(20),
+                                        bottomRightRadius: Radius.circular(20),
+                                        notification_update_time:
+                                            Jiffy.parse(obj.updatedAt ?? '')
+                                                .fromNow()),
+                                  ),
+                                );
+                        },
+                      ))
+                : SizedBox()
           ],
         ),
       ),
