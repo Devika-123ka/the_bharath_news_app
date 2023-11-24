@@ -8,6 +8,7 @@ import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/create_feed_viewmodel.dart';
+import '../../view_model/dash_board_viewmodel.dart';
 
 class HeaderComponent extends StatelessWidget with BaseContextHelpers {
   final String prfPic;
@@ -17,6 +18,7 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
 
   @override
   Widget build(BuildContext context) {
+    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Container(
       color: AppColors.black,
       height: 58,
@@ -24,6 +26,22 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
         padding: const EdgeInsets.only(left: 16, right: 8),
         child: Row(
           children: [
+            _dashBoardViewModel.isSearch
+                ? Padding(
+                    padding: const EdgeInsets.only(right: 15),
+                    child: InkWell(
+                      onTap: () => Navigator.pop(context),
+                      child: CircleAvatar(
+                        radius: 22,
+                        backgroundColor: AppColors.white,
+                        child: Icon(
+                          Icons.arrow_back,
+                          color: AppColors.app_text_color,
+                        ),
+                      ),
+                    ),
+                  )
+                : SizedBox(),
             CircleAvatar(
               radius: 18,
               child: ClipOval(
@@ -49,7 +67,9 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
             Spacer(),
             InkWell(
               onTap: () {
-                Navigator.pushNamed(context, RouteList.searchScreen);
+                _dashBoardViewModel.isSearch
+                    ? Navigator.pop(context)
+                    : Navigator.pushNamed(context, RouteList.searchScreen);
               },
               child: Icon(
                 Icons.search,

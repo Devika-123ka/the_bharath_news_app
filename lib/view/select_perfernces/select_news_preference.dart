@@ -50,6 +50,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                 context,
                 hinttext: StringConstants.selectDistricts.t(context),
                 onTap: () {
+              addingPreferenceViewModel.filterPerferncesDistricts();
               Navigator.pushNamed(context, RouteList.selectDistricts);
             }),
             addVertical(10),

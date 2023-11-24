@@ -73,11 +73,27 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
               ),
             ),
             dashBoardViewModel.isBottomNavigationBarVisible
-                ? SizedBox()
+                ? dashBoardViewModel.isSearch
+                    ? Positioned(
+                        left: 16,
+                        top: 10,
+                        child: InkWell(
+                          onTap: () => Navigator.pop(context),
+                          child: CircleAvatar(
+                            radius: 22,
+                            backgroundColor: AppColors.white,
+                            child: Icon(
+                              Icons.arrow_back,
+                              color: AppColors.app_text_color,
+                            ),
+                          ),
+                        ),
+                      )
+                    : SizedBox()
                 : Positioned(
                     left: 0,
                     right: 0,
-                    top: 1,
+                    top: 0,
                     child: HeaderComponent(
                       prfPic: newsData.user?.profileImage ?? '',
                       displayName: newsData.user?.displayName ?? '',
@@ -183,9 +199,9 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     time: '${Jiffy.parse(newsData.createdAt ?? '').H} hrs ago',
                     shareUrl: newsData.shareUrl ?? '',
                     likeCount: newsData.likeCount ?? 0,
-                    postId: newsData.id??"",
-                    imageurl: newsData.thumbNail??'',
-                    title: newsData.title??'',
+                    postId: newsData.id ?? "",
+                    imageurl: newsData.thumbNail ?? '',
+                    title: newsData.title ?? '',
                   )
             : newsData.feedType == "Poll"
                 ? dashBoardViewModel.isBottomNavigationBarVisible

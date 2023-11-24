@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import '../../../common/constants/route_constant.dart';
 import '../../../view_model/all_feeds_viewmodel.dart';
 import 'ads_screen.dart';
 import 'package:url_launcher/link.dart';
@@ -29,7 +29,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                   Provider.of<ReportViewModel>(context, listen: false).postId =
                       feed.id;
                   _dashBoardViewModel.currentFeed = feed;
-                  _dashBoardViewModel.readTheNews(feed.id);
+                 // _dashBoardViewModel.readTheNews(feed.id);
                   _dashBoardViewModel.voteNowUpdate(false);
                   // call the viewd post api
                 },
