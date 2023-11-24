@@ -21,7 +21,9 @@ class DashBoardViewModel extends ChangeNotifier {
 
   bool isBottomNavigationBarVisible = true;
   bool isVoteNow = false;
+  bool isSearch = false;
   int screenIndex = 2;
+  int selectedIndex = 0;
   int get fetchCurrentScreenIndex => screenIndex;
   TextEditingController searchController = TextEditingController();
   List<NewsResponse> newsData = [];
@@ -50,7 +52,6 @@ class DashBoardViewModel extends ChangeNotifier {
         Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
         Provider.of<LikesViewModel>(context, listen: false).getMyPolls();
         Provider.of<LikesViewModel>(context, listen: false).getMyFollowers();
-
         break;
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
@@ -164,12 +165,8 @@ class DashBoardViewModel extends ChangeNotifier {
         createdById: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      //  newsData.clear();
-      // Navigator.pushNamedAndRemoveUntil(
-      //     context, RouteList.homeScreen, (route) => false);
-      // screenIndex = 2;
+      isSearch = true;
       searchData = result.response ?? [];
-      // newsData = result.response ?? [];
     }
     notifyListeners();
   }

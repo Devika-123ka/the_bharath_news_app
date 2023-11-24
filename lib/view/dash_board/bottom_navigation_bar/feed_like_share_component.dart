@@ -30,7 +30,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
      final reportviewModel = Provider.of<ReportViewModel>(context);
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
         decoration: BoxDecoration(
             boxShadow: [
@@ -41,11 +41,10 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             borderRadius: BorderRadius.circular(25),
             color: AppColors.footerbgcolor),
         child: Padding(
-          padding: const EdgeInsets.all(4.0),
+          padding: const EdgeInsets.only(left: 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              addHorizontal(5),
               rowWidget(ImageConstants.clockpng, time, context),
               rowWidget(ImageConstants.favoriteicon,
                   '$likeCount ${StringConstants.likess.t(context)}', context),
@@ -102,7 +101,8 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
             ],
           ),
         ),
-      ),);
+      ),
+    );
     
   }
 
