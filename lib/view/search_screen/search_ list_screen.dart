@@ -21,7 +21,7 @@ class SearchListScreen extends StatelessWidget {
             final feed = _dashBoardViewModel.searchData[value];
             Provider.of<ReportViewModel>(context, listen: false).postId =
                 feed.id;
-            _dashBoardViewModel.readTheNews(feed.id);
+           //_dashBoardViewModel.readTheNews(feed.id);
             _dashBoardViewModel.voteNowUpdate(false);
             // call the viewd post api
           },

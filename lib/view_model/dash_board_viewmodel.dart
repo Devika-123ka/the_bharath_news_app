@@ -21,6 +21,7 @@ class DashBoardViewModel extends ChangeNotifier {
 
   bool isBottomNavigationBarVisible = true;
   bool isVoteNow = false;
+  bool isSearch = false;
   int screenIndex = 2;
   int selectedIndex = 0;
   int get fetchCurrentScreenIndex => screenIndex;
@@ -153,7 +154,7 @@ class DashBoardViewModel extends ChangeNotifier {
       print('isRead.........................');
     }
   }
-bool isSearch = false;
+
   Future<void> searchNewsList(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);

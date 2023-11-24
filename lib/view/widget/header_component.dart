@@ -28,10 +28,10 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
           children: [
             _dashBoardViewModel.isSearch
                 ? Padding(
-                  padding: const EdgeInsets.only(right: 15),
-                  child: InkWell(
-                    onTap: () => Navigator.pop(context),
-                    child: CircleAvatar(
+                    padding: const EdgeInsets.only(right: 15),
+                    child: InkWell(
+                      onTap: () => Navigator.pop(context),
+                      child: CircleAvatar(
                         radius: 22,
                         backgroundColor: AppColors.white,
                         child: Icon(
@@ -39,8 +39,8 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                           color: AppColors.app_text_color,
                         ),
                       ),
-                  ),
-                )
+                    ),
+                  )
                 : SizedBox(),
             CircleAvatar(
               radius: 18,
@@ -67,7 +67,9 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
             Spacer(),
             InkWell(
               onTap: () {
-                Navigator.pushNamed(context, RouteList.searchScreen);
+                _dashBoardViewModel.isSearch
+                    ? Navigator.pop(context)
+                    : Navigator.pushNamed(context, RouteList.searchScreen);
               },
               child: Icon(
                 Icons.search,
