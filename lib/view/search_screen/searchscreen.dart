@@ -78,6 +78,7 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
                               ? SizedBox()
                               : InkWell(
                                   onTap: () {
+                                    _dashBoardViewModel.selectedIndex = index;
                                     Navigator.pushNamed(
                                         context, RouteList.searchListScreen);
                                   },

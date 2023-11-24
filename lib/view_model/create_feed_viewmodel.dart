@@ -36,7 +36,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   bool isChangePreference = false;
   List<AddStatesResponse> statesData = [];
   List<String> districtData = [];
-  
+
   List<CategoryResponse> categoryData = [];
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
@@ -44,7 +44,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   TextEditingController statePerferenceValues = TextEditingController();
   TextEditingController districtPerferenceValues = TextEditingController();
   TextEditingController categoryPerferenceValues = TextEditingController();
-   TextEditingController selectedStateValues = TextEditingController();
+  TextEditingController selectedStateValues = TextEditingController();
   TextEditingController selectedDistrictValues = TextEditingController();
   TextEditingController selecyedCategoryValues = TextEditingController();
   int _wordsNum = 0;
@@ -55,6 +55,7 @@ class CreateFeedViewModel extends ChangeNotifier {
 
   List<XFile> feedImageList = [];
   String? feedPic;
+  List<String> multiDistrictData = [];
 
   Future<void> selectFeedImages({
     SelectSource? source,
@@ -120,7 +121,8 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
-List<String> newsDistrictData= [];
+
+  List<String> newsDistrictData = [];
   void filterDistricts(int index) {
     statesData.where((element) {
       if (element.state == statevalueNotifier.value?[index]) {
@@ -129,16 +131,28 @@ List<String> newsDistrictData= [];
       }
       return true;
     }).toList();
-    if(newsDistrictData.contains(districtData)){
+    if (newsDistrictData.contains(districtData)) {
       newsDistrictData.remove(districtData);
     }
     newsDistrictData.addAll(districtData);
     notifyListeners();
   }
 
-  List<String> multiDistrictData = [];
   void filterPerferncesDistricts() {
-    statesData.where((element) {
+    multiDistrictData.clear();
+    for (var state in preferedStateValueNotifier.value ?? []) {
+      final disticts = statesData
+          .where((element) => element.state == state)
+          .toList()
+          .first
+          .districts;
+      multiDistrictData.addAll(disticts ?? []);
+    }
+    
+
+//statesData
+
+    /*statesData.where((element) {
       if (element.state == preferedStateValueNotifier.value?.map((e) => e)) {
         districtData = element.districts ?? [];
         multiDistrictData = element.districts ?? [];
@@ -151,7 +165,7 @@ List<String> newsDistrictData= [];
     // if(multiDistrictData.contains(districtData)){
     //   multiDistrictData.remove(districtData);
     // }
-    // multiDistrictData.addAll(districtData);
+    // multiDistrictData.addAll(districtData);*/
     notifyListeners();
   }
 
@@ -233,7 +247,7 @@ List<String> newsDistrictData= [];
       userId: userId,
     ));
     if (result.status == 200) {
-     showSnackBarMessage(context,  result.message ?? "");
+      showSnackBarMessage(context, result.message ?? "");
       Navigator.pushNamedAndRemoveUntil(
           context, RouteList.homeScreen, (route) => false);
     }
@@ -252,17 +266,17 @@ List<String> newsDistrictData= [];
             : '';
     notifyListeners();
   }
-   changeSelectedValues() {
+
+  changeSelectedValues() {
     selectedStateValues.text = statevalueNotifier.value!.isNotEmpty
         ? statevalueNotifier.value!.join(',')
         : '';
-   selectedDistrictValues.text = distvalueNotifier.value!.isNotEmpty
+    selectedDistrictValues.text = distvalueNotifier.value!.isNotEmpty
         ? distvalueNotifier.value!.join(',')
         : '';
-   selecyedCategoryValues.text =
-        categoryvalueNotifier.value!.isNotEmpty
-            ? categoryvalueNotifier.value!.join(',')
-            : '';
+    selecyedCategoryValues.text = categoryvalueNotifier.value!.isNotEmpty
+        ? categoryvalueNotifier.value!.join(',')
+        : '';
     notifyListeners();
   }
 }

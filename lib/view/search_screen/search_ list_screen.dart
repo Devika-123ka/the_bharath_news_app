@@ -7,7 +7,7 @@ import '../../view_model/report_view_model.dart';
 import '../widget/feed_content.dart';
 
 class SearchListScreen extends StatelessWidget {
-  const SearchListScreen({super.key});
+   SearchListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +16,7 @@ class SearchListScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
+          controller: PageController(initialPage: _dashBoardViewModel.selectedIndex),
           onPageChanged: (value) {
             final feed = _dashBoardViewModel.searchData[value];
             Provider.of<ReportViewModel>(context, listen: false).postId =

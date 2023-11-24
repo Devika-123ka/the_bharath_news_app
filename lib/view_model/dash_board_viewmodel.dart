@@ -22,6 +22,7 @@ class DashBoardViewModel extends ChangeNotifier {
   bool isBottomNavigationBarVisible = true;
   bool isVoteNow = false;
   int screenIndex = 2;
+  int selectedIndex = 0;
   int get fetchCurrentScreenIndex => screenIndex;
   TextEditingController searchController = TextEditingController();
   List<NewsResponse> newsData = [];
@@ -50,7 +51,6 @@ class DashBoardViewModel extends ChangeNotifier {
         Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
         Provider.of<LikesViewModel>(context, listen: false).getMyPolls();
         Provider.of<LikesViewModel>(context, listen: false).getMyFollowers();
-
         break;
       case 1:
         Provider.of<KycDetailsUpdate>(context, listen: false)
