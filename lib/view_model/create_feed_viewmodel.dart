@@ -119,6 +119,7 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.response);
       statesData = result.response ?? [];
+      statesData.sort((a, b) => a.state!.compareTo(b.state!));
     }
     notifyListeners();
   }
@@ -133,6 +134,7 @@ class CreateFeedViewModel extends ChangeNotifier {
           .first
           .districts;
       newsDistrictData.addAll(disticts ?? []);
+      newsDistrictData.sort((a, b) => a.compareTo(b));
     }
     notifyListeners();
   }
@@ -146,6 +148,7 @@ class CreateFeedViewModel extends ChangeNotifier {
           .first
           .districts;
       multiDistrictData.addAll(disticts ?? []);
+      multiDistrictData.sort((a, b) => a.compareTo(b));
     }
     notifyListeners();
   }
@@ -155,6 +158,7 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.message);
       categoryData = result.response ?? [];
+      categoryData.sort((a, b) => a.categoryName!.compareTo(b.categoryName!));
     }
     notifyListeners();
   }
@@ -260,4 +264,25 @@ class CreateFeedViewModel extends ChangeNotifier {
         : '';
     notifyListeners();
   }
+
+  void filterData(String value) {
+    List<String> filteredData = [];
+
+    if (value.isEmpty) {
+        filteredData.addAll(multiDistrictData);
+    } else {
+        filteredData = multiDistrictData
+            .where((element) =>
+                element.toLowerCase().contains(value.toLowerCase()))
+            .toList();
+    }
+   final data=filteredData+multiDistrictData;
+    // Convert the filtered data to a set to remove duplicates
+    Set<String> uniqueFilteredData = data.toSet();
+
+    // Convert the set back to a list to maintain the list structure
+    multiDistrictData = uniqueFilteredData.toList();
+
+    notifyListeners();
+}
 }

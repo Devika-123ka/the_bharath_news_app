@@ -51,9 +51,13 @@ class _SelectDistrictState extends State<SelectDistrict> {
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.search,
-             /* onChange: (value) {
-                filterList(value);
-              },*/
+            onChange: (value) {
+              if(value.isEmpty){
+                addingpreferenceviewmodel.multiDistrictData;
+              }else{
+              addingpreferenceviewmodel.filterData(value);
+              }
+              },
               prefixIcon: Icon(
                 Icons.search,
                 size: 30,
