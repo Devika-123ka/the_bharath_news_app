@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../models/Entity/get_add_preference.dart';
+import '../models/response/get_add_preference_resp.dart';
 import '../models/Entity/adding_preferences_entity.dart';
 import '../common/constants/string_constants.dart';
 import '../common/extenstions/string_extenstions.dart';
@@ -38,6 +40,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<String> districtData = [];
 
   List<CategoryResponse> categoryData = [];
+  List<GetAddPreferenceResponse> getPreferenceData=[];
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
   TextEditingController youtubeurl = TextEditingController();
@@ -57,7 +60,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   String? feedPic;
   List<String> multiDistrictData = [];
   List<String> newsDistrictData = [];
-
+ List<String>statepreferdata=[];
   Future<void> selectFeedImages({
     SelectSource? source,
   }) async {
@@ -72,26 +75,7 @@ class CreateFeedViewModel extends ChangeNotifier {
       } else {}
     } catch (e) {}
   }
-  //  selectVideos() async{
-  //    FilePickerResult? result=  await FilePicker.platform.pickFiles(
-  //      type: FileType.video,
-  //      allowMultiple: false,
-  //    );
-  // }
-  // selectVideo() async {
-  //   FilePickerResult? result = await FilePicker.platform.pickFiles(
-  //     type: FileType.video,
-  //     allowMultiple: false,
-  //   );
-  //   if (result != null) {
-  //     final videoFile = result.files.single.bytes;
-  //     _videoBytesNotifier.value = videoFile;
-  //     // _videoPlayerController =
-  //     //     VideoPlayerController.contentUri(videoFile as Uri);
-  //   }
-  // }
-
-  Future uploadFeedImg(BuildContext context) async {
+ Future uploadFeedImg(BuildContext context) async {
     Loaders.circularShowLoader(context);
     final result = await Future.wait(
         feedImageList.map((e) => profileRepository.fileUpload(File(e.path))));
@@ -238,6 +222,21 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
   }
 
+  
+  Future<void> getAllPreferencesdata() async {
+    final userId = await LocalStorage.getUserId();
+    final result = await createFeedRepository.getAddPreference(GetAddPreferenceEntity(
+      userId: userId
+      ));
+    if (result.status == 200) {
+      print(result.message);
+     // getPreferenceData = result.response ?? "" ;
+     
+    }
+    notifyListeners();
+  }
+
+
   changePerfernceValues() {
     statePerferenceValues.text = preferedStateValueNotifier!.isNotEmpty
         ? preferedStateValueNotifier!.join(',')
@@ -265,9 +264,8 @@ class CreateFeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void filterData(String value) {
+  void filterDistrictsPreferenceData(String value) {
     List<String> filteredData = [];
-
     if (value.isEmpty) {
         filteredData.addAll(multiDistrictData);
     } else {
@@ -277,12 +275,46 @@ class CreateFeedViewModel extends ChangeNotifier {
             .toList();
     }
    final data=filteredData+multiDistrictData;
-    // Convert the filtered data to a set to remove duplicates
     Set<String> uniqueFilteredData = data.toSet();
-
-    // Convert the set back to a list to maintain the list structure
     multiDistrictData = uniqueFilteredData.toList();
-
     notifyListeners();
 }
+void filterDistrictsSelectionData(String value) {
+    List<String> filteredData = [];
+    if (value.isEmpty) {
+        filteredData.addAll(newsDistrictData);
+    } else {
+        filteredData = newsDistrictData
+            .where((element) =>
+                element.toLowerCase().contains(value.toLowerCase()))
+            .toList();
+    }
+   final data=filteredData+newsDistrictData;
+    Set<String> uniqueFilteredData = data.toSet();
+    newsDistrictData = uniqueFilteredData.toList();
+    notifyListeners();
+}
+/*void filterStatePreferenceData(String value) {
+    List<String> filteredData = [];
+    
+    final statesda=statesData.where((element) 
+     {
+      element.state;
+    return true;
+    }
+    ).toList();
+    statepreferdata.addAll(statesda as Iterable<String>);
+    if (value.isEmpty) {
+      filteredData.addAll(statepreferdata);
+    } else {
+        filteredData = newsDistrictData
+            .where((element) =>
+                element.toLowerCase().contains(value.toLowerCase()))
+            .toList();
+    }
+   final data=filteredData+newsDistrictData;
+    Set<String> uniqueFilteredData = data.toSet();
+    newsDistrictData = uniqueFilteredData.toList();
+    notifyListeners();
+}*/
 }

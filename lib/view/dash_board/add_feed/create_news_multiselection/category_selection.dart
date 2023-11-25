@@ -42,6 +42,7 @@ class _CategorySelectionState extends State<CategorySelection> {
                 color: AppColors.searchcolor,
               ),
             ),
+            SizedBox(height: 15),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.categoryData.length,
@@ -58,10 +59,10 @@ class _CategorySelectionState extends State<CategorySelection> {
                     title: Text(selected ?? ""),
                     trailing: isselected
                         ? Icon(
-                            Icons.radio_button_on_outlined,
+                            Icons.check_box,
                             color: AppColors.app_text_color,
                           )
-                        : Icon(Icons.circle_outlined),
+                        : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
                         if (isselected) {
