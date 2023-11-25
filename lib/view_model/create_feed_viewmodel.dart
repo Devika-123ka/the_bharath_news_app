@@ -56,6 +56,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<XFile> feedImageList = [];
   String? feedPic;
   List<String> multiDistrictData = [];
+  List<String> newsDistrictData = [];
 
   Future<void> selectFeedImages({
     SelectSource? source,
@@ -122,19 +123,17 @@ class CreateFeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<String> newsDistrictData = [];
-  void filterDistricts(int index) {
-    statesData.where((element) {
-      if (element.state == statevalueNotifier.value?[index]) {
-        districtData = element.districts ?? [];
-        distvalueNotifier.value = [];
-      }
-      return true;
-    }).toList();
-    if (newsDistrictData.contains(districtData)) {
-      newsDistrictData.remove(districtData);
+  
+  void filterDistricts() {
+   newsDistrictData.clear();
+    for (var state in statevalueNotifier.value ?? []) {
+      final disticts = statesData
+          .where((element) => element.state == state)
+          .toList()
+          .first
+          .districts;
+      newsDistrictData.addAll(disticts ?? []);
     }
-    newsDistrictData.addAll(districtData);
     notifyListeners();
   }
 
@@ -148,24 +147,6 @@ class CreateFeedViewModel extends ChangeNotifier {
           .districts;
       multiDistrictData.addAll(disticts ?? []);
     }
-    
-
-//statesData
-
-    /*statesData.where((element) {
-      if (element.state == preferedStateValueNotifier.value?.map((e) => e)) {
-        districtData = element.districts ?? [];
-        multiDistrictData = element.districts ?? [];
-        print(districtData);
-        print('districtdate...............$multiDistrictData');
-        preferedDistValueNotifier.value = [];
-      }
-      return true;
-    }).toList();
-    // if(multiDistrictData.contains(districtData)){
-    //   multiDistrictData.remove(districtData);
-    // }
-    // multiDistrictData.addAll(districtData);*/
     notifyListeners();
   }
 
