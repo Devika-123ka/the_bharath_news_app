@@ -50,7 +50,7 @@ class _StateSelectionState extends State<StateSelection> {
                   final obj = addingpreferenceviewmodel.statesData[index];
                   final selected = obj.state;
                   final isselected = addingpreferenceviewmodel
-                      .statevalueNotifier.value!
+                      .statevalueNotifier!
                       .contains(selected);
                   return ListTile(
                     title: Text(selected ?? ""),
@@ -64,15 +64,15 @@ class _StateSelectionState extends State<StateSelection> {
                       setState(() {
                         if (isselected) {
                           addingpreferenceviewmodel
-                              .statevalueNotifier.value!
+                              .statevalueNotifier!
                               .remove(selected);
                         } else {
                           addingpreferenceviewmodel
-                              .statevalueNotifier.value!
+                              .statevalueNotifier!
                               .add(selected!);
                         }
                         print(addingpreferenceviewmodel
-                            .statevalueNotifier.value);
+                            .statevalueNotifier);
                       });
                     },
                   );
@@ -88,6 +88,8 @@ class _StateSelectionState extends State<StateSelection> {
            addingpreferenceviewmodel.filterDistricts();
           addingpreferenceviewmodel.changeSelectedValues();
           Navigator.pop(context);
+          addingpreferenceviewmodel.distvalueNotifier?.clear();
+          addingpreferenceviewmodel.selectedDistrictValues.clear();
         },
       ),
     );

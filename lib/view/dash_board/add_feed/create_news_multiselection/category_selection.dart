@@ -52,7 +52,7 @@ class _CategorySelectionState extends State<CategorySelection> {
                   final obj = addingpreferenceviewmodel.categoryData[index];
                   final selected = obj.categoryName;
                   final isselected = addingpreferenceviewmodel
-                      .categoryvalueNotifier.value!
+                      .categoryvalueNotifier!
                       .contains(selected);
                   return ListTile(
                     title: Text(selected ?? ""),
@@ -66,15 +66,15 @@ class _CategorySelectionState extends State<CategorySelection> {
                       setState(() {
                         if (isselected) {
                           addingpreferenceviewmodel
-                              .categoryvalueNotifier.value!
+                              .categoryvalueNotifier!
                               .remove(selected);
                         } else {
                           addingpreferenceviewmodel
-                              .categoryvalueNotifier.value!
+                              .categoryvalueNotifier!
                               .add(selected!);
                         }
                         print(addingpreferenceviewmodel
-                            .categoryvalueNotifier.value);
+                            .categoryvalueNotifier);
                       });
                     },
                   );
