@@ -18,22 +18,10 @@ class SelectStatePreference extends StatefulWidget with BaseContextHelpers {
 }
 
 class _SelectStatePreferenceState extends State<SelectStatePreference> {
-  /* void filterList(String query) {
-  if (query.isNotEmpty) {
-    setState(() {
-      final  filteredList = CreateFeedViewModel().statesData
-          .where((item) => item.state!.toLowerCase().startsWith(query.toLowerCase()))
-          .toList();
-    });
-  } else {
-    setState(() {
-     final filteredList = List<String>.from(CreateFeedViewModel().statesData);
-    });
-  }
-}*/
+  
   @override
   Widget build(BuildContext context) {
-    final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
+    final addingPreferenceViewModel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
@@ -60,12 +48,12 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: addingpreferenceviewmodel.statesData.length,
+                itemCount: addingPreferenceViewModel.statesData.length,
                 itemBuilder: (context,index) {
-                  final obj = addingpreferenceviewmodel.statesData[index];
+                  final obj = addingPreferenceViewModel.statesData[index];
                   final selected = obj.state;
-                  final isselected = addingpreferenceviewmodel
-                      .preferedStateValueNotifier.value!
+                  final isselected = addingPreferenceViewModel
+                      .preferedStateValueNotifier!
                       .contains(selected);
                   return ListTile(
                     title: Text(selected ?? ""),
@@ -78,16 +66,16 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
                     onTap: () {
                       setState(() {
                         if (isselected) {
-                          addingpreferenceviewmodel
-                              .preferedStateValueNotifier.value!
+                          addingPreferenceViewModel
+                              .preferedStateValueNotifier!
                               .remove(selected);
                         } else {
-                          addingpreferenceviewmodel
-                              .preferedStateValueNotifier.value!
+                          addingPreferenceViewModel
+                              .preferedStateValueNotifier!
                               .add(selected!);
                         }
-                        print(addingpreferenceviewmodel
-                            .preferedStateValueNotifier.value);
+                        print(addingPreferenceViewModel
+                            .preferedStateValueNotifier);
                       });
                     },
                   );
@@ -100,9 +88,11 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          addingpreferenceviewmodel.filterPerferncesDistricts();
-          addingpreferenceviewmodel.changePerfernceValues();
+          addingPreferenceViewModel.filterPerferncesDistricts();
+          addingPreferenceViewModel.changePerfernceValues();
           Navigator.pop(context);
+          addingPreferenceViewModel.preferedDistValueNotifier?.clear();
+          addingPreferenceViewModel.districtPerferenceValues.clear();
         },
       ),
     );

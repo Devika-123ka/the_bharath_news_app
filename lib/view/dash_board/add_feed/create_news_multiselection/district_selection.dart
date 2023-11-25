@@ -62,9 +62,9 @@ class _DistrictSelectionState extends State<DistrictSelection> {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: addingpreferenceviewmodel.newsDistrictData.length,
+                itemCount: addingpreferenceviewmodel.multiDistrictData.length,
                 itemBuilder: (context,index,) {
-                  final obj = addingpreferenceviewmodel.newsDistrictData[index];
+                  final obj = addingpreferenceviewmodel.multiDistrictData[index];
                   final isselected = addingpreferenceviewmodel
                       .distvalueNotifier.value?.contains(obj);
                   return ListTile(

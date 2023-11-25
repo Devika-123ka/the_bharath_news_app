@@ -27,10 +27,10 @@ class CreateFeedViewModel extends ChangeNotifier {
   ValueNotifier<List<String>?> distvalueNotifier = ValueNotifier([]);
   ValueNotifier<List<String>?> categoryvalueNotifier = ValueNotifier([]);
   ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
-  ValueNotifier<List<String>?> preferedStateValueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> preferedDistValueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> preferedCategoryValueNotifier =
-      ValueNotifier([]);
+  List<String>? preferedStateValueNotifier = [];
+  List<String>? preferedDistValueNotifier = [];
+  List<String>? preferedCategoryValueNotifier = [];
+  
   String? selectedState;
   DateTime createdtime = DateTime.now();
   bool isChangePreference = false;
@@ -139,7 +139,7 @@ class CreateFeedViewModel extends ChangeNotifier {
 
   void filterPerferncesDistricts() {
     multiDistrictData.clear();
-    for (var state in preferedStateValueNotifier.value ?? []) {
+    for (var state in preferedStateValueNotifier ?? []) {
       final disticts = statesData
           .where((element) => element.state == state)
           .toList()
@@ -235,15 +235,15 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   changePerfernceValues() {
-    statePerferenceValues.text = preferedStateValueNotifier.value!.isNotEmpty
-        ? preferedStateValueNotifier.value!.join(',')
+    statePerferenceValues.text = preferedStateValueNotifier!.isNotEmpty
+        ? preferedStateValueNotifier!.join(',')
         : '';
-    districtPerferenceValues.text = preferedDistValueNotifier.value!.isNotEmpty
-        ? preferedDistValueNotifier.value!.join(',')
+    districtPerferenceValues.text = preferedDistValueNotifier!.isNotEmpty
+        ? preferedDistValueNotifier!.join(',')
         : '';
     categoryPerferenceValues.text =
-        preferedCategoryValueNotifier.value!.isNotEmpty
-            ? preferedCategoryValueNotifier.value!.join(',')
+        preferedCategoryValueNotifier!.isNotEmpty
+            ? preferedCategoryValueNotifier!.join(',')
             : '';
     notifyListeners();
   }
