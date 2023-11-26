@@ -109,6 +109,7 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
                 context,
                 hinttext: StringConstants.selectDistricts.t(context),
                 onTap: () {
+                  addStatesViewmodel.filterDistricts();
               Navigator.pushNamed(context, RouteList.districtSelection);
             }),
             addVertical(10),

@@ -36,7 +36,7 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             ),
             InputTextField(
               titleColor: AppColors.app_text_color,
-              hintText: StringConstants.search,
+              hintText: StringConstants.search,//capital letter S
               /*onChange: (value) {
                 filterList(value);
               },*/
@@ -46,6 +46,7 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
                 color: AppColors.searchcolor,
               ),
             ),
+            SizedBox(height: 15,),
             Expanded(
               child: ListView.builder(
                 itemCount: addingPreferenceViewModel.statesData.length,
@@ -59,10 +60,10 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
                     title: Text(selected ?? ""),
                     trailing: isselected
                         ? Icon(
-                            Icons.radio_button_on_outlined,
+                            Icons.check_box,
                             color: AppColors.app_text_color,
                           )
-                        : Icon(Icons.circle_outlined),
+                        : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
                         if (isselected) {
