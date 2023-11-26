@@ -5,6 +5,7 @@ import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import '../common/constants/image_constants.dart';
 import '../common/constants/app_colors.dart';
 import '../common/constants/text_styles.dart';
+import '../data/local_storage.dart';
 
 FormData convertMapToFormData(Map<String, dynamic> payload) {
   return FormData.fromMap(payload);
@@ -14,19 +15,14 @@ void showSnackBarMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
     dismissDirection: DismissDirection.up,
-    
-     margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 140,
-          left: 10,
-          right: 10),
-    
-     backgroundColor:AppColors.blue,
-    content: Center(child: Text(message, style: TextStyles.body2(color: AppColors.white))),
+    margin: EdgeInsets.only(
+        bottom: MediaQuery.of(context).size.height - 140, left: 10, right: 10),
+    backgroundColor: AppColors.blue,
+    content: Center(
+        child: Text(message, style: TextStyles.body2(color: AppColors.white))),
     behavior: SnackBarBehavior.floating,
   ));
 }
-
-
 
 Future<void> sucessAlertPopUp(BuildContext context,
     {required title,
@@ -93,22 +89,23 @@ Future<void> sucessAlertPopUp(BuildContext context,
                 ),
               ),
             ]);
-      });   
+      });
 }
 
-Future<void> deleteSucessAlertPopUp(BuildContext context,
-    {required title,
-    required subtitle,
-    String? richtext1,
-    String? richText2,
-    }) {
+Future<void> deleteSucessAlertPopUp(
+  BuildContext context, {
+  required title,
+  required subtitle,
+  String? richtext1,
+  String? richText2,
+}) {
   return showDialog(
       context: context,
       builder: (_) {
-        Future.delayed(Duration(seconds: 3), () async {
+        Future.delayed(Duration(seconds: 2), () async {
+          await LocalStorage.setAuthenticate(false);
           Navigator.pushNamedAndRemoveUntil(
-                      context, RouteList.loginScreen, (route) => false);
-          
+              context, RouteList.loginScreen, (route) => false);
         });
         return AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
@@ -162,5 +159,5 @@ Future<void> deleteSucessAlertPopUp(BuildContext context,
                 ),
               ),
             ]);
-      });   
+      });
 }
