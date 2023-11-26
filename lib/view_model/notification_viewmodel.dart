@@ -9,12 +9,7 @@ import '../data/local_storage.dart';
 
 class NotificationViewModel extends ChangeNotifier {
    bool hasNotification = false;
-  NotificationViewModel() {
-    getMyNotification();
-    getNotificationCount();
-  }
-
-  final notificationRepository = NotificationRepository();
+   final notificationRepository = NotificationRepository();
   List<NotificationResponse> notificationList = [];
   GetNotificationCountResp? response;
   String? notifications;

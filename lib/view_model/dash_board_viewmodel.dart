@@ -69,6 +69,7 @@ class DashBoardViewModel extends ChangeNotifier {
         break;
       case 2:
         getAllFeeds();
+         Provider.of<NotificationViewModel>(context, listen: false).getNotificationCount();
         break;
       case 3:
         Provider.of<NotificationViewModel>(context, listen: false)
