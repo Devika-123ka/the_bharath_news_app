@@ -69,8 +69,8 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
                 BottomNavigationBarItem(
                     label: '',
                     icon: notificationviewmodel.response == 0
-                        ? SvgPicture.asset(ImageConstants.dotbell)
-                        : _iconWidget(
+                        ?SvgPicture.asset(ImageConstants.dotbell):
+                        _iconWidget(
                             context,
                             (currentScreenIndex == 3)
                                 ? ImageConstants.colorbell
