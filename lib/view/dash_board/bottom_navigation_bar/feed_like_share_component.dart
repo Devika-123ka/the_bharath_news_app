@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +11,7 @@ import '../../../utils/alert_dialog.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../view_model/report_view_model.dart';
+import 'package:http/http.dart' as http;
 
 class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final int likeCount;
@@ -18,17 +20,20 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final String imageurl;
   final String postId;
   final String title;
+  final String contentType;
   const FeedLikeShareComponent(
       {super.key,
       required this.likeCount,
       required this.shareUrl,
       required this.time,
-     required this.imageurl,
-      required this.title, required this.postId});
+      required this.imageurl,
+      required this.title,
+      required this.postId,
+      required this.contentType});
 
   @override
   Widget build(BuildContext context) {
-     final reportviewModel = Provider.of<ReportViewModel>(context);
+    final reportviewModel = Provider.of<ReportViewModel>(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
@@ -49,27 +54,47 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
               rowWidget(ImageConstants.favoriteicon,
                   '$likeCount ${StringConstants.likess.t(context)}', context),
               InkWell(
-                  onTap: ()async {
-                 final dynamiclinkparms= DynamicLinkParameters(
-                      link:Uri.parse("https://thebharat.com") ,
-                      uriPrefix: "https://thebharat.page.link/rniX",
-                      androidParameters: AndroidParameters(packageName:"com.thebharat.app",
-                      fallbackUrl:Uri.parse("https://play.google.com/store/apps/details?id=com.thebharat.app")),
-                     socialMetaTagParameters: SocialMetaTagParameters(imageUrl:Uri.parse("https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg"),title: 'The Bharat',)
-                      );
-                 Uri link=await FirebaseDynamicLinks.instance.buildLink(dynamiclinkparms);
-                 // var link= await  FirebaseDynamicLinks.instance.buildShortLink(dynamiclinkparms);
-                   // print(link);
-                    Share.share(link.toString());
-                 //   Share.share(shareUrl);
+                  onTap: () async {
+                    final dynamiclinkparms = DynamicLinkParameters(
+                        link: Uri.parse("https://thebharat.com"),
+                        uriPrefix: "https://thebharat.page.link/rniX",
+                        androidParameters: AndroidParameters(
+                            packageName: "com.thebharat.app",
+                            fallbackUrl: Uri.parse(
+                                "https://play.google.com/store/apps/details?id=com.thebharat.app")),
+                        socialMetaTagParameters: SocialMetaTagParameters(
+                          imageUrl: Uri.parse(
+                              "https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg"),
+                          title: 'The Bharat',
+                        ));
+                    Uri link = await FirebaseDynamicLinks.instance
+                        .buildLink(dynamiclinkparms);
+                    // var link= await  FirebaseDynamicLinks.instance.buildShortLink(dynamiclinkparms);
+                    // print(link);
+                    // Share.share(link.toString());
+                    // Share.shareXFiles([], subject: "", text: "");
+                    final url = Uri.parse(
+                        "https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg");
+                    final response = await http.get(url);
+                    contentType == 'Image'
+                        ? Share.shareXFiles([
+                            XFile.fromData(
+                              response.bodyBytes,
+                              name: '',
+                              mimeType: 'image/png',
+                            ),
+                          ],
+                            text: '$title  https://thebharat.page.link/rniX')
+                        : Share.share(
+                            'https://www.youtube.com/watch?v=EroMPt0nY18',
+                            subject: title);
+                    //   Share.share(shareUrl);
                   },
                   child: rowWidget(ImageConstants.share,
                       StringConstants.share.t(context), context)),
               PopupMenuButton(
-                  
                   itemBuilder: (BuildContext context) => <PopupMenuEntry>[
                         PopupMenuItem(
-                            
                           onTap: () {
                             reportPopUp(context);
                           },
@@ -80,15 +105,15 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                           ),
                         ),
                         PopupMenuItem(
-                           onTap: () {
+                          onTap: () {
                             dontrecomendedPopUp(
-                                  context,
-                                  StringConstants
-                                      .weWontRecommendYouNEWSAndVideosFromThisChannelAgain
-                                      .t(context), () {
-                                reportviewModel.dontRecomendedNews(
-                                    context, postId);
-                              });
+                                context,
+                                StringConstants
+                                    .weWontRecommendYouNEWSAndVideosFromThisChannelAgain
+                                    .t(context), () {
+                              reportviewModel.dontRecomendedNews(
+                                  context, postId);
+                            });
                           },
                           child: Text(
                             StringConstants.dontRecommend.t(context),
@@ -103,7 +128,6 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
         ),
       ),
     );
-    
   }
 
   Widget rowWidget(icon, String name, BuildContext context) {
