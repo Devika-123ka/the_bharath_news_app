@@ -57,24 +57,24 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                   onTap: () async {
                     final dynamiclinkparms = DynamicLinkParameters(
                         link: Uri.parse("https://thebharat.com"),
-                        uriPrefix: "https://thebharat.page.link/rniX",
+                        uriPrefix: "https://thebharat/",
                         androidParameters: AndroidParameters(
                             packageName: "com.thebharat.app",
                             fallbackUrl: Uri.parse(
                                 "https://play.google.com/store/apps/details?id=com.thebharat.app")),
                         socialMetaTagParameters: SocialMetaTagParameters(
                           imageUrl: Uri.parse(
-                              "https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg"),
+                              imageurl),
                           title: 'The Bharat',
                         ));
-                    Uri link = await FirebaseDynamicLinks.instance
-                        .buildLink(dynamiclinkparms);
+                   final link = await FirebaseDynamicLinks.instance
+                        .buildShortLink(dynamiclinkparms);
                     // var link= await  FirebaseDynamicLinks.instance.buildShortLink(dynamiclinkparms);
                     // print(link);
                     // Share.share(link.toString());
                     // Share.shareXFiles([], subject: "", text: "");
                     final url = Uri.parse(
-                        "https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg");
+                        imageurl);
                     final response = await http.get(url);
                     contentType == 'Image'
                         ? Share.shareXFiles([
@@ -84,9 +84,9 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                               mimeType: 'image/png',
                             ),
                           ],
-                            text: '$title  https://thebharat.page.link/rniX')
+                            text: '$title/n  ${link.shortUrl}')
                         : Share.share(
-                            'https://www.youtube.com/watch?v=EroMPt0nY18',
+                            '',
                             subject: title);
                     //   Share.share(shareUrl);
                   },
