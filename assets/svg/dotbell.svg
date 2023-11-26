@@ -1,0 +1,21 @@
+<svg id="bell" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="25.557" viewBox="0 0 24 25.557">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Shape" d="M11,22A3.008,3.008,0,0,1,8.405,20.5,1,1,0,0,1,9.27,19h3.46a1,1,0,0,1,.866,1.5A3.011,3.011,0,0,1,11,22Zm10-5H1a1,1,0,0,1,0-2,2,2,0,0,0,2-2V8A8,8,0,0,1,19,8v5a2,2,0,0,0,2,2,.959.959,0,0,1,1,1,1.029,1.029,0,0,1-.25.687A.97.97,0,0,1,21,17ZM11,2A6.007,6.007,0,0,0,5,8v5a4,4,0,0,1-.536,2h13.07A4,4,0,0,1,17,13V8A6.007,6.007,0,0,0,11,2Z" transform="translate(1 1)" fill="#15294b"/>
+    </clipPath>
+    <filter id="_Icon_Color" x="-61" y="-39.44" width="144" height="144" filterUnits="userSpaceOnUse">
+      <feOffset dy="18" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feFlood flood-color="#6b67d2" flood-opacity="0.349"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <path id="Shape-2" data-name="Shape" d="M13.595,20.5a3,3,0,0,1-5.19,0A1,1,0,0,1,9.27,19h3.46A1,1,0,0,1,13.595,20.5Z" transform="translate(0 3.56)" fill="#15294b"/>
+  <g id="Mask_Group_140" data-name="Mask Group 140" transform="translate(-1 2.56)" clip-path="url(#clip-path)">
+    <g transform="matrix(1, 0, 0, 1, 1, -2.56)" filter="url(#_Icon_Color)">
+      <rect id="_Icon_Color-2" data-name="↳ Icon Color" width="24" height="24" transform="translate(-1 2.56)" fill="#15294b"/>
+    </g>
+  </g>
+  <circle id="Ellipse_3377" data-name="Ellipse 3377" cx="3" cy="3" r="3" transform="translate(18)" fill="#f65a5a"/>
+</svg>

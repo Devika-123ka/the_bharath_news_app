@@ -51,7 +51,9 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                                     )),
                           )
                         : GestureDetector(
-                            onHorizontalDragEnd: (details) {
+                          behavior: HitTestBehavior.opaque,
+                          
+                            onHorizontalDragUpdate: (details) {
                               allFeedViewModel
                                   .getPostUserFeeds(e.user?.id ?? '');
                               allFeedViewModel

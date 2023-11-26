@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../view_model/notification_viewmodel.dart';
 import '../like/like_main_screen.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -10,7 +11,6 @@ import '../feed_screen/feed_screen.dart';
 import '../add_feed/add_feed_screen.dart';
 import '../notifications/notification_screen.dart';
 import '../profile/profile_screen.dart';
-
 
 // ignore: must_be_immutable
 class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
@@ -27,7 +27,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-    // final notificationviewmodel = Provider.of<NotificationViewModel>(context);
+    final notificationviewmodel = Provider.of<NotificationViewModel>(context);
     int currentScreenIndex = _dashBoardViewModel.fetchCurrentScreenIndex;
     return Scaffold(
       bottomNavigationBar: _dashBoardViewModel.isBottomNavigationBarVisible
@@ -37,7 +37,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
               showSelectedLabels: false,
               currentIndex: currentScreenIndex,
               onTap: (value) =>
-                  _dashBoardViewModel.updateScreenIndex(value, context), 
+                  _dashBoardViewModel.updateScreenIndex(value, context),
               items: [
                 BottomNavigationBarItem(
                   label: '',
@@ -67,14 +67,14 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
                   ),
                 ),
                 BottomNavigationBarItem(
-                  label: '',
-                  icon: _iconWidget(
-                    context,
-                    (currentScreenIndex == 3)
-                        ? ImageConstants.colorbell
-                        : ImageConstants.bell,
-                  ),
-                ),
+                    label: '',
+                    icon: notificationviewmodel.response == 0
+                        ? SvgPicture.asset(ImageConstants.dotbell)
+                        : _iconWidget(
+                            context,
+                            (currentScreenIndex == 3)
+                                ? ImageConstants.colorbell
+                                : ImageConstants.bell)),
                 BottomNavigationBarItem(
                   label: '',
                   icon: _iconWidget(
@@ -86,7 +86,7 @@ class BottomNavigationHome extends StatelessWidget with BaseContextHelpers {
                 ),
               ],
             )
-          :SizedBox(),
+          : SizedBox(),
       body: screens[currentScreenIndex],
     );
   }
