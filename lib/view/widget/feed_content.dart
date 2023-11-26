@@ -99,9 +99,30 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                       displayName: newsData.user?.displayName ?? '',
                     ),
                   ),
+          ],
+        ),
+        Stack(
+          alignment: AlignmentDirectional.centerStart,
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: double.infinity,
+              height: getSize(context).height * 0.06,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 10),
+                child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Image.asset(
+                      ImageConstants.logo,
+                      height: getSize(context).height * 0.25,
+                      width: getSize(context).width * 0.25,
+                    )),
+              ),
+              color: AppColors.app_primary_color,
+            ),
             newsData.feedType == 'Feed'
                 ? Positioned(
-                    bottom: -22,
+                    top: -24,
                     right: 22,
                     child: Container(
                         decoration: BoxDecoration(
@@ -127,10 +148,10 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                                   : SvgPicture.asset(
                                       ImageConstants.backgroundlike)),
                         )))
-                : SizedBox()
+                : SizedBox(),
           ],
         ),
-        addVertical(30),
+        addVertical(10),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
