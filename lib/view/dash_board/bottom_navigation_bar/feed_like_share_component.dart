@@ -20,6 +20,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   final String imageurl;
   final String postId;
   final String title;
+  final String contentType;
   const FeedLikeShareComponent(
       {super.key,
       required this.likeCount,
@@ -27,7 +28,8 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
       required this.time,
       required this.imageurl,
       required this.title,
-      required this.postId});
+      required this.postId,
+      required this.contentType});
 
   @override
   Widget build(BuildContext context) {
@@ -70,18 +72,22 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                     // var link= await  FirebaseDynamicLinks.instance.buildShortLink(dynamiclinkparms);
                     // print(link);
                     // Share.share(link.toString());
-                    Share.shareXFiles([], subject: "", text: "");
+                    // Share.shareXFiles([], subject: "", text: "");
                     final url = Uri.parse(
                         "https://my-news-app-bucket.s3.ap-south-1.amazonaws.com/d538d69159eda52f7e14c5695d6cf4d4.jpg");
                     final response = await http.get(url);
-                    Share.shareXFiles([
-                      XFile.fromData(
-                        response.bodyBytes,
-                        name: 'Flutter 3',
-                        mimeType: 'image/png',
-                      ),
-                    ], subject: 'Flutter 3');
-
+                    contentType == 'Image'
+                        ? Share.shareXFiles([
+                            XFile.fromData(
+                              response.bodyBytes,
+                              name: '',
+                              mimeType: 'image/png',
+                            ),
+                          ],
+                            text: '$title  https://thebharat.page.link/rniX')
+                        : Share.share(
+                            'https://www.youtube.com/watch?v=EroMPt0nY18',
+                            subject: title);
                     //   Share.share(shareUrl);
                   },
                   child: rowWidget(ImageConstants.share,
