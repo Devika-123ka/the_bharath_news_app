@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../common/constants/string_constants.dart';
@@ -44,8 +45,8 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                             fit: BoxFit.cover,
                             imageUrl: profileViewModel.coverPic ?? "",
                             placeholder: (context, url) => Center(
-                                    child: const CircularProgressIndicator(
-                                  strokeWidth: 2,
+                                    child: const  CupertinoActivityIndicator(
+                                 // strokeWidth: 2,
                                   color: AppColors.app_primary_color,
                                 )),
                             errorWidget: (context, url, error) => SizedBox()),
@@ -97,8 +98,8 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                                     fit: BoxFit.cover,
                                     imageUrl: profileViewModel.profilePic ?? "",
                                     placeholder: (context, url) => Center(
-                                        child: const CircularProgressIndicator(
-                                      strokeWidth: 2,
+                                        child: const  CupertinoActivityIndicator(
+                                     // strokeWidth: 2,
                                       color: AppColors.app_primary_color,
                                     )),
                                     errorWidget: (context, url, error) =>

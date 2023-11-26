@@ -84,6 +84,8 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                             Provider.of<CreateFeedViewModel>(context,
                                     listen: false)
                                 .isChangePreference = true;
+                             Provider.of<CreateFeedViewModel>(context,
+                                    listen: false).getAllPreferencesdata();   
                             Navigator.pushNamed(
                                 context, RouteList.selectNewsPreference);
                           },

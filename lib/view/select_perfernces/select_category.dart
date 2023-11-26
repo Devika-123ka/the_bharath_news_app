@@ -35,7 +35,7 @@ class _SelectCategoryState extends State<SelectCategory> {
             ),
             InputTextField(
               titleColor: AppColors.app_text_color,
-              hintText: StringConstants.search,
+              hintText: StringConstants.searchh.t(context),
               prefixIcon: Icon(
                 Icons.search,
                 size: 30,

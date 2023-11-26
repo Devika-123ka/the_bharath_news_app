@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
@@ -57,8 +58,8 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                           fit: BoxFit.cover,
                           imageUrl: allFeedViewModel.postUserDetails?.response?.coverImage ?? '',
                           placeholder: (context, url) => Center(
-                                  child: const CircularProgressIndicator(
-                                strokeWidth: 2,
+                                  child: const  CupertinoActivityIndicator(
+                               // strokeWidth: 2,
                                 color: AppColors.app_primary_color,
                               )),
                           errorWidget: (context, url, error) => SizedBox()),
@@ -79,8 +80,8 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                               fit: BoxFit.cover,
                               imageUrl:allFeedViewModel.postUserDetails?.response?.profileImage ?? '',
                               placeholder: (context, url) => Center(
-                                  child: const CircularProgressIndicator(
-                                strokeWidth: 2,
+                                  child: const  CupertinoActivityIndicator(
+                               // strokeWidth: 2,
                                 color: AppColors.app_primary_color,
                               )),
                               errorWidget: (context, url, error) =>
