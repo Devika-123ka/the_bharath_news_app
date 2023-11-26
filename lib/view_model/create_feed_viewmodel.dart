@@ -230,7 +230,7 @@ class CreateFeedViewModel extends ChangeNotifier {
       ));
     if (result.status == 200) {
       print(result.message);
-     // getPreferenceData = result.response ?? "" ;
+     //getPreferenceData = result.response ?? ;
      
     }
     notifyListeners();

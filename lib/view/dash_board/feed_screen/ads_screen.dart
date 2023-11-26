@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -18,7 +19,7 @@ class AdsScreen extends StatelessWidget {
                   fit: BoxFit.contain,
                   imageUrl: addImageUrl,
                   placeholder: (context, url) => Center(
-                      child: const CircularProgressIndicator(
+                      child: const  CupertinoActivityIndicator(
                           color: AppColors.app_primary_color)),
                   errorWidget: (context, url, error) => new Image.asset(
                     ImageConstants.logo,

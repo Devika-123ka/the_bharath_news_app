@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../common/constants/string_constants.dart';
@@ -71,7 +72,7 @@ class PollsInAciveComponent extends StatelessWidget with BaseContextHelpers {
                           fit: BoxFit.fitHeight,
                           imageUrl: gallery,
                           placeholder: (context, url) =>
-                              Center(child: const CircularProgressIndicator(color: AppColors.app_primary_color)),
+                              Center(child: const  CupertinoActivityIndicator(color: AppColors.app_primary_color)),
                           errorWidget: (context, url, error) => Padding(
                             padding: const EdgeInsets.all(12),
                             child: new SvgPicture.asset(

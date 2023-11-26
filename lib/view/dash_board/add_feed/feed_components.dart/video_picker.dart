@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../common/constants/string_constants.dart';
+import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/text_styles.dart';
@@ -20,6 +22,13 @@ class FeedVideo extends StatelessWidget with BaseContextHelpers {
         addVertical(8),
         InputTextField(
           controller: addvideoViewmodel.youtubeurl,
+          validator:(value) {
+                                if (value!.isEmpty) {
+                                  return StringConstants.pleaseAddYoutubeURL.t(context);
+                                     
+                                } 
+                                return null;
+                              },
           readOnly: readOnly,
           isfilled: true,
           fillcolor: AppColors.white,

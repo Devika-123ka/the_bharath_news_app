@@ -50,7 +50,7 @@ class _SelectDistrictState extends State<SelectDistrict> {
             ),
             InputTextField(
               titleColor: AppColors.app_text_color,
-              hintText: StringConstants.search,
+              hintText: StringConstants.searchh.t(context),
             onChange: (value) {
               if(value.isEmpty){
                 addingpreferenceviewmodel.multiDistrictData;
