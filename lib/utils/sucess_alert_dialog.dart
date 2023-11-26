@@ -45,7 +45,7 @@ Future<void> sucessAlertPopUp(BuildContext context,
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 30,right: 30),
+                  padding: const EdgeInsets.only(top: 28, bottom: 15,),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),
@@ -54,7 +54,6 @@ Future<void> sucessAlertPopUp(BuildContext context,
                       ),
                       Text(
                         title,
-                        maxLines: 1,
                         style: TextStyles.body1(
                             color: AppColors.searchcolor, fontSize: 17),
                       ),
@@ -63,7 +62,7 @@ Future<void> sucessAlertPopUp(BuildContext context,
                       ),
                       Text(
                         subtitle,
-                        maxLines: 1,
+                       
                         style: TextStyles.body3(
                             color: AppColors.sub_title_color.withOpacity(0.8)),
                         textAlign: TextAlign.center,
@@ -104,7 +103,7 @@ Future<void> deleteSucessAlertPopUp(
   return showDialog(
       context: context,
       builder: (_) {
-        Future.delayed(Duration(seconds: 19), () async {
+        Future.delayed(Duration(seconds: 2), () async {
           await LocalStorage.setAuthenticate(false);
          Navigator.pushNamedAndRemoveUntil(
             context, RouteList.loginScreen, (route) => false);
@@ -117,7 +116,7 @@ Future<void> deleteSucessAlertPopUp(
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 30,right: 30),
+                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 15,right: 15),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),
