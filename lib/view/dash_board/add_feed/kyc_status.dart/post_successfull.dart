@@ -18,7 +18,8 @@ class PostCreatedSuccessScreen extends StatelessWidget with BaseContextHelpers{
      YoutubePlayerController? _controller = YoutubePlayerController(initialVideoId:createFeedViewmodel.youtubeurl.text);
     _controller.pause();
     Future.delayed(Duration(seconds: 2), () async {
-      Navigator.pushNamed(context, RouteList.homeScreen);
+      Navigator.pushNamedAndRemoveUntil(
+          context, RouteList.homeScreen, (route) => false);
     });
    return SafeArea(
      child: Scaffold(

@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../models/Entity/get_add_preference.dart';
+import '../models/response/get_add_preference_resp.dart';
 import '../models/Entity/adding_preferences_entity.dart';
 import '../common/constants/string_constants.dart';
 import '../common/extenstions/string_extenstions.dart';
@@ -23,9 +25,9 @@ class CreateFeedViewModel extends ChangeNotifier {
     getAllCategories();
   }
   ValueNotifier<String?> feedTypeNotifier = ValueNotifier(null);
-  ValueNotifier<List<String>?> statevalueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> distvalueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> categoryvalueNotifier = ValueNotifier([]);
+ List<String>? statevalueNotifier =[];
+  List<String>? distvalueNotifier = [];
+  List<String>? categoryvalueNotifier = [];
   ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
   List<String>? preferedStateValueNotifier = [];
   List<String>? preferedDistValueNotifier = [];
@@ -38,6 +40,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<String> districtData = [];
 
   List<CategoryResponse> categoryData = [];
+  List<GetAddPreferenceResponse> getPreferenceData=[];
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
   TextEditingController youtubeurl = TextEditingController();
@@ -56,7 +59,8 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<XFile> feedImageList = [];
   String? feedPic;
   List<String> multiDistrictData = [];
-
+  List<String> newsDistrictData = [];
+ List<String>statepreferdata=[];
   Future<void> selectFeedImages({
     SelectSource? source,
   }) async {
@@ -71,26 +75,7 @@ class CreateFeedViewModel extends ChangeNotifier {
       } else {}
     } catch (e) {}
   }
-  //  selectVideos() async{
-  //    FilePickerResult? result=  await FilePicker.platform.pickFiles(
-  //      type: FileType.video,
-  //      allowMultiple: false,
-  //    );
-  // }
-  // selectVideo() async {
-  //   FilePickerResult? result = await FilePicker.platform.pickFiles(
-  //     type: FileType.video,
-  //     allowMultiple: false,
-  //   );
-  //   if (result != null) {
-  //     final videoFile = result.files.single.bytes;
-  //     _videoBytesNotifier.value = videoFile;
-  //     // _videoPlayerController =
-  //     //     VideoPlayerController.contentUri(videoFile as Uri);
-  //   }
-  // }
-
-  Future uploadFeedImg(BuildContext context) async {
+ Future uploadFeedImg(BuildContext context) async {
     Loaders.circularShowLoader(context);
     final result = await Future.wait(
         feedImageList.map((e) => profileRepository.fileUpload(File(e.path))));
@@ -118,6 +103,22 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.response);
       statesData = result.response ?? [];
+      statesData.sort((a, b) => a.state!.compareTo(b.state!));
+    }
+    notifyListeners();
+  }
+
+  
+  void filterDistricts() {
+   newsDistrictData.clear();
+    for (var state in statevalueNotifier?? []) {
+      final disticts = statesData
+          .where((element) => element.state == state)
+          .toList()
+          .first
+          .districts;
+      newsDistrictData.addAll(disticts ?? []);
+      newsDistrictData.sort((a, b) => a.compareTo(b));
     }
     notifyListeners();
   }
@@ -131,6 +132,7 @@ class CreateFeedViewModel extends ChangeNotifier {
           .first
           .districts;
       multiDistrictData.addAll(disticts ?? []);
+      multiDistrictData.sort((a, b) => a.compareTo(b));
     }
     notifyListeners();
   }
@@ -140,6 +142,7 @@ class CreateFeedViewModel extends ChangeNotifier {
     if (result.status == 200) {
       print(result.message);
       categoryData = result.response ?? [];
+      categoryData.sort((a, b) => a.categoryName!.compareTo(b.categoryName!));
     }
     notifyListeners();
   }
@@ -150,17 +153,17 @@ class CreateFeedViewModel extends ChangeNotifier {
           context, StringConstants.pleaseSelectFeedType.t(context));
       return false;
     }
-    if (statevalueNotifier.value == null) {
+    if (statevalueNotifier == null) {
       showSnackBarMessage(
           context, StringConstants.pleaseSelectState.t(context));
       return false;
     }
-    if (distvalueNotifier.value == null) {
+    if (distvalueNotifier == null) {
       showSnackBarMessage(
           context, StringConstants.pleaseSelectDistrict.t(context));
       return false;
     }
-    if (categoryvalueNotifier.value == null) {
+    if (categoryvalueNotifier == null) {
       showSnackBarMessage(
           context, StringConstants.pleaseSelectCategory.t(context));
       return false;
@@ -175,23 +178,23 @@ class CreateFeedViewModel extends ChangeNotifier {
         title: createFeedTitle.text,
         content: createFeedSubTitle.text,
         contentType: contentTypeNotifier.value,
-        stage: statevalueNotifier.value!.join(', '),
+        stage: statevalueNotifier!.join(', '),
         feedType: feedTypeNotifier.value,
-        category: categoryvalueNotifier.value!.join(', '),
+        category: categoryvalueNotifier!.join(', '),
         createdById: userId,
         thumbNail: feedPic,
         youTubeUrl: youtubeurl.text,
         publishedAt: '$createdtime',
         status: 'InActive',
-        district: distvalueNotifier.value!.join(', ')));
+        district: distvalueNotifier!.join(', ')));
     if (result.status == 200) {
       print(result.message);
       print(result);
       Navigator.pushNamed(context, RouteList.postCreatedSuccessScreen);
       feedTypeNotifier.value = null;
-      statevalueNotifier.value = [];
-      distvalueNotifier.value = [];
-      categoryvalueNotifier.value = [];
+      statevalueNotifier!.clear();
+      distvalueNotifier!.clear();
+      categoryvalueNotifier!.clear();
       selectedStateValues.clear();
       selectedDistrictValues.clear();
       selecyedCategoryValues.clear();
@@ -219,6 +222,21 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
   }
 
+  
+  Future<void> getAllPreferencesdata() async {
+    final userId = await LocalStorage.getUserId();
+    final result = await createFeedRepository.getAddPreference(GetAddPreferenceEntity(
+      userId: userId
+      ));
+    if (result.status == 200) {
+      print(result.message);
+     // getPreferenceData = result.response ?? "" ;
+     
+    }
+    notifyListeners();
+  }
+
+
   changePerfernceValues() {
     statePerferenceValues.text = preferedStateValueNotifier!.isNotEmpty
         ? preferedStateValueNotifier!.join(',')
@@ -234,15 +252,69 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   changeSelectedValues() {
-    selectedStateValues.text = statevalueNotifier.value!.isNotEmpty
-        ? statevalueNotifier.value!.join(',')
+    selectedStateValues.text = statevalueNotifier!.isNotEmpty
+        ? statevalueNotifier!.join(',')
         : '';
-    selectedDistrictValues.text = distvalueNotifier.value!.isNotEmpty
-        ? distvalueNotifier.value!.join(',')
+    selectedDistrictValues.text = distvalueNotifier!.isNotEmpty
+        ? distvalueNotifier!.join(',')
         : '';
-    selecyedCategoryValues.text = categoryvalueNotifier.value!.isNotEmpty
-        ? categoryvalueNotifier.value!.join(',')
+    selecyedCategoryValues.text = categoryvalueNotifier!.isNotEmpty
+        ? categoryvalueNotifier!.join(',')
         : '';
     notifyListeners();
   }
+
+  void filterDistrictsPreferenceData(String value) {
+    List<String> filteredData = [];
+    if (value.isEmpty) {
+        filteredData.addAll(multiDistrictData);
+    } else {
+        filteredData = multiDistrictData
+            .where((element) =>
+                element.toLowerCase().contains(value.toLowerCase()))
+            .toList();
+    }
+   final data=filteredData+multiDistrictData;
+    Set<String> uniqueFilteredData = data.toSet();
+    multiDistrictData = uniqueFilteredData.toList();
+    notifyListeners();
+}
+void filterDistrictsSelectionData(String value) {
+    List<String> filteredData = [];
+    if (value.isEmpty) {
+        filteredData.addAll(newsDistrictData);
+    } else {
+        filteredData = newsDistrictData
+            .where((element) =>
+                element.toLowerCase().contains(value.toLowerCase()))
+            .toList();
+    }
+   final data=filteredData+newsDistrictData;
+    Set<String> uniqueFilteredData = data.toSet();
+    newsDistrictData = uniqueFilteredData.toList();
+    notifyListeners();
+}
+/*void filterStatePreferenceData(String value) {
+    List<String> filteredData = [];
+    
+    final statesda=statesData.where((element) 
+     {
+      element.state;
+    return true;
+    }
+    ).toList();
+    statepreferdata.addAll(statesda as Iterable<String>);
+    if (value.isEmpty) {
+      filteredData.addAll(statepreferdata);
+    } else {
+        filteredData = newsDistrictData
+            .where((element) =>
+                element.toLowerCase().contains(value.toLowerCase()))
+            .toList();
+    }
+   final data=filteredData+newsDistrictData;
+    Set<String> uniqueFilteredData = data.toSet();
+    newsDistrictData = uniqueFilteredData.toList();
+    notifyListeners();
+}*/
 }

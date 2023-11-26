@@ -18,19 +18,6 @@ class StateSelection extends StatefulWidget with BaseContextHelpers {
 }
 
 class _StateSelectionState extends State<StateSelection> {
- /* void filterList(String query) {
-  if (query.isNotEmpty) {
-    setState(() {
-      final  filteredList = CreateFeedViewModel().statesData
-          .where((item) => item.state!.toLowerCase().startsWith(query.toLowerCase()))
-          .toList();
-    });
-  } else {
-    setState(() {
-     final filteredList = List<String>.from(CreateFeedViewModel().statesData);
-    });
-  }
-}*/
   @override
   Widget build(BuildContext context) {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
@@ -50,15 +37,13 @@ class _StateSelectionState extends State<StateSelection> {
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.search,
-              /*onChange: (value) {
-                filterList(value);
-              },*/
               prefixIcon: Icon(
                 Icons.search,
                 size: 30,
                 color: AppColors.searchcolor,
               ),
             ),
+            SizedBox(height: 15),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.statesData.length,
@@ -66,29 +51,29 @@ class _StateSelectionState extends State<StateSelection> {
                   final obj = addingpreferenceviewmodel.statesData[index];
                   final selected = obj.state;
                   final isselected = addingpreferenceviewmodel
-                      .statevalueNotifier.value!
+                      .statevalueNotifier!
                       .contains(selected);
                   return ListTile(
                     title: Text(selected ?? ""),
                     trailing: isselected
                         ? Icon(
-                            Icons.radio_button_on_outlined,
+                              Icons.check_box,
                             color: AppColors.app_text_color,
                           )
-                        : Icon(Icons.circle_outlined),
+                        : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
                         if (isselected) {
                           addingpreferenceviewmodel
-                              .statevalueNotifier.value!
+                              .statevalueNotifier!
                               .remove(selected);
                         } else {
                           addingpreferenceviewmodel
-                              .statevalueNotifier.value!
+                              .statevalueNotifier!
                               .add(selected!);
                         }
                         print(addingpreferenceviewmodel
-                            .statevalueNotifier.value);
+                            .statevalueNotifier);
                       });
                     },
                   );
@@ -101,8 +86,11 @@ class _StateSelectionState extends State<StateSelection> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
+           addingpreferenceviewmodel.filterDistricts();
           addingpreferenceviewmodel.changeSelectedValues();
           Navigator.pop(context);
+          addingpreferenceviewmodel.distvalueNotifier?.clear();
+          addingpreferenceviewmodel.selectedDistrictValues.clear();
         },
       ),
     );

@@ -97,7 +97,41 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(  
+                        message==''?Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                      maxLines: 2,
+                      content,
+                      style: TextStyles.body1(
+                          fontWeight: FontWeight.normal,
+                          color: AppColors.app_text_color,
+                          fontSize: 16),
+                    ),
+                    RichText(
+                        text: TextSpan(children: [
+                      TextSpan(
+                        text: StringConstants.by.t(context),
+                        style: TextStyles.body1(
+                            fontWeight: FontWeight.normal,
+                            color: AppColors.app_text_color,
+                            fontSize: 16),
+                      ),
+                      TextSpan(
+                          text: displayname,
+                          style: TextStyles.body1(
+                              fontWeight: FontWeight.normal,
+                              color: AppColors.error_message_color,
+                              fontSize: 16))
+                    ])),          
+                          ],
+                        ):
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(  
                           displayname,
                           style: TextStyles.body1(
                               fontWeight: FontWeight.normal,
@@ -118,7 +152,9 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               fontWeight: FontWeight.normal,
                               color: AppColors.border_color,
                               fontSize: 16),
-                        ),                       
+                        ),          
+                          ],
+                        ),
                         addVertical(10),
                               FavoriteAndTime(
                               favoriteImage:feedtype=="Feed"? ImageConstants.colorlike:isyesvote != 0

@@ -42,6 +42,7 @@ class _CategorySelectionState extends State<CategorySelection> {
                 color: AppColors.searchcolor,
               ),
             ),
+            SizedBox(height: 15),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.categoryData.length,
@@ -52,29 +53,29 @@ class _CategorySelectionState extends State<CategorySelection> {
                   final obj = addingpreferenceviewmodel.categoryData[index];
                   final selected = obj.categoryName;
                   final isselected = addingpreferenceviewmodel
-                      .categoryvalueNotifier.value!
+                      .categoryvalueNotifier!
                       .contains(selected);
                   return ListTile(
                     title: Text(selected ?? ""),
                     trailing: isselected
                         ? Icon(
-                            Icons.radio_button_on_outlined,
+                            Icons.check_box,
                             color: AppColors.app_text_color,
                           )
-                        : Icon(Icons.circle_outlined),
+                        : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
                         if (isselected) {
                           addingpreferenceviewmodel
-                              .categoryvalueNotifier.value!
+                              .categoryvalueNotifier!
                               .remove(selected);
                         } else {
                           addingpreferenceviewmodel
-                              .categoryvalueNotifier.value!
+                              .categoryvalueNotifier!
                               .add(selected!);
                         }
                         print(addingpreferenceviewmodel
-                            .categoryvalueNotifier.value);
+                            .categoryvalueNotifier);
                       });
                     },
                   );

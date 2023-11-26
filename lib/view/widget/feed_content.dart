@@ -223,6 +223,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     postId: newsData.id ?? "",
                     imageurl: newsData.thumbNail ?? '',
                     title: newsData.title ?? '',
+                    contentType: newsData.contentType ?? '',
                   )
             : newsData.feedType == "Poll"
                 ? dashBoardViewModel.isBottomNavigationBarVisible

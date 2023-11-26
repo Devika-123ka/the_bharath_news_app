@@ -1,4 +1,5 @@
 import '../models/Entity/adding_preferences_entity.dart';
+import '../models/Entity/get_add_preference.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../models/Entity/add_feed_entity.dart';
 import '../models/response/add_news_resp.dart';
@@ -8,6 +9,7 @@ import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/response/add_categories_resp.dart';
 import '../models/response/add_states_resp.dart';
 import '../models/response/adding_preference_resp.dart';
+import '../models/response/get_add_preference_resp.dart';
 import '../models/response/kyc_details_resp.dart';
 
 class CreateFeedRepository {
@@ -52,5 +54,11 @@ class CreateFeedRepository {
     final response = await baseCilent.postCall(ApiConstants.addPreferenceEndPoint,
         payload: addPreferenceEntity.toJson());
     return AddPreferenceResp.fromJson(response);
+  }
+
+   Future<GetAddPreferenceResp> getAddPreference(GetAddPreferenceEntity getAddPreferenceEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.getAddPreferenceEndPoint,
+        payload: getAddPreferenceEntity.toJson());
+    return GetAddPreferenceResp.fromJson(response);
   }
 }

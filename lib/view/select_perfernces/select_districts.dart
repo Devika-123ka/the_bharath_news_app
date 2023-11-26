@@ -51,15 +51,20 @@ class _SelectDistrictState extends State<SelectDistrict> {
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.search,
-             /* onChange: (value) {
-                filterList(value);
-              },*/
+            onChange: (value) {
+              if(value.isEmpty){
+                addingpreferenceviewmodel.multiDistrictData;
+              }else{
+              addingpreferenceviewmodel.filterDistrictsPreferenceData(value);
+              }
+              },
               prefixIcon: Icon(
                 Icons.search,
                 size: 30,
                 color: AppColors.searchcolor,
               ),
             ),
+            SizedBox(height: 15),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.multiDistrictData.length,
@@ -71,10 +76,10 @@ class _SelectDistrictState extends State<SelectDistrict> {
                     title: Text(obj),
                     trailing: isselected ?? false
                         ? Icon(
-                            Icons.radio_button_on_outlined,
+                             Icons.check_box,
                             color: AppColors.app_text_color,
                           )
-                        : Icon(Icons.circle_outlined),
+                        : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
                         if (isselected??false) {

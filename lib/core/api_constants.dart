@@ -38,4 +38,5 @@ class ApiConstants {
   static const String searchNewsEndpoint="news/searchNews";
   static const String dontRecommendedEndPoint="news/dontRecommendedPosts";
   static const String accountDeleteEndPoint='user/accountDelete';
+  static const String getAddPreferenceEndPoint='userPreferences/getMyPreferences';
 }
