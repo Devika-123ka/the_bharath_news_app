@@ -198,8 +198,8 @@ class ProfileViewModel extends ChangeNotifier {
     if (result.status == 200) {
       deleteSucessAlertPopUp(
         context,
-        title: 'Account Deleted Successfully',
-        subtitle: 'You can register again',
+        title: StringConstants.accountDeletedSuccessfully.t(context),
+        subtitle: StringConstants.youCanRegisterAgain.t(context),
       );
     }
     notifyListeners();

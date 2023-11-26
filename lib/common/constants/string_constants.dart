@@ -223,4 +223,10 @@ class StringConstants {
  static const String voteNow='voteNow';
  static const String searchh='searchh';
  static const String pleaseAddYoutubeURL="pleaseAddYoutubeURL";
+ static const String deleteMyAccount="deleteMyAccount";
+ static const String accountDeletedSuccessfully="accountDeletedSuccessfully";
+ static const String youCanRegisterAgain="youCanRegisterAgain";
+ static const String changeNewsPreference="changeNewsPreference";
+ static const String changePreference="changePreference";
+ static const String refreshPage="refreshPage";
 }

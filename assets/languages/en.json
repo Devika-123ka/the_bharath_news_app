@@ -220,6 +220,12 @@
   "participateInThispolltomakeyourvoiceknown":"Participate in this poll to\nmake your voice known.",
   "voteNow":"Vote Now",
   "searchh":"Search",
-  "pleaseAddYoutubeURL":"Please Add Youtube URL"
+  "pleaseAddYoutubeURL":"Please Add Youtube URL",
+  "deleteMyAccount":"Delete my account",
+  "accountDeletedSuccessfully":"Account Deleted Successfully",
+  "youCanRegisterAgain":"You can register again",
+  "changeNewsPreference":"Change News Preference",
+  "changePreference":"Change Preference",
+  "refreshPage":"Refresh Page"
    
 }

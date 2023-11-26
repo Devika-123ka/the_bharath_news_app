@@ -225,7 +225,13 @@
        "videowithThumbnail":"వీడియో లేదా సూక్ష్మచిత్రం",
        "voiceOfBharathPoll":"భరత్ పోల్ స్వరం",
        "participateInThispolltomakeyourvoiceknown":"మీ ‌స్వరాన్ని తెలియజేయడానికి\nఈ పోల్‌లో పాల్గొనండి.",
-       "pleaseAddYoutubeURL":"దయచేసి Youtube URLని జోడించండి"
+       "pleaseAddYoutubeURL":"దయచేసి Youtube URLని జోడించండి",
+       "deleteMyAccount":"నా ఖాతాని తొలగించండి",
+       "accountDeletedSuccessfully":"ఖాతా విజయవంతంగా తొలగించబడింది",
+       "youCanRegisterAgain":"మీరు మళ్లీ నమోదు చేసుకోవచ్చు",
+       "changeNewsPreference":"వార్తల ప్రాధాన్యతను మార్చండి",
+       "changePreference":"ప్రాధాన్యతను మార్చండి",
+       "refreshPage":"పేజీని రిఫ్రెష్ చేయండి"
     }
     
 
