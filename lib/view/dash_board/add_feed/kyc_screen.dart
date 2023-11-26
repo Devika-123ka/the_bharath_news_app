@@ -133,20 +133,18 @@ class KycScreen extends StatelessWidget
                             },
                   validator: (value) {
                     if (value!.isEmpty) {
-                      // String errortext = StringConstants
-                      //     .pleaseenteryourAadharNumber
-                      //     .t(context);
-                      return StringConstants
+                      String errortext = StringConstants
                           .pleaseenteryourAadharNumber
                           .t(context);
-                    } else if (RegExp(
-                            r'^[2-9]{1}[0-9]{3}\\s[0-9]{4}\\s[0-9]{4}$')
-                        .hasMatch(value)) {
-                      return null;
-                    } else{
-                       return StringConstants.enterVaildAadharNumber.t(context);
-                    }
-                   
+                      return errortext;
+                    } 
+                    return null;
+                    //else if (RegExp(
+                     //       r'^[2-9]{1}[0-9]{3}\\s[0-9]{4}\\s[0-9]{4}$')
+                     //   .hasMatch(value)) {
+                     // return null;
+                   // }
+                   // return StringConstants.enterVaildAadharNumber.t(context);
                   },
                   isfilled: true,
                   fillcolor: AppColors.white,
@@ -168,7 +166,7 @@ class KycScreen extends StatelessWidget
                   controller: kycdetailviewmodel.displayNameController,
                   validator: (value) {
                     if (value!.isEmpty) {
-                      return StringConstants.pleaseEnterYourName;
+                      return StringConstants.pleaseEnterYourName.t(context);
                     } else if (RegExp('[a-zA-Z]').hasMatch(value)) {
                      // if(value.length==4){
                      // value.split('');
