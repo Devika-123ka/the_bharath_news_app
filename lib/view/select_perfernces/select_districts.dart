@@ -66,7 +66,7 @@ class _SelectDistrictState extends State<SelectDistrict> {
                 itemBuilder: (context,index,) {
                   final obj = addingpreferenceviewmodel.multiDistrictData[index];
                   final isselected = addingpreferenceviewmodel
-                      .preferedDistValueNotifier.value?.contains(obj);
+                      .preferedDistValueNotifier?.contains(obj);
                   return ListTile(
                     title: Text(obj),
                     trailing: isselected ?? false
@@ -79,15 +79,15 @@ class _SelectDistrictState extends State<SelectDistrict> {
                       setState(() {
                         if (isselected??false) {
                           addingpreferenceviewmodel
-                              .preferedDistValueNotifier.value
+                              .preferedDistValueNotifier
                               ?.remove(obj);
                         } else {
                           addingpreferenceviewmodel
-                              .preferedDistValueNotifier.value
+                              .preferedDistValueNotifier
                               ?.add(obj);
                         }
                         print(addingpreferenceviewmodel
-                            .preferedDistValueNotifier.value);
+                            .preferedDistValueNotifier);
                       });
                     },
                   );

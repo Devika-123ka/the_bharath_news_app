@@ -27,10 +27,10 @@ class CreateFeedViewModel extends ChangeNotifier {
   ValueNotifier<List<String>?> distvalueNotifier = ValueNotifier([]);
   ValueNotifier<List<String>?> categoryvalueNotifier = ValueNotifier([]);
   ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
-  ValueNotifier<List<String>?> preferedStateValueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> preferedDistValueNotifier = ValueNotifier([]);
-  ValueNotifier<List<String>?> preferedCategoryValueNotifier =
-      ValueNotifier([]);
+  List<String>? preferedStateValueNotifier = [];
+  List<String>? preferedDistValueNotifier = [];
+  List<String>? preferedCategoryValueNotifier = [];
+  
   String? selectedState;
   DateTime createdtime = DateTime.now();
   bool isChangePreference = false;
@@ -122,25 +122,9 @@ class CreateFeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<String> newsDistrictData = [];
-  void filterDistricts(int index) {
-    statesData.where((element) {
-      if (element.state == statevalueNotifier.value?[index]) {
-        districtData = element.districts ?? [];
-        distvalueNotifier.value = [];
-      }
-      return true;
-    }).toList();
-    if (newsDistrictData.contains(districtData)) {
-      newsDistrictData.remove(districtData);
-    }
-    newsDistrictData.addAll(districtData);
-    notifyListeners();
-  }
-
   void filterPerferncesDistricts() {
     multiDistrictData.clear();
-    for (var state in preferedStateValueNotifier.value ?? []) {
+    for (var state in preferedStateValueNotifier ?? []) {
       final disticts = statesData
           .where((element) => element.state == state)
           .toList()
@@ -148,24 +132,6 @@ class CreateFeedViewModel extends ChangeNotifier {
           .districts;
       multiDistrictData.addAll(disticts ?? []);
     }
-    
-
-//statesData
-
-    /*statesData.where((element) {
-      if (element.state == preferedStateValueNotifier.value?.map((e) => e)) {
-        districtData = element.districts ?? [];
-        multiDistrictData = element.districts ?? [];
-        print(districtData);
-        print('districtdate...............$multiDistrictData');
-        preferedDistValueNotifier.value = [];
-      }
-      return true;
-    }).toList();
-    // if(multiDistrictData.contains(districtData)){
-    //   multiDistrictData.remove(districtData);
-    // }
-    // multiDistrictData.addAll(districtData);*/
     notifyListeners();
   }
 
@@ -254,15 +220,15 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   changePerfernceValues() {
-    statePerferenceValues.text = preferedStateValueNotifier.value!.isNotEmpty
-        ? preferedStateValueNotifier.value!.join(',')
+    statePerferenceValues.text = preferedStateValueNotifier!.isNotEmpty
+        ? preferedStateValueNotifier!.join(',')
         : '';
-    districtPerferenceValues.text = preferedDistValueNotifier.value!.isNotEmpty
-        ? preferedDistValueNotifier.value!.join(',')
+    districtPerferenceValues.text = preferedDistValueNotifier!.isNotEmpty
+        ? preferedDistValueNotifier!.join(',')
         : '';
     categoryPerferenceValues.text =
-        preferedCategoryValueNotifier.value!.isNotEmpty
-            ? preferedCategoryValueNotifier.value!.join(',')
+        preferedCategoryValueNotifier!.isNotEmpty
+            ? preferedCategoryValueNotifier!.join(',')
             : '';
     notifyListeners();
   }
