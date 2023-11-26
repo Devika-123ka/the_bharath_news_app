@@ -25,14 +25,14 @@ class CreateFeedViewModel extends ChangeNotifier {
     getAllCategories();
   }
   ValueNotifier<String?> feedTypeNotifier = ValueNotifier(null);
- List<String>? statevalueNotifier =[];
+  List<String>? statevalueNotifier = [];
   List<String>? distvalueNotifier = [];
   List<String>? categoryvalueNotifier = [];
   ValueNotifier<String?> contentTypeNotifier = ValueNotifier(null);
   List<String>? preferedStateValueNotifier = [];
   List<String>? preferedDistValueNotifier = [];
   List<String>? preferedCategoryValueNotifier = [];
-  
+
   String? selectedState;
   DateTime createdtime = DateTime.now();
   bool isChangePreference = false;
@@ -40,7 +40,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<String> districtData = [];
 
   List<CategoryResponse> categoryData = [];
-  List<GetAddPreferenceResponse> getPreferenceData=[];
+  GetAddPreferenceResponse? getPreferenceData;
   TextEditingController createFeedTitle = TextEditingController();
   TextEditingController createFeedSubTitle = TextEditingController();
   TextEditingController youtubeurl = TextEditingController();
@@ -60,7 +60,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   String? feedPic;
   List<String> multiDistrictData = [];
   List<String> newsDistrictData = [];
- List<String>statepreferdata=[];
+  List<String> statepreferdata = [];
   Future<void> selectFeedImages({
     SelectSource? source,
   }) async {
@@ -75,7 +75,8 @@ class CreateFeedViewModel extends ChangeNotifier {
       } else {}
     } catch (e) {}
   }
- Future uploadFeedImg(BuildContext context) async {
+
+  Future uploadFeedImg(BuildContext context) async {
     Loaders.circularShowLoader(context);
     final result = await Future.wait(
         feedImageList.map((e) => profileRepository.fileUpload(File(e.path))));
@@ -108,10 +109,9 @@ class CreateFeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  
   void filterDistricts() {
-   newsDistrictData.clear();
-    for (var state in statevalueNotifier?? []) {
+    newsDistrictData.clear();
+    for (var state in statevalueNotifier ?? []) {
       final disticts = statesData
           .where((element) => element.state == state)
           .toList()
@@ -222,20 +222,18 @@ class CreateFeedViewModel extends ChangeNotifier {
     }
   }
 
-  
   Future<void> getAllPreferencesdata() async {
     final userId = await LocalStorage.getUserId();
-    final result = await createFeedRepository.getAddPreference(GetAddPreferenceEntity(
-      userId: userId
-      ));
+    final result = await createFeedRepository
+        .getAddPreference(GetAddPreferenceEntity(userId: userId));
     if (result.status == 200) {
-      print(result.message);
-     // getPreferenceData = result.response ?? "" ;
-     
+      getPreferenceData = result.response;
+      districtPerferenceValues.text = result.response?.districts ?? '';
+      statePerferenceValues.text = result.response?.state ?? "";
+      categoryPerferenceValues.text = result.response?.category ?? "";
     }
     notifyListeners();
   }
-
 
   changePerfernceValues() {
     statePerferenceValues.text = preferedStateValueNotifier!.isNotEmpty
@@ -244,20 +242,17 @@ class CreateFeedViewModel extends ChangeNotifier {
     districtPerferenceValues.text = preferedDistValueNotifier!.isNotEmpty
         ? preferedDistValueNotifier!.join(',')
         : '';
-    categoryPerferenceValues.text =
-        preferedCategoryValueNotifier!.isNotEmpty
-            ? preferedCategoryValueNotifier!.join(',')
-            : '';
+    categoryPerferenceValues.text = preferedCategoryValueNotifier!.isNotEmpty
+        ? preferedCategoryValueNotifier!.join(',')
+        : '';
     notifyListeners();
   }
 
   changeSelectedValues() {
-    selectedStateValues.text = statevalueNotifier!.isNotEmpty
-        ? statevalueNotifier!.join(',')
-        : '';
-    selectedDistrictValues.text = distvalueNotifier!.isNotEmpty
-        ? distvalueNotifier!.join(',')
-        : '';
+    selectedStateValues.text =
+        statevalueNotifier!.isNotEmpty ? statevalueNotifier!.join(',') : '';
+    selectedDistrictValues.text =
+        distvalueNotifier!.isNotEmpty ? distvalueNotifier!.join(',') : '';
     selecyedCategoryValues.text = categoryvalueNotifier!.isNotEmpty
         ? categoryvalueNotifier!.join(',')
         : '';
@@ -267,33 +262,34 @@ class CreateFeedViewModel extends ChangeNotifier {
   void filterDistrictsPreferenceData(String value) {
     List<String> filteredData = [];
     if (value.isEmpty) {
-        filteredData.addAll(multiDistrictData);
+      filteredData.addAll(multiDistrictData);
     } else {
-        filteredData = multiDistrictData
-            .where((element) =>
-                element.toLowerCase().contains(value.toLowerCase()))
-            .toList();
+      filteredData = multiDistrictData
+          .where(
+              (element) => element.toLowerCase().contains(value.toLowerCase()))
+          .toList();
     }
-   final data=filteredData+multiDistrictData;
+    final data = filteredData + multiDistrictData;
     Set<String> uniqueFilteredData = data.toSet();
     multiDistrictData = uniqueFilteredData.toList();
     notifyListeners();
-}
-void filterDistrictsSelectionData(String value) {
+  }
+
+  void filterDistrictsSelectionData(String value) {
     List<String> filteredData = [];
     if (value.isEmpty) {
-        filteredData.addAll(newsDistrictData);
+      filteredData.addAll(newsDistrictData);
     } else {
-        filteredData = newsDistrictData
-            .where((element) =>
-                element.toLowerCase().contains(value.toLowerCase()))
-            .toList();
+      filteredData = newsDistrictData
+          .where(
+              (element) => element.toLowerCase().contains(value.toLowerCase()))
+          .toList();
     }
-   final data=filteredData+newsDistrictData;
+    final data = filteredData + newsDistrictData;
     Set<String> uniqueFilteredData = data.toSet();
     newsDistrictData = uniqueFilteredData.toList();
     notifyListeners();
-}
+  }
 /*void filterStatePreferenceData(String value) {
     List<String> filteredData = [];
     

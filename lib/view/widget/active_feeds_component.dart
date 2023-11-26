@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -62,7 +63,7 @@ class ActiveFeedComponent extends StatelessWidget with BaseContextHelpers {
                     fit: BoxFit.fitHeight,
                     imageUrl: gallery,
                     placeholder: (context, url) => Center(
-                        child: const CircularProgressIndicator(
+                        child: const  CupertinoActivityIndicator(
                             color: AppColors.app_primary_color)),
                     errorWidget: (context, url, error) => Padding(
                       padding: const EdgeInsets.all(12),

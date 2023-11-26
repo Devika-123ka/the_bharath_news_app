@@ -16,7 +16,8 @@ import '../../../widget/appbar_widget.dart';
 import '../../../widget/drop_down_component.dart';
 
 class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
-  const FeedStepTwo({super.key});
+   FeedStepTwo({super.key});
+   final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
@@ -32,76 +33,79 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
       body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                addVertical(15),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    stepper(
-                        AppColors.white,
-                        AppColors.app_primary_color,
-                        AppColors.app_primary_color,
-                        '1',
-                        AppColors.app_primary_color,
-                        StringConstants.stepOne.t(context)),
-                    stepper(
-                        AppColors.white,
-                        AppColors.app_primary_color,
-                        AppColors.app_primary_color,
-                        '2',
-                        AppColors.app_primary_color,
-                        StringConstants.stepTwo.t(context)),
-                    stepper(
-                        AppColors.border_color.withOpacity(0.3),
-                        AppColors.circular_avatar_color,
-                        AppColors.border_color.withOpacity(0.3),
-                        '3',
-                        AppColors.circular_avatar_color,
-                        StringConstants.stepThree.t(context)),
-                  ],
-                ),
-                addVertical(15),
-                LinearProgressIndicator(
-                  minHeight: getSize(context).height * 0.003,
-                  borderRadius: BorderRadius.circular(100),
-                  backgroundColor: AppColors.profilecolor,
-                  value: 0.7,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                      AppColors.app_primary_color),
-                ),
-                addVertical(20),
-                title(StringConstants.selectImageorVideo.t(context)),
-                addVertical(7),
-                ValueListenableBuilder(
-                    valueListenable: createFeedViewmodel.contentTypeNotifier,
-                    builder: (context, value, child) => CustomDropDown(
-                          value: value,
-                          items: constantData.thumbnailtype
-                              .map((e) => DropdownMenuItem<String>(
-                                    child: Text(e),
-                                    value: e,
-                                  ))
-                              .toList(),
-                          hintText:
-                              StringConstants.videowithThumbnail.t(context),
-                          hintstyle: TextStyles.body2(
-                              color: AppColors.app_text_color, fontSize: 14),
-                          onChanged: (v) {
-                            createFeedViewmodel.contentTypeNotifier.value =
-                                v as String?;
-                          },
-                        )),
-                addVertical(15),
-                ValueListenableBuilder(
-                    valueListenable: createFeedViewmodel.contentTypeNotifier,
-                    builder: (context, value, child) {
-                     // return selectimg(createFeedViewmodel,context);
-                      return selectImageType(context, createFeedViewmodel);
-                    }),
-                addVertical(14),
-              ],
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  addVertical(15),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      stepper(
+                          AppColors.white,
+                          AppColors.app_primary_color,
+                          AppColors.app_primary_color,
+                          '1',
+                          AppColors.app_primary_color,
+                          StringConstants.stepOne.t(context)),
+                      stepper(
+                          AppColors.white,
+                          AppColors.app_primary_color,
+                          AppColors.app_primary_color,
+                          '2',
+                          AppColors.app_primary_color,
+                          StringConstants.stepTwo.t(context)),
+                      stepper(
+                          AppColors.border_color.withOpacity(0.3),
+                          AppColors.circular_avatar_color,
+                          AppColors.border_color.withOpacity(0.3),
+                          '3',
+                          AppColors.circular_avatar_color,
+                          StringConstants.stepThree.t(context)),
+                    ],
+                  ),
+                  addVertical(15),
+                  LinearProgressIndicator(
+                    minHeight: getSize(context).height * 0.003,
+                    borderRadius: BorderRadius.circular(100),
+                    backgroundColor: AppColors.profilecolor,
+                    value: 0.7,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                        AppColors.app_primary_color),
+                  ),
+                  addVertical(20),
+                  title(StringConstants.selectImageorVideo.t(context)),
+                  addVertical(7),
+                  ValueListenableBuilder(
+                      valueListenable: createFeedViewmodel.contentTypeNotifier,
+                      builder: (context, value, child) => CustomDropDown(
+                            value: value,
+                            items: constantData.thumbnailtype
+                                .map((e) => DropdownMenuItem<String>(
+                                      child: Text(e),
+                                      value: e,
+                                    ))
+                                .toList(),
+                            hintText:
+                                StringConstants.videowithThumbnail.t(context),
+                            hintstyle: TextStyles.body2(
+                                color: AppColors.app_text_color, fontSize: 14),
+                            onChanged: (v) {
+                              createFeedViewmodel.contentTypeNotifier.value =
+                                  v as String?;
+                            },
+                          )),
+                  addVertical(15),
+                  ValueListenableBuilder(
+                      valueListenable: createFeedViewmodel.contentTypeNotifier,
+                      builder: (context, value, child) {
+                       // return selectimg(createFeedViewmodel,context);
+                        return selectImageType(context, createFeedViewmodel);
+                      }),
+                  addVertical(14),
+                ],
+              ),
             ),
           )),
       bottomNavigationBar: Container(
@@ -147,13 +151,19 @@ class FeedStepTwo extends StatelessWidget with BaseContextHelpers {
                       borderRadius: BorderRadius.circular(30),
                       onPressed: () {
                         selecteButtonNotifier.value = 1;
-                        createFeedViewmodel.contentTypeNotifier.value=='Video'?
-                       Navigator.pushNamed(context, RouteList.feedStepThree) :
-                        createFeedViewmodel.feedImageList.isEmpty?
-                         showSnackBarMessage(context,
-                             StringConstants.Pleaseselectthumbnail.t(context))                      
-                         : createFeedViewmodel.uploadFeedImg(context);
-                    
+                       if (createFeedViewmodel.contentTypeNotifier.value=='Video'){
+                        if(_formKey.currentState!.validate()){
+                           Navigator.pushNamed(context, RouteList.feedStepThree) ;
+                        }                      
+                       }        
+                       if (createFeedViewmodel.contentTypeNotifier.value=='Image'){
+                        if( createFeedViewmodel.feedImageList.isEmpty){
+                           showSnackBarMessage(context,
+                             StringConstants.Pleaseselectthumbnail.t(context)) ;
+                        }else{
+                          createFeedViewmodel.uploadFeedImg(context);
+                        }
+                       }               
                       },
                     ),
                   ],

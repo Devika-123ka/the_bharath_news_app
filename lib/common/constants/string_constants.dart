@@ -221,5 +221,6 @@ class StringConstants {
  static const String voiceOfBharathPoll='voiceOfBharathPoll';
  static const String participateInThispolltomakeyourvoiceknown='participateInThispolltomakeyourvoiceknown';
  static const String voteNow='voteNow';
- 
+ static const String searchh='searchh';
+ static const String pleaseAddYoutubeURL="pleaseAddYoutubeURL";
 }

@@ -36,7 +36,7 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             ),
             InputTextField(
               titleColor: AppColors.app_text_color,
-              hintText: StringConstants.search,//capital letter S
+              hintText: StringConstants.searchh.t(context),
               /*onChange: (value) {
                 filterList(value);
               },*/

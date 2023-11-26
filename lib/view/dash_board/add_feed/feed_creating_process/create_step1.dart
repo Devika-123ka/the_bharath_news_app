@@ -16,6 +16,7 @@ import '../../../widget/text_field.dart';
 // ignore: must_be_immutable
 class FeedStepOne extends StatelessWidget with BaseContextHelpers {
   FeedStepOne({super.key});
+    final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     final addStatesViewmodel = Provider.of<CreateFeedViewModel>(context);
@@ -31,105 +32,129 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            addVertical(10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                stepper(
-                    AppColors.white,
-                    AppColors.app_primary_color,
-                    AppColors.app_primary_color,
-                    '1',
-                    AppColors.app_primary_color,
-                    StringConstants.stepOne.t(context)),
-                stepper(
-                    AppColors.border_color.withOpacity(0.3),
-                    AppColors.circular_avatar_color,
-                    AppColors.border_color.withOpacity(0.3),
-                    '2',
-                    AppColors.circular_avatar_color,
-                    StringConstants.stepTwo.t(context)),
-                stepper(
-                    AppColors.border_color.withOpacity(0.3),
-                    AppColors.circular_avatar_color,
-                    AppColors.border_color.withOpacity(0.3),
-                    '3',
-                    AppColors.circular_avatar_color,
-                    StringConstants.stepThree.t(context)),
-              ],
-            ),
-            addVertical(15),
-            LinearProgressIndicator(
-              minHeight: getSize(context).height * 0.003,
-              borderRadius: BorderRadius.circular(100),
-              backgroundColor: AppColors.profilecolor,
-              value: 0.3,
-              valueColor:
-                  AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
-            ),
-            addVertical(20),
-            titleHeading(
-              StringConstants.selectFeedType.t(context),
-            ),
-            addVertical(8),
-            ValueListenableBuilder(
-                valueListenable: addStatesViewmodel.feedTypeNotifier,
-                builder: (context, value, child) => CustomDropDown(
-                      value: value,
-                      items: constantData.newfeed
-                          .map((e) => DropdownMenuItem<String>(
-                                child: Text(e),
-                                value: e,
-                              ))
-                          .toList(),
-                      hintText: StringConstants.selectFeedType.t(context),
-                      onChanged: (v) {
-                        addStatesViewmodel.feedTypeNotifier.value =
-                            v as String?;
-                      },
-                    )),
-            addVertical(10),
-            titleHeading(StringConstants.selectState.t(context)),
-            addVertical(8),
-            dropdown(
-                controller:addStatesViewmodel.selectedStateValues,
-                context,
-                hinttext: StringConstants.selectState.t(context), onTap: () {
-              Navigator.pushNamed(context, RouteList.stateSelection);
-            }),
-            addVertical(10),
-            titleHeading(StringConstants.selectDistricts.t(context)),
-            addVertical(8),
-             dropdown(
-                controller:addStatesViewmodel.selectedDistrictValues,
-                context,
-                hinttext: StringConstants.selectDistricts.t(context),
-                onTap: () {
-                  addStatesViewmodel.filterDistricts();
-              Navigator.pushNamed(context, RouteList.districtSelection);
-            }),
-            addVertical(10),
-            titleHeading(
-              StringConstants.selectCategory.t(context),),
-            addVertical(8),
-             dropdown(
-                controller:addStatesViewmodel.selecyedCategoryValues,
-                context,
-                hinttext: StringConstants.selectCategory.t(context), onTap: () {
-              Navigator.pushNamed(context, RouteList.categorySelection);
-            }),
-            Spacer(),
-          ],
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              addVertical(10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  stepper(
+                      AppColors.white,
+                      AppColors.app_primary_color,
+                      AppColors.app_primary_color,
+                      '1',
+                      AppColors.app_primary_color,
+                      StringConstants.stepOne.t(context)),
+                  stepper(
+                      AppColors.border_color.withOpacity(0.3),
+                      AppColors.circular_avatar_color,
+                      AppColors.border_color.withOpacity(0.3),
+                      '2',
+                      AppColors.circular_avatar_color,
+                      StringConstants.stepTwo.t(context)),
+                  stepper(
+                      AppColors.border_color.withOpacity(0.3),
+                      AppColors.circular_avatar_color,
+                      AppColors.border_color.withOpacity(0.3),
+                      '3',
+                      AppColors.circular_avatar_color,
+                      StringConstants.stepThree.t(context)),
+                ],
+              ),
+              addVertical(15),
+              LinearProgressIndicator(
+                minHeight: getSize(context).height * 0.003,
+                borderRadius: BorderRadius.circular(100),
+                backgroundColor: AppColors.profilecolor,
+                value: 0.3,
+                valueColor:
+                    AlwaysStoppedAnimation<Color>(AppColors.app_primary_color),
+              ),
+              addVertical(20),
+              titleHeading(
+                StringConstants.selectFeedType.t(context),
+              ),
+              addVertical(8),
+              ValueListenableBuilder(
+                  valueListenable: addStatesViewmodel.feedTypeNotifier,
+                  builder: (context, value, child) => CustomDropDown(
+                        value: value,
+                        items: constantData.newfeed
+                            .map((e) => DropdownMenuItem<String>(
+                                  child: Text(e),
+                                  value: e,
+                                ))
+                            .toList(),
+                        hintText: StringConstants.selectFeedType.t(context),
+                        onChanged: (v) {
+                          addStatesViewmodel.feedTypeNotifier.value =
+                              v as String?;
+                        },
+                      )),
+              addVertical(10),
+              titleHeading(StringConstants.selectState.t(context)),
+              addVertical(8),
+              dropdown(
+                  controller:addStatesViewmodel.selectedStateValues,
+                  validator:(value) {
+                                if (value!.isEmpty) {
+                                  return StringConstants.pleaseSelectState.t(context);
+                                      
+                                } 
+                                return null;
+                              },
+                  context,
+                  hinttext: StringConstants.selectState.t(context), onTap: () {
+                Navigator.pushNamed(context, RouteList.stateSelection);
+              }),
+              addVertical(10),
+              titleHeading(StringConstants.selectDistricts.t(context)),
+              addVertical(8),
+               dropdown(
+                  controller:addStatesViewmodel.selectedDistrictValues,
+                  validator:(value) {
+                                if (value!.isEmpty) {
+                                  return StringConstants.pleaseSelectDistrict.t(context);
+                                      
+                                } 
+                                return null;
+                              },
+                  context,
+                  hinttext: StringConstants.selectDistricts.t(context),
+                  onTap: () {
+                    addStatesViewmodel.filterDistricts();
+                Navigator.pushNamed(context, RouteList.districtSelection);
+              }),
+              addVertical(10),
+              titleHeading(
+                StringConstants.selectCategory.t(context),),
+              addVertical(8),
+               dropdown(
+                  controller:addStatesViewmodel.selecyedCategoryValues,
+                  validator:(value) {
+                                if (value!.isEmpty) {
+                                  return StringConstants.pleaseSelectCategory.t(context);
+                                     
+                                } 
+                                return null;
+                              },
+                  context,
+                  hinttext: StringConstants.selectCategory.t(context), onTap: () {
+                Navigator.pushNamed(context, RouteList.categorySelection);
+              }),
+              Spacer(),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.next.t(context),
         onPressed: () {
-          if (addStatesViewmodel.validationDropDown(context)) {
+          if (addStatesViewmodel.validationDropDown(context)&&_formKey.currentState!.validate()) {
             Navigator.pushNamed(context, RouteList.feedStepTwo);
           }
         },
@@ -176,8 +201,9 @@ class FeedStepOne extends StatelessWidget with BaseContextHelpers {
     );
   }
    Widget dropdown(BuildContext context,
-      {required hinttext, required Function() onTap, required controller}) {
+      {required hinttext, required Function() onTap, required controller,String? Function(String?)? validator}) {
     return InputTextField(
+      validator: validator,
       controller: controller,
       isfilled: true,
       readOnly: true,
