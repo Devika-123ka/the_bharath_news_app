@@ -20,7 +20,6 @@ class StringConstants {
   static const String privacyPolicy = 'privacyPolicy';
   static const String and = 'and';
   static const String welcometobharatnews = "welcometobharatnews";
-
   static const String termsofUse = 'termsofUse';
   static const String needHelpContactUs = 'needHelpContactUs';
   static const String loginScreenMail = 'loginScreenMail';
@@ -229,4 +228,7 @@ class StringConstants {
  static const String changeNewsPreference="changeNewsPreference";
  static const String changePreference="changePreference";
  static const String refreshPage="refreshPage";
+ static const String onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC="onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC";
+ static const String needHelpemail ='needHelpemail';
+
 }

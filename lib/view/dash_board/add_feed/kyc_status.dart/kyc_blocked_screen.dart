@@ -17,7 +17,8 @@ class KycBlockedScreen extends StatelessWidget with BaseContextHelpers{
        subtitle:  StringConstants.YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication.t(context),
       images: ImageConstants.accountblockedlogo,
       richtext1:StringConstants.needHelpContactUs.t(context),
-      richText2: StringConstants.helpthebharatnewsin.t(context), )
+      richText2: StringConstants.needHelpemail.t(context),
+      richText3:StringConstants.loginScreenMail.t(context), )
      ),
    );
   }

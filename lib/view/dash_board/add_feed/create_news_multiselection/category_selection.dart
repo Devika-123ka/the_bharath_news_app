@@ -10,7 +10,8 @@ import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/text_field.dart';
 
 class CategorySelection extends StatefulWidget with BaseContextHelpers {
-  const CategorySelection({super.key});
+  CategorySelection({super.key});
+  bool isselected=false;
   @override
   State<CategorySelection> createState() {
     return _CategorySelectionState();
@@ -43,6 +44,31 @@ class _CategorySelectionState extends State<CategorySelection> {
               ),
             ),
             SizedBox(height: 15),
+             ListTile(
+                    title: Text('Select All'),
+                    trailing:widget.isselected
+                        ? Icon(
+                            Icons.check_box,
+                            color: AppColors.app_text_color,
+                          )
+                        : Icon(Icons.check_box_outline_blank),
+                    onTap: () {
+                      setState(() {
+                        widget.isselected=true;
+                        if (widget.isselected==true) {
+                          addingpreferenceviewmodel
+                              .categoryvalueNotifier!
+                              .addAll(addingpreferenceviewmodel.categoryData.map((e) => e.categoryName??""));
+                        } else {
+                          addingpreferenceviewmodel
+                              .categoryvalueNotifier!
+                              .remove(addingpreferenceviewmodel.categoryData.map((e) => e.categoryName??""));
+                        }
+                        print(addingpreferenceviewmodel
+                            .categoryvalueNotifier);
+                      });
+                    },
+                  ),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.categoryData.length,

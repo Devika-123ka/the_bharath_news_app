@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/terms_viewmodel.dart';
+import '../../view_model/terms_viewmodel.dart';
 import '../widget/text_field.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
@@ -132,16 +132,16 @@ class LoginScreen extends StatelessWidget
                         children: [
                           InkWell(
                             onTap: () {
-                   teremviewModel.termslistscreen(context);
+                   //teremviewModel.termslistscreen(context);
+                   Navigator.push(
+                               context,
+                              MaterialPageRoute(
+                                   builder: (context) => WedViewScreen(
+                                        title: StringConstants.privacyPolicy
+                                           .t(context),
+                                       uri: ApiConstants.privacyPolicy,
+                                      )));
                             },
-                            // Navigator.push(
-                            //     context,
-                            //     MaterialPageRoute(
-                            //         builder: (context) => WedViewScreen(
-                            //               title: StringConstants.privacyPolicy
-                            //                   .t(context),
-                            //               uri: ApiConstants.privacyPolicy,
-                            //             ))),
                             child: Text(
                               StringConstants.privacyPolicy.t(context),
                               style: TextStyles.body4(
@@ -219,7 +219,7 @@ class LoginScreen extends StatelessWidget
                             children: [
                               RichText(
                                 text: TextSpan(
-                                  text: StringConstants.needHelpContactUs
+                                  text: StringConstants.needhelpEmail
                                       .t(context),
                                   style: TextStyles.body4(
                                       color: AppColors.app_text_color

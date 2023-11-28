@@ -43,4 +43,5 @@ class RouteList {
   static const String categorySelection = '/categorySelection';
   static const String postUserProfileScreen = '/postUserProfileScreen';
   static const String searchListScreen = '/searchListScreen';
+  static const String accountDeletePopScreen ='/accountDeletePopScreen';
 }

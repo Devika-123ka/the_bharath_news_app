@@ -135,7 +135,7 @@
         "YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication":"మీ అప్లికేషన్‌లో పోస్ట్ చేసిన అవాంఛిత వార్తల కారణంగా ఖాతా నిరోధించబడింది",
         "yourKYCPending":"మీ KYC పెండింగ్‌లో ఉంది",
         "weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile":"మేము మీ ఆధార్ కార్డ్‌ని ధృవీకరిస్తాము మరియు మేము మిమ్మల్ని నవీకరణ చేస్తాము త్వరలో మీ జర్నలిస్ట్ ప్రొఫైల్ సక్రియం అవుతుంది",
-        "kYCVerifiedSuccessfully":"kYC విజయవంతంగా        ధృవీకరించబడింది",
+        "kYCVerifiedSuccessfully":"   kYC విజయవంతంగా\n      ధృవీకరించబడింది",
         "yourAadhaarcardverifyNowyourjournalistprofileisactivenowyoucanstartpostingtheNEWSandPoll":"మీ ఆధార్ కార్డ్ ధృవీకరించబడింది ఇప్పుడు మీ జర్నలిస్ట్ ప్రొఫైల్ ఇప్పుడు సక్రియంలో ఉంది మీరు వార్తలు మరియు పోల్‌ను పోస్ట్ చేయడం ప్రారంభించవచ్చు",
         "proceed":"కొనసాగండి",
         "postCreatedSuccessfully":"పోస్ట్ విజయవంతంగా సృష్టించబడింది",
@@ -233,7 +233,13 @@
        "changePreference":"ప్రాధాన్యతను మార్చండి",
        "refreshPage":"పేజీని రిఫ్రెష్ చేయండి",
        "needhelpEmail":"సహాయం కావాలా? ఇమెయిల్: ",
-       "helpthebharatnewsin":"help@thebharatnews.in"
+       "helpthebharatnewsin":"help@thebharatnews.in",
+       "searchh":"శోధన",
+       "onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC":"ఒకసారి మీరు తొలగించడాన్ని ఎంచుకుంటే. మీ ఖాతా పూర్తిగా తొలగించబడుతుంది మరియు మీరు మీ సమాచారాన్ని తిరిగి పొందలేరు ఉదాహరణకు సృష్టించబడిన వార్తలు/పోల్స్/ఇష్టాలు/KYC",
+       "needHelpemail":"ఇమెయిల్: "
+      
+      
+      
     }
     
 

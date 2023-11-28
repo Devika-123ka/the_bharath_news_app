@@ -10,7 +10,8 @@ import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/text_field.dart';
 
 class DistrictSelection extends StatefulWidget with BaseContextHelpers {
-  const DistrictSelection({super.key});
+  DistrictSelection({super.key});
+  bool isselected=false;
   @override
   State<DistrictSelection> createState() {
     return _DistrictSelectionState();
@@ -18,20 +19,6 @@ class DistrictSelection extends StatefulWidget with BaseContextHelpers {
 }
 
 class _DistrictSelectionState extends State<DistrictSelection> {
-  
- /* void filterList(String query) {
-  if (query.isNotEmpty) {
-    setState(() {
-      final  filteredList = CreateFeedViewModel().multiDistrictData
-          .where((item) => item.toLowerCase().startsWith(query.toLowerCase()))
-          .toList();
-    });
-  } else {
-    setState(() {
-     final filteredList = List<String>.from(CreateFeedViewModel().multiDistrictData);
-    });
-  }
-}*/
   @override
   Widget build(BuildContext context) {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
@@ -65,6 +52,31 @@ class _DistrictSelectionState extends State<DistrictSelection> {
               ),
             ),
             SizedBox(height: 15,),
+             ListTile(
+                    title: Text('Select All'),
+                    trailing:widget.isselected
+                        ? Icon(
+                            Icons.check_box,
+                            color: AppColors.app_text_color,
+                          )
+                        : Icon(Icons.check_box_outline_blank),
+                    onTap: () {
+                      setState(() {
+                        widget.isselected=true;
+                        if (widget.isselected==true) {
+                          addingpreferenceviewmodel
+                              .distvalueNotifier!
+                              .addAll(addingpreferenceviewmodel.newsDistrictData.map((e) => e));
+                        } else {
+                          addingpreferenceviewmodel
+                              .distvalueNotifier!
+                              .remove(addingpreferenceviewmodel.newsDistrictData.map((e) => e));
+                        }
+                        print(addingpreferenceviewmodel
+                            .distvalueNotifier);
+                      });
+                    },
+                  ),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.newsDistrictData.length,
