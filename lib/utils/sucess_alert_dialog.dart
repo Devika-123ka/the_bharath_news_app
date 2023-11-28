@@ -5,6 +5,7 @@ import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import '../common/constants/image_constants.dart';
 import '../common/constants/app_colors.dart';
 import '../common/constants/text_styles.dart';
+import '../data/local_storage.dart';
 
 FormData convertMapToFormData(Map<String, dynamic> payload) {
   return FormData.fromMap(payload);
@@ -14,19 +15,14 @@ void showSnackBarMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
     dismissDirection: DismissDirection.up,
-    
-     margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 140,
-          left: 10,
-          right: 10),
-    
-     backgroundColor:AppColors.blue,
-    content: Center(child: Text(message, style: TextStyles.body2(color: AppColors.white))),
+    margin: EdgeInsets.only(
+        bottom: MediaQuery.of(context).size.height - 140, left: 10, right: 10),
+    backgroundColor: AppColors.blue,
+    content: Center(
+        child: Text(message, style: TextStyles.body2(color: AppColors.white))),
     behavior: SnackBarBehavior.floating,
   ));
 }
-
-
 
 Future<void> sucessAlertPopUp(BuildContext context,
     {required title,
@@ -49,7 +45,7 @@ Future<void> sucessAlertPopUp(BuildContext context,
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15),
+                  padding: const EdgeInsets.only(top: 28, bottom: 15,),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),
@@ -66,6 +62,7 @@ Future<void> sucessAlertPopUp(BuildContext context,
                       ),
                       Text(
                         subtitle,
+                       
                         style: TextStyles.body3(
                             color: AppColors.sub_title_color.withOpacity(0.8)),
                         textAlign: TextAlign.center,
@@ -93,22 +90,23 @@ Future<void> sucessAlertPopUp(BuildContext context,
                 ),
               ),
             ]);
-      });   
+      });
 }
 
-Future<void> deleteSucessAlertPopUp(BuildContext context,
-    {required title,
-    required subtitle,
-    String? richtext1,
-    String? richText2,
-    }) {
+Future<void> deleteSucessAlertPopUp(
+  BuildContext context, {
+  required title,
+  required subtitle,
+  String? richtext1,
+  String? richText2,
+}) {
   return showDialog(
       context: context,
       builder: (_) {
-        Future.delayed(Duration(seconds: 3), () async {
-          Navigator.pushNamedAndRemoveUntil(
-                      context, RouteList.loginScreen, (route) => false);
-          
+        Future.delayed(Duration(seconds: 2), () async {
+          await LocalStorage.setAuthenticate(false);
+         Navigator.pushNamedAndRemoveUntil(
+            context, RouteList.loginScreen, (route) => false);
         });
         return AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
@@ -118,7 +116,7 @@ Future<void> deleteSucessAlertPopUp(BuildContext context,
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15),
+                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 12,right: 1),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),
@@ -127,6 +125,7 @@ Future<void> deleteSucessAlertPopUp(BuildContext context,
                       ),
                       Text(
                         title,
+                        maxLines: 1,
                         style: TextStyles.body1(
                             color: AppColors.searchcolor, fontSize: 17),
                       ),
@@ -162,5 +161,5 @@ Future<void> deleteSucessAlertPopUp(BuildContext context,
                 ),
               ),
             ]);
-      });   
+      });
 }

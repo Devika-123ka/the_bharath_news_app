@@ -27,6 +27,8 @@ class PostCreatedSuccessScreen extends StatelessWidget with BaseContextHelpers{
       body: DialogueBoxComponent(title:StringConstants.postCreatedSuccessfully.t(context),
        subtitle: StringConstants.PostPollwewillverifyandactivateandpublishIfyourposthaveanyunwantedinformationitwillnotpublishandinactive.t(context),
       images: ImageConstants.kycSuccessful,
+      richtext1: '',
+      richText2: '',
       )
      ),
    );

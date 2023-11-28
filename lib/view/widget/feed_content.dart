@@ -98,6 +98,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     child: HeaderComponent(
                       prfPic: newsData.user?.profileImage ?? '',
                       displayName: newsData.user?.displayName ?? '',
+                      postId: newsData.user?.id ?? '',
                     ),
                   ),
           ],

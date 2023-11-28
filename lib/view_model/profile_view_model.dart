@@ -189,19 +189,17 @@ class ProfileViewModel extends ChangeNotifier {
     //   notifyListeners();
   }
 
-  Future<void> accountDeletee(BuildContext context) async {
+  Future<void> accountDelete(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
-    final result = await profileRepository.accountDelete(AccountDeleteEntity(
-      id: userId,
-    ));
-
+    final result = await profileRepository.accountDelete(AccountDeleteEntity(id: userId)
+    );
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       deleteSucessAlertPopUp(
         context,
-        title: 'Account Deleted Successfully',
-        subtitle: 'You can register again',
+        title: StringConstants.accountDeletedSuccessfully.t(context),
+        subtitle: StringConstants.youCanRegisterAgain.t(context),
       );
     }
     notifyListeners();
