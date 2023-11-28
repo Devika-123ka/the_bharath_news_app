@@ -148,7 +148,7 @@ class StringConstants {
   static const String yourAccountisBlocked='yourAccountisBlocked';
   static const String YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication='YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication';
   static const String needhelpEmail='needhelpEmail';
-  static const String helpthebharatnewsinn='help@thebharatnewsin';
+  static const String helpthebharatnewsin='help@thebharatnewsin';
   static const String yourKYCPending='yourKYCPending';
   static const String weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile='weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile';
   static const String kYCVerifiedSuccessfully='kYCVerifiedSuccessfully';

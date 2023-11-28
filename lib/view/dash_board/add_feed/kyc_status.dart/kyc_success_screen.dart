@@ -68,7 +68,7 @@ class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
                             color: AppColors.app_text_color.withOpacity(0.9)),
                         children: <TextSpan>[
                           TextSpan(
-                            text: StringConstants.helpthebharatnewsinn.t(context),
+                            text: StringConstants.needHelpContactUs.t(context),
                             style: TextStyles.body4(
                                 fontSize: 12,
                                 color: AppColors.app_primary_color),

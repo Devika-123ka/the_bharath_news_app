@@ -116,7 +116,7 @@ Future<void> deleteSucessAlertPopUp(
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 15,right: 15),
+                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 12,right: 1),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),

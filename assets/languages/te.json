@@ -42,7 +42,7 @@
         "search": "వెతకండి",
         "fullName": "పూర్తి పేరు *",
         "gender": "లింగం *",
-        "dateOfBirth": "*డేట్-ఆఫ్-బర్ధ్-ఇంగ్",
+        "dateOfBirth": "తేదీ - నెల - సంవత్సరం*",
         "settings": "సెట్టింగ్‌లు",
         "fAQ": "ప్రశ్నలు",
         "submit": "సమర్పించండి",
@@ -231,7 +231,9 @@
        "youCanRegisterAgain":"మీరు మళ్లీ నమోదు చేసుకోవచ్చు",
        "changeNewsPreference":"వార్తల ప్రాధాన్యతను మార్చండి",
        "changePreference":"ప్రాధాన్యతను మార్చండి",
-       "refreshPage":"పేజీని రిఫ్రెష్ చేయండి"
+       "refreshPage":"పేజీని రిఫ్రెష్ చేయండి",
+       "needhelpEmail":"సహాయం కావాలా? ఇమెయిల్: ",
+       "helpthebharatnewsin":"help@thebharatnews.in"
     }
     
 

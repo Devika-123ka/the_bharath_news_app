@@ -21,9 +21,13 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
     final addingPreferenceViewModel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(
-        title: StringConstants.changeNewsPreference.t(context),
-      ),
+      appBar: AppBar(
+      automaticallyImplyLeading: false,
+      backgroundColor: AppColors.white,
+      title: Text(
+        StringConstants.changeNewsPreference.t(context),
+        style: TextStyles.subtitle(),
+      ),),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         child: Form(

@@ -145,7 +145,7 @@
     "yourAccountisBlocked":"Your Account is Blocked",
     "YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication":"Your account got blocked due to unwanted news posted in the application",
     "needhelpEmail":"Need help? Email: ",
-    "helpthebharatnewsinn":"help@thebharatnews.in",
+    "helpthebharatnewsin":"help@thebharatnews.in",
     "yourKYCPending":"Your KYC pending",
     "weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile":"We will verify your Aadhaar card and we will update you soon to active your journalist profile.",
     "kYCVerifiedSuccessfully":"KYC Verified Successfully",
@@ -226,6 +226,7 @@
   "youCanRegisterAgain":"You can register again",
   "changeNewsPreference":"Change News Preference",
   "changePreference":"Change Preference",
-  "refreshPage":"Refresh Page"
+  "refreshPage":"Refresh Page",
+  "helpthebharatnewsin":""
    
 }
