@@ -11,13 +11,13 @@ class DialogueBoxComponent extends StatelessWidget with BaseContextHelpers {
       required this.title,
       required this.subtitle,
       required this.images,
-      this.richText2,
-      this.richtext1});
+      required this.richText2,
+     required this.richtext1});
   final String title;
   final String subtitle;
   String images;
-  final String? richtext1;
-  final String? richText2;
+  final String richtext1;
+  final String richText2;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,12 +63,12 @@ class DialogueBoxComponent extends StatelessWidget with BaseContextHelpers {
                     addVertical(30),
                     RichText(
                       text: TextSpan(
-                        text: richtext1 ?? "",
+                        text: richtext1,
                         style: TextStyles.body4(
                             color: AppColors.app_text_color.withOpacity(0.9)),
                         children: <TextSpan>[
                           TextSpan(
-                            text: richText2 ?? "",
+                            text: richText2,
                             style: TextStyles.body4(
                                 fontSize: 12,
                                 color: AppColors.app_primary_color),

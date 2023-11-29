@@ -1,24 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/string_constants.dart';
+import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
+import '../../view_model/all_feeds_viewmodel.dart';
 import '../../view_model/create_feed_viewmodel.dart';
 import '../../view_model/dash_board_viewmodel.dart';
 
 class HeaderComponent extends StatelessWidget with BaseContextHelpers {
   final String prfPic;
   final String displayName;
+  final String postId;
   const HeaderComponent(
-      {super.key, required this.prfPic, required this.displayName});
+      {super.key,
+      required this.prfPic,
+      required this.displayName,
+      required this.postId});
 
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return Container(
       color: AppColors.black,
       height: 58,
@@ -42,20 +50,28 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                     ),
                   )
                 : SizedBox(),
-            CircleAvatar(
-              radius: 18,
-              child: ClipOval(
-                  child: prfPic.isEmpty
-                      ? SvgPicture.asset(
-                          ImageConstants.emptyuser,
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                        )
-                      : Image.network(
-                          prfPic,
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                        )),
+            InkWell(
+              onTap: () {
+                allFeedViewModel.getPostUserFeeds(postId);
+                allFeedViewModel.getPostUserPolls(postId);
+                allFeedViewModel.getPostUserProfile(postId);
+                Navigator.pushNamed(context, RouteList.postUserProfileScreen);
+              },
+              child: CircleAvatar(
+                radius: 18,
+                child: ClipOval(
+                    child: prfPic.isEmpty
+                        ? SvgPicture.asset(
+                            ImageConstants.emptyuser,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                          )
+                        : Image.network(
+                            prfPic,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                          )),
+              ),
             ),
             addHorizontal(8),
             Text(
@@ -84,19 +100,20 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                             Provider.of<CreateFeedViewModel>(context,
                                     listen: false)
                                 .isChangePreference = true;
-                             Provider.of<CreateFeedViewModel>(context,
-                                    listen: false).getAllPreferencesdata();   
+                            Provider.of<CreateFeedViewModel>(context,
+                                    listen: false)
+                                .getAllPreferencesdata();
                             Navigator.pushNamed(
                                 context, RouteList.selectNewsPreference);
                           },
                           child: Text(
-                            "Change Preference",
+                            StringConstants.changePreference.t(context),
                             style: TextStyles.body2(
                                 color: AppColors.menutextcolor),
                           )),
                       PopupMenuItem(
                           child: Text(
-                        "Refresh Page",
+                       StringConstants.refreshPage.t(context),
                         style: TextStyles.body2(color: AppColors.menutextcolor),
                       )),
                     ])

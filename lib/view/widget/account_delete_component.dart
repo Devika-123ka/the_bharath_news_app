@@ -88,7 +88,7 @@ class AccountDeleteSuccessScreen extends StatelessWidget with BaseContextHelpers
                         borderRadius: BorderRadius.circular(30),
                         onPressed: () {
                           selecteButtonNotifier.value = 0;
-                           profileViewModel.accountDeletee(context);
+                           profileViewModel.accountDelete(context);
                         },
                       ),
                       addHorizontal(5),

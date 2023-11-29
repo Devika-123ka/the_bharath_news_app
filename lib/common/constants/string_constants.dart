@@ -148,7 +148,7 @@ class StringConstants {
   static const String yourAccountisBlocked='yourAccountisBlocked';
   static const String YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication='YourAccountGotBlockedDueToUnwantedNewsPostedInTheApplication';
   static const String needhelpEmail='needhelpEmail';
-  static const String helpthebharatnewsinn='help@thebharatnewsin';
+  static const String helpthebharatnewsin='help@thebharatnewsin';
   static const String yourKYCPending='yourKYCPending';
   static const String weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile='weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile';
   static const String kYCVerifiedSuccessfully='kYCVerifiedSuccessfully';
@@ -223,4 +223,10 @@ class StringConstants {
  static const String voteNow='voteNow';
  static const String searchh='searchh';
  static const String pleaseAddYoutubeURL="pleaseAddYoutubeURL";
+ static const String deleteMyAccount="deleteMyAccount";
+ static const String accountDeletedSuccessfully="accountDeletedSuccessfully";
+ static const String youCanRegisterAgain="youCanRegisterAgain";
+ static const String changeNewsPreference="changeNewsPreference";
+ static const String changePreference="changePreference";
+ static const String refreshPage="refreshPage";
 }

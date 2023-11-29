@@ -300,7 +300,7 @@ class ProfileScreen extends StatelessWidget
                           },
                            child: Align(
                               alignment: Alignment.center,
-                               child: Text("Delete my account",
+                               child: Text(StringConstants.deleteMyAccount.t(context),
                                style:TextStyles.body1(color:AppColors.border_color.withOpacity(0.7) ),
                               ),
                              ),
