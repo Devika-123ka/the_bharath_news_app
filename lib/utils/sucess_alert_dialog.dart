@@ -33,9 +33,9 @@ Future<void> sucessAlertPopUp(BuildContext context,
   return showDialog(
       context: context,
       builder: (_) {
-        Future.delayed(Duration(seconds: 3), () async {
+        Future.delayed(Duration(seconds: 2), () async {
+         // backNavigtion!();
           Navigator.pop(context);
-          backNavigtion!();
         });
         return AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
