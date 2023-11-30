@@ -51,7 +51,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                                     )),
                           )
                         : GestureDetector(
-                          behavior: HitTestBehavior.opaque,
+                         // behavior: HitTestBehavior.opaque,
                           
                             onHorizontalDragUpdate: (details) {
                               allFeedViewModel

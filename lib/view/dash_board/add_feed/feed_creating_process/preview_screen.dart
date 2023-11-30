@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/widget/add_news_youtube_player.dart';
 import 'package:url_launcher/link.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
@@ -33,7 +34,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                           width: getSize(context).width * 0.8,
                           fit: BoxFit.cover,
                         )
-                      : Link(
+                      :/* Link(
                           target: LinkTarget.defaultTarget,
                           uri: Uri.parse(viewModel.youtubeurl.text),
                           builder: (BuildContext context,
@@ -45,9 +46,9 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                                   onTap: followLink,
                                   child: youtubeFeedVideos(videoURL: viewModel.youtubeurl.text)),
                         
-                        )
-                  // youtubeFeedVideos(
-                  //     videoURL: viewModel.youtubeurl.text)
+                        )*/
+                   AddNewsyoutubeFeedVideos(
+                      videoURL: viewModel.youtubeurl.text)
                   ),
               /*
                            Link(
