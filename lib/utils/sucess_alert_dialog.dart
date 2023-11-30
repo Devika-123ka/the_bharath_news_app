@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import '../common/constants/route_constant.dart';
 import '../common/constants/image_constants.dart';
 import '../common/constants/app_colors.dart';
 import '../common/constants/text_styles.dart';
@@ -27,6 +27,7 @@ void showSnackBarMessage(BuildContext context, String message) {
 Future<void> sucessAlertPopUp(BuildContext context,
     {required title,
     required subtitle,
+   required bool isBackAction,
     String? richtext1,
     String? richText2,
     Function? backNavigtion}) {
@@ -34,9 +35,10 @@ Future<void> sucessAlertPopUp(BuildContext context,
     barrierDismissible: false,
       context: context,
       builder: (_) {
-        Future.delayed(Duration(seconds: 2), () async {
-         // backNavigtion!();
+        Future.delayed(Duration(seconds: 1), () async {
           Navigator.pop(context);
+          isBackAction ? 
+          backNavigtion!() : null;
         });
         return AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),

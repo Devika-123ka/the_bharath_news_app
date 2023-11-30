@@ -96,6 +96,7 @@ class ProfileViewModel extends ChangeNotifier {
         context,
         title: StringConstants.profileUpdatedSuccessfully.t(context),
         subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
+        isBackAction: false
       );
     }
     notifyListeners();

@@ -9,6 +9,7 @@ import '../widget/appbar_widget.dart';
 import '../widget/bottom_navigation_bar_components.dart';
 import '../widget/text_field.dart';
 
+// ignore: must_be_immutable
 class SelectDistrict extends StatefulWidget with BaseContextHelpers {
  SelectDistrict({super.key});
   bool isselected=false;
