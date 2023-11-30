@@ -51,7 +51,7 @@ class KycDetailsUpdate extends ChangeNotifier {
           subtitle:
               StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
           richtext1: StringConstants.needhelpEmail.t(context),
-          richText2: StringConstants.helpthebharatnewsin.t(context),
+          richText2: StringConstants.loginScreenMail.t(context),
            backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
       });

@@ -19,7 +19,7 @@
     "privacyPolicy":"Privacy Policy",
     "and":"and",
     "termsofUse":"Terms of Use",
-    "needHelpContactUs":"Need help? Email us: ",
+    "needHelpContactUs":"Need help? ",
     "loginScreenMail":"help@thebharatnews.in",
     "elonMusk":"Elon Musk",
     "feedMainContent":  "TDP chief Chandrababu Naidu claims jail ‘threat’, moves court and Setback for Chandrababu House custody petition denied…",
@@ -227,6 +227,8 @@
   "changeNewsPreference":"Change News Preference",
   "changePreference":"Change Preference",
   "refreshPage":"Refresh Page",
-  "helpthebharatnewsin":""
+  "onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC":"Once you select delete your account will be deleted completely and you cannot recover any of your information for example created feed/Polls/Likes/KYC",
+  "needHelpemail":"Email us: "
+ 
    
 }
