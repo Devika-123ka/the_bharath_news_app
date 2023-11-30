@@ -29,6 +29,7 @@ class PostCreatedSuccessScreen extends StatelessWidget with BaseContextHelpers{
       images: ImageConstants.kycSuccessful,
       richtext1: '',
       richText2: '',
+      richText3: '',
       )
      ),
    );

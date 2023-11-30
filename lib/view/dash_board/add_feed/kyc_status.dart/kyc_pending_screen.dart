@@ -14,8 +14,9 @@ class KycPendingScreen extends StatelessWidget with BaseContextHelpers{
       body: DialogueBoxComponent(title:StringConstants.yourKYCPending.t(context),
        subtitle: StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
       images: ImageConstants.kycpendinglogo,
-      richtext1:StringConstants.needhelpEmail.t(context),
-      richText2:StringConstants.helpthebharatnewsin.t(context), )
+      richtext1:StringConstants.needHelpContactUs.t(context),
+      richText2: StringConstants.needHelpemail.t(context),
+      richText3:StringConstants.loginScreenMail.t(context),)
      ),
    );
   }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../common/constants/route_constant.dart';
 import '../models/Entity/account_delete_entity.dart';
 import '../common/constants/string_constants.dart';
 import '../common/extenstions/string_extenstions.dart';
@@ -196,11 +197,12 @@ class ProfileViewModel extends ChangeNotifier {
     );
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      deleteSucessAlertPopUp(
+     /* deleteSucessAlertPopUp(
         context,
         title: StringConstants.accountDeletedSuccessfully.t(context),
         subtitle: StringConstants.youCanRegisterAgain.t(context),
-      );
+      );*/
+       Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
     }
     notifyListeners();
   }

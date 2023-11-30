@@ -31,6 +31,7 @@ Future<void> sucessAlertPopUp(BuildContext context,
     String? richText2,
     Function? backNavigtion}) {
   return showDialog(
+    barrierDismissible: false,
       context: context,
       builder: (_) {
         Future.delayed(Duration(seconds: 2), () async {
@@ -102,13 +103,14 @@ Future<void> deleteSucessAlertPopUp(
 }) {
   return showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (_) {
         Future.delayed(Duration(seconds: 2), () async {
           await LocalStorage.setAuthenticate(false);
          Navigator.pushNamedAndRemoveUntil(
             context, RouteList.loginScreen, (route) => false);
         });
-        return AlertDialog(
+        return  AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
@@ -116,7 +118,7 @@ Future<void> deleteSucessAlertPopUp(
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 12,right: 1),
+                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 12,right: 12),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),
