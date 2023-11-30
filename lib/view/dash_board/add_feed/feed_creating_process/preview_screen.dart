@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/widget/add_news_youtube_player.dart';
-import 'package:url_launcher/link.dart';
+import '../../../widget/add_news_youtube_player.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
-import '../../../widget/youtube_video_component.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';
