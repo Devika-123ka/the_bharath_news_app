@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
+import '../common/constants/route_constant.dart';
 import '../common/constants/image_constants.dart';
 import '../common/constants/app_colors.dart';
 import '../common/constants/text_styles.dart';
@@ -27,15 +27,18 @@ void showSnackBarMessage(BuildContext context, String message) {
 Future<void> sucessAlertPopUp(BuildContext context,
     {required title,
     required subtitle,
+   required bool isBackAction,
     String? richtext1,
     String? richText2,
     Function? backNavigtion}) {
   return showDialog(
+    barrierDismissible: false,
       context: context,
       builder: (_) {
-        Future.delayed(Duration(seconds: 3), () async {
+        Future.delayed(Duration(seconds: 1), () async {
           Navigator.pop(context);
-          backNavigtion!();
+          isBackAction ? 
+          backNavigtion!() : null;
         });
         return AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
@@ -102,13 +105,14 @@ Future<void> deleteSucessAlertPopUp(
 }) {
   return showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (_) {
         Future.delayed(Duration(seconds: 2), () async {
           await LocalStorage.setAuthenticate(false);
          Navigator.pushNamedAndRemoveUntil(
             context, RouteList.loginScreen, (route) => false);
         });
-        return AlertDialog(
+        return  AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
@@ -116,7 +120,7 @@ Future<void> deleteSucessAlertPopUp(
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 12,right: 1),
+                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 12,right: 12),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),

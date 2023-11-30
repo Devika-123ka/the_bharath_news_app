@@ -9,8 +9,10 @@ import '../widget/appbar_widget.dart';
 import '../widget/bottom_navigation_bar_components.dart';
 import '../widget/text_field.dart';
 
+// ignore: must_be_immutable
 class SelectStatePreference extends StatefulWidget with BaseContextHelpers {
-  const SelectStatePreference({super.key});
+   SelectStatePreference({super.key});
+  bool isselected= false;
   @override
   State<SelectStatePreference> createState() {
     return _SelectStatePreferenceState();
@@ -47,6 +49,31 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
               ),
             ),
             SizedBox(height: 15,),
+            ListTile(
+                    title: Text('Select All'),
+                    trailing:widget.isselected
+                        ? Icon(
+                            Icons.check_box,
+                            color: AppColors.app_text_color,
+                          )
+                        : Icon(Icons.check_box_outline_blank),
+                    onTap: () {
+                      setState(() {
+                        widget.isselected=true;
+                        if (widget.isselected==true) {
+                          addingPreferenceViewModel
+                              .preferedStateValueNotifier!
+                              .addAll(addingPreferenceViewModel.statesData.map((e) => e.state??""));
+                        } else {
+                          addingPreferenceViewModel
+                              .preferedStateValueNotifier!
+                              .remove(addingPreferenceViewModel.statesData.map((e) => e.state??""));
+                        }
+                        print(addingPreferenceViewModel
+                            .preferedStateValueNotifier);
+                      });
+                    },
+                  ),
             Expanded(
               child: ListView.builder(
                 itemCount: addingPreferenceViewModel.statesData.length,

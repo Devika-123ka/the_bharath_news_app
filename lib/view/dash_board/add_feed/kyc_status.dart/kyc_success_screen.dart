@@ -61,16 +61,21 @@ class KycSuccessScreen extends StatelessWidget with BaseContextHelpers {
                           _kycDetailsVm.kycRoleTypeUpdate(context);
                         },),
                     addVertical(15),
+                     Text(StringConstants.needHelpContactUs.t(context),
+                    style: TextStyles.body3(
+                            color: AppColors.app_text_color.withOpacity(0.9),),
+                            textAlign: TextAlign.center,
+                    ),
+                    addVertical(2),
                     RichText(
                       text: TextSpan(
-                        text: StringConstants.needHelpContactUs.t(context),
-                        style: TextStyles.body4(
+                        text: StringConstants.needHelpemail.t(context),
+                        style: TextStyles.body3(
                             color: AppColors.app_text_color.withOpacity(0.9)),
                         children: <TextSpan>[
                           TextSpan(
-                            text: StringConstants.needHelpContactUs.t(context),
+                            text: StringConstants.loginScreenMail.t(context),
                             style: TextStyles.body4(
-                                fontSize: 12,
                                 color: AppColors.app_primary_color),
                           ),
                         ],

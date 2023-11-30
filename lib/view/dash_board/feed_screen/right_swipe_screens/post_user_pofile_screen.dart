@@ -21,7 +21,7 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBar(
         leading: IconButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () =>Navigator.pop(context),
             icon: Icon(
               Icons.arrow_back,
               color: AppColors.app_text_color,

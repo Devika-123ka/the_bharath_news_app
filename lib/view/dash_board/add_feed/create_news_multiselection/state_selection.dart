@@ -9,8 +9,10 @@ import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/text_field.dart';
 
+// ignore: must_be_immutable
 class StateSelection extends StatefulWidget with BaseContextHelpers {
-  const StateSelection({super.key});
+  StateSelection({super.key});
+  bool isselected = false;
   @override
   State<StateSelection> createState() {
     return _StateSelectionState();
@@ -25,7 +27,6 @@ class _StateSelectionState extends State<StateSelection> {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectState.t(context),
-        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -44,10 +45,37 @@ class _StateSelectionState extends State<StateSelection> {
               ),
             ),
             SizedBox(height: 15),
+            ListTile(
+              title: Text('Select All'),
+              trailing: widget.isselected
+                  ? Icon(
+                      Icons.check_box,
+                      color: AppColors.app_text_color,
+                    )
+                  : Icon(Icons.check_box_outline_blank),
+              onTap: () {
+                setState(() {
+                  widget.isselected = true;
+                  if (widget.isselected == true) {
+                    addingpreferenceviewmodel.statevalueNotifier!.addAll(
+                        addingpreferenceviewmodel.statesData
+                            .map((e) => e.state ?? ""));
+                  } else {
+                    addingpreferenceviewmodel.statevalueNotifier!.remove(
+                        addingpreferenceviewmodel.statesData
+                            .map((e) => e.state ?? ""));
+                  }
+                  print(addingpreferenceviewmodel.statevalueNotifier);
+                });
+              },
+            ),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.statesData.length,
-                itemBuilder: (context,index,) {
+                itemBuilder: (
+                  context,
+                  index,
+                ) {
                   final obj = addingpreferenceviewmodel.statesData[index];
                   final selected = obj.state;
                   final isselected = addingpreferenceviewmodel
@@ -57,23 +85,20 @@ class _StateSelectionState extends State<StateSelection> {
                     title: Text(selected ?? ""),
                     trailing: isselected
                         ? Icon(
-                              Icons.check_box,
+                            Icons.check_box,
                             color: AppColors.app_text_color,
                           )
                         : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
                         if (isselected) {
-                          addingpreferenceviewmodel
-                              .statevalueNotifier!
+                          addingpreferenceviewmodel.statevalueNotifier!
                               .remove(selected);
                         } else {
-                          addingpreferenceviewmodel
-                              .statevalueNotifier!
+                          addingpreferenceviewmodel.statevalueNotifier!
                               .add(selected!);
                         }
-                        print(addingpreferenceviewmodel
-                            .statevalueNotifier);
+                        print(addingpreferenceviewmodel.statevalueNotifier);
                       });
                     },
                   );
@@ -86,7 +111,7 @@ class _StateSelectionState extends State<StateSelection> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-           addingpreferenceviewmodel.filterDistricts();
+          addingpreferenceviewmodel.filterDistricts();
           addingpreferenceviewmodel.changeSelectedValues();
           Navigator.pop(context);
           addingpreferenceviewmodel.distvalueNotifier?.clear();

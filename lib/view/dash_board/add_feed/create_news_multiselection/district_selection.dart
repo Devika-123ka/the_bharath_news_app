@@ -9,8 +9,10 @@ import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/text_field.dart';
 
+// ignore: must_be_immutable
 class DistrictSelection extends StatefulWidget with BaseContextHelpers {
-  const DistrictSelection({super.key});
+  DistrictSelection({super.key});
+  bool isselected = false;
   @override
   State<DistrictSelection> createState() {
     return _DistrictSelectionState();
@@ -18,20 +20,6 @@ class DistrictSelection extends StatefulWidget with BaseContextHelpers {
 }
 
 class _DistrictSelectionState extends State<DistrictSelection> {
-  
- /* void filterList(String query) {
-  if (query.isNotEmpty) {
-    setState(() {
-      final  filteredList = CreateFeedViewModel().multiDistrictData
-          .where((item) => item.toLowerCase().startsWith(query.toLowerCase()))
-          .toList();
-    });
-  } else {
-    setState(() {
-     final filteredList = List<String>.from(CreateFeedViewModel().multiDistrictData);
-    });
-  }
-}*/
   @override
   Widget build(BuildContext context) {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
@@ -39,7 +27,6 @@ class _DistrictSelectionState extends State<DistrictSelection> {
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBarWidget(
         title: StringConstants.selectDistricts.t(context),
-        
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -52,11 +39,11 @@ class _DistrictSelectionState extends State<DistrictSelection> {
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.searchh.t(context),
               onChange: (value) {
-               if(value.isEmpty){
-                addingpreferenceviewmodel.newsDistrictData;
-              }else{
-              addingpreferenceviewmodel.filterDistrictsSelectionData(value);
-              }
+                if (value.isEmpty) {
+                  addingpreferenceviewmodel.newsDistrictData;
+                } else {
+                  addingpreferenceviewmodel.filterDistrictsSelectionData(value);
+                }
               },
               prefixIcon: Icon(
                 Icons.search,
@@ -64,14 +51,43 @@ class _DistrictSelectionState extends State<DistrictSelection> {
                 color: AppColors.searchcolor,
               ),
             ),
-            SizedBox(height: 15,),
+            SizedBox(
+              height: 15,
+            ),
+            ListTile(
+              title: Text('Select All'),
+              trailing: widget.isselected
+                  ? Icon(
+                      Icons.check_box,
+                      color: AppColors.app_text_color,
+                    )
+                  : Icon(Icons.check_box_outline_blank),
+              onTap: () {
+                setState(() {
+                  widget.isselected = true;
+                  if (widget.isselected == true) {
+                    addingpreferenceviewmodel.distvalueNotifier!.addAll(
+                        addingpreferenceviewmodel.newsDistrictData
+                            .map((e) => e));
+                  } else {
+                    addingpreferenceviewmodel.distvalueNotifier!.remove(
+                        addingpreferenceviewmodel.newsDistrictData
+                            .map((e) => e));
+                  }
+                  print(addingpreferenceviewmodel.distvalueNotifier);
+                });
+              },
+            ),
             Expanded(
               child: ListView.builder(
                 itemCount: addingpreferenceviewmodel.newsDistrictData.length,
-                itemBuilder: (context,index,) {
+                itemBuilder: (
+                  context,
+                  index,
+                ) {
                   final obj = addingpreferenceviewmodel.newsDistrictData[index];
-                  final isselected = addingpreferenceviewmodel
-                      .distvalueNotifier?.contains(obj);
+                  final isselected = addingpreferenceviewmodel.distvalueNotifier
+                      ?.contains(obj);
                   return ListTile(
                     title: Text(obj),
                     trailing: isselected ?? false
@@ -82,17 +98,13 @@ class _DistrictSelectionState extends State<DistrictSelection> {
                         : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
-                        if (isselected??false) {
-                          addingpreferenceviewmodel
-                              .distvalueNotifier
+                        if (isselected ?? false) {
+                          addingpreferenceviewmodel.distvalueNotifier
                               ?.remove(obj);
                         } else {
-                          addingpreferenceviewmodel
-                              .distvalueNotifier
-                              ?.add(obj);
+                          addingpreferenceviewmodel.distvalueNotifier?.add(obj);
                         }
-                        print(addingpreferenceviewmodel
-                            .distvalueNotifier);
+                        print(addingpreferenceviewmodel.distvalueNotifier);
                       });
                     },
                   );

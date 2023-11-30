@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/link.dart';
+import '../../../widget/add_news_youtube_player.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
-import '../../../widget/youtube_video_component.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/route_constant.dart';
 import '../../../../common/constants/text_styles.dart';
@@ -33,7 +32,7 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                           width: getSize(context).width * 0.8,
                           fit: BoxFit.cover,
                         )
-                      : Link(
+                      :/* Link(
                           target: LinkTarget.defaultTarget,
                           uri: Uri.parse(viewModel.youtubeurl.text),
                           builder: (BuildContext context,
@@ -45,9 +44,9 @@ class PreviewScreen extends StatelessWidget with BaseContextHelpers {
                                   onTap: followLink,
                                   child: youtubeFeedVideos(videoURL: viewModel.youtubeurl.text)),
                         
-                        )
-                  // youtubeFeedVideos(
-                  //     videoURL: viewModel.youtubeurl.text)
+                        )*/
+                   AddNewsyoutubeFeedVideos(
+                      videoURL: viewModel.youtubeurl.text)
                   ),
               /*
                            Link(

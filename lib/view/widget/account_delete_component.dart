@@ -48,13 +48,13 @@ class AccountDeleteSuccessScreen extends StatelessWidget with BaseContextHelpers
                         ),
                         addVertical(15),
                         Text(
-                          'Delete my account',
+                          StringConstants.deleteMyAccount.t(context),
                           style: TextStyles.body1(
                               fontWeight: FontWeight.bold, fontSize: 18),
                         ),
                         addVertical(10),
                         Text(
-                         'Once you select delete your account will be deleted completely and you cannot recover any of your information for example created feed/Polls/Likes/KYC',
+                         StringConstants.onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC.t(context),
                           style: TextStyles.body2(
                               fontSize: 14,
                               fontWeight: FontWeight.normal,
