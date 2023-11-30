@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
 
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
@@ -38,7 +38,10 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                 ? Padding(
                     padding: const EdgeInsets.only(right: 15),
                     child: InkWell(
-                      onTap: () => Navigator.pop(context),
+                      onTap: () {
+                        Navigator.pop(context);
+                        _dashBoardViewModel.isSearch = false;
+                      },
                       child: CircleAvatar(
                         radius: 22,
                         backgroundColor: AppColors.white,

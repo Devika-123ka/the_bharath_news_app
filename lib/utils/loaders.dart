@@ -4,7 +4,9 @@ import '../common/constants/app_colors.dart';
 
 class Loaders {
   static  circularShowLoader(context) {
-    showDialog(context: context, builder: (context){
+    showDialog(
+      barrierDismissible: false,
+      context: context, builder: (context){
       return 
       Center(child: CircularProgressIndicator(
        backgroundColor: AppColors.app_bgcolor,

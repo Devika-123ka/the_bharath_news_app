@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 import 'all_feed/feed_creating_screen.dart';
 import 'kyc_status.dart/kyc_blocked_screen.dart';
 import 'kyc_status.dart/kyc_pending_screen.dart';
@@ -13,10 +14,14 @@ class AddFeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final _kycDetailsVm = Provider.of<KycDetailsUpdate>(context);
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
 
-    return Scaffold(
-      body:
-          Center(child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
+    return WillPopScope(
+      onWillPop: () => dashBoardViewModel.screensBackAction(),
+      child: Scaffold(
+        body:
+            Center(child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
+      ),
     );
   }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
@@ -15,9 +16,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
+  Widget build(BuildContext context,) {
     final likesViewModel = Provider.of<LikesViewModel>(context);
     return  RefreshIndicator(
       color: AppColors.app_primary_color,
@@ -32,20 +31,26 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
                 itemCount: likesViewModel.likeList.length,
                 itemBuilder: ((context, index) {
                   final obj = likesViewModel.likeList[index];
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 7),
-                    child: NotificationCard(
-                        notificationTitle: obj.newsPost?.title ?? '',
-                        writerName: obj.newsPost?.user?.displayName ?? '',
-                        favoriteImage: ImageConstants.colorlike,
-                        likes: '${obj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
-                        gallery: obj.newsPost?.thumbNail ?? '',
-                        placeHolder: '',
-                        bottomLiftRadius: Radius.circular(20),
-                        bottomRightRadius: Radius.circular(20),
-                        notification_update_time:
-                            Jiffy.parse(obj.newsPost?.createdAt ?? '')
-                                .fromNow()),
+                  return InkWell(
+                    onTap: () {
+                      likesViewModel.SelectedIndex = index;
+                      Navigator.pushNamed(context, RouteList.likeFullDetailsScreen);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      child: NotificationCard(
+                          notificationTitle: obj.newsPost?.title ?? '',
+                          writerName: obj.newsPost?.user?.displayName ?? '',
+                          favoriteImage: ImageConstants.colorlike,
+                          likes: '${obj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
+                          gallery: obj.newsPost?.thumbNail ?? '',
+                          placeHolder: '',
+                          bottomLiftRadius: Radius.circular(20),
+                          bottomRightRadius: Radius.circular(20),
+                          notification_update_time:
+                              Jiffy.parse(obj.newsPost?.createdAt ?? '')
+                                  .fromNow()),
+                    ),
                   );
                 }),
               ),
