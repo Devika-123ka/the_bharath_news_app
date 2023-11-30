@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/route_constant.dart';
 
 import '../../../../common/constants/image_constants.dart';
 import '../../../../core/api_mixin.dart';
@@ -21,12 +20,12 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBar(
-       /* leading: IconButton(
-            onPressed: () =>Navigator.pushNamed(context, RouteList.feedScreen),
+        leading: IconButton(
+            onPressed: () =>Navigator.pop(context),
             icon: Icon(
               Icons.arrow_back,
               color: AppColors.app_text_color,
-            )),*/
+            )),
         title: Text(
           allFeedViewModel.postUserDetails?.response?.displayName ?? '',
           style: TextStyles.body1(),

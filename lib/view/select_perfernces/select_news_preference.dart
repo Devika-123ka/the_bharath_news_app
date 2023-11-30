@@ -9,7 +9,6 @@ import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/create_feed_viewmodel.dart';
-import '../widget/appbar_widget.dart';
 import '../widget/button.dart';
 import '../widget/text_field.dart';
 
