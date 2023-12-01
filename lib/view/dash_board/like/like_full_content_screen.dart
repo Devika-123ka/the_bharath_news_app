@@ -111,7 +111,7 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
                                           e.newsPost?.user?.profileImage ?? '',
                                       displayName:
                                           e.newsPost?.user?.displayName ?? '',
-                                      postId: e.postId ?? '',
+                                      postId: e.newsPost?.user?.id ?? '',
                                     ),
                                   )
                           ],
