@@ -9,6 +9,7 @@ import '../../../../core/api_mixin.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../view_model/all_feeds_viewmodel.dart';
+import '../../../../view_model/dash_board_viewmodel.dart';
 import 'tab_bar_view.dart';
 
 class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
@@ -17,11 +18,15 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
+    final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBar(
         leading: IconButton(
-            onPressed: () =>Navigator.pop(context),
+            onPressed: () {
+              _dashBoardViewModel.isSearch = false;
+              Navigator.pop(context);
+            },
             icon: Icon(
               Icons.arrow_back,
               color: AppColors.app_text_color,

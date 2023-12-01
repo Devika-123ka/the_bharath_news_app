@@ -34,54 +34,63 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
         padding: const EdgeInsets.only(left: 16, right: 8),
         child: Row(
           children: [
-            _dashBoardViewModel.isSearch
-                ? Padding(
-                    padding: const EdgeInsets.only(right: 15),
-                    child: InkWell(
-                      onTap: () {
-                        Navigator.pop(context);
-                        _dashBoardViewModel.isSearch = false;
-                      },
-                      child: CircleAvatar(
-                        radius: 22,
-                        backgroundColor: AppColors.white,
-                        child: Icon(
-                          Icons.arrow_back,
-                          color: AppColors.app_text_color,
-                        ),
-                      ),
-                    ),
-                  )
-                : SizedBox(),
             InkWell(
-              onTap: () {
-                allFeedViewModel.getPostUserFeeds(postId);
-                allFeedViewModel.getPostUserPolls(postId);
-                allFeedViewModel.getPostUserProfile(postId);
-                Navigator.pushNamed(context, RouteList.postUserProfileScreen);
-              },
-              child: CircleAvatar(
-                radius: 18,
-                child: ClipOval(
-                    child: prfPic.isEmpty
-                        ? SvgPicture.asset(
-                            ImageConstants.emptyuser,
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                          )
-                        : Image.network(
-                            prfPic,
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                          )),
+              onTap: _dashBoardViewModel.isSearch
+                  ? () {
+                      Navigator.pop(context);
+                    }
+                  : () {
+                      allFeedViewModel.getPostUserFeeds(postId);
+                      allFeedViewModel.getPostUserPolls(postId);
+                      allFeedViewModel.getPostUserProfile(postId);
+                      Navigator.pushNamed(
+                          context, RouteList.postUserProfileScreen);
+                    },
+              child: Row(
+                children: [
+                  _dashBoardViewModel.isSearch
+                      ? Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: InkWell(
+                            onTap: () {
+                              _dashBoardViewModel.isSearch = false;
+                              Navigator.pop(context);
+                            },
+                            child: CircleAvatar(
+                              radius: 22,
+                              backgroundColor: AppColors.white,
+                              child: Icon(
+                                Icons.arrow_back,
+                                color: AppColors.app_text_color,
+                              ),
+                            ),
+                          ),
+                        )
+                      : SizedBox(),
+                  CircleAvatar(
+                    radius: 18,
+                    child: ClipOval(
+                        child: prfPic.isEmpty
+                            ? SvgPicture.asset(
+                                ImageConstants.emptyuser,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                              )
+                            : Image.network(
+                                prfPic,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                              )),
+                  ),
+                  addHorizontal(8),
+                  Text(
+                    displayName,
+                    style: TextStyles.body3(
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.error_message_color),
+                  ),
+                ],
               ),
-            ),
-            addHorizontal(8),
-            Text(
-              displayName,
-              style: TextStyles.body3(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.error_message_color),
             ),
             Spacer(),
             InkWell(
@@ -116,7 +125,7 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                           )),
                       PopupMenuItem(
                           child: Text(
-                       StringConstants.refreshPage.t(context),
+                        StringConstants.refreshPage.t(context),
                         style: TextStyles.body2(color: AppColors.menutextcolor),
                       )),
                     ])

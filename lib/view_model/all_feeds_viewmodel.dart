@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/local_storage.dart';
 import '../models/Entity/active_response_entity.dart';
 import '../models/Entity/get_profile_entity.dart';
-import '../models/response/active_resp.dart';
+import '../models/response/all_news_resp.dart';
 import '../models/response/get_profile_resp.dart';
 import '../repository/all_feed_news_poll_repository.dart';
 import '../repository/profile_repository.dart';
@@ -19,12 +19,12 @@ class AllFeedsViewModel extends ChangeNotifier {
   final allFeedNewsAndPollRepository = AllFeedNewsAndPollRepository();
   final profileRepository = ProfileRepository();
   GetProfileResp? postUserDetails;
-  List<ActiveResponse> pollsActiveList = [];
-  List<ActiveResponse> pollsInActiveList = [];
-  List<ActiveResponse> feedNewsActiveList = [];
-  List<ActiveResponse> feedNewsInActiveList = [];
-  List<ActiveResponse> postUserFeedsList = [];
-  List<ActiveResponse> postUserPollsList = [];
+  List<NewsResponse> pollsActiveList = [];
+  List<NewsResponse> pollsInActiveList = [];
+  List<NewsResponse> feedNewsActiveList = [];
+  List<NewsResponse> feedNewsInActiveList = [];
+  List<NewsResponse> postUserFeedsList = [];
+  List<NewsResponse> postUserPollsList = [];
 
   Future<void> getCreateNewsActive() async {
     final userId = await LocalStorage.getUserId();
