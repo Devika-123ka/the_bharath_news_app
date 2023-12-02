@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
+import '../../../view_model/terms_viewmodel.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -9,16 +11,13 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
-import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
-import '../../../view_model/dash_board_viewmodel.dart';
 import '../../../view_model/profile_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/dateofbirth_component.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/logout_dailog.dart';
 import '../../widget/text_field.dart';
-import '../web_view_screen/web_view_screen.dart';
 import 'profile_coverpic_widget.dart';
 
 // ignore: must_be_immutable
@@ -30,6 +29,7 @@ class ProfileScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final profileViewModel = Provider.of<ProfileViewModel>(context);
+     final termsViewModel = Provider.of<TermsViewModel>(context);
     final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return WillPopScope(
       onWillPop: () => dashBoardViewModel.screensBackAction(),
@@ -70,12 +70,13 @@ class ProfileScreen extends StatelessWidget
                               StringConstants.fullName.t(context),
                             ),
                             InputTextField(
-                              controller: profileViewModel.nameController,
+                              controller:profileViewModel.nameController,
                               validator: (value) {
                                 if (value!.isEmpty) {
                                   return StringConstants.pleaseEnterYourName
                                       .t(context);
                                 } else if (RegExp('[a-zA-Z]').hasMatch(value)) {
+                                  
                                   return null;
                                 }
                                 return StringConstants.pleaseEnterYourName
@@ -86,8 +87,8 @@ class ProfileScreen extends StatelessWidget
                               keyboardType: TextInputType.name,
                               hintText: StringConstants.fullName.t(context),
                               hintstyle: TextStyles.body4(
-                                  color: AppColors.app_text_color
-                                      .withOpacity(0.5)),
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.5)),
                               prefixIcon: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -155,16 +156,15 @@ class ProfileScreen extends StatelessWidget
                                     .hasMatch(value)) {
                                   return null;
                                 }
-                                return StringConstants.enterVaildEmail
-                                    .t(context);
+                                return StringConstants.enterVaildEmail.t(context);
                               },
                               isfilled: true,
                               fillcolor: AppColors.app_bgcolor,
                               keyboardType: TextInputType.emailAddress,
                               hintText: StringConstants.email.t(context),
                               hintstyle: TextStyles.body4(
-                                  color: AppColors.app_text_color
-                                      .withOpacity(0.5)),
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.5)),
                               prefixIcon: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -187,8 +187,7 @@ class ProfileScreen extends StatelessWidget
                             addVertical(10),
                             titleHeading(StringConstants.gender.t(context)),
                             ValueListenableBuilder(
-                                valueListenable:
-                                    profileViewModel.genderNotifier,
+                                valueListenable: profileViewModel.genderNotifier,
                                 builder: (context, value, child) =>
                                     CustomDropDown(
                                       bgcolor: AppColors.app_bgcolor,
@@ -202,8 +201,8 @@ class ProfileScreen extends StatelessWidget
                                                 value: e,
                                               ))
                                           .toList(),
-                                      hintText: StringConstants.selectGender
-                                          .t(context),
+                                      hintText:
+                                          StringConstants.selectGender.t(context),
                                       onChanged: (v) {
                                         profileViewModel.genderNotifier.value =
                                             v as String?;
@@ -215,33 +214,44 @@ class ProfileScreen extends StatelessWidget
                                 dateofbirthcontroller:
                                     profileViewModel.dateOfBirthController),
                             addVertical(20),
-                            profileViewModel.kyc == 'Approved'
-                                ? InputTextField(
-                                    isfilled: true,
-                                    readOnly: true,
-                                    canRequestFocus: false,
+                            profileViewModel.kyc=='Not interested'?
+                            InkWell(
+                              onTap: () {
+                                Navigator.pushNamed(context, RouteList.creatingFeedLoginScreen);
+                              },
+                              child: InputTextField(
+                                       isfilled: true,
+                                       readOnly: true,
+                                       canRequestFocus: false,
+                                      fillcolor:AppColors.app_primary_color,
+                                      hintText:  "Join as Journalist",
+                                     hintstyle: TextStyles.body4(color: AppColors.white),
+                                     contentPadding:EdgeInsets.symmetric(horizontal: 20),
+                                     enableBorderColor:AppColors.app_primary_color,
+                                ),
+                            ):profileViewModel.kyc=='Approved'?
+                             InputTextField(
+                                     isfilled: true,
+                                     readOnly: true,
+                                     canRequestFocus: false,
                                     fillcolor: AppColors.app_bgcolor,
-                                    hintText: "Aadhaar Verified",
-                                    hintstyle: TextStyles.body4(
-                                        color: Colors.green.withOpacity(0.8)),
-                                    contentPadding:
-                                        EdgeInsets.symmetric(horizontal: 20),
-                                    suffixIcon: Padding(
-                                      padding: const EdgeInsets.all(15),
-                                      child: SvgPicture.asset(
-                                        ImageConstants.checkcircle,
-                                        fit: BoxFit.fill,
-                                        height: getSize(context).height * 0.009,
-                                        width: getSize(context).width * 0.02,
-                                      ),
-                                    ),
-                                    enableBorderColor: AppColors.app_bgcolor,
-                                  )
-                                : SizedBox(),
+                                    hintText:  "Aadhaar Verified",
+                                   hintstyle: TextStyles.body4(color:Colors.green.withOpacity(0.8)),
+                                   contentPadding:EdgeInsets.symmetric(horizontal: 20),
+                                   suffixIcon:Padding(
+                                     padding: const EdgeInsets.all(15),
+                                     child: SvgPicture.asset(
+                                                             ImageConstants.checkcircle,
+                                                             fit: BoxFit.fill,
+                                                             height: getSize(context).height * 0.009,
+                                                             width: getSize(context).width * 0.02,
+                                                           ),
+                                   ),
+                                   enableBorderColor: AppColors.app_bgcolor,
+                              ):SizedBox(),
                             addVertical(20),
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 5),
+                              padding: const EdgeInsets.symmetric(horizontal: 5),
                               child: Align(
                                 alignment: Alignment.centerLeft,
                                 child: Text(
@@ -262,36 +272,17 @@ class ProfileScreen extends StatelessWidget
                             }, Icons.keyboard_arrow_right, context),
                             addVertical(20),
                             _listTile(StringConstants.aboutUs.t(context), () {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => WedViewScreen(
-                                            title: StringConstants.aboutUs
-                                                .t(context),
-                                            uri: ApiConstants.aboutUs,
-                                          )));
+                             termsViewModel.aboutusData(context);
                             }, Icons.keyboard_arrow_right, context),
                             addVertical(20),
                             _listTile(StringConstants.fAQ.t(context), () {
                               Navigator.pushNamed(context, RouteList.faqScreen);
-                              // Navigator.push(
-                              //     context,
-                              //     MaterialPageRoute(
-                              //         builder: (context) => WedViewScreen(
-                              //               title: StringConstants.fAQ.t(context),
-                              //               uri: ApiConstants.fAQ,
-                              //             )));
+                              
                             }, Icons.keyboard_arrow_right, context),
                             addVertical(20),
                             _listTile(StringConstants.contactUs.t(context), () {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => WedViewScreen(
-                                            title: StringConstants.contactUs
-                                                .t(context),
-                                            uri: ApiConstants.contactUs,
-                                          )));
+                             termsViewModel.contactusData(context);
+                              
                             }, Icons.keyboard_arrow_right, context),
                             addVertical(20),
                             _listTile(StringConstants.logOut.t(context), () {
@@ -300,22 +291,19 @@ class ProfileScreen extends StatelessWidget
                               logoutWidget(context);
                             }, Icons.logout, context),
                             addVertical(20),
-                            InkWell(
-                              focusColor: Colors.transparent,
-                              onTap: () {
-                                Navigator.pushNamed(context,
-                                    RouteList.accountDeleteSuccessScreen);
-                              },
-                              child: Align(
+              
+                           InkWell(
+                            focusColor: Colors.transparent,
+                            onTap: () {
+                             Navigator.pushNamed(context, RouteList.accountDeleteSuccessScreen) ;
+                            },
+                             child: Align(
                                 alignment: Alignment.center,
-                                child: Text(
-                                  StringConstants.deleteMyAccount.t(context),
-                                  style: TextStyles.body1(
-                                      color: AppColors.border_color
-                                          .withOpacity(0.7)),
+                                 child: Text(StringConstants.deleteMyAccount.t(context),
+                                 style:TextStyles.body1(color:AppColors.border_color.withOpacity(0.7) ),
                                 ),
-                              ),
-                            ),
+                               ),
+                           ),
                             addVertical(26),
                           ],
                         ),
@@ -375,8 +363,3 @@ class ProfileScreen extends StatelessWidget
     );
   }
 }
-// Contact US
-// About US
-// terms
-// Privacy Policy
-// FAQ

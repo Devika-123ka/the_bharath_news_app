@@ -78,7 +78,13 @@ class DashBoardViewModel extends ChangeNotifier {
         break;
       case 3:
         Provider.of<NotificationViewModel>(context, listen: false)
+            .response?.response= 0;
+
+        Provider.of<NotificationViewModel>(context, listen: false)
             .getMyNotification();
+        Provider.of<NotificationViewModel>(context, listen: false)
+            .getNotificationCount();
+
         break;
       case 4:
         Provider.of<ProfileViewModel>(context, listen: false)

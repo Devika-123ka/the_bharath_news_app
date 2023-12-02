@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../data/local_storage.dart';
 import '../../common/constants/route_constant.dart';
+import '../../view_model/notification_viewmodel.dart';
 import '../select_languages/select_languages.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -19,6 +21,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: 1), () async {
+      Provider.of<NotificationViewModel>(context, listen: false).getNotificationCount();
       await LocalStorage.getAuthenticate() == true
           ? Navigator.pushNamedAndRemoveUntil(
               context, RouteList.homeScreen, (route) => false)

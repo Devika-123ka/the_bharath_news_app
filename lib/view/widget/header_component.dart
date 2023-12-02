@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
 import '../../common/constants/string_constants.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/image_constants.dart';
@@ -124,10 +123,14 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                                 color: AppColors.menutextcolor),
                           )),
                       PopupMenuItem(
+                          onTap: () {
+                            _dashBoardViewModel.getAllFeeds();
+                          },
                           child: Text(
-                        StringConstants.refreshPage.t(context),
-                        style: TextStyles.body2(color: AppColors.menutextcolor),
-                      )),
+                            StringConstants.refreshPage.t(context),
+                            style: TextStyles.body2(
+                                color: AppColors.menutextcolor),
+                          )),
                     ])
           ],
         ),
