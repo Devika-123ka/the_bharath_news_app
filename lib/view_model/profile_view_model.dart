@@ -92,6 +92,7 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       getProfileDetails();
+     
       sucessAlertPopUp(
         context,
         title: StringConstants.profileUpdatedSuccessfully.t(context),
@@ -123,15 +124,6 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  // File? _imageFile;
-
-  // File? get imageFile => _imageFile;
-
-  // void setImageFile(File? imageFile) {
-  //   _imageFile = imageFile;
-  //   notifyListeners();
-  // }
-
   cropFile(File fileimg) async {
     if (fileimg != null) {
       final cropimg = await ImageCropper().cropImage(sourcePath: fileimg.path);
@@ -154,7 +146,7 @@ class ProfileViewModel extends ChangeNotifier {
         ),
       ];
       if (cropimg != null) {
-        fileimg = File(cropimg.path);
+         final croppedFile = File(cropimg.path);
         print("CropImg........${cropimg.path}");
         print("file......................$fileimg");
       } else {
@@ -163,32 +155,7 @@ class ProfileViewModel extends ChangeNotifier {
       }
       notifyListeners();
     }
-    //   final croppedfile =
-    //       await ImageCropper().cropImage(sourcePath: fileimg.path);
-    //   aspectRatioPresets:
-    //   [
-    //     CropAspectRatioPreset.square,
-    //     CropAspectRatioPreset.ratio3x2,
-    //     CropAspectRatioPreset.original,
-    //     CropAspectRatioPreset.ratio4x3,
-    //     CropAspectRatioPreset.ratio16x9
-    //   ];
-    //   uiSettings:
-    //   [
-    //     AndroidUiSettings(
-    //         toolbarTitle: 'Cropper',
-    //         toolbarColor: Colors.deepOrange,
-    //         toolbarWidgetColor: Colors.white,
-    //         initAspectRatio: CropAspectRatioPreset.original,
-    //         lockAspectRatio: false),
-    //     IOSUiSettings(
-    //       title: 'Cropper',
-    //     ),
-    //   ];
-    //   if(croppedfile!= null){
-    //     fileimg= File(croppedfile.path);
-    //   }
-    //   notifyListeners();
+    
   }
 
   Future<void> accountDelete(BuildContext context) async {
@@ -198,11 +165,7 @@ class ProfileViewModel extends ChangeNotifier {
     );
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-     /* deleteSucessAlertPopUp(
-        context,
-        title: StringConstants.accountDeletedSuccessfully.t(context),
-        subtitle: StringConstants.youCanRegisterAgain.t(context),
-      );*/
+  
        Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
     }
     notifyListeners();

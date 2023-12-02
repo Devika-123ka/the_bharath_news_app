@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../view_model/terms_viewmodel.dart';
 import '../widget/faq_component.dart';
 import '../../common/constants/app_colors.dart';
 import '../../core/api_mixin.dart';
@@ -9,17 +11,19 @@ class FaqScreen extends StatelessWidget with BaseContextHelpers{
     
   @override
   Widget build(BuildContext context) {
+      final termsViewModel = Provider.of<TermsViewModel>(context);
   return Scaffold(
      backgroundColor: AppColors.app_bgcolor,
     appBar: AppBarWidget(title: 'FAQs'),
     body: Padding(
       padding: const EdgeInsets.only(top: 24),
       child: ListView.builder(
-        itemCount: 4,
+        itemCount: termsViewModel.faqresponsedata?.length ?? 0,
         itemBuilder: (context, index) {
         return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
-                child: FaqComponent(question: 'user need to enter his/her name ?', answer: 'Devika Rani',index: index,)
+                child: FaqComponent(question:termsViewModel.faqresponsedata?.first.question??"" , answer: termsViewModel.faqresponsedata?.first.answer??"",
+                index: index,)
               );
       },),
     ),

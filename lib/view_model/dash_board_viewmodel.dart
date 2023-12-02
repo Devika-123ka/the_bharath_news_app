@@ -40,7 +40,7 @@ class DashBoardViewModel extends ChangeNotifier {
     print(isBottomNavigationBarVisible);
   }
 
-   searchBackAction(BuildContext context) {
+  searchBackAction(BuildContext context) {
     Navigator.pop(context);
     isSearch = false;
     searchData.clear();
@@ -69,11 +69,18 @@ class DashBoardViewModel extends ChangeNotifier {
         break;
       case 2:
         getAllFeeds();
-         Provider.of<NotificationViewModel>(context, listen: false).getNotificationCount();
+        Provider.of<NotificationViewModel>(context, listen: false)
+            .getNotificationCount();
         break;
       case 3:
         Provider.of<NotificationViewModel>(context, listen: false)
+            .response?.response= 0;
+
+        Provider.of<NotificationViewModel>(context, listen: false)
             .getMyNotification();
+        Provider.of<NotificationViewModel>(context, listen: false)
+            .getNotificationCount();
+
         break;
       case 4:
         Provider.of<ProfileViewModel>(context, listen: false)
@@ -88,7 +95,8 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future updateTheNewsFeedLike(bool isIncrement, String? FeedId,List<NewsResponse> newsObject) async {
+  Future updateTheNewsFeedLike(
+      bool isIncrement, String? FeedId, List<NewsResponse> newsObject) async {
     final post = newsObject.firstWhere((p) => p.id == FeedId);
     post.isLike = isIncrement ? true : false;
     post.likeCount = isIncrement ? post.likeCount! + 1 : post.likeCount! - 1;
@@ -120,7 +128,7 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   Future<void> newsLike(String? postId) async {
-    updateTheNewsFeedLike(true, postId, isSearch? searchData : newsData);
+    updateTheNewsFeedLike(true, postId, isSearch ? searchData : newsData);
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository
         .addLike(LikeEntity(postId: postId, createdById: userId));
@@ -129,7 +137,7 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   Future<void> newsUnLike(String? postId) async {
-    updateTheNewsFeedLike(false, postId, isSearch? searchData : newsData);
+    updateTheNewsFeedLike(false, postId, isSearch ? searchData : newsData);
     final userId = await LocalStorage.getUserId();
     final result = await feedRepository
         .deleteLike(LikeEntity(postId: postId, createdById: userId));
@@ -145,7 +153,8 @@ class DashBoardViewModel extends ChangeNotifier {
       voteType: voteType,
     ));
     if (result.status == 200) {
-      updateThePollVoteType(voteType ?? '', postId, isSearch? searchData : newsData);
+      updateThePollVoteType(
+          voteType ?? '', postId, isSearch ? searchData : newsData);
       showSnackBarMessage(context, result.message ?? "");
     }
     notifyListeners();
