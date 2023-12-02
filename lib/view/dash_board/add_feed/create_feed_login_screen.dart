@@ -15,35 +15,37 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
   const CreatingFeedScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    final kycdetailupdate=Provider.of<KycDetailsUpdate>(context);
+    final kycdetailupdate = Provider.of<KycDetailsUpdate>(context);
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_primary_color,
-        body: Stack(
-          children: [
-            kycdetailupdate.kycstatus=='Not interested'?
-             Positioned(
-                        left: 16,
-                        top: 10,
-                        child: InkWell(
-                          onTap: () => Navigator.pop(context),
-                          child: CircleAvatar(
-                            radius: 22,
-                            backgroundColor: AppColors.white,
-                            child: Icon(
-                              Icons.arrow_back,
-                              color: AppColors.app_text_color,
-                            ),
-                          ),
-                        ),
-                      )
-                    : SizedBox(),
-            Align(
+        body: Stack(children: [
+          kycdetailupdate.kycstatus == 'Not interested'
+              ? Positioned(
+                  left: 16,
+                  top: 10,
+                  child: InkWell(
+                    onTap: () => Navigator.pop(context),
+                    child: CircleAvatar(
+                      radius: 22,
+                      backgroundColor: AppColors.white,
+                      child: Icon(
+                        Icons.arrow_back,
+                        color: AppColors.app_text_color,
+                      ),
+                    ),
+                  ),
+                )
+              : SizedBox(),
+          Align(
             alignment: Alignment.center,
             child: Column(
               children: [
                 Spacer(),
-                Image.asset(ImageConstants.logo,width: getSize(context).width*0.5,),
+                Image.asset(
+                  ImageConstants.logo,
+                  width: getSize(context).width * 0.5,
+                ),
                 addVertical(12),
                 Text(
                   StringConstants.createFeedCaption.t(context),
@@ -62,31 +64,29 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                 ),
                 addVertical(10),
                 Button(
-                  text:'Not interested',
-                  primary:AppColors.app_primary_color,
+                  text: 'Not interested',
+                  primary: AppColors.app_primary_color,
                   width: (getSize(context).width * 0.6 + 20),
                   onPressed: () {
-                kycdetailupdate.isnotintrested=true;
-                kycdetailupdate.addallKycDetails(context);
-                  //Navigator.pushNamed(context, RouteList.selectNewsPreference);
+                    kycdetailupdate.isnotintrested = true;
+                    kycdetailupdate.addallKycDetails(context);
                   },
                 ),
                 addVertical(14),
-                              Text(
-                                'Read more',
-                                style: TextStyles.body4(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w400,
-                                    decoration: TextDecoration.underline,
-                                    color:
-                                       AppColors.white,
-                                    decorationColor: AppColors.white),
-                              ),
+                Text(
+                  'Read more',
+                  style: TextStyles.body4(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w400,
+                      decoration: TextDecoration.underline,
+                      color: AppColors.white,
+                      decorationColor: AppColors.white),
+                ),
                 addVertical(12),
               ],
             ),
-          ),]
-        ),
+          ),
+        ]),
       ),
     );
   }
