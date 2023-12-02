@@ -29,7 +29,8 @@ class KycDetailsUpdate extends ChangeNotifier {
 
   String? message;
   String? kycstatus;
-  bool ? isnotintrested; 
+  bool ? isnotintrested;
+  bool isnewspreference=false; 
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
@@ -55,7 +56,7 @@ class KycDetailsUpdate extends ChangeNotifier {
           isBackAction: true,
            backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
-      }):Navigator.pushNamed(context,RouteList.selectNewsPreference);
+      }): Navigator.pushNamed(context, RouteList.homeScreen);
       getProfileDetails();
     }
     notifyListeners();
