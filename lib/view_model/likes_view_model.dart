@@ -22,7 +22,13 @@ List<FollowedResponse> followedList = [];
 String? pollsvote; 
 String? likes;
 String? followers;
+bool hideShareComponent = true;
+int SelectedIndex = 0;
 
+ hideShareHeaderUpdate() {
+    hideShareComponent = !hideShareComponent;
+    notifyListeners();
+  }
 Future<void> getMyLikesList() async {
     final userId = await LocalStorage.getUserId();
     final result = await likeRepository.GetMyLikesList(

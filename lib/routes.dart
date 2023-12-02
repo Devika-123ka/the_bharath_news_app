@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_feed.dart';
+import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_polls.dart';
+import 'view/dash_board/like/like_full_content_screen.dart';
 import 'view/widget/account_delete_popup.dart';
 import 'view/dash_board/add_feed/create_news_multiselection/category_selection.dart';
 import 'view/dash_board/add_feed/create_news_multiselection/district_selection.dart';
@@ -6,7 +9,6 @@ import 'view/dash_board/add_feed/create_news_multiselection/state_selection.dart
 import 'view/dash_board/feed_screen/right_swipe_screens/post_user_pofile_screen.dart';
 import 'view/search_screen/search_ list_screen.dart';
 import 'view/select_perfernces/select_news_preference.dart';
-import 'view/dash_board/like/like_main_screen.dart';
 import 'view/faq_screen/faq_screen.dart';
 import 'view/dash_board/add_feed/feed_creating_process/preview_screen.dart';
 import 'view/dash_board/add_feed/kyc_status.dart/post_successfull.dart';
@@ -60,7 +62,6 @@ class Routes {
       RouteList.postCreatedSuccessScreen: (context) =>
           PostCreatedSuccessScreen(),
       RouteList.searchScreen: (context) => SearchScreen(),
-      RouteList.allLikedScreen: (context) => AllLikedScreen(),
       RouteList.selectNewsPreference: (context) => SelectNewsPreference(),
        RouteList.faqScreen: (context) => FaqScreen(),
       RouteList.selectStatePreference: (context) => SelectStatePreference(),
@@ -72,7 +73,9 @@ class Routes {
       RouteList.postUserProfileScreen: (context) => PostUserProfileScreen(),
       RouteList.searchListScreen: (context) => SearchListScreen(),
       RouteList.accountDeletePopScreen: (context) => AccountDeletePopScreen(),
-      //RouteList.insam:(context) => InSampleWeb(dataa: dataa)
+      RouteList.likeFullDetailsScreen: (context) => LikeFullContentScreen(),
+      RouteList.postUserFeedFullDetailsScreen: (context) => ShowFullDetailsPostUserFeeds(),
+      RouteList.postUserPollFullDetailsScreen: (context) => ShowFullDetailsPolls(),
     };
   }
 }

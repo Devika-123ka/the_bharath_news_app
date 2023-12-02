@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 import '../../select_perfernces/select_news_preference.dart';
 import 'all_feed/feed_creating_screen.dart';
 import 'kyc_status.dart/kyc_blocked_screen.dart';
@@ -14,16 +15,19 @@ class AddFeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final _kycDetailsVm = Provider.of<KycDetailsUpdate>(context);
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
 
-    return Scaffold(
-      body:
-          Center(child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
+    return WillPopScope(
+      onWillPop: () => dashBoardViewModel.screensBackAction(),
+      child: Scaffold(
+        body:
+            Center(child: loadScaffoldBodyBasedOnStatus(_kycDetailsVm, context)),
+      ),
     );
   }
 
   loadScaffoldBodyBasedOnStatus(
       KycDetailsUpdate kycDetailsVm, BuildContext context) {
-    // /Pending,Approve,Reject,Join
     switch (kycDetailsVm.kycstatus) {
        case "Not interested":
         return SelectNewsPreference();

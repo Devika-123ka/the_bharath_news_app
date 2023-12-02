@@ -20,13 +20,14 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return WillPopScope(
-      onWillPop: () => _dashBoardViewModel.searchBackAction(context),
+      onWillPop: () =>
+          _dashBoardViewModel.searchScreenDefaultBackAction(context),
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBarWidget(
           title: StringConstants.searchNEWS.t(context),
           onTap: () {
-           _dashBoardViewModel.searchBackAction(context);
+            _dashBoardViewModel.searchScreenDefaultBackAction(context);
           },
         ),
         body: Padding(
@@ -81,18 +82,20 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
                                           context, RouteList.searchListScreen);
                                     },
                                     child: Padding(
-                                      padding:
-                                          const EdgeInsets.symmetric(vertical: 7),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 7),
                                       child: NotificationCard(
                                           notificationTitle: obj.title ?? "",
-                                          writerName: obj.user?.displayName ?? "",
+                                          writerName:
+                                              obj.user?.displayName ?? "",
                                           favoriteImage: ImageConstants.like,
                                           likes:
                                               '${obj.likeCount} ${StringConstants.likess.t(context)}',
                                           gallery: obj.thumbNail ?? "",
                                           placeHolder: '',
                                           bottomLiftRadius: Radius.circular(20),
-                                          bottomRightRadius: Radius.circular(20),
+                                          bottomRightRadius:
+                                              Radius.circular(20),
                                           notification_update_time:
                                               Jiffy.parse(obj.updatedAt ?? '')
                                                   .fromNow()),

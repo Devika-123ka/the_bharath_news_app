@@ -162,7 +162,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                 fontWeight: FontWeight.w600, color: AppColors.black),
           ),
         ),
-        addVertical(20),
+        addVertical(10),
         InkWell(
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
@@ -280,7 +280,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                             likeCount: likeCount,
                           )*/
                 : SizedBox(),
-        addVertical(10),
+        addVertical(5),
       ],
     );
   }

@@ -1,7 +1,9 @@
+import 'all_news_resp.dart';
+
 class CreatedNewsActiveResponse {
   int? status;
   String? message;
-  List<ActiveResponse>? response;
+  List<NewsResponse>? response;
   int? count;
 
   CreatedNewsActiveResponse(
@@ -11,9 +13,9 @@ class CreatedNewsActiveResponse {
     status = json['status'];
     message = json['message'];
     if (json['response'] != null) {
-      response = <ActiveResponse>[];
+      response = <NewsResponse>[];
       json['response'].forEach((v) {
-        response!.add(new ActiveResponse.fromJson(v));
+        response!.add(new NewsResponse.fromJson(v));
       });
     }
     count = json['count'];

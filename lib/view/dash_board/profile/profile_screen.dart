@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 import '../../../view_model/terms_viewmodel.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
@@ -30,299 +30,303 @@ class ProfileScreen extends StatelessWidget
   Widget build(BuildContext context) {
     final profileViewModel = Provider.of<ProfileViewModel>(context);
      final termsViewModel = Provider.of<TermsViewModel>(context);
-    return Scaffold(
-        backgroundColor: AppColors.app_bgcolor,
-        appBar: AppBar(
-          backgroundColor: AppColors.white,
-          automaticallyImplyLeading: false,
-          title: Padding(
-            padding: const EdgeInsets.all(15),
-            child: Text(
-              StringConstants.myProfile.t(context),
-              style: TextStyles.subtitle(),
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
+    return WillPopScope(
+      onWillPop: () => dashBoardViewModel.screensBackAction(),
+      child: Scaffold(
+          backgroundColor: AppColors.app_bgcolor,
+          appBar: AppBar(
+            backgroundColor: AppColors.white,
+            automaticallyImplyLeading: false,
+            title: Padding(
+              padding: const EdgeInsets.all(15),
+              child: Text(
+                StringConstants.myProfile.t(context),
+                style: TextStyles.subtitle(),
+              ),
             ),
           ),
-        ),
-        body: Form(
-          key: _formKey,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-            child: SingleChildScrollView(
-              child: Container(
-                width: getSize(context).width * 0.9,
-                decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.app_bgcolor)),
-                child: Column(
-                  children: [
-                    ProfileCoverPicWidget(),
-                    addVertical(60),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          titleHeading(
-                            StringConstants.fullName.t(context),
-                          ),
-                          InputTextField(
-                            controller:profileViewModel.nameController,
-                            validator: (value) {
-                              if (value!.isEmpty) {
+          body: Form(
+            key: _formKey,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              child: SingleChildScrollView(
+                child: Container(
+                  width: getSize(context).width * 0.9,
+                  decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: AppColors.app_bgcolor)),
+                  child: Column(
+                    children: [
+                      ProfileCoverPicWidget(),
+                      addVertical(60),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            titleHeading(
+                              StringConstants.fullName.t(context),
+                            ),
+                            InputTextField(
+                              controller:profileViewModel.nameController,
+                              validator: (value) {
+                                if (value!.isEmpty) {
+                                  return StringConstants.pleaseEnterYourName
+                                      .t(context);
+                                } else if (RegExp('[a-zA-Z]').hasMatch(value)) {
+                                  
+                                  return null;
+                                }
                                 return StringConstants.pleaseEnterYourName
                                     .t(context);
-                              } else if (RegExp('[a-zA-Z]').hasMatch(value)) {
-                                
-                                return null;
-                              }
-                              return StringConstants.pleaseEnterYourName
-                                  .t(context);
-                            },
-                            isfilled: true,
-                            fillcolor: AppColors.app_bgcolor,
-                            keyboardType: TextInputType.name,
-                            hintText: StringConstants.fullName.t(context),
-                            hintstyle: TextStyles.body4(
-                                color:
-                                    AppColors.app_text_color.withOpacity(0.5)),
-                            prefixIcon: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                addHorizontal(15),
-                                addVertical(6),
-                                Icon(Icons.person_outline_outlined),
-                                VerticalDivider(
-                                  thickness: 2,
-                                  color: AppColors.border_color,
-                                  endIndent: 6,
-                                  indent: 6,
+                              },
+                              isfilled: true,
+                              fillcolor: AppColors.app_bgcolor,
+                              keyboardType: TextInputType.name,
+                              hintText: StringConstants.fullName.t(context),
+                              hintstyle: TextStyles.body4(
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.5)),
+                              prefixIcon: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  addHorizontal(15),
+                                  addVertical(6),
+                                  Icon(Icons.person_outline_outlined),
+                                  VerticalDivider(
+                                    thickness: 2,
+                                    color: AppColors.border_color,
+                                    endIndent: 6,
+                                    indent: 6,
+                                  ),
+                                ],
+                              ),
+                              enableBorderColor: AppColors.app_bgcolor,
+                            ),
+                            addVertical(20),
+                            titleHeading(
+                              StringConstants.mobile.t(context),
+                            ),
+                            InputTextField(
+                              canRequestFocus: false,
+                              controller: profileViewModel.phonenoController,
+                              keyboardType: TextInputType.phone,
+                              isfilled: true,
+                              fillcolor: AppColors.profilecolor,
+                              hintText:
+                                  StringConstants.enterPhoneNumber.t(context),
+                              readOnly: true,
+                              hintstyle: TextStyles.body2(
+                                  color: AppColors.app_text_color),
+                              suffixIcon: const Icon(
+                                Icons.lock_outlined,
+                                color: AppColors.border_color,
+                              ),
+                              prefixIcon: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  addHorizontal(15),
+                                  addVertical(6),
+                                  Text(
+                                    "+91",
+                                    style: TextStyles.body2(),
+                                  ),
+                                  VerticalDivider(
+                                    thickness: 2,
+                                    color: AppColors.border_color,
+                                    endIndent: 6,
+                                    indent: 6,
+                                  )
+                                ],
+                              ),
+                              enableBorderColor: AppColors.profilecolor,
+                            ),
+                            addVertical(10),
+                            titleHeading(StringConstants.email.t(context)),
+                            InputTextField(
+                              controller: profileViewModel.emailController,
+                              validator: (value) {
+                                if (value!.isEmpty) {
+                                  return StringConstants.pleaseEnterYourEmail
+                                      .t(context);
+                                } else if (RegExp(
+                                        r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+                                    .hasMatch(value)) {
+                                  return null;
+                                }
+                                return StringConstants.enterVaildEmail.t(context);
+                              },
+                              isfilled: true,
+                              fillcolor: AppColors.app_bgcolor,
+                              keyboardType: TextInputType.emailAddress,
+                              hintText: StringConstants.email.t(context),
+                              hintstyle: TextStyles.body4(
+                                  color:
+                                      AppColors.app_text_color.withOpacity(0.5)),
+                              prefixIcon: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  addHorizontal(15),
+                                  addVertical(6),
+                                  Icon(
+                                    Icons.email_outlined,
+                                    color: AppColors.border_color,
+                                  ),
+                                  VerticalDivider(
+                                    thickness: 2,
+                                    color: AppColors.border_color,
+                                    endIndent: 6,
+                                    indent: 6,
+                                  )
+                                ],
+                              ),
+                              enableBorderColor: AppColors.app_bgcolor,
+                            ),
+                            addVertical(10),
+                            titleHeading(StringConstants.gender.t(context)),
+                            ValueListenableBuilder(
+                                valueListenable: profileViewModel.genderNotifier,
+                                builder: (context, value, child) =>
+                                    CustomDropDown(
+                                      bgcolor: AppColors.app_bgcolor,
+                                      value: value,
+                                      items: constantData.gender
+                                          .map((e) => DropdownMenuItem<String>(
+                                                child: Text(
+                                                  e,
+                                                  style: TextStyles.body2(),
+                                                ),
+                                                value: e,
+                                              ))
+                                          .toList(),
+                                      hintText:
+                                          StringConstants.selectGender.t(context),
+                                      onChanged: (v) {
+                                        profileViewModel.genderNotifier.value =
+                                            v as String?;
+                                      },
+                                    )),
+                            addVertical(10),
+                            titleHeading(StringConstants.dob.t(context)),
+                            DateOfBirthComponent(
+                                dateofbirthcontroller:
+                                    profileViewModel.dateOfBirthController),
+                            addVertical(20),
+                            profileViewModel.kyc=='Not interested'?
+                            InkWell(
+                              onTap: () {
+                                Navigator.pushNamed(context, RouteList.creatingFeedLoginScreen);
+                              },
+                              child: InputTextField(
+                                       isfilled: true,
+                                       readOnly: true,
+                                       canRequestFocus: false,
+                                      fillcolor:AppColors.app_primary_color,
+                                      hintText:  "Join as Journalist",
+                                     hintstyle: TextStyles.body4(color: AppColors.white),
+                                     contentPadding:EdgeInsets.symmetric(horizontal: 20),
+                                     enableBorderColor:AppColors.app_primary_color,
                                 ),
-                              ],
-                            ),
-                            enableBorderColor: AppColors.app_bgcolor,
-                          ),
-                          addVertical(20),
-                          titleHeading(
-                            StringConstants.mobile.t(context),
-                          ),
-                          InputTextField(
-                            canRequestFocus: false,
-                            controller: profileViewModel.phonenoController,
-                            keyboardType: TextInputType.phone,
-                            isfilled: true,
-                            fillcolor: AppColors.profilecolor,
-                            hintText:
-                                StringConstants.enterPhoneNumber.t(context),
-                            readOnly: true,
-                            hintstyle: TextStyles.body2(
-                                color: AppColors.app_text_color),
-                            suffixIcon: const Icon(
-                              Icons.lock_outlined,
-                              color: AppColors.border_color,
-                            ),
-                            prefixIcon: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                addHorizontal(15),
-                                addVertical(6),
-                                Text(
-                                  "+91",
-                                  style: TextStyles.body2(),
-                                ),
-                                VerticalDivider(
-                                  thickness: 2,
-                                  color: AppColors.border_color,
-                                  endIndent: 6,
-                                  indent: 6,
-                                )
-                              ],
-                            ),
-                            enableBorderColor: AppColors.profilecolor,
-                          ),
-                          addVertical(10),
-                          titleHeading(StringConstants.email.t(context)),
-                          InputTextField(
-                            controller: profileViewModel.emailController,
-                            validator: (value) {
-                              if (value!.isEmpty) {
-                                return StringConstants.pleaseEnterYourEmail
-                                    .t(context);
-                              } else if (RegExp(
-                                      r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-                                  .hasMatch(value)) {
-                                return null;
-                              }
-                              return StringConstants.enterVaildEmail.t(context);
-                            },
-                            isfilled: true,
-                            fillcolor: AppColors.app_bgcolor,
-                            keyboardType: TextInputType.emailAddress,
-                            hintText: StringConstants.email.t(context),
-                            hintstyle: TextStyles.body4(
-                                color:
-                                    AppColors.app_text_color.withOpacity(0.5)),
-                            prefixIcon: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                addHorizontal(15),
-                                addVertical(6),
-                                Icon(
-                                  Icons.email_outlined,
-                                  color: AppColors.border_color,
-                                ),
-                                VerticalDivider(
-                                  thickness: 2,
-                                  color: AppColors.border_color,
-                                  endIndent: 6,
-                                  indent: 6,
-                                )
-                              ],
-                            ),
-                            enableBorderColor: AppColors.app_bgcolor,
-                          ),
-                          addVertical(10),
-                          titleHeading(StringConstants.gender.t(context)),
-                          ValueListenableBuilder(
-                              valueListenable: profileViewModel.genderNotifier,
-                              builder: (context, value, child) =>
-                                  CustomDropDown(
-                                    bgcolor: AppColors.app_bgcolor,
-                                    value: value,
-                                    items: constantData.gender
-                                        .map((e) => DropdownMenuItem<String>(
-                                              child: Text(
-                                                e,
-                                                style: TextStyles.body2(),
-                                              ),
-                                              value: e,
-                                            ))
-                                        .toList(),
-                                    hintText:
-                                        StringConstants.selectGender.t(context),
-                                    onChanged: (v) {
-                                      profileViewModel.genderNotifier.value =
-                                          v as String?;
-                                    },
-                                  )),
-                          addVertical(10),
-                          titleHeading(StringConstants.dob.t(context)),
-                          DateOfBirthComponent(
-                              dateofbirthcontroller:
-                                  profileViewModel.dateOfBirthController),
-                          addVertical(20),
-                          profileViewModel.kyc=='Not interested'?
-                          InkWell(
-                            onTap: () {
-                              Navigator.pushNamed(context, RouteList.creatingFeedLoginScreen);
-                            },
-                            child: InputTextField(
+                            ):profileViewModel.kyc=='Approved'?
+                             InputTextField(
                                      isfilled: true,
                                      readOnly: true,
                                      canRequestFocus: false,
-                                    fillcolor:AppColors.app_primary_color,
-                                    hintText:  "Join as Journalist",
-                                   hintstyle: TextStyles.body4(color: AppColors.white),
+                                    fillcolor: AppColors.app_bgcolor,
+                                    hintText:  "Aadhaar Verified",
+                                   hintstyle: TextStyles.body4(color:Colors.green.withOpacity(0.8)),
                                    contentPadding:EdgeInsets.symmetric(horizontal: 20),
-                                   enableBorderColor:AppColors.app_primary_color,
-                              ),
-                          ):profileViewModel.kyc=='Approved'?
-                           InputTextField(
-                                   isfilled: true,
-                                   readOnly: true,
-                                   canRequestFocus: false,
-                                  fillcolor: AppColors.app_bgcolor,
-                                  hintText:  "Aadhaar Verified",
-                                 hintstyle: TextStyles.body4(color:Colors.green.withOpacity(0.8)),
-                                 contentPadding:EdgeInsets.symmetric(horizontal: 20),
-                                 suffixIcon:Padding(
-                                   padding: const EdgeInsets.all(15),
-                                   child: SvgPicture.asset(
-                                                           ImageConstants.checkcircle,
-                                                           fit: BoxFit.fill,
-                                                           height: getSize(context).height * 0.009,
-                                                           width: getSize(context).width * 0.02,
-                                                         ),
-                                 ),
-                                 enableBorderColor: AppColors.app_bgcolor,
-                            ):SizedBox(),
-                          addVertical(20),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                StringConstants.settings.t(context),
-                                style: TextStyles.body2(),
-                                textAlign: TextAlign.start,
+                                   suffixIcon:Padding(
+                                     padding: const EdgeInsets.all(15),
+                                     child: SvgPicture.asset(
+                                                             ImageConstants.checkcircle,
+                                                             fit: BoxFit.fill,
+                                                             height: getSize(context).height * 0.009,
+                                                             width: getSize(context).width * 0.02,
+                                                           ),
+                                   ),
+                                   enableBorderColor: AppColors.app_bgcolor,
+                              ):SizedBox(),
+                            addVertical(20),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 5),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  StringConstants.settings.t(context),
+                                  style: TextStyles.body2(),
+                                  textAlign: TextAlign.start,
+                                ),
                               ),
                             ),
-                          ),
-                          addVertical(20),
-                          titleHeading(
-                            StringConstants.changeLanguage.t(context),
-                          ),
-                          _listTile(StringConstants.english.t(context), () {
-                            profileViewModel.isFormProfile = true;
-                            Navigator.pushNamed(
-                                context, RouteList.selectlanguagesScreen);
-                          }, Icons.keyboard_arrow_right, context),
-                          addVertical(20),
-                          _listTile(StringConstants.aboutUs.t(context), () {
-                           termsViewModel.aboutusData(context);
-                          }, Icons.keyboard_arrow_right, context),
-                          addVertical(20),
-                          _listTile(StringConstants.fAQ.t(context), () {
-                            Navigator.pushNamed(context, RouteList.faqScreen);
-                            
-                          }, Icons.keyboard_arrow_right, context),
-                          addVertical(20),
-                          _listTile(StringConstants.contactUs.t(context), () {
-                           termsViewModel.contactusData(context);
-                            
-                          }, Icons.keyboard_arrow_right, context),
-                          addVertical(20),
-                          _listTile(StringConstants.logOut.t(context), () {
-                            profileViewModel.imageFileList.clear();
-                            profileViewModel.coverImgList.clear();
-                            logoutWidget(context);
-                          }, Icons.logout, context),
-                          addVertical(20),
-            
-                         InkWell(
-                          focusColor: Colors.transparent,
-                          onTap: () {
-                           Navigator.pushNamed(context, RouteList.accountDeleteSuccessScreen) ;
-                          },
-                           child: Align(
-                              alignment: Alignment.center,
-                               child: Text(StringConstants.deleteMyAccount.t(context),
-                               style:TextStyles.body1(color:AppColors.border_color.withOpacity(0.7) ),
-                              ),
-                             ),
-                         ),
-                          addVertical(26),
-                        ],
+                            addVertical(20),
+                            titleHeading(
+                              StringConstants.changeLanguage.t(context),
+                            ),
+                            _listTile(StringConstants.english.t(context), () {
+                              profileViewModel.isFormProfile = true;
+                              Navigator.pushNamed(
+                                  context, RouteList.selectlanguagesScreen);
+                            }, Icons.keyboard_arrow_right, context),
+                            addVertical(20),
+                            _listTile(StringConstants.aboutUs.t(context), () {
+                             termsViewModel.aboutusData(context);
+                            }, Icons.keyboard_arrow_right, context),
+                            addVertical(20),
+                            _listTile(StringConstants.fAQ.t(context), () {
+                              Navigator.pushNamed(context, RouteList.faqScreen);
+                              
+                            }, Icons.keyboard_arrow_right, context),
+                            addVertical(20),
+                            _listTile(StringConstants.contactUs.t(context), () {
+                             termsViewModel.contactusData(context);
+                              
+                            }, Icons.keyboard_arrow_right, context),
+                            addVertical(20),
+                            _listTile(StringConstants.logOut.t(context), () {
+                              profileViewModel.imageFileList.clear();
+                              profileViewModel.coverImgList.clear();
+                              logoutWidget(context);
+                            }, Icons.logout, context),
+                            addVertical(20),
+              
+                           InkWell(
+                            focusColor: Colors.transparent,
+                            onTap: () {
+                             Navigator.pushNamed(context, RouteList.accountDeleteSuccessScreen) ;
+                            },
+                             child: Align(
+                                alignment: Alignment.center,
+                                 child: Text(StringConstants.deleteMyAccount.t(context),
+                                 style:TextStyles.body1(color:AppColors.border_color.withOpacity(0.7) ),
+                                ),
+                               ),
+                           ),
+                            addVertical(26),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        bottomNavigationBar: BottomNavigationButton(
-          text: StringConstants.submit.t(context),
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              profileViewModel.imageFileList.isEmpty
-                  ? profileViewModel.coverImgList.isEmpty
-                      ? profileViewModel.profileUpdate(context)
-                      : profileViewModel.coverImg(context)
-                  : profileViewModel.uploadProfilePic(context);
-            }
-          },
-        ));
+          bottomNavigationBar: BottomNavigationButton(
+            text: StringConstants.submit.t(context),
+            onPressed: () {
+              if (_formKey.currentState!.validate()) {
+                profileViewModel.imageFileList.isEmpty
+                    ? profileViewModel.coverImgList.isEmpty
+                        ? profileViewModel.profileUpdate(context)
+                        : profileViewModel.coverImg(context)
+                    : profileViewModel.uploadProfilePic(context);
+              }
+            },
+          )),
+    );
   }
 
   Widget _listTile(

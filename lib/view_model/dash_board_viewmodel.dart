@@ -37,10 +37,14 @@ class DashBoardViewModel extends ChangeNotifier {
   void toggleBottomNavigationBar() {
     isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
-    print(isBottomNavigationBarVisible);
   }
 
-  searchBackAction(BuildContext context) {
+  screensBackAction() {
+    screenIndex = 2;
+    notifyListeners();
+  }
+
+  searchScreenDefaultBackAction(BuildContext context) {
     Navigator.pop(context);
     isSearch = false;
     searchData.clear();
