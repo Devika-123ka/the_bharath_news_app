@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../select_perfernces/select_news_preference.dart';
 import 'all_feed/feed_creating_screen.dart';
 import 'kyc_status.dart/kyc_blocked_screen.dart';
 import 'kyc_status.dart/kyc_pending_screen.dart';
@@ -24,6 +25,8 @@ class AddFeedScreen extends StatelessWidget {
       KycDetailsUpdate kycDetailsVm, BuildContext context) {
     // /Pending,Approve,Reject,Join
     switch (kycDetailsVm.kycstatus) {
+       case "Not interested":
+        return SelectNewsPreference();
       case "Join":
         return CreatingFeedScreen();
       case "Pending":
