@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/dash_board/web_view_screen/app_content_screen.dart';
 import 'view/widget/account_delete_popup.dart';
 import 'view/dash_board/add_feed/create_news_multiselection/category_selection.dart';
 import 'view/dash_board/add_feed/create_news_multiselection/district_selection.dart';
@@ -72,6 +73,7 @@ class Routes {
       RouteList.postUserProfileScreen: (context) => PostUserProfileScreen(),
       RouteList.searchListScreen: (context) => SearchListScreen(),
       RouteList.accountDeletePopScreen: (context) => AccountDeletePopScreen(),
+      //RouteList.insam:(context) => InSampleWeb(dataa: dataa)
     };
   }
 }
