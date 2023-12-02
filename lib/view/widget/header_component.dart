@@ -119,14 +119,13 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                                 color: AppColors.menutextcolor),
                           )),
                       PopupMenuItem(
-                          child: InkWell(
-                            onTap: () {
-                              _dashBoardViewModel.getAllFeeds();
-                            },
-                            child: Text(
-                               StringConstants.refreshPage.t(context),
-                             style: TextStyles.body2(color: AppColors.menutextcolor),
-                            ),
+                          onTap: () {
+                            _dashBoardViewModel.getAllFeeds();
+                          },
+                          child: Text(
+                            StringConstants.refreshPage.t(context),
+                            style: TextStyles.body2(
+                                color: AppColors.menutextcolor),
                           )),
                     ])
           ],
