@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import '../common/constants/string_constants.dart';
-import '../common/extenstions/string_extenstions.dart';
 import '../common/constants/route_constant.dart';
 import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../repository/profile_repository.dart';
-import '../utils/sucess_alert_dialog.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 
@@ -29,20 +26,19 @@ class KycDetailsUpdate extends ChangeNotifier {
 
   String? message;
   String? kycstatus;
-  bool ? isnotintrested;
-  bool isnewspreference=false; 
+  bool? isnotintrested;
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     final result =
-      await createFeedRepository.addKycDetails(KycUserDetailsEntity(
-      address:isnotintrested==false? addressController.text:'',
-      adharNo:isnotintrested==false?  adarNoController.text:'',
-      dateOfBirth:isnotintrested==false?  dateOfBirthController.text:'',
-      displayName: isnotintrested==false? displayNameController.text:'',
+        await createFeedRepository.addKycDetails(KycUserDetailsEntity(
+      address: isnotintrested == false ? addressController.text : '',
+      adharNo: isnotintrested == false ? adarNoController.text : '',
+      dateOfBirth: isnotintrested == false ? dateOfBirthController.text : '',
+      displayName: isnotintrested == false ? displayNameController.text : '',
       id: userId,
-      kycStatus: isnotintrested==false ?'Pending':'Not interested',
-      gender:isnotintrested==false?  gendervalueNotifier.value:'',
+      kycStatus: isnotintrested == false ? 'Pending' : 'Not interested',
+      gender: isnotintrested == false ? gendervalueNotifier.value : '',
     ));
     if (result.status == 200) {
       print(result.message);
@@ -68,12 +64,12 @@ class KycDetailsUpdate extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
       print(result.response?.kycStatus ?? "");
-     kycstatus = result.response?.kycStatus ?? "";
+      kycstatus = result.response?.kycStatus ?? "";
       if (result.response?.roleType == 'Reporter') {
         if (result.response?.kycStatus == 'Rejected') {
-       kycstatus = result.response?.kycStatus ?? '';
+          kycstatus = result.response?.kycStatus ?? '';
         } else {
-        kycstatus = result.response?.roleType ?? '';
+          kycstatus = result.response?.roleType ?? '';
         }
       }
       print(result.response?.roleType ?? "");
