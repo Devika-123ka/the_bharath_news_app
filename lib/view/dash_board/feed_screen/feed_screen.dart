@@ -53,9 +53,9 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                         : GestureDetector(
                             onHorizontalDragUpdate: (details) {
                               allFeedViewModel
-                                  .getPostUserFeeds(e.user?.id ?? '');
+                                  .getPostUserFeeds(context, e.user?.id ?? '');
                               allFeedViewModel
-                                  .getPostUserPolls(e.user?.id ?? '');
+                                  .getPostUserPolls(context, e.user?.id ?? '');
                               allFeedViewModel
                                   .getPostUserProfile(e.user?.id ?? '');
                               Navigator.pushNamed(

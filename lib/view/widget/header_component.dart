@@ -40,8 +40,8 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                       Navigator.pop(context);
                     }
                   : () {
-                      allFeedViewModel.getPostUserFeeds(postId);
-                      allFeedViewModel.getPostUserPolls(postId);
+                      allFeedViewModel.getPostUserFeeds(context, postId);
+                      allFeedViewModel.getPostUserPolls(context, postId);
                       allFeedViewModel.getPostUserProfile(postId);
                       Navigator.pushNamed(
                           context, RouteList.postUserProfileScreen);
