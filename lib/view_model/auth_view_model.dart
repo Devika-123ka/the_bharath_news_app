@@ -36,7 +36,8 @@ class AuthViewModel with ChangeNotifier {
           Loaders.circularHideLoader(context);
     if (result.status == 200) {
      // toastmessage(result.message ?? "");
-      showSnackBarMessage(context,  result.message ?? "");
+   
+    showSnackBarMessage(context,  result.message ?? "");
       Navigator.pushNamed(context, RouteList.otpScreen);
     } else {
        alertPopup(context, result.message ?? "");

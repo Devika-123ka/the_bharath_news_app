@@ -8,10 +8,8 @@ import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
-import '../../core/api_constants.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/auth_view_model.dart';
-import '../dash_board/web_view_screen/web_view_screen.dart';
 import '../widget/button.dart';
 
 // ignore: must_be_immutable
@@ -24,7 +22,7 @@ class LoginScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<AuthViewModel>(context);
-     final teremviewModel = Provider.of<TermsViewModel>(context);
+    final termsViewModel = Provider.of<TermsViewModel>(context);
     return SafeArea(
       child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
@@ -59,16 +57,18 @@ class LoginScreen extends StatelessWidget
                           },
                           focusNode: viewModel.focusNode,
                           fillcolor: AppColors.white,
-                          validator:(value) {
-                                 if (value!.isEmpty) {
-                                 return  StringConstants.pleaseEnterYourMobileNumber.t(context);
-                              } else if ( RegExp('^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}\$')
-                                  .hasMatch(value)) {
-                               
-                            return null;
-                             }
-                              return StringConstants.enterVaildMobileNumber.t(context);
-                             } ,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return StringConstants.pleaseEnterYourMobileNumber
+                                  .t(context);
+                            } else if (RegExp(
+                                    '^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}\$')
+                                .hasMatch(value)) {
+                              return null;
+                            }
+                            return StringConstants.enterVaildMobileNumber
+                                .t(context);
+                          },
                           controller: viewModel.phonenoController,
                           inputFormatters: [
                             LengthLimitingTextInputFormatter(10),
@@ -132,15 +132,7 @@ class LoginScreen extends StatelessWidget
                         children: [
                           InkWell(
                             onTap: () {
-                   //teremviewModel.termslistscreen(context);
-                   Navigator.push(
-                               context,
-                              MaterialPageRoute(
-                                   builder: (context) => WedViewScreen(
-                                        title: StringConstants.privacyPolicy
-                                           .t(context),
-                                       uri: ApiConstants.privacyPolicy,
-                                      )));
+                              termsViewModel.pravicypolicyData(context);
                             },
                             child: Text(
                               StringConstants.privacyPolicy.t(context),
@@ -164,16 +156,7 @@ class LoginScreen extends StatelessWidget
                           ),
                           InkWell(
                             onTap: () {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => WedViewScreen(
-                                            title: StringConstants
-                                                .termsAndConditions
-                                                .t(context),
-                                            uri:
-                                                ApiConstants.termsandconditions,
-                                          )));
+                              termsViewModel.termslistscreen(context);
                             },
                             child: Text(
                               StringConstants.termsofUse.t(context),
@@ -219,8 +202,8 @@ class LoginScreen extends StatelessWidget
                             children: [
                               RichText(
                                 text: TextSpan(
-                                  text: StringConstants.needhelpEmail
-                                      .t(context),
+                                  text:
+                                      StringConstants.needhelpEmail.t(context),
                                   style: TextStyles.body4(
                                       color: AppColors.app_text_color
                                           .withOpacity(0.8)),

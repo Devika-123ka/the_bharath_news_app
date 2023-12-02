@@ -74,11 +74,19 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
               ),
             ),
             addHorizontal(8),
-            Text(
-              displayName,
-              style: TextStyles.body3(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.error_message_color),
+            InkWell(
+              onTap: () {
+                allFeedViewModel.getPostUserFeeds(postId);
+                allFeedViewModel.getPostUserPolls(postId);
+                allFeedViewModel.getPostUserProfile(postId);
+                Navigator.pushNamed(context, RouteList.postUserProfileScreen);
+              },
+              child: Text(
+                displayName,
+                style: TextStyles.body3(
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.error_message_color),
+              ),
             ),
             Spacer(),
             InkWell(

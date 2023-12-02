@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../view_model/terms_viewmodel.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/image_constants.dart';
@@ -10,7 +11,6 @@ import '../../../common/constants/string_constants.dart';
 import '../../../common/constants/text_styles.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
-import '../../../core/api_constants.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/profile_view_model.dart';
 import '../../widget/bottom_navigation_bar_components.dart';
@@ -18,7 +18,6 @@ import '../../widget/dateofbirth_component.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/logout_dailog.dart';
 import '../../widget/text_field.dart';
-import '../web_view_screen/web_view_screen.dart';
 import 'profile_coverpic_widget.dart';
 
 // ignore: must_be_immutable
@@ -30,6 +29,7 @@ class ProfileScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final profileViewModel = Provider.of<ProfileViewModel>(context);
+     final termsViewModel = Provider.of<TermsViewModel>(context);
     return Scaffold(
         backgroundColor: AppColors.app_bgcolor,
         appBar: AppBar(
@@ -254,36 +254,17 @@ class ProfileScreen extends StatelessWidget
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.aboutUs.t(context), () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => WedViewScreen(
-                                          title: StringConstants.aboutUs
-                                              .t(context),
-                                          uri: ApiConstants.aboutUs,
-                                        )));
+                           termsViewModel.aboutusData(context);
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.fAQ.t(context), () {
                             Navigator.pushNamed(context, RouteList.faqScreen);
-                            // Navigator.push(
-                            //     context,
-                            //     MaterialPageRoute(
-                            //         builder: (context) => WedViewScreen(
-                            //               title: StringConstants.fAQ.t(context),
-                            //               uri: ApiConstants.fAQ,
-                            //             )));
+                            
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.contactUs.t(context), () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => WedViewScreen(
-                                          title: StringConstants.contactUs
-                                              .t(context),
-                                          uri: ApiConstants.contactUs,
-                                        )));
+                           termsViewModel.contactusData(context);
+                            
                           }, Icons.keyboard_arrow_right, context),
                           addVertical(20),
                           _listTile(StringConstants.logOut.t(context), () {
@@ -363,8 +344,3 @@ class ProfileScreen extends StatelessWidget
     );
   }
 }
-// Contact US
-// About US
-// terms
-// Privacy Policy
-// FAQ
