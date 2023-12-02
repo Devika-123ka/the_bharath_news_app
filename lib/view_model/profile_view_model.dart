@@ -114,7 +114,7 @@ class ProfileViewModel extends ChangeNotifier {
       nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
-      result.response?.gender == null
+      result.response?.gender == ""
           ? null
           : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
