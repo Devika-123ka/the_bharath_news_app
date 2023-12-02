@@ -107,7 +107,7 @@ Future<void> deleteSucessAlertPopUp(
 }) {
   return showDialog(
       context: context,
-      barrierDismissible: false,
+      //barrierDismissible: false,
       builder: (_) {
         Future.delayed(Duration(seconds: 2), () async {
           await LocalStorage.setAuthenticate(false);

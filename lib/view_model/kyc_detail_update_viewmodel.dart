@@ -29,24 +29,24 @@ class KycDetailsUpdate extends ChangeNotifier {
 
   String? message;
   String? kycstatus;
+  bool ? isnotintrested; 
 
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
-
     final result =
-        await createFeedRepository.addKycDetails(KycUserDetailsEntity(
-      address: addressController.text,
-      adharNo: adarNoController.text,
-      dateOfBirth: dateOfBirthController.text,
-      displayName: displayNameController.text,
+      await createFeedRepository.addKycDetails(KycUserDetailsEntity(
+      address:isnotintrested==false? addressController.text:'',
+      adharNo:isnotintrested==false?  adarNoController.text:'',
+      dateOfBirth:isnotintrested==false?  dateOfBirthController.text:'',
+      displayName: isnotintrested==false? displayNameController.text:'',
       id: userId,
-      kycStatus: 'Pending',
-      gender: gendervalueNotifier.value,
+      kycStatus: isnotintrested==false ?'Pending':'Not interested',
+      gender:isnotintrested==false?  gendervalueNotifier.value:'',
     ));
     if (result.status == 200) {
       print(result.message);
       message = result.message ?? "";
-      sucessAlertPopUp(context,
+     isnotintrested==false? sucessAlertPopUp(context,
           title: StringConstants.kYCVerifiedSuccessfully.t(context),
           subtitle:
               StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
@@ -55,7 +55,7 @@ class KycDetailsUpdate extends ChangeNotifier {
           isBackAction: true,
            backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
-      });
+      }):Navigator.pushNamed(context,RouteList.selectNewsPreference);
       getProfileDetails();
     }
     notifyListeners();

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/image_constants.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
@@ -120,10 +119,14 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                                 color: AppColors.menutextcolor),
                           )),
                       PopupMenuItem(
+                          onTap: () {
+                            _dashBoardViewModel.getAllFeeds();
+                          },
                           child: Text(
-                       StringConstants.refreshPage.t(context),
-                        style: TextStyles.body2(color: AppColors.menutextcolor),
-                      )),
+                            StringConstants.refreshPage.t(context),
+                            style: TextStyles.body2(
+                                color: AppColors.menutextcolor),
+                          )),
                     ])
           ],
         ),

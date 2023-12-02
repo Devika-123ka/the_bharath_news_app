@@ -211,13 +211,28 @@ class ProfileScreen extends StatelessWidget
                               dateofbirthcontroller:
                                   profileViewModel.dateOfBirthController),
                           addVertical(20),
-                          profileViewModel.kyc=='Approved'?
-                          InputTextField(
+                          profileViewModel.kyc=='Not interested'?
+                          InkWell(
+                            onTap: () {
+                              Navigator.pushNamed(context, RouteList.creatingFeedLoginScreen);
+                            },
+                            child: InputTextField(
+                                     isfilled: true,
+                                     readOnly: true,
+                                     canRequestFocus: false,
+                                    fillcolor:AppColors.app_primary_color,
+                                    hintText:  "Join as Journalist",
+                                   hintstyle: TextStyles.body4(color: AppColors.white),
+                                   contentPadding:EdgeInsets.symmetric(horizontal: 20),
+                                   enableBorderColor:AppColors.app_primary_color,
+                              ),
+                          ):profileViewModel.kyc=='Approved'?
+                           InputTextField(
                                    isfilled: true,
                                    readOnly: true,
                                    canRequestFocus: false,
                                   fillcolor: AppColors.app_bgcolor,
-                                  hintText: "Aadhaar Verified",
+                                  hintText:  "Aadhaar Verified",
                                  hintstyle: TextStyles.body4(color:Colors.green.withOpacity(0.8)),
                                  contentPadding:EdgeInsets.symmetric(horizontal: 20),
                                  suffixIcon:Padding(
