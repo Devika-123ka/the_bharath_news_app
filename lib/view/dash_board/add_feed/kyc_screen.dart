@@ -1,10 +1,8 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import '../../widget/dateofbirth_component.dart';
+import '../../widget/kyc_dateofbirth_component.dart';
 import '../../../common/constants/app_colors.dart';
 import '../../../common/constants/constantdata.dart';
 import '../../../common/constants/image_constants.dart';
@@ -204,7 +202,7 @@ class KycScreen extends StatelessWidget
                 addVertical(15),
                 title(StringConstants.dateofBirthasperAadhaarcard.t(context)),
                 addVertical(8),
-                DateOfBirthComponent(
+                KycDateOfBirthComponent(
                     dateofbirthcontroller:
                         kycdetailviewmodel.dateOfBirthController,
                     fillcolor: AppColors.white,

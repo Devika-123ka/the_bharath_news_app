@@ -192,34 +192,31 @@ class LoginScreen extends StatelessWidget
                       ),
                       addVertical(27),
                       Center(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                          ),
-                          child: Row(
-                            //mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              RichText(
-                                text: TextSpan(
-                                  text:
-                                      StringConstants.needhelpEmail.t(context),
-                                  style: TextStyles.body4(
-                                      color: AppColors.app_text_color
-                                          .withOpacity(0.8)),
-                                  children: <TextSpan>[
-                                    TextSpan(
-                                      text: StringConstants.loginScreenMail
-                                          .t(context),
-                                      style: TextStyles.body4(
-                                          fontSize: 12,
-                                          color: AppColors.app_primary_color),
-                                    ),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
+                        child: Column(
+                          //mainAxisAlignment: MainAxisAlignment.center,
+                          //crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(StringConstants.needHelpContactUs.t(context),
+                    style: TextStyles.body3(
+                          color: AppColors.app_text_color.withOpacity(0.9),),
+                          textAlign: TextAlign.center,
+                    ),
+                    addVertical(2),
+                    RichText(
+                      text: TextSpan(
+                        text: StringConstants.needHelpemail.t(context),
+                        style: TextStyles.body3(
+                          color: AppColors.app_text_color.withOpacity(0.9)),
+                        children: <TextSpan>[
+                        TextSpan(
+                          text: StringConstants.loginScreenMail.t(context),
+                          style: TextStyles.body4(
+                              color: AppColors.app_primary_color),
+                        ),
+                        ],
+                      ),
+                    ),
+                          ],
                         ),
                       ),
                     ],

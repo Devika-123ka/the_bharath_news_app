@@ -32,8 +32,13 @@ class ProfileViewModel extends ChangeNotifier {
   String? coverPic;
   String? kyc;
   bool isFormProfile = false;
+  bool readonly=true;
   ProfileViewModel() {
     getProfileDetails();
+  }
+  void togglereadonly() {
+   readonly = !readonly;
+    notifyListeners();
   }
 
   Future<void> selectImages(
@@ -92,13 +97,12 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       getProfileDetails();
-     
-      sucessAlertPopUp(
-        context,
-        title: StringConstants.profileUpdatedSuccessfully.t(context),
-        subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
-        isBackAction: false
-      );
+
+      sucessAlertPopUp(context,
+          title: StringConstants.profileUpdatedSuccessfully.t(context),
+          subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
+          isBackAction: false);
+      readonly = true;
     }
     notifyListeners();
   }
@@ -146,7 +150,7 @@ class ProfileViewModel extends ChangeNotifier {
         ),
       ];
       if (cropimg != null) {
-         final croppedFile = File(cropimg.path);
+        final croppedFile = File(cropimg.path);
         print("CropImg........${cropimg.path}");
         print("file......................$fileimg");
       } else {
@@ -155,18 +159,16 @@ class ProfileViewModel extends ChangeNotifier {
       }
       notifyListeners();
     }
-    
   }
 
   Future<void> accountDelete(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
-    final result = await profileRepository.accountDelete(AccountDeleteEntity(id: userId)
-    );
+    final result =
+        await profileRepository.accountDelete(AccountDeleteEntity(id: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-  
-       Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
+      Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
     }
     notifyListeners();
   }
