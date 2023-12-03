@@ -51,12 +51,9 @@ class ProfileViewModel extends ChangeNotifier {
               ? ImageSource.gallery
               : ImageSource.camera);
       if (selectedImages != null) {
-        isCoverImg
-            ? coverImgList.add(selectedImages)
-            : imageFileList.add(selectedImages);
-
+        final cropImage = await cropFile(File(selectedImages.path));
+        isCoverImg ? coverImgList.add(cropImage!) : imageFileList.add(cropImage!);
         notifyListeners();
-        cropFile(File(selectedImages.path));
       } else {}
     } catch (e) {}
   }
@@ -128,7 +125,7 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  cropFile(File fileimg) async {
+  Future<XFile?> cropFile(File fileimg) async {
     if (fileimg != null) {
       final cropimg = await ImageCropper().cropImage(sourcePath: fileimg.path);
       [
@@ -149,15 +146,8 @@ class ProfileViewModel extends ChangeNotifier {
           title: 'Cropper',
         ),
       ];
-      if (cropimg != null) {
-        final croppedFile = File(cropimg.path);
-        print("CropImg........${cropimg.path}");
-        print("file......................$fileimg");
-      } else {
-        print("jjjdjldjfdvvsdkdjisdjidjikj");
-        notifyListeners();
-      }
-      notifyListeners();
+      final croppedFile = File(cropimg!.path);
+      return XFile(croppedFile.path);
     }
   }
 
