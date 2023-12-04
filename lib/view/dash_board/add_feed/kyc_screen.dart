@@ -107,7 +107,7 @@ class KycScreen extends StatelessWidget
                               context,
                               MaterialPageRoute(
                                   builder: (context) => WedViewScreen(
-                                        title: 'Privacy Policy',
+                                        title: StringConstants.privacyPolicy.t(context),
                                         uri: ApiConstants.privacyPolicy,
                                       ))),
                           child: Text(

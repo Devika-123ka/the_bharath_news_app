@@ -228,7 +228,13 @@
   "changePreference":"Change Preference",
   "refreshPage":"Refresh Page",
   "onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC":"Once you select delete your account will be deleted completely and you cannot recover any of your information for example created feed/Polls/Likes/KYC",
-  "needHelpemail":"Email us: "
- 
+  "needHelpemail":"Email us: ",
+  "joinasJournalist":"Join as Journalist",
+  "aadhaarVerified":"Aadhaar Verified",
+  "noSearchResult":"No search result",
+  "Nofeedorpolls":"No feed or polls",
+  "notInterested":"Not interested",
+  "readMore":"Read more"
+  
    
 }

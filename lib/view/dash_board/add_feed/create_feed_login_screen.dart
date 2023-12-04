@@ -64,7 +64,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                 ),
                 addVertical(10),
                 Button(
-                  text: 'Not interested',
+                  text: StringConstants.notInterested.t(context),
                   primary: AppColors.app_primary_color,
                   width: (getSize(context).width * 0.6 + 20),
                   onPressed: () {
@@ -74,7 +74,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                 ),
                 addVertical(14),
                 Text(
-                  'Read more',
+                 StringConstants.readMore.t(context),
                   style: TextStyles.body4(
                       fontSize: 18,
                       fontWeight: FontWeight.w400,

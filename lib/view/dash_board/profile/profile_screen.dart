@@ -60,7 +60,7 @@ class ProfileScreen extends StatelessWidget
               }
                     },
                     child: Text(
-                       profileViewModel.readonly==false? 'Save':'Edit',
+                       profileViewModel.readonly==false? StringConstants.save.t(context):StringConstants.edit.t(context),
                       style: TextStyles.body2(),
                     ),
                   ),
@@ -251,7 +251,7 @@ class ProfileScreen extends StatelessWidget
                                     readOnly: true,
                                     canRequestFocus: false,
                                     fillcolor: AppColors.app_primary_color,
-                                    hintText: "Join as Journalist",
+                                    hintText: StringConstants.joinasJournalist.t(context),
                                     hintstyle: TextStyles.body4(
                                         color: AppColors.white),
                                     contentPadding:
@@ -268,7 +268,7 @@ class ProfileScreen extends StatelessWidget
                                         readOnly: true,
                                         canRequestFocus: false,
                                         fillcolor: AppColors.app_bgcolor,
-                                        hintText: "Aadhaar Verified",
+                                        hintText: StringConstants.aadhaarVerified.t(context),
                                         hintstyle: TextStyles.body4(
                                             color:
                                                 Colors.green.withOpacity(0.8)),
