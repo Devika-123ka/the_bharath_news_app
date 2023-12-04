@@ -32,8 +32,13 @@ class ProfileViewModel extends ChangeNotifier {
   String? coverPic;
   String? kyc;
   bool isFormProfile = false;
+  bool readonly=true;
   ProfileViewModel() {
     getProfileDetails();
+  }
+  void togglereadonly() {
+   readonly = !readonly;
+    notifyListeners();
   }
 
   Future<void> selectImages(
@@ -94,6 +99,7 @@ class ProfileViewModel extends ChangeNotifier {
           title: StringConstants.profileUpdatedSuccessfully.t(context),
           subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
           isBackAction: false);
+      readonly = true;
     }
     notifyListeners();
   }

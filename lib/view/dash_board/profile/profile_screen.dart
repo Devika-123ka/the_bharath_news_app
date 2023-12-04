@@ -13,7 +13,6 @@ import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/profile_view_model.dart';
-import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/dateofbirth_component.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/logout_dailog.dart';
@@ -40,9 +39,33 @@ class ProfileScreen extends StatelessWidget
             automaticallyImplyLeading: false,
             title: Padding(
               padding: const EdgeInsets.all(15),
-              child: Text(
-                StringConstants.myProfile.t(context),
-                style: TextStyles.subtitle(),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    StringConstants.myProfile.t(context),
+                    style: TextStyles.subtitle(),
+                  ),
+                  InkWell(
+                    onTap: () {
+                       if (profileViewModel.readonly==false){
+              if (_formKey.currentState!.validate()) {
+                profileViewModel.imageFileList.isEmpty
+                    ? profileViewModel.coverImgList.isEmpty
+                        ? profileViewModel.profileUpdate(context)
+                        : profileViewModel.coverImg(context)
+                    : profileViewModel.uploadProfilePic(context);
+              }}else{
+                profileViewModel.togglereadonly();
+              }
+                    },
+                    child: Text(
+                       profileViewModel.readonly==false? 'Save':'Edit',
+                      style: TextStyles.body2(),
+                    ),
+                  ),
+
+                ],
               ),
             ),
           ),
@@ -71,6 +94,8 @@ class ProfileScreen extends StatelessWidget
                             ),
                             InputTextField(
                               controller: profileViewModel.nameController,
+                              readOnly: profileViewModel.readonly==true?true:false,
+                              canRequestFocus:profileViewModel.readonly==true?false:true,
                               validator: (value) {
                                 if (value!.isEmpty) {
                                   return StringConstants.pleaseEnterYourName
@@ -145,6 +170,8 @@ class ProfileScreen extends StatelessWidget
                             addVertical(10),
                             titleHeading(StringConstants.email.t(context)),
                             InputTextField(
+                              readOnly:profileViewModel.readonly==true?true:false,
+                               canRequestFocus:profileViewModel.readonly==true?false:true ,
                               controller: profileViewModel.emailController,
                               validator: (value) {
                                 if (value!.isEmpty) {
@@ -193,7 +220,8 @@ class ProfileScreen extends StatelessWidget
                                     CustomDropDown(
                                       bgcolor: AppColors.app_bgcolor,
                                       value: value,
-                                      items: constantData.gender
+                                      items://profileViewModel.readonly==true?[]:
+                                      constantData.gender
                                           .map((e) => DropdownMenuItem<String>(
                                                 child: Text(
                                                   e,
@@ -204,10 +232,12 @@ class ProfileScreen extends StatelessWidget
                                           .toList(),
                                       hintText: StringConstants.selectGender
                                           .t(context),
-                                      onChanged: (v) {
+                                      onChanged:profileViewModel.readonly==false? (v) {
                                         profileViewModel.genderNotifier.value =
                                             v as String?;
-                                      },
+                                      }:(p0) {
+                                        
+                                      }
                                     )),
                             addVertical(10),
                             titleHeading(StringConstants.dob.t(context)),
@@ -326,18 +356,7 @@ class ProfileScreen extends StatelessWidget
               ),
             ),
           ),
-          bottomNavigationBar: BottomNavigationButton(
-            text: StringConstants.submit.t(context),
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                profileViewModel.imageFileList.isEmpty
-                    ? profileViewModel.coverImgList.isEmpty
-                        ? profileViewModel.profileUpdate(context)
-                        : profileViewModel.coverImg(context)
-                    : profileViewModel.uploadProfilePic(context);
-              }
-            },
-          )),
+         ),
     );
   }
 

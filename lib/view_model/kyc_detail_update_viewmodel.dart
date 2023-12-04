@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import '../common/extenstions/string_extenstions.dart';
 import '../common/constants/route_constant.dart';
+import '../common/constants/string_constants.dart';
 import '../data/local_storage.dart';
 import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
 import '../repository/profile_repository.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
+import '../utils/sucess_alert_dialog.dart';
 
 //Pending,Approve,Reject,Join
 /* 
@@ -27,7 +30,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   String? message;
   String? kycstatus;
   bool? isnotintrested;
-
+  bool iskycscreen=true;
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     final result =
@@ -43,18 +46,16 @@ class KycDetailsUpdate extends ChangeNotifier {
     if (result.status == 200) {
       print(result.message);
       message = result.message ?? "";
-      // isnotintrested == false
-      //     ? sucessAlertPopUp(context,
-      //         title: StringConstants.kYCVerifiedSuccessfully.t(context),
-      //         subtitle: StringConstants
-      //             .weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile
-      //             .t(context),
-      //         richtext1: StringConstants.needhelpEmail.t(context),
-      //         richText2: StringConstants.loginScreenMail.t(context),
-      //         isBackAction: true, backNavigtion: () {
-      //         Navigator.pushNamed(context, RouteList.homeScreen);
-      //       })
-      //     : Navigator.pushNamed(context, RouteList.selectNewsPreference);
+     isnotintrested==false? sucessAlertPopUp(context,
+          title: StringConstants.kYCVerifiedSuccessfully.t(context),
+          subtitle:
+              StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
+          richtext1: StringConstants.needhelpEmail.t(context),
+          richText2: StringConstants.loginScreenMail.t(context),
+          isBackAction: true,
+           backNavigtion: () {
+        Navigator.pushNamed(context, RouteList.homeScreen);
+      }): Navigator.pushNamed(context, RouteList.homeScreen);
       getProfileDetails();
     }
     notifyListeners();
