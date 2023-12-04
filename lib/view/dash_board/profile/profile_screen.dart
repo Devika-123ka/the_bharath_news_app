@@ -13,7 +13,6 @@ import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/validations/validate_mixin.dart';
 import '../../../core/api_mixin.dart';
 import '../../../view_model/profile_view_model.dart';
-import '../../widget/bottom_navigation_bar_components.dart';
 import '../../widget/dateofbirth_component.dart';
 import '../../widget/drop_down_component.dart';
 import '../../widget/logout_dailog.dart';
@@ -96,6 +95,7 @@ class ProfileScreen extends StatelessWidget
                             InputTextField(
                               controller: profileViewModel.nameController,
                               readOnly: profileViewModel.readonly==true?true:false,
+                              canRequestFocus:profileViewModel.readonly==true?false:true,
                               validator: (value) {
                                 if (value!.isEmpty) {
                                   return StringConstants.pleaseEnterYourName
@@ -171,6 +171,7 @@ class ProfileScreen extends StatelessWidget
                             titleHeading(StringConstants.email.t(context)),
                             InputTextField(
                               readOnly:profileViewModel.readonly==true?true:false,
+                               canRequestFocus:profileViewModel.readonly==true?false:true ,
                               controller: profileViewModel.emailController,
                               validator: (value) {
                                 if (value!.isEmpty) {

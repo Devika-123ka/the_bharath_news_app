@@ -39,9 +39,10 @@ class DateOfBirthComponent extends StatefulWidget
 class _DateOfBirthComponent extends State<DateOfBirthComponent> {
   @override
   Widget build(BuildContext context) {
-    final profileviewmodel=Provider.of<ProfileViewModel>(context);
+    final profileviewmodel = Provider.of<ProfileViewModel>(context);
     return InputTextField(
       controller: widget.dateofbirthcontroller,
+       canRequestFocus:profileviewmodel.readonly==true?false:true ,
       isfilled: true,
       readOnly: true,
       validator:  (value) {
