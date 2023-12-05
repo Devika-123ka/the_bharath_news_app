@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
@@ -67,7 +68,7 @@ class _SelectDistrictState extends State<SelectDistrict> {
             ),
             SizedBox(height: 15),
             ListTile(
-                    title: Text('Select All'),
+                    title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
                     trailing:addingpreferenceviewmodel.isdistrictselected
                         ? Icon(
                             Icons.check_box,
