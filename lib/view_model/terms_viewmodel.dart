@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../common/constants/string_constants.dart';
+import '../common/extenstions/string_extenstions.dart';
 import '../models/response/faq_resp.dart';
 import '../view/dash_board/web_view_screen/app_content_screen.dart';
 import '../models/Entity/terms_entity.dart';

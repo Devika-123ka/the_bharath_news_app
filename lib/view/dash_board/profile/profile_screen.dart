@@ -55,8 +55,10 @@ class ProfileScreen extends StatelessWidget
                         ? profileViewModel.profileUpdate(context)
                         : profileViewModel.coverImg(context)
                     : profileViewModel.uploadProfilePic(context);
-              }}else{
+              } profileViewModel.readonly==true? dashBoardViewModel.toggleBottomNavigationBar():dashBoardViewModel.toggleBottomNavigationBar();
+              }else{
                 profileViewModel.togglereadonly();
+              profileViewModel.readonly==true? dashBoardViewModel.toggleBottomNavigationBar():dashBoardViewModel.toggleBottomNavigationBar();
               }
                     },
                     child: Text(
@@ -217,27 +219,30 @@ class ProfileScreen extends StatelessWidget
                                 valueListenable:
                                     profileViewModel.genderNotifier,
                                 builder: (context, value, child) =>
-                                    CustomDropDown(
-                                      bgcolor: AppColors.app_bgcolor,
-                                      value: value,
-                                      items://profileViewModel.readonly==true?[]:
-                                      constantData.gender
-                                          .map((e) => DropdownMenuItem<String>(
-                                                child: Text(
-                                                  e,
-                                                  style: TextStyles.body2(),
-                                                ),
-                                                value: e,
-                                              ))
-                                          .toList(),
-                                      hintText: StringConstants.selectGender
-                                          .t(context),
-                                      onChanged:profileViewModel.readonly==false? (v) {
-                                        profileViewModel.genderNotifier.value =
-                                            v as String?;
-                                      }:(p0) {
-                                        
-                                      }
+                                    IgnorePointer(
+                                      ignoring: profileViewModel.readonly==true,
+                                      child: CustomDropDown(
+                                        bgcolor: AppColors.app_bgcolor,
+                                        value: value,
+                                        items://profileViewModel.readonly==true?
+                                        constantData.gender
+                                            .map((e) => DropdownMenuItem<String>(
+                                                  child: Text(
+                                                    e,
+                                                    style: TextStyles.body2(),
+                                                  ),
+                                                  value: e,
+                                                ))
+                                            .toList(),
+                                        hintText: StringConstants.selectGender
+                                            .t(context),
+                                        onChanged:profileViewModel.readonly==false? (v) {
+                                          profileViewModel.genderNotifier.value =
+                                              v as String?;
+                                        }:(Null) {
+                                          return null;
+                                        }
+                                      ),
                                     )),
                             addVertical(10),
                             titleHeading(StringConstants.dob.t(context)),

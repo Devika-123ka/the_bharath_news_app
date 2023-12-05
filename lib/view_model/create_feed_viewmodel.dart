@@ -58,9 +58,40 @@ class CreateFeedViewModel extends ChangeNotifier {
 
   List<XFile> feedImageList = [];
   String? feedPic;
+  bool isselected=false;
+  bool isdistrictselected=false;
+  bool iscategoryselected=false;
+  bool isnewsstateselected=false;
+  bool isnewsdistrictselected=false;
+  bool isnewscategoryselected=false;
   List<String> multiDistrictData = [];
   List<String> newsDistrictData = [];
   List<String> statepreferdata = [];
+
+  void toggleselected() {
+   isselected=!isselected;
+    notifyListeners();
+  }
+  void toggledistrictselected() {
+   isdistrictselected=!isdistrictselected;
+    notifyListeners();
+  }
+  void togglecategoryselected() {
+   iscategoryselected=!iscategoryselected;
+    notifyListeners();
+  }
+  void togglenewsstateselected() {
+   isnewsstateselected=!isnewsstateselected;
+   notifyListeners();
+  }
+  void togglenewsdistrictselected() {
+   isnewsdistrictselected=!isnewsdistrictselected;
+    notifyListeners();
+  }
+  void togglenewscategoryselected() {
+   isnewscategoryselected=!isnewscategoryselected;
+    notifyListeners();
+  }
   Future<void> selectFeedImages({
     SelectSource? source,
   }) async {

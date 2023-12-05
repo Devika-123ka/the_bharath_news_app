@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/profile_view_model.dart';
 import '../../models/response/all_news_resp.dart';
 import 'header_component.dart';
 import 'youtube_video_component.dart';

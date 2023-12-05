@@ -65,6 +65,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                 addVertical(10),
                 Button(
                   text: StringConstants.notInterested.t(context),
+                  bordercolor: AppColors.white,
                   primary: AppColors.app_primary_color,
                   width: (getSize(context).width * 0.6 + 20),
                   onPressed: () {
