@@ -23,7 +23,7 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
       clipBehavior: Clip.none,
       children: [
         InkWell(
-          onTap: () {
+          onTap:profileViewModel.readonly==true?(){}: () {
             profileViewModel.coverImgList.clear();
             _openBottomSheet(context, true, profileViewModel);
           },
@@ -84,7 +84,7 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
                 backgroundColor: AppColors.app_bgcolor,
                 child: profileViewModel.imageFileList.isEmpty
                     ? InkWell(
-                        onTap: () {
+                        onTap:profileViewModel.readonly==true?(){}: () {
                           profileViewModel.imageFileList.clear();
                           _openBottomSheet(context, false, profileViewModel);
                         },

@@ -39,8 +39,8 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  screensBackAction() {
-    screenIndex = 2;
+  screensBackAction({int? index}) {
+    screenIndex =index ?? 2;
     notifyListeners();
   }
 

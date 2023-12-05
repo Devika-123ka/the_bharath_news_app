@@ -32,8 +32,13 @@ class ProfileViewModel extends ChangeNotifier {
   String? coverPic;
   String? kyc;
   bool isFormProfile = false;
+  bool readonly=true;
   ProfileViewModel() {
     getProfileDetails();
+  }
+  void togglereadonly() {
+   readonly = !readonly;
+    notifyListeners();
   }
 
   Future<void> selectImages(
@@ -46,12 +51,9 @@ class ProfileViewModel extends ChangeNotifier {
               ? ImageSource.gallery
               : ImageSource.camera);
       if (selectedImages != null) {
-        isCoverImg
-            ? coverImgList.add(selectedImages)
-            : imageFileList.add(selectedImages);
-
+        final cropImage = await cropFile(File(selectedImages.path));
+        isCoverImg ? coverImgList.add(cropImage!) : imageFileList.add(cropImage!);
         notifyListeners();
-        cropFile(File(selectedImages.path));
       } else {}
     } catch (e) {}
   }
@@ -92,13 +94,12 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       getProfileDetails();
-     
-      sucessAlertPopUp(
-        context,
-        title: StringConstants.profileUpdatedSuccessfully.t(context),
-        subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
-        isBackAction: false
-      );
+
+      sucessAlertPopUp(context,
+          title: StringConstants.profileUpdatedSuccessfully.t(context),
+          subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
+          isBackAction: false);
+      readonly = true;
     }
     notifyListeners();
   }
@@ -114,7 +115,7 @@ class ProfileViewModel extends ChangeNotifier {
       nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
-      result.response?.gender == null
+      result.response?.gender == ""
           ? null
           : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
@@ -124,7 +125,7 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  cropFile(File fileimg) async {
+  Future<XFile?> cropFile(File fileimg) async {
     if (fileimg != null) {
       final cropimg = await ImageCropper().cropImage(sourcePath: fileimg.path);
       [
@@ -145,28 +146,19 @@ class ProfileViewModel extends ChangeNotifier {
           title: 'Cropper',
         ),
       ];
-      if (cropimg != null) {
-         final croppedFile = File(cropimg.path);
-        print("CropImg........${cropimg.path}");
-        print("file......................$fileimg");
-      } else {
-        print("jjjdjldjfdvvsdkdjisdjidjikj");
-        notifyListeners();
-      }
-      notifyListeners();
+      final croppedFile = File(cropimg!.path);
+      return XFile(croppedFile.path);
     }
-    
   }
 
   Future<void> accountDelete(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     Loaders.circularShowLoader(context);
-    final result = await profileRepository.accountDelete(AccountDeleteEntity(id: userId)
-    );
+    final result =
+        await profileRepository.accountDelete(AccountDeleteEntity(id: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-  
-       Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
+      Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
     }
     notifyListeners();
   }

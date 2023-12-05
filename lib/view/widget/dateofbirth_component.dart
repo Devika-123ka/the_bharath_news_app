@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../view_model/profile_view_model.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/validations/validate_mixin.dart';
 import '../../core/api_mixin.dart';
@@ -17,12 +19,16 @@ class DateOfBirthComponent extends StatefulWidget
       this.fillcolor,
       this.enablebordercolor,
       this.hintstyle,
-      this.contentpadding});
+      this.contentpadding,
+      this.onTap
+     });
   TextEditingController dateofbirthcontroller;
   final Color? fillcolor;
   final Color? enablebordercolor;
   final TextStyle? hintstyle;
   final EdgeInsetsGeometry? contentpadding;
+  dynamic Function()? onTap;
+ 
 
   @override
   State<DateOfBirthComponent> createState() {
@@ -33,8 +39,10 @@ class DateOfBirthComponent extends StatefulWidget
 class _DateOfBirthComponent extends State<DateOfBirthComponent> {
   @override
   Widget build(BuildContext context) {
+    final profileviewmodel = Provider.of<ProfileViewModel>(context);
     return InputTextField(
       controller: widget.dateofbirthcontroller,
+       canRequestFocus:profileviewmodel.readonly==true?false:true ,
       isfilled: true,
       readOnly: true,
       validator:  (value) {
@@ -50,7 +58,7 @@ class _DateOfBirthComponent extends State<DateOfBirthComponent> {
           TextStyles.body4(color: AppColors.app_text_color.withOpacity(0.5)),
       contentPadding:
           widget.contentpadding ?? EdgeInsets.symmetric(horizontal: 20),
-          onTap: () {
+          onTap:profileviewmodel.readonly==true?(){}:() {
             _selectDate(context, widget.dateofbirthcontroller);
           },
       suffixIcon: Icon(Icons.calendar_today_outlined),
