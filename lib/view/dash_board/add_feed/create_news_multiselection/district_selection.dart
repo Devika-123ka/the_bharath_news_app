@@ -13,7 +13,6 @@ import '../../../widget/text_field.dart';
 // ignore: must_be_immutable
 class DistrictSelection extends StatefulWidget with BaseContextHelpers {
   DistrictSelection({super.key});
-  bool isselected = false;
   @override
   State<DistrictSelection> createState() {
     return _DistrictSelectionState();
@@ -56,8 +55,8 @@ class _DistrictSelectionState extends State<DistrictSelection> {
               height: 15,
             ),
             ListTile(
-              title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color),),
-              trailing: widget.isselected
+              title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
+              trailing:addingpreferenceviewmodel.isnewsdistrictselected
                   ? Icon(
                       Icons.check_box,
                       color: AppColors.app_text_color,
@@ -65,15 +64,13 @@ class _DistrictSelectionState extends State<DistrictSelection> {
                   : Icon(Icons.check_box_outline_blank),
               onTap: () {
                 setState(() {
-                  widget.isselected = true;
-                  if (widget.isselected == true) {
+                 addingpreferenceviewmodel.togglenewsdistrictselected();
+                  if (addingpreferenceviewmodel.isnewsdistrictselected == true) {
                     addingpreferenceviewmodel.distvalueNotifier!.addAll(
                         addingpreferenceviewmodel.newsDistrictData
                             .map((e) => e));
                   } else {
-                    addingpreferenceviewmodel.distvalueNotifier!.remove(
-                        addingpreferenceviewmodel.newsDistrictData
-                            .map((e) => e));
+                    addingpreferenceviewmodel.distvalueNotifier!.clear();
                   }
                   print(addingpreferenceviewmodel.distvalueNotifier);
                 });

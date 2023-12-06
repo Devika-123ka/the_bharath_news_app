@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/constants/string_constants.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
-import 'package:the_bharat_news_app/core/api_mixin.dart';
-import 'package:the_bharat_news_app/view/widget/button.dart';
+import '../../common/constants/string_constants.dart';
+import '../../common/extenstions/string_extenstions.dart';
+import '../../core/api_mixin.dart';
+import 'button.dart';
 
 class CreateFeedComponent extends StatelessWidget with BaseContextHelpers{
    CreateFeedComponent({super.key,

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/common/extenstions/string_extenstions.dart';
+import '../../common/extenstions/string_extenstions.dart';
 import '../../core/api_mixin.dart';
 import '../../data/local_storage.dart';
 import 'alert_dialogue_box_component.dart';

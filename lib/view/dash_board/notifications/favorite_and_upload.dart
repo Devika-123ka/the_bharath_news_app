@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
 import '../../../common/constants/image_constants.dart';
 import '../../../core/api_mixin.dart';
 

@@ -13,7 +13,6 @@ import '../../../widget/text_field.dart';
 // ignore: must_be_immutable
 class CategorySelection extends StatefulWidget with BaseContextHelpers {
   CategorySelection({super.key});
-  bool isselected = false;
   @override
   State<CategorySelection> createState() {
     return _CategorySelectionState();
@@ -47,8 +46,8 @@ class _CategorySelectionState extends State<CategorySelection> {
             ),
             SizedBox(height: 15),
             ListTile(
-              title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color),),
-              trailing: widget.isselected
+              title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
+              trailing:addingpreferenceviewmodel.isnewscategoryselected
                   ? Icon(
                       Icons.check_box,
                       color: AppColors.app_text_color,
@@ -56,15 +55,13 @@ class _CategorySelectionState extends State<CategorySelection> {
                   : Icon(Icons.check_box_outline_blank),
               onTap: () {
                 setState(() {
-                  widget.isselected = true;
-                  if (widget.isselected == true) {
+                 addingpreferenceviewmodel.togglenewscategoryselected();
+                  if (addingpreferenceviewmodel.isnewscategoryselected == true) {
                     addingpreferenceviewmodel.categoryvalueNotifier!.addAll(
                         addingpreferenceviewmodel.categoryData
                             .map((e) => e.categoryName ?? ""));
                   } else {
-                    addingpreferenceviewmodel.categoryvalueNotifier!.remove(
-                        addingpreferenceviewmodel.categoryData
-                            .map((e) => e.categoryName ?? ""));
+                    addingpreferenceviewmodel.categoryvalueNotifier!.clear();
                   }
                   print(addingpreferenceviewmodel.categoryvalueNotifier);
                 });

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import '../common/constants/string_constants.dart';
+import '../common/extenstions/string_extenstions.dart';
 import '../models/response/faq_resp.dart';
 import '../view/dash_board/web_view_screen/app_content_screen.dart';
 import '../models/Entity/terms_entity.dart';
@@ -27,7 +29,7 @@ class TermsViewModel extends ChangeNotifier {
         MaterialPageRoute(
             builder: (context) => AppContentDetailsScreen(
                   content: result.response?.content ?? "",
-                  title: 'Terms And Conditions',
+                  title: StringConstants.termsAndConditions.t(context),
                 )),
       );
 
@@ -50,7 +52,7 @@ class TermsViewModel extends ChangeNotifier {
         MaterialPageRoute(
             builder: (context) => AppContentDetailsScreen(
                   content: result.response?.content ?? "",
-                  title: 'About US',
+                  title: StringConstants.aboutUs.t(context),
                 )),
       );
 
@@ -73,7 +75,7 @@ class TermsViewModel extends ChangeNotifier {
         MaterialPageRoute(
             builder: (context) => AppContentDetailsScreen(
                   content: result.response?.content ?? "",
-                  title: 'Privacy Policy',
+                  title: StringConstants.privacyPolicy.t(context),
                 )),
       );
 
@@ -96,7 +98,7 @@ class TermsViewModel extends ChangeNotifier {
         MaterialPageRoute(
             builder: (context) => AppContentDetailsScreen(
                   content: result.response?.content ?? "",
-                  title: 'Contact US',
+                  title: StringConstants.contactUs.t(context),
                 )),
       );
 

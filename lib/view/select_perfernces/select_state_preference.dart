@@ -13,7 +13,6 @@ import '../widget/text_field.dart';
 // ignore: must_be_immutable
 class SelectStatePreference extends StatefulWidget with BaseContextHelpers {
    SelectStatePreference({super.key});
-  bool isselected= false;
   @override
   State<SelectStatePreference> createState() {
     return _SelectStatePreferenceState();
@@ -51,8 +50,8 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             ),
             SizedBox(height: 15,),
             ListTile(
-                    title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color),),
-                    trailing:widget.isselected
+                    title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
+                    trailing:addingPreferenceViewModel.isselected
                         ? Icon(
                             Icons.check_box,
                             color: AppColors.app_text_color,
@@ -60,15 +59,15 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
                         : Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
-                        widget.isselected=true;
-                        if (widget.isselected==true) {
+                       addingPreferenceViewModel.toggleselected();
+                        if (addingPreferenceViewModel.isselected==true) {
                           addingPreferenceViewModel
                               .preferedStateValueNotifier!
                               .addAll(addingPreferenceViewModel.statesData.map((e) => e.state??""));
                         } else {
                           addingPreferenceViewModel
                               .preferedStateValueNotifier!
-                              .remove(addingPreferenceViewModel.statesData.map((e) => e.state??""));
+                              .clear();
                         }
                         print(addingPreferenceViewModel
                             .preferedStateValueNotifier);
