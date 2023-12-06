@@ -7,6 +7,7 @@ import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../core/api_mixin.dart';
+import '../../../view_model/dash_board_viewmodel.dart';
 import '../../../view_model/likes_view_model.dart';
 import '../notifications/notificationcardcomponents.dart';
 
@@ -18,6 +19,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context,) {
     final likesViewModel = Provider.of<LikesViewModel>(context);
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return  RefreshIndicator(
       color: AppColors.app_primary_color,
         onRefresh: () {
@@ -33,6 +35,7 @@ class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
                   final obj = likesViewModel.likeList[index];
                   return InkWell(
                     onTap: () {
+                      dashBoardViewModel.isSearch = true;
                       likesViewModel.SelectedIndex = index;
                       Navigator.pushNamed(context, RouteList.likeFullDetailsScreen);
                     },

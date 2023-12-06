@@ -103,7 +103,7 @@ class ProfileViewModel extends ChangeNotifier {
           subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
           isBackAction: false);
       readonly = true;
-     dashboardviewmodel.toggleBottomNavigationBar();
+      dashboardviewmodel.toggleBottomNavigationBar();
     }
     notifyListeners();
   }
@@ -119,9 +119,11 @@ class ProfileViewModel extends ChangeNotifier {
       nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
-      result.response?.gender == ""
+      result.response?.gender == ''
           ? null
-          : genderNotifier.value = result.response?.gender ?? '';
+          : result.response?.gender == null
+              ? null
+              : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
       coverPic = result.response?.coverImage ?? '';
       kyc = result.response?.kycStatus ?? '';
