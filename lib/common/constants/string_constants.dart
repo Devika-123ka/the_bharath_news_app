@@ -230,5 +230,10 @@ class StringConstants {
  static const String refreshPage="refreshPage";
  static const String onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC="onceYouSelectdeleteyouraccountwillbedeletedcompletelyandyoucannotrecoveranyofyourinformationforexamplecreatedfeedPollsLikesKYC";
  static const String needHelpemail ='needHelpemail';
-
+ static const String joinasJournalist ='joinasJournalist';
+ static const String aadhaarVerified ='aadhaarVerified';
+ static const String noSearchResult='noSearchResult';
+  static const String Nofeedorpolls='Nofeedorpolls';
+  static const String notInterested = 'notInterested';
+  static const String readMore = 'readMore';
 }

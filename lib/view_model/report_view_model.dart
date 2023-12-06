@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/models/Entity/dont_recommended_entity.dart';
+import '../models/Entity/dont_recommended_entity.dart';
 import '../models/response/all_news_resp.dart';
 import '../models/Entity/report_entity.dart';
 import '../utils/loaders.dart';

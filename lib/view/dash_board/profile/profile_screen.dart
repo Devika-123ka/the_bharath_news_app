@@ -55,12 +55,14 @@ class ProfileScreen extends StatelessWidget
                         ? profileViewModel.profileUpdate(context)
                         : profileViewModel.coverImg(context)
                     : profileViewModel.uploadProfilePic(context);
-              }}else{
+              } profileViewModel.readonly==true? dashBoardViewModel.toggleBottomNavigationBar():dashBoardViewModel.toggleBottomNavigationBar();
+              }else{
                 profileViewModel.togglereadonly();
+              profileViewModel.readonly==true? dashBoardViewModel.toggleBottomNavigationBar():dashBoardViewModel.toggleBottomNavigationBar();
               }
                     },
                     child: Text(
-                       profileViewModel.readonly==false? 'Save':'Edit',
+                       profileViewModel.readonly==false? StringConstants.save.t(context):StringConstants.edit.t(context),
                       style: TextStyles.body2(),
                     ),
                   ),
@@ -217,27 +219,30 @@ class ProfileScreen extends StatelessWidget
                                 valueListenable:
                                     profileViewModel.genderNotifier,
                                 builder: (context, value, child) =>
-                                    CustomDropDown(
-                                      bgcolor: AppColors.app_bgcolor,
-                                      value: value,
-                                      items://profileViewModel.readonly==true?[]:
-                                      constantData.gender
-                                          .map((e) => DropdownMenuItem<String>(
-                                                child: Text(
-                                                  e,
-                                                  style: TextStyles.body2(),
-                                                ),
-                                                value: e,
-                                              ))
-                                          .toList(),
-                                      hintText: StringConstants.selectGender
-                                          .t(context),
-                                      onChanged:profileViewModel.readonly==false? (v) {
-                                        profileViewModel.genderNotifier.value =
-                                            v as String?;
-                                      }:(p0) {
-                                        
-                                      }
+                                    IgnorePointer(
+                                      ignoring: profileViewModel.readonly==true,
+                                      child: CustomDropDown(
+                                        bgcolor: AppColors.app_bgcolor,
+                                        value: value,
+                                        items://profileViewModel.readonly==true?
+                                        constantData.gender
+                                            .map((e) => DropdownMenuItem<String>(
+                                                  child: Text(
+                                                    e,
+                                                    style: TextStyles.body2(),
+                                                  ),
+                                                  value: e,
+                                                ))
+                                            .toList(),
+                                        hintText: StringConstants.selectGender
+                                            .t(context),
+                                        onChanged:profileViewModel.readonly==false? (v) {
+                                          profileViewModel.genderNotifier.value =
+                                              v as String?;
+                                        }:(Null) {
+                                          return null;
+                                        }
+                                      ),
                                     )),
                             addVertical(10),
                             titleHeading(StringConstants.dob.t(context)),
@@ -251,7 +256,7 @@ class ProfileScreen extends StatelessWidget
                                     readOnly: true,
                                     canRequestFocus: false,
                                     fillcolor: AppColors.app_primary_color,
-                                    hintText: "Join as Journalist",
+                                    hintText: StringConstants.joinasJournalist.t(context),
                                     hintstyle: TextStyles.body4(
                                         color: AppColors.white),
                                     contentPadding:
@@ -268,7 +273,7 @@ class ProfileScreen extends StatelessWidget
                                         readOnly: true,
                                         canRequestFocus: false,
                                         fillcolor: AppColors.app_bgcolor,
-                                        hintText: "Aadhaar Verified",
+                                        hintText: StringConstants.aadhaarVerified.t(context),
                                         hintstyle: TextStyles.body4(
                                             color:
                                                 Colors.green.withOpacity(0.8)),

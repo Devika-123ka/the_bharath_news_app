@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/text_styles.dart';
 import '../../core/api_mixin.dart';
@@ -16,6 +15,7 @@ class Button extends StatelessWidget with BaseContextHelpers {
   final double? fontSize;
   final double? width;
   final FontWeight? fontWeight;
+  final Color? bordercolor;
   const Button(
       {super.key,
       required this.text,
@@ -28,14 +28,15 @@ class Button extends StatelessWidget with BaseContextHelpers {
       this.buttonHeight,
       this.width,
       this.fontWeight,
-      this.borderRadius});
+      this.borderRadius,
+      this.bordercolor});
   @override
   Widget build(BuildContext context) {
     return Container(
       width: width ?? getSize(context).width,
       height: buttonHeight ?? 50,
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.app_primary_color),
+        border: Border.all(color:bordercolor?? AppColors.app_primary_color),
         color: primary ?? AppColors.app_primary_color,
         borderRadius: borderRadius ?? BorderRadius.circular(30),
         
