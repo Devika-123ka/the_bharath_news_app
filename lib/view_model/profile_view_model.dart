@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-
+import 'package:the_bharat_news_app/view_model/dash_board_viewmodel.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/account_delete_entity.dart';
 import '../common/constants/string_constants.dart';
@@ -17,6 +17,7 @@ import '../repository/profile_repository.dart';
 
 class ProfileViewModel extends ChangeNotifier {
   final profileRepository = ProfileRepository();
+  final dashboardviewmodel = DashBoardViewModel();
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController phonenoController = TextEditingController();
@@ -32,12 +33,12 @@ class ProfileViewModel extends ChangeNotifier {
   String? coverPic;
   String? kyc;
   bool isFormProfile = false;
-  bool readonly=true;
+  bool readonly = true;
   ProfileViewModel() {
     getProfileDetails();
   }
   void togglereadonly() {
-   readonly = !readonly;
+    readonly = !readonly;
     notifyListeners();
   }
 
@@ -52,7 +53,9 @@ class ProfileViewModel extends ChangeNotifier {
               : ImageSource.camera);
       if (selectedImages != null) {
         final cropImage = await cropFile(File(selectedImages.path));
-        isCoverImg ? coverImgList.add(cropImage!) : imageFileList.add(cropImage!);
+        isCoverImg
+            ? coverImgList.add(cropImage!)
+            : imageFileList.add(cropImage!);
         notifyListeners();
       } else {}
     } catch (e) {}
@@ -100,6 +103,7 @@ class ProfileViewModel extends ChangeNotifier {
           subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
           isBackAction: false);
       readonly = true;
+      dashboardviewmodel.toggleBottomNavigationBar();
     }
     notifyListeners();
   }
@@ -115,9 +119,11 @@ class ProfileViewModel extends ChangeNotifier {
       nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
-      result.response?.gender == ""
+      result.response?.gender == ''
           ? null
-          : genderNotifier.value = result.response?.gender ?? '';
+          : result.response?.gender == null
+              ? null
+              : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
       coverPic = result.response?.coverImage ?? '';
       kyc = result.response?.kycStatus ?? '';

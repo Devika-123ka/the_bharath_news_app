@@ -164,13 +164,17 @@ class User {
   String? lastName;
   String? phoneNumber;
   String? displayName;
+  String? profileImage;
+  String? id;
 
   User(
       {this.email,
       this.firstName,
       this.lastName,
       this.phoneNumber,
-      this.displayName});
+      this.displayName,
+      this.profileImage,
+      this.id});
 
   User.fromJson(Map<String, dynamic> json) {
     email = json['email'];
@@ -178,6 +182,8 @@ class User {
     lastName = json['LastName'];
     phoneNumber = json['phoneNumber'];
     displayName = json['displayName'];
+    profileImage = json['profileImage'];
+    id = json['id'];
   }
 
   Map<String, dynamic> toJson() {
@@ -187,6 +193,8 @@ class User {
     data['LastName'] = this.lastName;
     data['phoneNumber'] = this.phoneNumber;
     data['displayName'] = this.displayName;
+    data['profileImage'] = this.profileImage;
+    data['id'] = this.id;
     return data;
   }
 }

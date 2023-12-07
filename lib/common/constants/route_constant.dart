@@ -48,4 +48,5 @@ class RouteList {
       '/postUserFeedFullDetailsScreen';
   static const String postUserPollFullDetailsScreen =
       '/postUserPollFullDetailsScreen';
+  static const String pollsConectFullScreen = '/pollsConectFullScreen';
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../data/local_storage.dart';
 import '../models/Entity/active_response_entity.dart';
 import '../models/Entity/get_profile_entity.dart';

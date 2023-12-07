@@ -2,7 +2,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-
 import '../../utils/app_localization.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';

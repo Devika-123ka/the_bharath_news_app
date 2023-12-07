@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -66,7 +65,7 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
               _dashBoardViewModel.isSearch
                   ? _dashBoardViewModel.searchData.isEmpty
                       ? Center(
-                          child: Text('No search result'),
+                          child: Text(StringConstants.noSearchResult),
                         )
                       : Expanded(
                           child: ListView.builder(
