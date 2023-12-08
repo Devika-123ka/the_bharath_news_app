@@ -34,11 +34,7 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
           allFeedViewModel.postUserDetails?.response?.displayName ?? '',
           style: TextStyles.body1(),
         ),
-        actions: [
-          PopupMenuButton(
-              color: AppColors.app_text_color,
-              itemBuilder: (BuildContext context) => <PopupMenuEntry>[])
-        ],
+       
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),

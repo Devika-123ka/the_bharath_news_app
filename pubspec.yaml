@@ -62,6 +62,7 @@ dependencies:
   firebase_crashlytics: ^3.4.3
   image_cropper: ^5.0.0
   firebase_dynamic_links: ^5.4.4
+  sms_autofill: ^2.3.0
 flutter_native_splash:
   android_gravity: fill
   android: true

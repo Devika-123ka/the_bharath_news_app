@@ -16,10 +16,18 @@ import 'profile_view_model.dart';
 class AuthViewModel with ChangeNotifier {
   final _authRepository = AuthRepository();
   TextEditingController phonenoController = TextEditingController();
+    TextEditingController otoController = TextEditingController();
   final FocusNode focusNode = FocusNode();
 
   bool get isKeyboardHidden => phonenoController.text.length == 10;
   String? otpValue;
+  String _otp = '';
+  String get otp => _otp;
+
+ void setOtp(String newOtp) {
+    _otp = newOtp;
+    notifyListeners();
+  }
     void checkAndHideKeyboard() {
     if (isKeyboardHidden) {
       focusNode.unfocus();

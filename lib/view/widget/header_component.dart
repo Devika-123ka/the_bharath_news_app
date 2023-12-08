@@ -72,13 +72,15 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                         child: prfPic.isEmpty
                             ? SvgPicture.asset(
                                 ImageConstants.emptyuser,
-                                fit: BoxFit.cover,
-                                width: double.infinity,
+                               width: 100,
+                              height: 100,
+                              fit: BoxFit.cover,
                               )
                             : Image.network(
                                 prfPic,
                                 fit: BoxFit.cover,
                                 width: double.infinity,
+                                height: double.infinity,
                               )),
                   ),
                   addHorizontal(8),
