@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:the_bharat_news_app/view_model/dash_board_viewmodel.dart';
+import 'dash_board_viewmodel.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/account_delete_entity.dart';
 import '../common/constants/string_constants.dart';

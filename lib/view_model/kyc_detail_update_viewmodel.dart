@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view_model/create_feed_viewmodel.dart';
 import '../common/extenstions/string_extenstions.dart';
 import '../common/constants/route_constant.dart';
 import '../common/constants/string_constants.dart';
@@ -20,7 +21,7 @@ approve-go to alertdialogue box that shows approved and then go to create screen
 class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
-
+ final createfeedviewmodel=CreateFeedViewModel();
   TextEditingController addressController = TextEditingController();
   TextEditingController adarNoController = TextEditingController();
   TextEditingController displayNameController = TextEditingController();
@@ -29,24 +30,30 @@ class KycDetailsUpdate extends ChangeNotifier {
 
   String? message;
   String? kycstatus;
-  bool? isnotintrested;
+  bool isnotintrested=true;
   bool iskycscreen=true;
+   bool isnewsChangepreference=false;
+  void togglenotinterested(){
+    isnotintrested =!isnotintrested;
+    notifyListeners();
+  }
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     final result =
         await createFeedRepository.addKycDetails(KycUserDetailsEntity(
-      address: isnotintrested == false ? addressController.text : '',
-      adharNo: isnotintrested == false ? adarNoController.text : '',
-      dateOfBirth: isnotintrested == false ? dateOfBirthController.text : '',
-      displayName: isnotintrested == false ? displayNameController.text : '',
+      address: isnotintrested == true ? addressController.text : '',
+      adharNo: isnotintrested == true? adarNoController.text : '',
+      dateOfBirth: isnotintrested == true ? dateOfBirthController.text : '',
+      displayName: isnotintrested == true ? displayNameController.text : '',
       id: userId,
-      kycStatus: isnotintrested == false ? 'Pending' : 'Not interested',
-      gender: isnotintrested == false ? gendervalueNotifier.value : '',
+      kycStatus: isnotintrested == true ? 'Pending' : 'Not interested',
+      gender: isnotintrested == true ? gendervalueNotifier.value : '',
     ));
     if (result.status == 200) {
       print(result.message);
       message = result.message ?? "";
-     isnotintrested==false? sucessAlertPopUp(context,
+     isnotintrested==true? 
+     sucessAlertPopUp(context,
           title: StringConstants.kYCVerifiedSuccessfully.t(context),
           subtitle:
               StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
@@ -55,7 +62,10 @@ class KycDetailsUpdate extends ChangeNotifier {
           isBackAction: true,
            backNavigtion: () {
         Navigator.pushNamed(context, RouteList.homeScreen);
+        getProfileDetails();
       }): Navigator.pushNamed(context, RouteList.homeScreen);
+      isnewsChangepreference=true;
+      createfeedviewmodel.getAllPreferencesdata();
       getProfileDetails();
     }
     notifyListeners();
