@@ -38,7 +38,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   bool isChangePreference = false;
   List<AddStatesResponse> statesData = [];
   List<String> districtData = [];
-
+ 
   List<CategoryResponse> categoryData = [];
   GetAddPreferenceResponse? getPreferenceData;
   TextEditingController createFeedTitle = TextEditingController();
@@ -92,6 +92,7 @@ class CreateFeedViewModel extends ChangeNotifier {
    isnewscategoryselected=!isnewscategoryselected;
     notifyListeners();
   }
+ 
   Future<void> selectFeedImages({
     SelectSource? source,
   }) async {

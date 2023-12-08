@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../view_model/create_feed_viewmodel.dart';
 import '../../../view_model/kyc_detail_update_viewmodel.dart';
 import '../../../common/constants/route_constant.dart';
 import '../../../common/constants/string_constants.dart';
@@ -69,8 +70,14 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                   primary: AppColors.app_primary_color,
                   width: (getSize(context).width * 0.6 + 20),
                   onPressed: () {
-                    kycdetailupdate.isnotintrested = true;
+                   kycdetailupdate.togglenotinterested();
                     kycdetailupdate.addallKycDetails(context);
+                     Provider.of<KycDetailsUpdate>(context,
+                                    listen: false)
+                                .isnewsChangepreference = true;
+                            Provider.of<CreateFeedViewModel>(context,
+                                    listen: false)
+                                .getAllPreferencesdata();
                   },
                 ),
                 addVertical(14),
