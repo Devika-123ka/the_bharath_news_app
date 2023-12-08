@@ -130,9 +130,11 @@ class AllFeedsViewModel extends ChangeNotifier {
       ),
     );
     if (result.status == 200) {
-      postUserPollsList = result.response ?? [];
       Provider.of<DashBoardViewModel>(context, listen: false).searchData =
           result.response ?? [];
+      postUserPollsList = result.response ?? [];
+      // Provider.of<DashBoardViewModel>(context, listen: false).searchData =
+      //     result.response ?? [];
     }
     notifyListeners();
   }
