@@ -26,19 +26,22 @@ class ApiConstants {
   static const String addFeedEndPoint = "news/postAdding";
   static const String notificationEndPoint =
       'notifications/getAllNotifications';
-  static const String notificationcountEndPoint="notifications/getNotificationsCount";
-  static const String notificationUpdateEndpoint="notifications/statusUpdate";   
+  static const String notificationcountEndPoint =
+      "notifications/getNotificationsCount";
+  static const String notificationUpdateEndpoint = "notifications/statusUpdate";
   static const String reportEndpoint = "reports/reportsAdding";
   static const String getFollowedEndPoint = "news/getMyFollwers";
   static const String getMyPollsEndPoint = "news/getMyPolls";
-  static const String addVoteEndPoint="news/votesAddingToFeed";
-  static const String addPreferenceEndPoint="userPreferences/adding";
-  static const String termsendpoint="user/getAppContentWithType";
-  static const String feedViewEndPoint="news/createView";
-  static const String searchNewsEndpoint="news/searchNews";
-  static const String dontRecommendedEndPoint="news/dontRecommendedPosts";
-  static const String accountDeleteEndPoint='user/accountDelete';
-  static const String getAddPreferenceEndPoint='userPreferences/getMyPreferences';
-  static const String getFaqEndPoint="user/getAllQuestionAndAnswers";
-  static const String feedsharedEndpoint="news/feedSharing";
+  static const String addVoteEndPoint = "news/votesAddingToFeed";
+  static const String addPreferenceEndPoint = "userPreferences/adding";
+  static const String termsendpoint = "user/getAppContentWithType";
+  static const String feedViewEndPoint = "news/createView";
+  static const String searchNewsEndpoint = "news/searchNews";
+  static const String dontRecommendedEndPoint = "news/dontRecommendedPosts";
+  static const String accountDeleteEndPoint = 'user/accountDelete';
+  static const String getAddPreferenceEndPoint =
+      'userPreferences/getMyPreferences';
+  static const String getFaqEndPoint = "user/getAllQuestionAndAnswers";
+  static const String feedsharedEndpoint = "news/feedSharing";
+static const String getPostUserPollsEndPoint = "news/getOtherUserPosts";
 }

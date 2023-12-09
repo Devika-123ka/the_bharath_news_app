@@ -267,7 +267,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                           ],
                         ),
                       )
-                    : newsData.voteType == ''
+                    : newsData.voteType == null
                         ? dashBoardViewModel.isVoteNow
                             ? UserVoteComponent(
                                 postId: newsData.id,
