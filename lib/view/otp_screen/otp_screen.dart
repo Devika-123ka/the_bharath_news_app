@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/otp_screen/sms_screen.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/string_constants.dart';
@@ -11,18 +14,32 @@ import '../../core/api_mixin.dart';
 import '../../view_model/auth_view_model.dart';
 import '../widget/button.dart';
 import 'resend_otp_timer.dart';
+import 'package:sms_autofill/sms_autofill.dart';
+
 
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
   OTPScreen({
     super.key,
   });
   // final FocusNode _otpFocusNode = FocusNode();
-
+ TextEditingController otoController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     //FocusScope.of(context).requestFocus(_otpFocusNode);
     final viewModel = Provider.of<AuthViewModel>(context);
-    //FocusScope.of(context).requestFocus(_otpFocusNode);
+    _listenForSms() async {
+      await SmsAutoFill().listenForCode;
+      SmsAutoFill().code.listen((code) {
+       onOtpReceived(code);
+      });
+      
+    }
+    @override
+    void initState() {
+       _listenForSms();
+      
+    }
+   
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
@@ -71,7 +88,8 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                           style: TextStyles.body2(fontWeight: FontWeight.w500),
                         ),
                         addVertical(20),
-                        PinCodeTextField(
+                       SmsListenerWidget(child:  PinCodeTextField(
+                          controller:otoController ,
                           // focusNode: _otpFocusNode,
                           cursorColor: AppColors.border_color,
                           pastedTextStyle: TextStyles.body4(
@@ -101,10 +119,14 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                           ),
                           length: 4,
                           onCompleted: (v) {
+                           // viewModel.setOtp(v);
                             viewModel.otpValue = v;
                           },
-                          onChanged: (value) {},
-                        ),
+                          onChanged: (value) {
+                            //viewModel.setOtp(value);
+                          },
+                        ),),
+                        
                         addVertical(10),
                         ResendOtpTimer(
                           onPressed: () {
@@ -139,6 +161,7 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                     text: StringConstants.verifyNow.t(context),
                     onPressed: () {
                       viewModel.verifyOtpSent(context);
+                     
                     },
                   ),
                 ),
@@ -148,5 +171,13 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
         ),
       ),
     );
+  }
+   String generateRandomOtp() {
+  
+    Random random = Random();
+    return (1000 + random.nextInt(9000)).toString();
+  }
+   void onOtpReceived(String otp) {
+   otoController.text  = otp;
   }
 }

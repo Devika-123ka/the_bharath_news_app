@@ -31,21 +31,27 @@ class ReportPopUpScreen extends StatelessWidget with BaseContextHelpers {
                     valueListenable: reportviewModel.selectedReports,
                     builder: (context, value, child) {
                       final obj = constantData.reportsData[index];
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                       // crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Radio(
-                            hoverColor: AppColors.blue,
-                            value: obj,
-                            groupValue: value,
-                            onChanged: (selectedObj) {
-                              reportviewModel.selectedReports.value =
-                                  selectedObj!;
-                            },
-                          ),
-                          Text(obj)
-                        ],
+                      return InkWell(
+                        splashColor: Colors.transparent,
+                        onTap: () {
+                             reportviewModel.selectedReports.value = obj;
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Radio(
+                            activeColor: AppColors.blue,
+                              hoverColor: AppColors.blue,
+                              value: obj,
+                              groupValue: value,
+                              onChanged: (selectedObj) {
+                                reportviewModel.selectedReports.value =
+                                    selectedObj!;
+                              },
+                            ),
+                            Text(obj)
+                          ],
+                        ),
                       );
                       // ListTile(
                       //   contentPadding: EdgeInsets.zero,
@@ -66,7 +72,7 @@ class ReportPopUpScreen extends StatelessWidget with BaseContextHelpers {
                 }),
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 5),
+            padding: const EdgeInsets.only(left: 5,top: 20),
             child: Text(
               StringConstants.aboutReportNews.t(context),
               style: TextStyles.body2(
@@ -90,7 +96,7 @@ class ReportPopUpScreen extends StatelessWidget with BaseContextHelpers {
                     reportviewModel.reportslist(context);
                   },
                   child: Text(
-                    StringConstants.report.t(context),
+                    StringConstants.report.t(context).toUpperCase(),
                     style: TextStyles.body2(color: AppColors.blue),
                   ))
             ],

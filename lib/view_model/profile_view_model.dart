@@ -18,11 +18,11 @@ import '../repository/profile_repository.dart';
 class ProfileViewModel extends ChangeNotifier {
   final profileRepository = ProfileRepository();
   final dashboardviewmodel = DashBoardViewModel();
-  TextEditingController profilenameController = TextEditingController();
-  TextEditingController profileemailController = TextEditingController();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
   TextEditingController phonenoController = TextEditingController();
-  TextEditingController ProfiledateOfBirthController = TextEditingController();
-  ValueNotifier<String?> profilegenderNotifier = ValueNotifier(null);
+  TextEditingController dateOfBirthController = TextEditingController();
+  ValueNotifier<String?> genderNotifier = ValueNotifier(null);
 
   final ImagePicker imagePicker = ImagePicker();
   SelectSource initialSource = SelectSource.gallery;
@@ -86,10 +86,10 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularShowLoader(context);
     final result = await profileRepository.profile(ProfileEntity(
       id: userId,
-      displayName: profilenameController.text,
-      gender: profilegenderNotifier.value,
-      dateOfBirth: ProfiledateOfBirthController.text,
-      email: profileemailController.text,
+      displayName: nameController.text,
+      gender: genderNotifier.value,
+      dateOfBirth: dateOfBirthController.text,
+      email: emailController.text,
       profileImage: profilePic,
       coverImage: coverPic,
     ));
@@ -103,7 +103,7 @@ class ProfileViewModel extends ChangeNotifier {
           subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
           isBackAction: false);
       readonly = true;
-     dashboardviewmodel.toggleBottomNavigationBar();
+      dashboardviewmodel.toggleBottomNavigationBar();
     }
     notifyListeners();
   }
@@ -115,13 +115,15 @@ class ProfileViewModel extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
 
     if (result.status == 200) {
-      profileemailController.text = result.response?.email ?? "";
-      profilenameController.text = result.response?.displayName ?? "";
+      emailController.text = result.response?.email ?? "";
+     nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
-      ProfiledateOfBirthController.text = result.response?.dateOfBirth ?? "";
-      result.response?.gender == " "
+      dateOfBirthController.text = result.response?.dateOfBirth ?? "";
+      result.response?.gender == ''
           ? null
-          : profilegenderNotifier.value = result.response?.gender ?? '';
+          : result.response?.gender == null
+              ? null
+              : genderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
       coverPic = result.response?.coverImage ?? '';
       kyc = result.response?.kycStatus ?? '';

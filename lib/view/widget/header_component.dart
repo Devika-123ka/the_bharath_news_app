@@ -72,13 +72,15 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                         child: prfPic.isEmpty
                             ? SvgPicture.asset(
                                 ImageConstants.emptyuser,
-                                fit: BoxFit.cover,
-                                width: double.infinity,
+                               width: 100,
+                              height: 100,
+                              fit: BoxFit.cover,
                               )
                             : Image.network(
                                 prfPic,
                                 fit: BoxFit.cover,
                                 width: double.infinity,
+                                height: double.infinity,
                               )),
                   ),
                   addHorizontal(8),
@@ -92,46 +94,51 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
               ),
             ),
             Spacer(),
-            InkWell(
-              onTap: () {
-                _dashBoardViewModel.isSearch
-                    ? Navigator.pop(context)
-                    : Navigator.pushNamed(context, RouteList.searchScreen);
-              },
-              child: Icon(
-                Icons.search,
-                color: AppColors.white,
-              ),
-            ),
-            PopupMenuButton(
-                color: AppColors.white,
-                itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-                      PopupMenuItem(
-                          onTap: () {
-                            Provider.of<CreateFeedViewModel>(context,
-                                    listen: false)
-                                .isChangePreference = true;
-                            Provider.of<CreateFeedViewModel>(context,
-                                    listen: false)
-                                .getAllPreferencesdata();
-                            Navigator.pushNamed(
-                                context, RouteList.selectNewsPreference);
-                          },
-                          child: Text(
-                            StringConstants.changePreference.t(context),
-                            style: TextStyles.body2(
-                                color: AppColors.menutextcolor),
-                          )),
-                      PopupMenuItem(
-                          onTap: () {
-                            _dashBoardViewModel.getAllFeeds();
-                          },
-                          child: Text(
-                            StringConstants.refreshPage.t(context),
-                            style: TextStyles.body2(
-                                color: AppColors.menutextcolor),
-                          )),
-                    ])
+            _dashBoardViewModel.isSearch
+                ? SizedBox()
+                : InkWell(
+                    onTap: () {
+                      _dashBoardViewModel.isSearch
+                          ? Navigator.pop(context)
+                          : Navigator.pushNamed(
+                              context, RouteList.searchScreen);
+                    },
+                    child: Icon(
+                      Icons.search,
+                      color: AppColors.white,
+                    ),
+                  ),
+            _dashBoardViewModel.isSearch
+                ? SizedBox()
+                : PopupMenuButton(
+                    color: AppColors.white,
+                    itemBuilder: (BuildContext context) => <PopupMenuEntry>[
+                          PopupMenuItem(
+                              onTap: () {
+                                Provider.of<CreateFeedViewModel>(context,
+                                        listen: false)
+                                    .isChangePreference = true;
+                                Provider.of<CreateFeedViewModel>(context,
+                                        listen: false)
+                                    .getAllPreferencesdata();
+                                Navigator.pushNamed(
+                                    context, RouteList.selectNewsPreference);
+                              },
+                              child: Text(
+                                StringConstants.changePreference.t(context),
+                                style: TextStyles.body2(
+                                    color: AppColors.menutextcolor),
+                              )),
+                          PopupMenuItem(
+                              onTap: () {
+                                _dashBoardViewModel.getAllFeeds();
+                              },
+                              child: Text(
+                                StringConstants.refreshPage.t(context),
+                                style: TextStyles.body2(
+                                    color: AppColors.menutextcolor),
+                              )),
+                        ])
           ],
         ),
       ),

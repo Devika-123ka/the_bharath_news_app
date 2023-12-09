@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_feed.dart';
 import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_polls.dart';
 import 'view/dash_board/like/like_full_content_screen.dart';
+import 'view/dash_board/like/polls_content_full_screen.dart';
 import 'view/widget/account_delete_popup.dart';
 import 'view/dash_board/add_feed/create_news_multiselection/category_selection.dart';
 import 'view/dash_board/add_feed/create_news_multiselection/district_selection.dart';
@@ -76,6 +77,7 @@ class Routes {
       RouteList.likeFullDetailsScreen: (context) => LikeFullContentScreen(),
       RouteList.postUserFeedFullDetailsScreen: (context) => ShowFullDetailsPostUserFeeds(),
       RouteList.postUserPollFullDetailsScreen: (context) => ShowFullDetailsPolls(),
+      RouteList.pollsConectFullScreen: (context) => PollsContentFullScreen(),
     };
   }
 }

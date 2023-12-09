@@ -14,8 +14,8 @@ import '../widget/button.dart';
 import '../widget/text_field.dart';
 
 class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
-   SelectNewsPreference({super.key});
-   final _formKey = GlobalKey<FormState>();
+  SelectNewsPreference({super.key});
+  final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     final addingPreferenceViewModel = Provider.of<CreateFeedViewModel>(context);
@@ -23,12 +23,13 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBar(
-      automaticallyImplyLeading: false,
-      backgroundColor: AppColors.white,
-      title: Text(
-        StringConstants.changeNewsPreference.t(context),
-        style: TextStyles.subtitle(),
-      ),),
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.white,
+        title: Text(
+          StringConstants.changeNewsPreference.t(context),
+          style: TextStyles.subtitle(),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         child: Form(
@@ -43,55 +44,58 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
               ),
               addVertical(8),
               dropdown(
-                validator: (value) {
-                                  if (value!.isEmpty) {
-                                  return StringConstants.pleaseSelectState.t(context);                                     
-                                  } 
-                                  return null;
-                                },
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return StringConstants.pleaseSelectState.t(context);
+                    }
+                    return null;
+                  },
                   controller: addingPreferenceViewModel.statePerferenceValues,
                   context,
-                  hinttext: StringConstants.selectState.t(context), onTap: () {
-                Navigator.pushNamed(context, RouteList.selectStatePreference);
-              }),
+                  hinttext: StringConstants.selectState.t(context),
+                  onTap: () {
+                    Navigator.pushNamed(
+                        context, RouteList.selectStatePreference);
+                  }),
               addVertical(10),
               titleHeading(
                 StringConstants.selectDistricts.t(context),
               ),
               addVertical(8),
               dropdown(
-                  controller: addingPreferenceViewModel.districtPerferenceValues,
-                  validator:(value) {
-                                  if (value!.isEmpty) {
-                                    return StringConstants.pleaseSelectDistrict.t(context);
-                                        
-                                  } 
-                                  return null;
-                                },
+                  controller:
+                      addingPreferenceViewModel.districtPerferenceValues,
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return StringConstants.pleaseSelectDistrict.t(context);
+                    }
+                    return null;
+                  },
                   context,
                   hinttext: StringConstants.selectDistricts.t(context),
                   onTap: () {
-                addingPreferenceViewModel.filterPerferncesDistricts();
-                Navigator.pushNamed(context, RouteList.selectDistricts);
-              }),
+                    addingPreferenceViewModel.filterPerferncesDistricts();
+                    Navigator.pushNamed(context, RouteList.selectDistricts);
+                  }),
               addVertical(10),
               titleHeading(
                 StringConstants.selectCategory.t(context),
               ),
               addVertical(8),
               dropdown(
-                  controller: addingPreferenceViewModel.categoryPerferenceValues,
-                  validator:(value) {
-                                  if (value!.isEmpty) {
-                                    return StringConstants.pleaseSelectCategory.t(context);
-                                       
-                                  } 
-                                  return null;
-                                },
+                  controller:
+                      addingPreferenceViewModel.categoryPerferenceValues,
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return StringConstants.pleaseSelectCategory.t(context);
+                    }
+                    return null;
+                  },
                   context,
-                  hinttext: StringConstants.selectCategory.t(context), onTap: () {
-                Navigator.pushNamed(context, RouteList.selectCategory);
-              }),
+                  hinttext: StringConstants.selectCategory.t(context),
+                  onTap: () {
+                    Navigator.pushNamed(context, RouteList.selectCategory);
+                  }),
               Spacer(),
               Center(
                 child: Button(
@@ -101,10 +105,9 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                       ? StringConstants.apply.t(context)
                       : StringConstants.getStarted.t(context),
                   onPressed: () {
-                    if (_formKey.currentState!.validate())
-                    {
+                    if (_formKey.currentState!.validate()) {
                       addingPreferenceViewModel.addPreferences(context);
-                      }
+                    }
                   },
                 ),
               ),
@@ -128,7 +131,10 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   }
 
   Widget dropdown(BuildContext context,
-      {required hinttext, required Function() onTap, required controller,String? Function(String?)?validator}) {
+      {required hinttext,
+      required Function() onTap,
+      required controller,
+      String? Function(String?)? validator}) {
     return InputTextField(
       validator: validator,
       controller: controller,
