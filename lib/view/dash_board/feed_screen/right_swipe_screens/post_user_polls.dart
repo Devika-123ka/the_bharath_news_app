@@ -26,6 +26,8 @@ class PostUserPolls extends StatelessWidget {
                 onTap: () {
                   _dashBoardViewModel.isSearch = true;
                   _dashBoardViewModel.selectedIndex = index;
+                  _dashBoardViewModel.searchData =
+                      allFeedViewModel.postUserPollsList;
                   Navigator.pushNamed(
                       context, RouteList.postUserPollFullDetailsScreen);
                 },

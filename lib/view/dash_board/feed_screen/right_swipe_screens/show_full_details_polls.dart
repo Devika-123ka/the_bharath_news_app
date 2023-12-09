@@ -30,7 +30,7 @@ class ShowFullDetailsPolls extends StatelessWidget {
               // call the viewd post api
             },
             scrollDirection: Axis.vertical,
-            children: allFeedViewModel.postUserPollsList
+            children: _dashBoardViewModel.searchData
                 .map((e) => FeedContent(
                       newsData: e,
                     ))
