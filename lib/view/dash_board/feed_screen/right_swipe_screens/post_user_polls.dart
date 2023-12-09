@@ -26,6 +26,8 @@ class PostUserPolls extends StatelessWidget {
                 onTap: () {
                   _dashBoardViewModel.isSearch = true;
                   _dashBoardViewModel.selectedIndex = index;
+                  _dashBoardViewModel.searchData =
+                      allFeedViewModel.postUserPollsList;
                   Navigator.pushNamed(
                       context, RouteList.postUserPollFullDetailsScreen);
                 },
@@ -33,6 +35,7 @@ class PostUserPolls extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 7),
                   child: PollsAciveComponent(
                       notificationTitle: obj.title ?? '',
+                      votetype: obj.voteType,
                       writerName: obj.user?.displayName ?? '',
                       favoriteImage: ImageConstants.redheart,
                       like:

@@ -29,12 +29,13 @@ final int maybecount;
 
     return Container(
       height: getSize(context).height * 0.08,
-      width: getSize(context).width * 0.9,
+     // width: getSize(context).width * 0.9,
       decoration: BoxDecoration(
           color: AppColors.slidercolor.withOpacity(0.5),
           borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(17),
-              bottomRight: Radius.circular(17))),
+              bottomRight: Radius.circular(17))
+              ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(

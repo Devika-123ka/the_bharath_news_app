@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../models/Entity/feed_share_entity.dart';
 import '../models/Entity/get_add_preference.dart';
 import '../models/response/get_add_preference_resp.dart';
 import '../models/Entity/adding_preferences_entity.dart';
@@ -38,7 +39,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   bool isChangePreference = false;
   List<AddStatesResponse> statesData = [];
   List<String> districtData = [];
- 
+
   List<CategoryResponse> categoryData = [];
   GetAddPreferenceResponse? getPreferenceData;
   TextEditingController createFeedTitle = TextEditingController();
@@ -58,41 +59,46 @@ class CreateFeedViewModel extends ChangeNotifier {
 
   List<XFile> feedImageList = [];
   String? feedPic;
-  bool isselected=false;
-  bool isdistrictselected=false;
-  bool iscategoryselected=false;
-  bool isnewsstateselected=false;
-  bool isnewsdistrictselected=false;
-  bool isnewscategoryselected=false;
+  bool isselected = false;
+  bool isdistrictselected = false;
+  bool iscategoryselected = false;
+  bool isnewsstateselected = false;
+  bool isnewsdistrictselected = false;
+  bool isnewscategoryselected = false;
   List<String> multiDistrictData = [];
   List<String> newsDistrictData = [];
   List<String> statepreferdata = [];
 
   void toggleselected() {
-   isselected=!isselected;
+    isselected = !isselected;
     notifyListeners();
   }
+
   void toggledistrictselected() {
-   isdistrictselected=!isdistrictselected;
+    isdistrictselected = !isdistrictselected;
     notifyListeners();
   }
+
   void togglecategoryselected() {
-   iscategoryselected=!iscategoryselected;
+    iscategoryselected = !iscategoryselected;
     notifyListeners();
   }
+
   void togglenewsstateselected() {
-   isnewsstateselected=!isnewsstateselected;
-   notifyListeners();
+    isnewsstateselected = !isnewsstateselected;
+    notifyListeners();
   }
+
   void togglenewsdistrictselected() {
-   isnewsdistrictselected=!isnewsdistrictselected;
+    isnewsdistrictselected = !isnewsdistrictselected;
     notifyListeners();
   }
+
   void togglenewscategoryselected() {
-   isnewscategoryselected=!isnewscategoryselected;
+    isnewscategoryselected = !isnewscategoryselected;
     notifyListeners();
   }
- 
+
   Future<void> selectFeedImages({
     SelectSource? source,
   }) async {
@@ -320,6 +326,18 @@ class CreateFeedViewModel extends ChangeNotifier {
     final data = filteredData + newsDistrictData;
     Set<String> uniqueFilteredData = data.toSet();
     newsDistrictData = uniqueFilteredData.toList();
+    notifyListeners();
+  }
+
+  Future<void> newsFeddShared(BuildContext context,String? postId) async {
+    final userId = await LocalStorage.getUserId();
+    final result = await createFeedRepository
+        .feedShared(FeedShareEntity(postId: postId, createdById: userId));
+    if (result.status == 200) {
+      showSnackBarMessage(context, result.message ?? '');
+    } else {
+      showSnackBarMessage(context, result.message ?? '');
+    }
     notifyListeners();
   }
 /*void filterStatePreferenceData(String value) {

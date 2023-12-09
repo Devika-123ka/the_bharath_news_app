@@ -60,7 +60,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                   primary: AppColors.app_secondary_color,
                   width: (getSize(context).width * 0.6 + 20),
                   onPressed: () {
-                   kycdetailupdate.isnotintrested=true;
+                    kycdetailupdate.isnotintrested = true;
                     Navigator.pushNamed(context, RouteList.kycScreen);
                   },
                 ),
@@ -71,19 +71,17 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                   primary: AppColors.app_primary_color,
                   width: (getSize(context).width * 0.6 + 20),
                   onPressed: () {
-                   kycdetailupdate.togglenotinterested();
+                    kycdetailupdate.togglenotinterested();
                     kycdetailupdate.addallKycDetails(context);
-                     Provider.of<KycDetailsUpdate>(context,
-                                    listen: false)
-                                .isnewsChangepreference = true;
-                            Provider.of<CreateFeedViewModel>(context,
-                                    listen: false)
-                                .getAllPreferencesdata();
+                    Provider.of<KycDetailsUpdate>(context, listen: false)
+                        .isnewsChangepreference = true;
+                    Provider.of<CreateFeedViewModel>(context, listen: false)
+                        .getAllPreferencesdata();
                   },
                 ),
                 addVertical(14),
                 Text(
-                 StringConstants.readMore.t(context),
+                  StringConstants.readMore.t(context),
                   style: TextStyles.body4(
                       fontSize: 18,
                       fontWeight: FontWeight.w400,

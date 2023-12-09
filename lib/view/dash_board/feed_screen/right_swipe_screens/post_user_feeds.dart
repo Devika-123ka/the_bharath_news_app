@@ -26,6 +26,8 @@ class PostUserFeeds extends StatelessWidget {
                 onTap: () {
                   _dashBoardViewModel.isSearch = true;
                   _dashBoardViewModel.selectedIndex = index;
+                  _dashBoardViewModel.searchData =
+                      allFeedViewModel.postUserFeedsList;
                   Navigator.pushNamed(
                       context, RouteList.postUserFeedFullDetailsScreen);
                 },

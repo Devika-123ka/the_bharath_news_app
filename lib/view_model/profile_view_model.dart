@@ -131,7 +131,9 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ignore: body_might_complete_normally_nullable
   Future<XFile?> cropFile(File fileimg) async {
+    // ignore: unnecessary_null_comparison
     if (fileimg != null) {
       final cropimg = await ImageCropper().cropImage(sourcePath: fileimg.path);
       [
@@ -164,6 +166,7 @@ class ProfileViewModel extends ChangeNotifier {
         await profileRepository.accountDelete(AccountDeleteEntity(id: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
+ genderNotifier.value = null;
       Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
     }
     notifyListeners();

@@ -37,7 +37,7 @@ Future<void> sucessAlertPopUp(BuildContext context,
     barrierDismissible: false,
       context: context,
       builder: (_) {
-        Future.delayed(Duration(seconds: 1), () async {
+        Future.delayed(Duration(seconds: 2), () async {
           Navigator.pop(context);
           isBackAction ? 
           backNavigtion!() : null;

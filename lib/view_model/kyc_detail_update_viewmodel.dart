@@ -22,8 +22,8 @@ approve-go to alertdialogue box that shows approved and then go to create screen
 class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
- final createfeedviewmodel=CreateFeedViewModel();
- final profilrviewmodel=ProfileViewModel();
+  final createfeedviewmodel = CreateFeedViewModel();
+  final profilrviewmodel = ProfileViewModel();
   TextEditingController addressController = TextEditingController();
   TextEditingController adarNoController = TextEditingController();
   TextEditingController displayNameController = TextEditingController();
@@ -32,19 +32,20 @@ class KycDetailsUpdate extends ChangeNotifier {
 
   String? message;
   String? kycstatus;
-  bool isnotintrested=true;
-  bool iskycscreen=true;
-   bool isnewsChangepreference=false;
-  void togglenotinterested(){
-    isnotintrested =!isnotintrested;
+  bool isnotintrested = true;
+  bool iskycscreen = true;
+  bool isnewsChangepreference = false;
+  void togglenotinterested() {
+    isnotintrested = !isnotintrested;
     notifyListeners();
   }
+
   Future<void> addallKycDetails(BuildContext context) async {
     final userId = await LocalStorage.getUserId();
     final result =
         await createFeedRepository.addKycDetails(KycUserDetailsEntity(
       address: isnotintrested == true ? addressController.text : '',
-      adharNo: isnotintrested == true? adarNoController.text : '',
+      adharNo: isnotintrested == true ? adarNoController.text : '',
       dateOfBirth: isnotintrested == true ? dateOfBirthController.text : '',
       displayName: isnotintrested == true ? displayNameController.text : '',
       id: userId,
@@ -54,24 +55,24 @@ class KycDetailsUpdate extends ChangeNotifier {
     if (result.status == 200) {
       print(result.message);
       message = result.message ?? "";
-     isnotintrested==true? 
-     sucessAlertPopUp(context,
-          title: StringConstants.kYCVerifiedSuccessfully.t(context),
-          subtitle:
-          StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
-          richtext1: StringConstants.needhelpEmail.t(context),
-          richText2: StringConstants.loginScreenMail.t(context),
-          isBackAction: true,
-           backNavigtion: () {
-          profilrviewmodel.kyc='Pending';
-        Navigator.pushNamed(context, RouteList.homeScreen);
-        
-        getProfileDetails();
-      }): Navigator.pushNamed(context, RouteList.homeScreen);
-      isnewsChangepreference=true;
+      isnotintrested == true
+          ? sucessAlertPopUp(context,
+              title: StringConstants.kYCVerifiedSuccessfully.t(context),
+              subtitle: StringConstants
+                  .weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile
+                  .t(context),
+              richtext1: StringConstants.needhelpEmail.t(context),
+              richText2: StringConstants.loginScreenMail.t(context),
+              isBackAction: true, backNavigtion: () {
+              profilrviewmodel.kyc = 'Pending';
+              Navigator.pushNamed(context, RouteList.homeScreen);
+
+              getProfileDetails();
+            })
+          : Navigator.pushNamed(context, RouteList.homeScreen);
+      isnewsChangepreference = true;
       createfeedviewmodel.getAllPreferencesdata();
       getProfileDetails();
-      
     }
     notifyListeners();
   }

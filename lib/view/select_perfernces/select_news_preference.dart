@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../view_model/kyc_detail_update_viewmodel.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
@@ -17,7 +16,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final addingPreferenceViewModel = Provider.of<CreateFeedViewModel>(context);
-    final kycDetailsUpdate=Provider.of<KycDetailsUpdate>(context);
+   // final kycDetailsUpdate=Provider.of<KycDetailsUpdate>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBar(
@@ -99,9 +98,9 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                 child: Button(
                   width: getSize(context).width * 0.6,
                   buttonHeight: getSize(context).height * 0.06,
-                  text:addingPreferenceViewModel.isChangePreference
-                      ? StringConstants.apply.t(context)
-                      : StringConstants.getStarted.t(context),
+                  text:addingPreferenceViewModel.getPreferenceData == null
+                      ? StringConstants.getStarted.t(context)
+                      : StringConstants.apply.t(context),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       addingPreferenceViewModel.addPreferences(context);

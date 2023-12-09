@@ -23,8 +23,7 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
       appBar: AppBar(
         leading: IconButton(
             onPressed: () {
-              _dashBoardViewModel.isSearch = false;
-              Navigator.pop(context);
+              _dashBoardViewModel.searchScreenDefaultBackAction(context);
             },
             icon: Icon(
               Icons.arrow_back,
@@ -34,7 +33,6 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
           allFeedViewModel.postUserDetails?.response?.displayName ?? '',
           style: TextStyles.body1(),
         ),
-       
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -49,17 +47,18 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                     height: 140,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColors.app_bgcolor),
                       color: AppColors.profilecolor,
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
                       child: CachedNetworkImage(
                           fit: BoxFit.cover,
-                          imageUrl: allFeedViewModel.postUserDetails?.response?.coverImage ?? '',
+                          imageUrl: allFeedViewModel
+                                  .postUserDetails?.response?.coverImage ??
+                              '',
                           placeholder: (context, url) => Center(
-                                  child: const  CupertinoActivityIndicator(
-                               // strokeWidth: 2,
+                                  child: const CupertinoActivityIndicator(
+                                // strokeWidth: 2,
                                 color: AppColors.app_primary_color,
                               )),
                           errorWidget: (context, url, error) => SizedBox()),
@@ -69,30 +68,40 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                   left: 1,
                   right: 1,
                   child: Center(
-                    child: CircleAvatar(
-                        radius: 50,
-                        backgroundColor: AppColors.app_bgcolor,
-                        child: ClipOval(
-                          child: SizedBox(
-                            width: 100,
-                            height: 100,
-                            child: CachedNetworkImage(
-                              fit: BoxFit.cover,
-                              imageUrl:allFeedViewModel.postUserDetails?.response?.profileImage ?? '',
-                              placeholder: (context, url) => Center(
-                                  child: const  CupertinoActivityIndicator(
-                               // strokeWidth: 2,
-                                color: AppColors.app_primary_color,
-                              )),
-                              errorWidget: (context, url, error) =>
-                                  SvgPicture.asset(
-                                ImageConstants.emptyuser,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border:
+                            Border.all(color: AppColors.border_color, width: 2),
+                        shape: BoxShape.circle,
+                        color: AppColors.app_bgcolor,
+                      ),
+                      child: CircleAvatar(
+                          radius: 50,
+                          backgroundColor: AppColors.app_bgcolor,
+                          child: ClipOval(
+                            child: SizedBox(
+                              width: 100,
+                              height: 100,
+                              child: CachedNetworkImage(
                                 fit: BoxFit.cover,
-                                width: double.infinity,
+                                imageUrl: allFeedViewModel.postUserDetails
+                                        ?.response?.profileImage ??
+                                    '',
+                                placeholder: (context, url) => Center(
+                                    child: const CupertinoActivityIndicator(
+                                  // strokeWidth: 2,
+                                  color: AppColors.app_primary_color,
+                                )),
+                                errorWidget: (context, url, error) =>
+                                    SvgPicture.asset(
+                                  ImageConstants.emptyuser,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
+                                ),
                               ),
                             ),
-                          ),
-                        )),
+                          )),
+                    ),
                   ),
                 ),
               ],
