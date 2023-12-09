@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
+import '../../view_model/create_feed_viewmodel.dart';
 import 'sms_screen.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
@@ -16,28 +17,30 @@ import '../widget/button.dart';
 import 'resend_otp_timer.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 
-
 // ignore: must_be_immutable
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
-  OTPScreen({super.key,});
+  OTPScreen({
+    super.key,
+  });
   // final FocusNode _otpFocusNode = FocusNode();
- TextEditingController otoController = TextEditingController();
+  TextEditingController otoController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     //FocusScope.of(context).requestFocus(_otpFocusNode);
     final viewModel = Provider.of<AuthViewModel>(context);
+    final addingPreferenceViewModel = Provider.of<CreateFeedViewModel>(context);
     _listenForSms() async {
       await SmsAutoFill().listenForCode;
       SmsAutoFill().code.listen((code) {
-       onOtpReceived(code);
+        onOtpReceived(code);
       });
-      
     }
+
     @override
     void initState() {
-       _listenForSms();
+      _listenForSms();
     }
-   
+
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.app_bgcolor,
@@ -86,45 +89,46 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                           style: TextStyles.body2(fontWeight: FontWeight.w500),
                         ),
                         addVertical(20),
-                       SmsListenerWidget(child:  PinCodeTextField(
-                          controller:otoController ,
-                          // focusNode: _otpFocusNode,
-                          cursorColor: AppColors.border_color,
-                          pastedTextStyle: TextStyles.body4(
-                              color: AppColors.border_color, fontSize: 32),
-                          textStyle: TextStyles.body4(
-                              color: AppColors.border_color, fontSize: 30),
-                          enablePinAutofill: true,
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          appContext: context,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          keyboardType: TextInputType.number,
-                          pinTheme: PinTheme(
-                            activeBorderWidth: 0.5,
-                            inactiveBorderWidth: 0.5,
-                            selectedFillColor: AppColors.app_primary_color,
-                            inactiveFillColor: AppColors.blue,
-                            activeColor: AppColors.border_color,
-                            disabledColor: AppColors.border_color,
-                            selectedColor: AppColors.border_color,
-                            inactiveColor: AppColors.border_color,
-                            shape: PinCodeFieldShape.circle,
-                            borderRadius: BorderRadius.circular(33),
-                            fieldHeight: 65,
-                            fieldWidth: 65,
+                        SmsListenerWidget(
+                          child: PinCodeTextField(
+                            controller: otoController,
+                            // focusNode: _otpFocusNode,
+                            cursorColor: AppColors.border_color,
+                            pastedTextStyle: TextStyles.body4(
+                                color: AppColors.border_color, fontSize: 32),
+                            textStyle: TextStyles.body4(
+                                color: AppColors.border_color, fontSize: 30),
+                            enablePinAutofill: true,
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            appContext: context,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            keyboardType: TextInputType.number,
+                            pinTheme: PinTheme(
+                              activeBorderWidth: 0.5,
+                              inactiveBorderWidth: 0.5,
+                              selectedFillColor: AppColors.app_primary_color,
+                              inactiveFillColor: AppColors.blue,
+                              activeColor: AppColors.border_color,
+                              disabledColor: AppColors.border_color,
+                              selectedColor: AppColors.border_color,
+                              inactiveColor: AppColors.border_color,
+                              shape: PinCodeFieldShape.circle,
+                              borderRadius: BorderRadius.circular(33),
+                              fieldHeight: 65,
+                              fieldWidth: 65,
+                            ),
+                            length: 4,
+                            onCompleted: (v) {
+                              // viewModel.setOtp(v);
+                              viewModel.otpValue = v;
+                            },
+                            onChanged: (value) {
+                              //viewModel.setOtp(value);
+                            },
                           ),
-                          length: 4,
-                          onCompleted: (v) {
-                           // viewModel.setOtp(v);
-                            viewModel.otpValue = v;
-                          },
-                          onChanged: (value) {
-                            //viewModel.setOtp(value);
-                          },
-                        ),),
-                        
+                        ),
                         addVertical(10),
                         ResendOtpTimer(
                           onPressed: () {
@@ -157,9 +161,14 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
                   child: Button(
                     width: getSize(context).width * 0.68,
                     text: StringConstants.verifyNow.t(context),
-                    onPressed: () {
-                      viewModel.verifyOtpSent(context);
-                     
+                    onPressed: () async {
+                      await viewModel.verifyOtpSent(context);
+                      await addingPreferenceViewModel.getAllPreferencesdata();
+                      await addingPreferenceViewModel.getPreferenceData == null
+                          ? Navigator.pushNamedAndRemoveUntil(context,
+                              RouteList.selectNewsPreference, (route) => false)
+                          : Navigator.pushNamedAndRemoveUntil(
+                              context, RouteList.homeScreen, (route) => false);
                     },
                   ),
                 ),
@@ -170,12 +179,13 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
       ),
     );
   }
-   String generateRandomOtp() {
-  
+
+  String generateRandomOtp() {
     Random random = Random();
     return (1000 + random.nextInt(9000)).toString();
   }
-   void onOtpReceived(String otp) {
-   otoController.text  = otp;
+
+  void onOtpReceived(String otp) {
+    otoController.text = otp;
   }
 }

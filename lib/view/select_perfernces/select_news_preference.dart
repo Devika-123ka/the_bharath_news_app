@@ -98,9 +98,9 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                 child: Button(
                   width: getSize(context).width * 0.6,
                   buttonHeight: getSize(context).height * 0.06,
-                  text:addingPreferenceViewModel.isChangePreference
-                      ? StringConstants.apply.t(context)
-                      : StringConstants.getStarted.t(context),
+                  text:addingPreferenceViewModel.getPreferenceData == null
+                      ? StringConstants.getStarted.t(context)
+                      : StringConstants.apply.t(context),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       addingPreferenceViewModel.addPreferences(context);

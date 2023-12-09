@@ -33,7 +33,6 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
           allFeedViewModel.postUserDetails?.response?.displayName ?? '',
           style: TextStyles.body1(),
         ),
-       
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -47,23 +46,19 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                     width: double.infinity,
                     height: 140,
                     decoration: BoxDecoration(
-                      //  boxShadow: [
-                      //         BoxShadow(
-                      //           blurRadius: 0.2,
-                      //         )
-                      //       ],
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColors.app_bgcolor),
                       color: AppColors.profilecolor,
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
                       child: CachedNetworkImage(
                           fit: BoxFit.cover,
-                          imageUrl: allFeedViewModel.postUserDetails?.response?.coverImage ?? '',
+                          imageUrl: allFeedViewModel
+                                  .postUserDetails?.response?.coverImage ??
+                              '',
                           placeholder: (context, url) => Center(
-                                  child: const  CupertinoActivityIndicator(
-                               // strokeWidth: 2,
+                                  child: const CupertinoActivityIndicator(
+                                // strokeWidth: 2,
                                 color: AppColors.app_primary_color,
                               )),
                           errorWidget: (context, url, error) => SizedBox()),
@@ -75,17 +70,11 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                   child: Center(
                     child: Container(
                       decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.app_primary_color,width: 2 ),
-                      
-                            shape: BoxShape.circle,
-                            color: AppColors.app_bgcolor,
-                            //  boxShadow: [
-                            //   BoxShadow(
-                            //     color: AppColors.border_color,
-                            //     blurRadius: 2,
-                            //   )
-                            //]
-                            ),
+                        border:
+                            Border.all(color: AppColors.border_color, width: 2),
+                        shape: BoxShape.circle,
+                        color: AppColors.app_bgcolor,
+                      ),
                       child: CircleAvatar(
                           radius: 50,
                           backgroundColor: AppColors.app_bgcolor,
@@ -95,10 +84,12 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                               height: 100,
                               child: CachedNetworkImage(
                                 fit: BoxFit.cover,
-                                imageUrl:allFeedViewModel.postUserDetails?.response?.profileImage ?? '',
+                                imageUrl: allFeedViewModel.postUserDetails
+                                        ?.response?.profileImage ??
+                                    '',
                                 placeholder: (context, url) => Center(
-                                    child: const  CupertinoActivityIndicator(
-                                 // strokeWidth: 2,
+                                    child: const CupertinoActivityIndicator(
+                                  // strokeWidth: 2,
                                   color: AppColors.app_primary_color,
                                 )),
                                 errorWidget: (context, url, error) =>

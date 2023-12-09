@@ -24,7 +24,8 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
       required this.bottomRightRadius,
       required this.activeyescount,
       required this.activemaybecount,
-      required this.activenocount});
+      required this.activenocount,
+      this.votetype});
 
   final String notificationTitle;
   final String writerName;
@@ -38,6 +39,7 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
   final int activeyescount;
   final int activenocount;
   final int activemaybecount;
+  final String? votetype;
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -137,12 +139,12 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
               ],
             ),
           ),
-     BottomUsersJudge(nostringscolor:AppColors.border_color,
-          nonumberscolor:AppColors.app_text_color,
-          yesstringscolor:AppColors.border_color ,
-          yesnumberscolor:AppColors.app_text_color ,
-          maybestringscolor: AppColors.border_color,
-          maybenumberscolor: AppColors.app_text_color,
+     BottomUsersJudge(nostringscolor:votetype == 'No' ? AppColors.app_primary_color :AppColors.border_color,
+          nonumberscolor:votetype == 'No' ? AppColors.app_primary_color : AppColors.app_text_color,
+          yesstringscolor:votetype == 'Yes' ? AppColors.app_primary_color :AppColors.border_color ,
+          yesnumberscolor:votetype == 'Yes' ? AppColors.app_primary_color :AppColors.app_text_color ,
+          maybestringscolor:votetype == 'Maybe' ? AppColors.app_primary_color : AppColors.border_color,
+          maybenumberscolor:votetype == 'Maybe' ? AppColors.app_primary_color : AppColors.app_text_color,
            yescount: activeyescount,
           nocount: activenocount,
           maybecount: activemaybecount,),
