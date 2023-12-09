@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
-import '../../common/constants/image_constants.dart';
 import '../../common/constants/string_constants.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
@@ -110,18 +108,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                   },
                 ),
               ),
-              addVertical(24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    StringConstants.formore.t(context),
-                    style: TextStyles.body2(color: AppColors.app_primary_color),
-                  ),
-                  addHorizontal(5),
-                  SvgPicture.asset(ImageConstants.info),
-                ],
-              ),
+              addVertical(20)
             ],
           ),
         ),
