@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view/otp_screen/sms_screen.dart';
+import 'sms_screen.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/string_constants.dart';
@@ -17,10 +17,9 @@ import 'resend_otp_timer.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 
 
+// ignore: must_be_immutable
 class OTPScreen extends StatelessWidget with BaseContextHelpers {
-  OTPScreen({
-    super.key,
-  });
+  OTPScreen({super.key,});
   // final FocusNode _otpFocusNode = FocusNode();
  TextEditingController otoController = TextEditingController();
   @override
@@ -37,7 +36,6 @@ class OTPScreen extends StatelessWidget with BaseContextHelpers {
     @override
     void initState() {
        _listenForSms();
-      
     }
    
     return SafeArea(

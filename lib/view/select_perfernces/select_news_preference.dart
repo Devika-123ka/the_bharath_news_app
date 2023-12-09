@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/view_model/kyc_detail_update_viewmodel.dart';
 import '../../common/constants/route_constant.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -19,7 +18,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final addingPreferenceViewModel = Provider.of<CreateFeedViewModel>(context);
-    final kycDetailsUpdate=Provider.of<KycDetailsUpdate>(context);
+   // final kycDetailsUpdate=Provider.of<KycDetailsUpdate>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
       appBar: AppBar(
