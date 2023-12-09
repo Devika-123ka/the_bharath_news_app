@@ -9,12 +9,14 @@ import '../common/constants/route_constant.dart';
 import '../models/Entity/sent_otp_entity.dart';
 import '../models/Entity/verify_otp_entity.dart';
 import '../repository/auth_repository.dart';
+import 'create_feed_viewmodel.dart';
 import 'dash_board_viewmodel.dart';
 import 'likes_view_model.dart';
 import 'profile_view_model.dart';
 
 class AuthViewModel with ChangeNotifier {
   final _authRepository = AuthRepository();
+  final createfeedviewmodel=CreateFeedViewModel();
   TextEditingController phonenoController = TextEditingController();
   final FocusNode focusNode = FocusNode();
 
@@ -53,8 +55,8 @@ class AuthViewModel with ChangeNotifier {
     if (result.status == 200) {
       phonenoController.clear();
      showSnackBarMessage(context,  result.message ?? "");
-      Navigator.pushNamedAndRemoveUntil(
-          context, RouteList.selectNewsPreference, (route) => false);
+     createfeedviewmodel.getPreferenceData==null? Navigator.pushNamedAndRemoveUntil(
+          context, RouteList.selectNewsPreference, (route) => false):Navigator.pushNamed(context, RouteList.feedScreen);
       await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');
       await LocalStorage.setUserId(result.response?.id ?? '');
       FirebaseMessaging.instance.subscribeToTopic(result.response?.id ?? '');

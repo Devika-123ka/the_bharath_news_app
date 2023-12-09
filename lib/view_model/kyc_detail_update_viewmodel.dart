@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view_model/create_feed_viewmodel.dart';
+import 'create_feed_viewmodel.dart';
 import '../common/extenstions/string_extenstions.dart';
 import '../common/constants/route_constant.dart';
 import '../common/constants/string_constants.dart';
@@ -56,7 +56,7 @@ class KycDetailsUpdate extends ChangeNotifier {
      sucessAlertPopUp(context,
           title: StringConstants.kYCVerifiedSuccessfully.t(context),
           subtitle:
-              StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
+          StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
           richtext1: StringConstants.needhelpEmail.t(context),
           richText2: StringConstants.loginScreenMail.t(context),
           isBackAction: true,

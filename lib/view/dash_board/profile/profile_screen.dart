@@ -95,7 +95,7 @@ class ProfileScreen extends StatelessWidget
                               StringConstants.fullName.t(context),
                             ),
                             InputTextField(
-                              controller: profileViewModel.nameController,
+                              controller: profileViewModel.profilenameController,
                               readOnly: profileViewModel.readonly==true?true:false,
                               canRequestFocus:profileViewModel.readonly==true?false:true,
                               validator: (value) {
@@ -174,7 +174,7 @@ class ProfileScreen extends StatelessWidget
                             InputTextField(
                               readOnly:profileViewModel.readonly==true?true:false,
                                canRequestFocus:profileViewModel.readonly==true?false:true ,
-                              controller: profileViewModel.emailController,
+                              controller: profileViewModel.profileemailController,
                               validator: (value) {
                                 if (value!.isEmpty) {
                                   return StringConstants.pleaseEnterYourEmail
@@ -217,7 +217,7 @@ class ProfileScreen extends StatelessWidget
                             titleHeading(StringConstants.gender.t(context)),
                             ValueListenableBuilder(
                                 valueListenable:
-                                    profileViewModel.genderNotifier,
+                                    profileViewModel.profileemailController,
                                 builder: (context, value, child) =>
                                     IgnorePointer(
                                       ignoring: profileViewModel.readonly==true,
@@ -237,7 +237,7 @@ class ProfileScreen extends StatelessWidget
                                         hintText: StringConstants.selectGender
                                             .t(context),
                                         onChanged:profileViewModel.readonly==false? (v) {
-                                          profileViewModel.genderNotifier.value =
+                                          profileViewModel.profilegenderNotifier.value =
                                               v as String?;
                                         }:(Null) {
                                           return null;
@@ -248,7 +248,7 @@ class ProfileScreen extends StatelessWidget
                             titleHeading(StringConstants.dob.t(context)),
                             DateOfBirthComponent(
                                 dateofbirthcontroller:
-                                    profileViewModel.dateOfBirthController),
+                                    profileViewModel.ProfiledateOfBirthController),
                             addVertical(20),
                             profileViewModel.kyc == 'Not interested'
                                 ? InputTextField(

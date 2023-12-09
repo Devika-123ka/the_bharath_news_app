@@ -18,11 +18,11 @@ import '../repository/profile_repository.dart';
 class ProfileViewModel extends ChangeNotifier {
   final profileRepository = ProfileRepository();
   final dashboardviewmodel = DashBoardViewModel();
-  TextEditingController nameController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
+  TextEditingController profilenameController = TextEditingController();
+  TextEditingController profileemailController = TextEditingController();
   TextEditingController phonenoController = TextEditingController();
-  TextEditingController dateOfBirthController = TextEditingController();
-  ValueNotifier<String?> genderNotifier = ValueNotifier(null);
+  TextEditingController ProfiledateOfBirthController = TextEditingController();
+  ValueNotifier<String?> profilegenderNotifier = ValueNotifier(null);
 
   final ImagePicker imagePicker = ImagePicker();
   SelectSource initialSource = SelectSource.gallery;
@@ -86,10 +86,10 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularShowLoader(context);
     final result = await profileRepository.profile(ProfileEntity(
       id: userId,
-      displayName: nameController.text,
-      gender: genderNotifier.value,
-      dateOfBirth: dateOfBirthController.text,
-      email: emailController.text,
+      displayName: profilenameController.text,
+      gender: profilegenderNotifier.value,
+      dateOfBirth: ProfiledateOfBirthController.text,
+      email: profileemailController.text,
       profileImage: profilePic,
       coverImage: coverPic,
     ));
@@ -115,13 +115,13 @@ class ProfileViewModel extends ChangeNotifier {
         await profileRepository.getProfile(GetProfileEntity(id: userId));
 
     if (result.status == 200) {
-      emailController.text = result.response?.email ?? "";
-      nameController.text = result.response?.displayName ?? "";
+      profileemailController.text = result.response?.email ?? "";
+      profilenameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
-      dateOfBirthController.text = result.response?.dateOfBirth ?? "";
-      result.response?.gender == ""
+      ProfiledateOfBirthController.text = result.response?.dateOfBirth ?? "";
+      result.response?.gender == " "
           ? null
-          : genderNotifier.value = result.response?.gender ?? '';
+          : profilegenderNotifier.value = result.response?.gender ?? '';
       profilePic = result.response?.profileImage ?? '';
       coverPic = result.response?.coverImage ?? '';
       kyc = result.response?.kycStatus ?? '';
