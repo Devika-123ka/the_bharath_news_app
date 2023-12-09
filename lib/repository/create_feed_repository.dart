@@ -1,3 +1,5 @@
+import 'package:the_bharat_news_app/models/Entity/feed_share_entity.dart';
+
 import '../models/Entity/adding_preferences_entity.dart';
 import '../models/Entity/get_add_preference.dart';
 import '../models/Entity/kyc_role_type_entity.dart';
@@ -9,6 +11,7 @@ import '../models/Entity/kyc_details_update_entity.dart';
 import '../models/response/add_categories_resp.dart';
 import '../models/response/add_states_resp.dart';
 import '../models/response/adding_preference_resp.dart';
+import '../models/response/feed_share_resp.dart';
 import '../models/response/get_add_preference_resp.dart';
 import '../models/response/kyc_details_resp.dart';
 
@@ -60,5 +63,10 @@ class CreateFeedRepository {
     final response = await baseCilent.postCall(ApiConstants.getAddPreferenceEndPoint,
         payload: getAddPreferenceEntity.toJson());
     return GetAddPreferenceResp.fromJson(response);
+  }
+   Future<FeedSharedResp> feedShared(FeedShareEntity feedShareEntity) async {
+    final response = await baseCilent.postCall(ApiConstants.feedsharedEndpoint,
+        payload: feedShareEntity.toJson());
+    return FeedSharedResp.fromJson(response);
   }
 }

@@ -32,6 +32,11 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
               width: double.infinity,
               height: 140,
               decoration: BoxDecoration(
+                // boxShadow: [
+                //   BoxShadow(
+                //     blurRadius: 0.1
+                //   )
+              //  ],
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: AppColors.app_bgcolor),
                 color: AppColors.profilecolor,
@@ -79,51 +84,64 @@ class ProfileCoverPicWidget extends StatelessWidget with BaseContextHelpers {
           left: 1,
           right: 1,
           child: Center(
-            child: CircleAvatar(
-                radius: 50,
-                backgroundColor: AppColors.app_bgcolor,
-                child: profileViewModel.imageFileList.isEmpty
-                    ? InkWell(
-                        onTap:profileViewModel.readonly==true?(){}: () {
-                          profileViewModel.imageFileList.clear();
-                          _openBottomSheet(context, false, profileViewModel);
-                        },
-                        child: profileViewModel.profilePic == ''
-                            ? Image.asset(ImageConstants.camera)
-                            : ClipOval(
-                                child: SizedBox(
-                                  width: 100,
-                                  height: 100,
-                                  child: CachedNetworkImage(
-                                    fit: BoxFit.cover,
-                                    imageUrl: profileViewModel.profilePic ?? "",
-                                    placeholder: (context, url) => Center(
-                                        child: const  CupertinoActivityIndicator(
-                                     // strokeWidth: 2,
-                                      color: AppColors.app_primary_color,
-                                    )),
-                                    errorWidget: (context, url, error) =>
-                                        new Image.asset(
-                                      ImageConstants.camera,
+            child: Container(
+              decoration: BoxDecoration(
+                
+                            shape: BoxShape.circle,
+                            color: AppColors.app_bgcolor,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.border_color,
+                                blurRadius: 2,
+                              )
+                            ]),
+              child: CircleAvatar(
+                
+                  radius: 50,
+                  backgroundColor: AppColors.app_bgcolor,
+                  child: profileViewModel.imageFileList.isEmpty
+                      ? InkWell(
+                          onTap:profileViewModel.readonly==true?(){}: () {
+                            profileViewModel.imageFileList.clear();
+                            _openBottomSheet(context, false, profileViewModel);
+                          },
+                          child: profileViewModel.profilePic == ''
+                              ? Image.asset(ImageConstants.camera)
+                              : ClipOval(
+                                  child: SizedBox(
+                                    width: 100,
+                                    height: 100,
+                                    child: CachedNetworkImage(
+                                      fit: BoxFit.cover,
+                                      imageUrl: profileViewModel.profilePic ?? "",
+                                      placeholder: (context, url) => Center(
+                                          child: const  CupertinoActivityIndicator(
+                                       // strokeWidth: 2,
+                                        color: AppColors.app_primary_color,
+                                      )),
+                                      errorWidget: (context, url, error) =>
+                                          new Image.asset(
+                                        ImageConstants.camera,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                      )
-                    : InkWell(
-                        onTap: () {
-                          profileViewModel.imageFileList.clear();
-                          _openBottomSheet(context, false, profileViewModel);
-                        },
-                        child: ClipOval(
-                          child: Image.file(
-                              File(profileViewModel.imageFileList.first.path),
-                              width: 100,
-                              height: 100,
-                              fit: BoxFit.cover),
-                        ),                     
-                      ),                  
-                      ),
+                        )
+                      : InkWell(
+                          onTap: () {
+                            profileViewModel.imageFileList.clear();
+                            _openBottomSheet(context, false, profileViewModel);
+                          },
+                          child: ClipOval(
+                            child: Image.file(
+                                File(profileViewModel.imageFileList.first.path),
+                                width: 100,
+                                height: 100,
+                                fit: BoxFit.cover),
+                          ),                     
+                        ),                  
+                        ),
+            ),
           ),
         ),
        /* Positioned(
