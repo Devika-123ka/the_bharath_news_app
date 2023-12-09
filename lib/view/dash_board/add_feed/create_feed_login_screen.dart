@@ -54,7 +54,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                   textAlign: TextAlign.center,
                 ),
                 SvgPicture.asset(ImageConstants.createSvg),
-                Spacer(),
+                addVertical(20),
                 Button(
                   text: StringConstants.joinNow.t(context),
                   primary: AppColors.app_secondary_color,
