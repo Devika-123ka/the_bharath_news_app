@@ -60,6 +60,7 @@ class CreatingFeedScreen extends StatelessWidget with BaseContextHelpers {
                   primary: AppColors.app_secondary_color,
                   width: (getSize(context).width * 0.6 + 20),
                   onPressed: () {
+                   kycdetailupdate.isnotintrested=true;
                     Navigator.pushNamed(context, RouteList.kycScreen);
                   },
                 ),

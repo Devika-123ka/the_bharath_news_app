@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view_model/create_feed_viewmodel.dart';
+import 'create_feed_viewmodel.dart';
 import '../common/extenstions/string_extenstions.dart';
 import '../common/constants/route_constant.dart';
 import '../common/constants/string_constants.dart';
@@ -10,6 +10,7 @@ import '../repository/profile_repository.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 import '../utils/sucess_alert_dialog.dart';
+import 'profile_view_model.dart';
 
 //Pending,Approve,Reject,Join
 /* 
@@ -22,6 +23,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
  final createfeedviewmodel=CreateFeedViewModel();
+ final profilrviewmodel=ProfileViewModel();
   TextEditingController addressController = TextEditingController();
   TextEditingController adarNoController = TextEditingController();
   TextEditingController displayNameController = TextEditingController();
@@ -56,17 +58,20 @@ class KycDetailsUpdate extends ChangeNotifier {
      sucessAlertPopUp(context,
           title: StringConstants.kYCVerifiedSuccessfully.t(context),
           subtitle:
-              StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
+          StringConstants.weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile.t(context),
           richtext1: StringConstants.needhelpEmail.t(context),
           richText2: StringConstants.loginScreenMail.t(context),
           isBackAction: true,
            backNavigtion: () {
+          profilrviewmodel.kyc='Pending';
         Navigator.pushNamed(context, RouteList.homeScreen);
+        
         getProfileDetails();
       }): Navigator.pushNamed(context, RouteList.homeScreen);
       isnewsChangepreference=true;
       createfeedviewmodel.getAllPreferencesdata();
       getProfileDetails();
+      
     }
     notifyListeners();
   }

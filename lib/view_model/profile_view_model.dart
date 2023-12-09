@@ -116,7 +116,7 @@ class ProfileViewModel extends ChangeNotifier {
 
     if (result.status == 200) {
       emailController.text = result.response?.email ?? "";
-      nameController.text = result.response?.displayName ?? "";
+     nameController.text = result.response?.displayName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
       result.response?.gender == ''
