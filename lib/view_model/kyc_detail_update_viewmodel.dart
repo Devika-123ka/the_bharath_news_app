@@ -10,6 +10,7 @@ import '../repository/profile_repository.dart';
 import '../models/Entity/get_profile_entity.dart';
 import '../repository/create_feed_repository.dart';
 import '../utils/sucess_alert_dialog.dart';
+import 'profile_view_model.dart';
 
 //Pending,Approve,Reject,Join
 /* 
@@ -22,6 +23,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
   final profileRepository = ProfileRepository();
  final createfeedviewmodel=CreateFeedViewModel();
+ final profilrviewmodel=ProfileViewModel();
   TextEditingController addressController = TextEditingController();
   TextEditingController adarNoController = TextEditingController();
   TextEditingController displayNameController = TextEditingController();
@@ -61,12 +63,15 @@ class KycDetailsUpdate extends ChangeNotifier {
           richText2: StringConstants.loginScreenMail.t(context),
           isBackAction: true,
            backNavigtion: () {
+          profilrviewmodel.kyc='Pending';
         Navigator.pushNamed(context, RouteList.homeScreen);
+        
         getProfileDetails();
       }): Navigator.pushNamed(context, RouteList.homeScreen);
       isnewsChangepreference=true;
       createfeedviewmodel.getAllPreferencesdata();
       getProfileDetails();
+      
     }
     notifyListeners();
   }
