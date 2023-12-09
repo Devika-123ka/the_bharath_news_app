@@ -26,10 +26,11 @@ class ReportViewModel extends ChangeNotifier {
     print(result);
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
+      selectedReports.value= "";
       showSnackBarMessage(context, result.message ?? "");
       Navigator.pop(context);
     } else {
-      showSnackBarMessage(context, result.message ?? "");
+     showSnackBarMessage(context, result.message ?? "");
     }
   }
    Future<void> dontRecomendedNews(BuildContext context,String? postId) async {

@@ -48,6 +48,11 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                     width: double.infinity,
                     height: 140,
                     decoration: BoxDecoration(
+                      //  boxShadow: [
+                      //         BoxShadow(
+                      //           blurRadius: 0.2,
+                      //         )
+                      //       ],
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: AppColors.app_bgcolor),
                       color: AppColors.profilecolor,
@@ -69,30 +74,44 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
                   left: 1,
                   right: 1,
                   child: Center(
-                    child: CircleAvatar(
-                        radius: 50,
-                        backgroundColor: AppColors.app_bgcolor,
-                        child: ClipOval(
-                          child: SizedBox(
-                            width: 100,
-                            height: 100,
-                            child: CachedNetworkImage(
-                              fit: BoxFit.cover,
-                              imageUrl:allFeedViewModel.postUserDetails?.response?.profileImage ?? '',
-                              placeholder: (context, url) => Center(
-                                  child: const  CupertinoActivityIndicator(
-                               // strokeWidth: 2,
-                                color: AppColors.app_primary_color,
-                              )),
-                              errorWidget: (context, url, error) =>
-                                  SvgPicture.asset(
-                                ImageConstants.emptyuser,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.app_primary_color,width: 2 ),
+                      
+                            shape: BoxShape.circle,
+                            color: AppColors.app_bgcolor,
+                            //  boxShadow: [
+                            //   BoxShadow(
+                            //     color: AppColors.border_color,
+                            //     blurRadius: 2,
+                            //   )
+                            //]
+                            ),
+                      child: CircleAvatar(
+                          radius: 50,
+                          backgroundColor: AppColors.app_bgcolor,
+                          child: ClipOval(
+                            child: SizedBox(
+                              width: 100,
+                              height: 100,
+                              child: CachedNetworkImage(
                                 fit: BoxFit.cover,
-                                width: double.infinity,
+                                imageUrl:allFeedViewModel.postUserDetails?.response?.profileImage ?? '',
+                                placeholder: (context, url) => Center(
+                                    child: const  CupertinoActivityIndicator(
+                                 // strokeWidth: 2,
+                                  color: AppColors.app_primary_color,
+                                )),
+                                errorWidget: (context, url, error) =>
+                                    SvgPicture.asset(
+                                  ImageConstants.emptyuser,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
+                                ),
                               ),
                             ),
-                          ),
-                        )),
+                          )),
+                    ),
                   ),
                 ),
               ],

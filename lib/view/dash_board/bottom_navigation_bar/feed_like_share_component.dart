@@ -2,6 +2,7 @@ import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:the_bharat_news_app/view_model/create_feed_viewmodel.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/image_constants.dart';
@@ -33,6 +34,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final reportviewModel = Provider.of<ReportViewModel>(context);
+    final viewmodel= Provider.of<CreateFeedViewModel>(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
@@ -54,6 +56,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                   '$likeCount ${StringConstants.likess.t(context)}', context),
               InkWell(
                   onTap: () async {
+                   viewmodel.newsFeddShared(postId);
                     final dynamiclinkparms = DynamicLinkParameters(
                         link: Uri.parse("https://thebharat.com"),
                         uriPrefix: "https://thebharat/",

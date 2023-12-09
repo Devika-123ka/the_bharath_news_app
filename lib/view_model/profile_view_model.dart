@@ -164,6 +164,7 @@ class ProfileViewModel extends ChangeNotifier {
         await profileRepository.accountDelete(AccountDeleteEntity(id: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
+ genderNotifier.value = null;
       Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
     }
     notifyListeners();

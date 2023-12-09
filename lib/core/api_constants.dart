@@ -40,4 +40,5 @@ class ApiConstants {
   static const String accountDeleteEndPoint='user/accountDelete';
   static const String getAddPreferenceEndPoint='userPreferences/getMyPreferences';
   static const String getFaqEndPoint="user/getAllQuestionAndAnswers";
+  static const String feedsharedEndpoint="news/feedSharing";
 }

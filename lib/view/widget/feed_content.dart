@@ -153,37 +153,46 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ],
         ),
         addVertical(10),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            newsData.title ?? '',
-            maxLines: 3,
-            style: TextStyles.body2(
-                fontWeight: FontWeight.w600, color: AppColors.black),
-          ),
-        ),
-        addVertical(10),
-        InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          enableFeedback: false,
+        GestureDetector(
           onTap: () {
             dashBoardViewModel.toggleBottomNavigationBar();
-            Provider.of<ReportViewModel>(context, listen: false).postId =
-                newsData.id;
+            print("hjgh");
           },
-          child: Padding(
+          child: Column(children: [
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              newsData.content ?? '',
-              maxLines: 8,
+              newsData.title ?? '',
+              maxLines: 3,
               style: TextStyles.body2(
-                  fontSize: 16,
-                  color: AppColors.black.withOpacity(0.7),
-                  fontWeight: FontWeight.w400),
+                  fontWeight: FontWeight.w600, color: AppColors.black),
             ),
           ),
+          addVertical(10),
+          InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            enableFeedback: false,
+            onTap: () {
+              dashBoardViewModel.toggleBottomNavigationBar();
+              Provider.of<ReportViewModel>(context, listen: false).postId =
+                  newsData.id;
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                newsData.content ?? '',
+                maxLines: 8,
+                style: TextStyles.body2(
+                    fontSize: 16,
+                    color: AppColors.black.withOpacity(0.7),
+                    fontWeight: FontWeight.w400),
+              ),
+            ),
+          ),
+          ],),
         ),
+      
         Spacer(),
         newsData.feedType == "Feed"
             ? dashBoardViewModel.isBottomNavigationBarVisible
