@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:the_bharat_news_app/models/Entity/feed_share_entity.dart';
+import '../models/Entity/feed_share_entity.dart';
 import '../models/Entity/get_add_preference.dart';
 import '../models/response/get_add_preference_resp.dart';
 import '../models/Entity/adding_preferences_entity.dart';
@@ -329,13 +329,16 @@ class CreateFeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void newsFeddShared(String? postid) async {
+  Future<void> newsFeddShared(BuildContext context,String? postId) async {
     final userId = await LocalStorage.getUserId();
-     final result = await createFeedRepository.feedShared(FeedShareEntity(postId: postid,createdById: userId));
-     if(result.status== 200){
-     notifyListeners();
-     }
-        
+    final result = await createFeedRepository
+        .feedShared(FeedShareEntity(postId: postId, createdById: userId));
+    if (result.status == 200) {
+      showSnackBarMessage(context, result.message ?? '');
+    } else {
+      showSnackBarMessage(context, result.message ?? '');
+    }
+    notifyListeners();
   }
 /*void filterStatePreferenceData(String value) {
     List<String> filteredData = [];

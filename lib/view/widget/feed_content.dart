@@ -153,13 +153,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
           ],
         ),
         addVertical(10),
-        GestureDetector(
-          onTap: () {
-            dashBoardViewModel.toggleBottomNavigationBar();
-            print("hjgh");
-          },
-          child: Column(children: [
-          Padding(
+        Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               newsData.title ?? '',
@@ -190,9 +184,6 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
               ),
             ),
           ),
-          ],),
-        ),
-      
         Spacer(),
         newsData.feedType == "Feed"
             ? dashBoardViewModel.isBottomNavigationBarVisible

@@ -17,7 +17,9 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
   });
 
   @override
-  Widget build(BuildContext context,) {
+  Widget build(
+    BuildContext context,
+  ) {
     final followedViewModel = Provider.of<LikesViewModel>(context);
     final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return RefreshIndicator(
@@ -35,18 +37,21 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
                 final obj = followedViewModel.followedList[index];
                 return obj.newsPost?.feedType == 'Feed'
                     ? InkWell(
-                      onTap: () {
-                      dashBoardViewModel.isSearch = true;
-                      followedViewModel.SelectedIndex = index;
-                      Navigator.pushNamed(context, RouteList.likeFullDetailsScreen);
-                    },
-                      child: Padding(
+                        onTap: () {
+                          dashBoardViewModel.isSearch = true;
+                          followedViewModel.SelectedIndex = index;
+                          Navigator.pushNamed(
+                              context, RouteList.likeFullDetailsScreen);
+                        },
+                        child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 7),
                           child: NotificationCard(
                               notificationTitle: obj.newsPost?.title ?? "",
                               writerName:
                                   obj.followerByDetails?.displayName ?? "",
-                              favoriteImage: ImageConstants.like,
+                              favoriteImage: obj.newsPost?.isLike == true
+                                  ? ImageConstants.colorlike
+                                  : ImageConstants.like,
                               likes:
                                   '${obj.newsPost?.likeCount} ${StringConstants.likess.t(context)}',
                               gallery: obj.newsPost?.thumbNail ?? "",
@@ -57,7 +62,7 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
                                   Jiffy.parse(obj.newsPost?.createdAt ?? '')
                                       .fromNow()),
                         ),
-                    )
+                      )
                     : SizedBox();
               }),
             ),

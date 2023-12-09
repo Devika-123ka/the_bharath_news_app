@@ -35,6 +35,7 @@ class PostUserPolls extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 7),
                   child: PollsAciveComponent(
                       notificationTitle: obj.title ?? '',
+                      votetype: obj.voteType,
                       writerName: obj.user?.displayName ?? '',
                       favoriteImage: ImageConstants.redheart,
                       like:

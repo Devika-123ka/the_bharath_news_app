@@ -56,7 +56,6 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                   '$likeCount ${StringConstants.likess.t(context)}', context),
               InkWell(
                   onTap: () async {
-                   viewmodel.newsFeddShared(postId);
                     final dynamiclinkparms = DynamicLinkParameters(
                         link: Uri.parse("https://thebharat.com"),
                         uriPrefix: "https://thebharat/",
@@ -86,6 +85,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                         : Share.share(
                             '',
                             subject: title);
+                   viewmodel.newsFeddShared(context,postId);
                   },
                   child: rowWidget(ImageConstants.share,
                       StringConstants.share.t(context), context)),
