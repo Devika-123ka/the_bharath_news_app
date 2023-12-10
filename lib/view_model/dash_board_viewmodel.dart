@@ -5,6 +5,7 @@ import '../models/Entity/news_search_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
 import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
+import 'create_feed_viewmodel.dart';
 import 'notification_viewmodel.dart';
 import 'all_feeds_viewmodel.dart';
 import 'kyc_detail_update_viewmodel.dart';
@@ -71,6 +72,8 @@ class DashBoardViewModel extends ChangeNotifier {
             .getProfileDetails();
         Provider.of<AllFeedsViewModel>(context, listen: false)
             .getCreateNewsActive();
+        Provider.of<CreateFeedViewModel>(context, listen: false)
+            .getAllPreferencesdata();
         break;
       case 2:
         getAllFeeds();
