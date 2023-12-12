@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../utils/sucess_alert_dialog.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
@@ -69,7 +70,7 @@ class _SelectDistrictState extends State<SelectDistrict> {
             SizedBox(height: 15),
             ListTile(
                     title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
-                    trailing:addingpreferenceviewmodel.isdistrictselected
+                    trailing:addingpreferenceviewmodel.isdistrictselected&&addingpreferenceviewmodel.multiDistrictData.length==addingpreferenceviewmodel.preferedDistValueNotifier!.length
                         ? Icon(
                             Icons.check_box,
                             color: AppColors.app_text_color,
@@ -132,8 +133,12 @@ class _SelectDistrictState extends State<SelectDistrict> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          addingpreferenceviewmodel.changePerfernceValues();
+          if(addingpreferenceviewmodel.preferedDistValueNotifier!.isEmpty){
+            showSnackBarMessage(context, StringConstants.pleaseSelectDistrict.t(context));
+          }else{
+         addingpreferenceviewmodel.changePerfernceValues();
           Navigator.pop(context);
+          }
         },
       ),
     );

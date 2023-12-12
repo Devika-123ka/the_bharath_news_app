@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/utils/sucess_alert_dialog.dart';
 import '../../common/constants/text_styles.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
@@ -38,6 +39,13 @@ class _SelectCategoryState extends State<SelectCategory> {
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.searchh.t(context),
+               onChange: (value) {
+              if(value.isEmpty){
+                addingpreferenceviewmodel.category;
+              }else{
+              addingpreferenceviewmodel.filtercategoryPreferenceData(value);
+              }
+              },
               prefixIcon: Icon(
                 Icons.search,
                 size: 30,
@@ -47,7 +55,7 @@ class _SelectCategoryState extends State<SelectCategory> {
             SizedBox(height: 15,),
              ListTile(
                     title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
-                    trailing:addingpreferenceviewmodel.iscategoryselected
+                    trailing:addingpreferenceviewmodel.iscategoryselected&&addingpreferenceviewmodel.category.length==addingpreferenceviewmodel.preferedCategoryValueNotifier!.length
                         ? Icon(
                             Icons.check_box,
                             color: AppColors.app_text_color,
@@ -115,9 +123,13 @@ class _SelectCategoryState extends State<SelectCategory> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          addingpreferenceviewmodel.changePerfernceValues();
+          if(addingpreferenceviewmodel.preferedCategoryValueNotifier!.isEmpty){
+            showSnackBarMessage(context, StringConstants.pleaseSelectCategory.t(context));
+          }else{
+           addingpreferenceviewmodel.changePerfernceValues();
           Navigator.pop(context);
-        },
+          }
+          },
       ),
     );
   }

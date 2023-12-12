@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:the_bharat_news_app/view/user_instruction_intro_screens/swipe_up_screen.dart';
 import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_feed.dart';
 import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_polls.dart';
 import 'view/dash_board/like/followed_full_content_screen.dart';
@@ -80,6 +81,7 @@ class Routes {
       RouteList.postUserPollFullDetailsScreen: (context) => ShowFullDetailsPolls(),
       RouteList.pollsConectFullScreen: (context) => PollsContentFullScreen(),
       RouteList.followedConectFullScreen: (context) => FollowedFullContentScreen(),
+      RouteList.swipeUpScreen: (context) => SwipeUpScreen(),
     };
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/utils/sucess_alert_dialog.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -47,7 +48,7 @@ class _CategorySelectionState extends State<CategorySelection> {
             SizedBox(height: 15),
             ListTile(
               title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
-              trailing:addingpreferenceviewmodel.isnewscategoryselected
+              trailing:addingpreferenceviewmodel.isnewscategoryselected&&addingpreferenceviewmodel.category.length==addingpreferenceviewmodel.categoryvalueNotifier!.length
                   ? Icon(
                       Icons.check_box,
                       color: AppColors.app_text_color,
@@ -109,8 +110,12 @@ class _CategorySelectionState extends State<CategorySelection> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          addingpreferenceviewmodel.changeSelectedValues();
+          if(addingpreferenceviewmodel.categoryvalueNotifier!.isEmpty){
+            showSnackBarMessage(context, StringConstants.pleaseSelectCategory.t(context));
+          }else{
+            addingpreferenceviewmodel.changeSelectedValues();
           Navigator.pop(context);
+          }
         },
       ),
     );

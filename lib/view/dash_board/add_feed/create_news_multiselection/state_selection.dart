@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/utils/sucess_alert_dialog.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -47,7 +48,7 @@ class _StateSelectionState extends State<StateSelection> {
             SizedBox(height: 15),
             ListTile(
               title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
-              trailing: addingpreferenceviewmodel.isnewsstateselected
+              trailing: addingpreferenceviewmodel.isnewsstateselected&&addingpreferenceviewmodel.states.length==addingpreferenceviewmodel.statevalueNotifier!.length
                   ? Icon(
                       Icons.check_box,
                       color: AppColors.app_text_color,
@@ -109,11 +110,15 @@ class _StateSelectionState extends State<StateSelection> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          addingpreferenceviewmodel.filterDistricts();
+          if(addingpreferenceviewmodel.statevalueNotifier!.isEmpty){
+            showSnackBarMessage(context, StringConstants.pleaseSelectState.t(context));
+          }else{
+             addingpreferenceviewmodel.filterDistricts();
           addingpreferenceviewmodel.changeSelectedValues();
           Navigator.pop(context);
           addingpreferenceviewmodel.distvalueNotifier?.clear();
           addingpreferenceviewmodel.selectedDistrictValues.clear();
+          }
         },
       ),
     );

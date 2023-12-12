@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:the_bharat_news_app/common/constants/text_styles.dart';
+import 'package:the_bharat_news_app/utils/sucess_alert_dialog.dart';
 import '../../common/extenstions/string_extenstions.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
@@ -39,9 +40,13 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             InputTextField(
               titleColor: AppColors.app_text_color,
               hintText: StringConstants.searchh.t(context),
-              /*onChange: (value) {
-                filterList(value);
-              },*/
+               onChange: (value) {
+              if(value.isEmpty){
+                addingPreferenceViewModel.states;
+              }else{
+              addingPreferenceViewModel.filterstatesPreferenceData(value);
+              }
+              },
               prefixIcon: Icon(
                 Icons.search,
                 size: 30,
@@ -51,12 +56,12 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             SizedBox(height: 15,),
             ListTile(
                     title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
-                    trailing:addingPreferenceViewModel.isselected
+                    trailing:addingPreferenceViewModel.isselected&&addingPreferenceViewModel.states.toString()==addingPreferenceViewModel.preferedStateValueNotifier.toString()
                         ? Icon(
                             Icons.check_box,
                             color: AppColors.app_text_color,
                           )
-                        : Icon(Icons.check_box_outline_blank),
+                        :Icon(Icons.check_box_outline_blank),
                     onTap: () {
                       setState(() {
                        addingPreferenceViewModel.toggleselected();
@@ -116,11 +121,15 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
       bottomNavigationBar: BottomNavigationButton(
         text: StringConstants.save.t(context),
         onPressed: () {
-          addingPreferenceViewModel.filterPerferncesDistricts();
+          if(addingPreferenceViewModel.preferedStateValueNotifier!.isEmpty){
+            showSnackBarMessage(context, StringConstants.pleaseSelectState.t(context));
+          }else{
+        addingPreferenceViewModel.filterPerferncesDistricts();
           addingPreferenceViewModel.changePerfernceValues();
           Navigator.pop(context);
           addingPreferenceViewModel.preferedDistValueNotifier?.clear();
           addingPreferenceViewModel.districtPerferenceValues.clear();
+          }
         },
       ),
     );
