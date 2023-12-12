@@ -17,6 +17,7 @@ import '../models/response/add_states_resp.dart';
 import '../repository/create_feed_repository.dart';
 import '../utils/loaders.dart';
 import '../utils/sucess_alert_dialog.dart';
+import 'package:image_cropper/image_cropper.dart';
 
 class CreateFeedViewModel extends ChangeNotifier {
   final createFeedRepository = CreateFeedRepository();
@@ -108,9 +109,16 @@ class CreateFeedViewModel extends ChangeNotifier {
               ? ImageSource.gallery
               : ImageSource.camera);
       if (selectedImages != null) {
-        feedImageList.add(selectedImages);
+        final cropImage = await cropFile(File(selectedImages.path));
+
+        feedImageList.add(cropImage!);
+
         notifyListeners();
       } else {}
+      // if (selectedImages != null) {
+      //   feedImageList.add(selectedImages);
+      //   notifyListeners();
+      // } else {}
     } catch (e) {}
   }
 
@@ -122,6 +130,33 @@ class CreateFeedViewModel extends ChangeNotifier {
     Loaders.circularHideLoader(context);
     Navigator.pushNamed(context, RouteList.feedStepThree);
     notifyListeners();
+  }
+
+  Future<XFile?> cropFile(File fileimg) async {
+    // ignore: unnecessary_null_comparison
+    if (fileimg != null) {
+      final cropimg = await ImageCropper().cropImage(sourcePath: fileimg.path);
+      [
+        CropAspectRatioPreset.square,
+        CropAspectRatioPreset.ratio3x2,
+        CropAspectRatioPreset.original,
+        CropAspectRatioPreset.ratio4x3,
+        CropAspectRatioPreset.ratio16x9
+      ];
+      [
+        AndroidUiSettings(
+            toolbarTitle: 'Cropper',
+            toolbarColor: Colors.deepOrange,
+            toolbarWidgetColor: Colors.white,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false),
+        IOSUiSettings(
+          title: 'Cropper',
+        ),
+      ];
+      final croppedFile = File(cropimg!.path);
+      return XFile(croppedFile.path);
+    }
   }
 
   int get wordsNum => _wordsNum;
@@ -329,7 +364,7 @@ class CreateFeedViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> newsFeddShared(BuildContext context,String? postId) async {
+  Future<void> newsFeddShared(BuildContext context, String? postId) async {
     final userId = await LocalStorage.getUserId();
     final result = await createFeedRepository
         .feedShared(FeedShareEntity(postId: postId, createdById: userId));

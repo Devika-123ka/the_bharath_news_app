@@ -42,7 +42,7 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
                           children: [
                             Container(
                               width: double.infinity,
-                              height: getSize(context).height * 0.32,
+                              height: getSize(context).height * 0.34,
                               child: e.newsPost?.contentType == "Image"
                                   ? CachedNetworkImage(
                                       fit: BoxFit.fitHeight,

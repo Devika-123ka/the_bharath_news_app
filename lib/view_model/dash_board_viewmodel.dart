@@ -31,10 +31,59 @@ class DashBoardViewModel extends ChangeNotifier {
   List<NewsResponse> searchData = [];
   NewsResponse? currentFeed;
   List<String> readTheNewsFeeds = [];
+   var scrollcontroller = ScrollController();
+  var isLoading = false;
+  dynamic limitCount = 10;
+  int pagenumber = 1;
+  int totalPagecount = 0;
+ 
+ 
   DashBoardViewModel() {
-    getAllFeeds();
+     addScrollListner();
+    getAllFeeds(pagenumber,limitCount);
+   
   }
+    addScrollListner() {
+    scrollcontroller.addListener(pagination);
+  }
+  pagination() {
+    if ((scrollcontroller.position.pixels ==
+        scrollcontroller.position.maxScrollExtent)) {
+      if (isLoading == false) {
+        pagenumber++;
+        getAllFeeds(pagenumber, limitCount);
+    
+      } else {
+        if (isLoading == false) {
+          pagenumber++;
+        getAllFeeds(pagenumber, limitCount);
+        }
+      }
+    }
+  }
+  
 
+Future<void> getAllFeeds(int page,int limit) async {
+    readTheNewsFeeds.clear();
+    final userId = await LocalStorage.getUserId();
+    if(page== totalPagecount){
+
+    }
+    CircularProgressIndicator();
+    isLoading= true;
+    final result = await feedRepository.allNewsList(
+        AllNewsEntity(page: page.toString(), size: limit.toString(), createdById: userId));
+    if (result.status == 200) {
+      totalPagecount=result.count??0;
+      if(pagenumber!= 1){
+        newsData.addAll(result.response??[]);
+      }else{
+      newsData = result.response ?? [];
+      }
+      isLoading=false;
+    }
+    notifyListeners();
+  }
   void toggleBottomNavigationBar() {
     isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
@@ -76,7 +125,7 @@ class DashBoardViewModel extends ChangeNotifier {
             .getAllPreferencesdata();
         break;
       case 2:
-        getAllFeeds();
+        getAllFeeds(pagenumber,limitCount);
         Provider.of<NotificationViewModel>(context, listen: false)
             .getNotificationCount();
         break;
@@ -124,16 +173,7 @@ class DashBoardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getAllFeeds() async {
-    readTheNewsFeeds.clear();
-    final userId = await LocalStorage.getUserId();
-    final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: '1', size: '10', createdById: userId));
-    if (result.status == 200) {
-      newsData = result.response ?? [];
-    }
-    notifyListeners();
-  }
+  
 
   Future<void> newsLike(String? postId) async {
     updateTheNewsFeedLike(true, postId, isSearch ? searchData : newsData);
