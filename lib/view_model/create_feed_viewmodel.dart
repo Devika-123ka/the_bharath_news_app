@@ -75,6 +75,11 @@ class CreateFeedViewModel extends ChangeNotifier {
     isselected = !isselected;
     notifyListeners();
   }
+  void statenavigation(BuildContext context){
+   statevalueNotifier!.clear();
+  Navigator.pushNamed(context, RouteList.stateSelection);
+  notifyListeners();
+  }
 
   void toggledistrictselected() {
     isdistrictselected = !isdistrictselected;
@@ -274,7 +279,7 @@ class CreateFeedViewModel extends ChangeNotifier {
       districtPerferenceValues.text = result.response?.districts ?? '';
       statePerferenceValues.text = result.response?.state ?? "";
       categoryPerferenceValues.text = result.response?.category ?? "";
-      preferedstate=(result.response?.state??[]) as List<String>?;
+      //preferedstate=(result.response?.state??[]) as List<String>?;
     }
     notifyListeners();
   }

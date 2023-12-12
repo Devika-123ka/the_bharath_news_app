@@ -7,7 +7,6 @@ import '../../common/constants/app_colors.dart';
 import '../../common/constants/string_constants.dart';
 import '../../core/api_mixin.dart';
 import '../../view_model/create_feed_viewmodel.dart';
-import '../widget/appbar_widget.dart';
 import '../widget/bottom_navigation_bar_components.dart';
 import '../widget/text_field.dart';
 
@@ -21,28 +20,18 @@ class SelectDistrict extends StatefulWidget with BaseContextHelpers {
 }
 
 class _SelectDistrictState extends State<SelectDistrict> {
-  
- /* void filterList(String query) {
-  if (query.isNotEmpty) {
-    setState(() {
-      final  filteredList = CreateFeedViewModel().multiDistrictData
-          .where((item) => item.toLowerCase().startsWith(query.toLowerCase()))
-          .toList();
-    });
-  } else {
-    setState(() {
-     final filteredList = List<String>.from(CreateFeedViewModel().multiDistrictData);
-    });
-  }
-}*/
   @override
   Widget build(BuildContext context) {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(
-        title: StringConstants.selectDistricts.t(context),
-        
+      appBar: AppBar(
+         automaticallyImplyLeading: false,
+        backgroundColor: AppColors.white,
+        title: Text(
+          StringConstants.selectDistricts.t(context),
+          style: TextStyles.subtitle(),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),

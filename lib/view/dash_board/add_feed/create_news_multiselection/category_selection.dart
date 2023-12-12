@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/utils/sucess_alert_dialog.dart';
+import '../../../../utils/sucess_alert_dialog.dart';
 import '../../../../common/constants/text_styles.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../view_model/create_feed_viewmodel.dart';
-import '../../../widget/appbar_widget.dart';
 import '../../../widget/bottom_navigation_bar_components.dart';
 import '../../../widget/text_field.dart';
 
@@ -26,8 +25,13 @@ class _CategorySelectionState extends State<CategorySelection> {
     final addingpreferenceviewmodel = Provider.of<CreateFeedViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(
-        title: StringConstants.selectCategory.t(context),
+      appBar: AppBar(
+         automaticallyImplyLeading: false,
+        backgroundColor: AppColors.white,
+        title: Text(
+          StringConstants.selectCategory.t(context),
+          style: TextStyles.subtitle(),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
