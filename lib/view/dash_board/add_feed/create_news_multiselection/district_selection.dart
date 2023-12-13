@@ -61,7 +61,8 @@ class _DistrictSelectionState extends State<DistrictSelection> {
             ),
             ListTile(
               title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
-              trailing:addingpreferenceviewmodel.isnewsdistrictselected&&addingpreferenceviewmodel.newsDistrictData.length==addingpreferenceviewmodel.distvalueNotifier!.length
+              trailing:addingpreferenceviewmodel.isnewsdistrictselected
+              //&&addingpreferenceviewmodel.newsDistrictData.length==addingpreferenceviewmodel.distvalueNotifier!.length
                   ? Icon(
                       Icons.check_box,
                       color: AppColors.app_text_color,

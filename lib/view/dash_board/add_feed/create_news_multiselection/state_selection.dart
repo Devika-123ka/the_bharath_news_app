@@ -52,7 +52,8 @@ class _StateSelectionState extends State<StateSelection> {
             SizedBox(height: 15),
             ListTile(
               title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
-              trailing: addingpreferenceviewmodel.isnewsstateselected&&addingpreferenceviewmodel.states.length==addingpreferenceviewmodel.statevalueNotifier!.length
+              trailing: addingpreferenceviewmodel.isnewsstateselected
+              //&&addingpreferenceviewmodel.states.length==addingpreferenceviewmodel.statevalueNotifier!.length
                   ? Icon(
                       Icons.check_box,
                       color: AppColors.app_text_color,
