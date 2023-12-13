@@ -73,7 +73,7 @@ class AuthViewModel with ChangeNotifier {
       await LocalStorage.setDataBirth(result.response?.dateOfBirth ?? '');
       await LocalStorage.setId(result.response?.id ?? "");
       Provider.of<DashBoardViewModel>(context, listen: false).screenIndex = 2;
-      Provider.of<DashBoardViewModel>(context, listen: false).getAllFeeds();
+      Provider.of<DashBoardViewModel>(context, listen: false).getAllFeeds(1,10);
       Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
       Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
     } else {

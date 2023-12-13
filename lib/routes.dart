@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:the_bharat_news_app/view/user_instruction_intro_screens/swipe_up_screen.dart';
+import 'view/user_instruction_intro_screens/swipe_up_screen.dart';
+import 'view/dash_board/add_feed/all_feed/create_feed_poll_full_content/create_active_feed_full_screen.dart';
+import 'view/dash_board/add_feed/all_feed/create_feed_poll_full_content/create_active_poll_full_screen.dart';
+import 'view/dash_board/add_feed/all_feed/create_feed_poll_full_content/inactive_feed_full_screen.dart';
+import 'view/dash_board/add_feed/all_feed/create_feed_poll_full_content/inactive_polls_full_screen.dart';
 import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_feed.dart';
 import 'view/dash_board/feed_screen/right_swipe_screens/show_full_details_polls.dart';
 import 'view/dash_board/like/followed_full_content_screen.dart';
@@ -66,22 +70,32 @@ class Routes {
           PostCreatedSuccessScreen(),
       RouteList.searchScreen: (context) => SearchScreen(),
       RouteList.selectNewsPreference: (context) => SelectNewsPreference(),
-       RouteList.faqScreen: (context) => FaqScreen(),
+      RouteList.faqScreen: (context) => FaqScreen(),
       RouteList.selectStatePreference: (context) => SelectStatePreference(),
       RouteList.accountDeleteSuccessScreen: (context) =>
           AccountDeleteSuccessScreen(),
-       RouteList.stateSelection: (context) => StateSelection(),
-       RouteList.districtSelection: (context) => DistrictSelection(),
-       RouteList.categorySelection: (context) => CategorySelection(),
+      RouteList.stateSelection: (context) => StateSelection(),
+      RouteList.districtSelection: (context) => DistrictSelection(),
+      RouteList.categorySelection: (context) => CategorySelection(),
       RouteList.postUserProfileScreen: (context) => PostUserProfileScreen(),
       RouteList.searchListScreen: (context) => SearchListScreen(),
       RouteList.accountDeletePopScreen: (context) => AccountDeletePopScreen(),
       RouteList.likeFullDetailsScreen: (context) => LikeFullContentScreen(),
-      RouteList.postUserFeedFullDetailsScreen: (context) => ShowFullDetailsPostUserFeeds(),
-      RouteList.postUserPollFullDetailsScreen: (context) => ShowFullDetailsPolls(),
+      RouteList.postUserFeedFullDetailsScreen: (context) =>
+          ShowFullDetailsPostUserFeeds(),
+      RouteList.postUserPollFullDetailsScreen: (context) =>
+          ShowFullDetailsPolls(),
       RouteList.pollsConectFullScreen: (context) => PollsContentFullScreen(),
       RouteList.followedConectFullScreen: (context) => FollowedFullContentScreen(),
       RouteList.swipeUpScreen: (context) => SwipeUpScreen(),
+      RouteList.createActiveFeedFullScreen: (context) =>
+          CreateActiveFeedFullScreen(),
+      RouteList.createInActiveFeedFullScreen: (context) =>
+          CreateInActiveFeedFullScreen(),
+      RouteList.createActivePollFullScreen: (context) =>
+          CreateActivePollFullScreen(),
+      RouteList.createInActivePollFullScreen: (context) =>
+          InactivePollsFullScreen(),
     };
   }
 }

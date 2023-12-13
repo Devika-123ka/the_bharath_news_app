@@ -26,6 +26,13 @@ class AllFeedsViewModel extends ChangeNotifier {
   List<NewsResponse> postUserFeedsList = [];
   List<NewsResponse> postUserPollsList = [];
 
+  int SelectedIndex = 0;
+  bool hideShareComponent = true;
+  hideShareHeaderUpdate() {
+    hideShareComponent = !hideShareComponent;
+    notifyListeners();
+  }
+
   Future<void> getCreateNewsActive() async {
     final userId = await LocalStorage.getUserId();
     final result =
@@ -75,7 +82,7 @@ class AllFeedsViewModel extends ChangeNotifier {
       ),
     );
     if (result.status == 200) {
-      pollsActiveList = result.response ?? [];
+      pollsActiveList = result.response ?? []; 
     }
     notifyListeners();
   }
@@ -100,16 +107,14 @@ class AllFeedsViewModel extends ChangeNotifier {
 
   Future<void> getPostUserFeeds(BuildContext context, String postId) async {
     final userId = await LocalStorage.getUserId();
-    final result =
-        await allFeedNewsAndPollRepository.getOtherPosts(
+    final result = await allFeedNewsAndPollRepository.getOtherPosts(
       GetPostUserPolls(
-        page: "1",
-        size: "100",
-        status: "Active",
-        createdById: postId,
-        feedType: "Feed",
-        userId: userId
-      ),
+          page: "1",
+          size: "100",
+          status: "Active",
+          createdById: postId,
+          feedType: "Feed",
+          userId: userId),
     );
     if (result.status == 200) {
       postUserFeedsList = result.response ?? [];
@@ -119,16 +124,14 @@ class AllFeedsViewModel extends ChangeNotifier {
 
   Future<void> getPostUserPolls(BuildContext context, String postId) async {
     final userId = await LocalStorage.getUserId();
-    final result =
-        await allFeedNewsAndPollRepository.getOtherPosts(
+    final result = await allFeedNewsAndPollRepository.getOtherPosts(
       GetPostUserPolls(
-        page: "1",
-        size: "100",
-        status: "Active",
-        createdById: postId,
-        feedType: "Poll",
-        userId: userId
-      ),
+          page: "1",
+          size: "100",
+          status: "Active",
+          createdById: postId,
+          feedType: "Poll",
+          userId: userId),
     );
     if (result.status == 200) {
       postUserPollsList = result.response ?? [];
