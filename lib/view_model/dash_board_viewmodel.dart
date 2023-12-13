@@ -31,8 +31,45 @@ class DashBoardViewModel extends ChangeNotifier {
   List<NewsResponse> searchData = [];
   NewsResponse? currentFeed;
   List<String> readTheNewsFeeds = [];
+
+  var pageController = PageController();
+  dynamic limitCount = 10;
+  int pagenumber = 1;
+  int totalPagecount = 0;
+
   DashBoardViewModel() {
-    getAllFeeds();
+    addScrollListner();
+    getAllFeeds(pagenumber, limitCount);
+  }
+  addScrollListner() {
+    pageController.addListener(pagination);
+  }
+
+  pagination() {
+    if ((pageController.position.pixels ==
+        pageController.position.maxScrollExtent)) {
+      pagenumber++;
+      getAllFeeds(pagenumber, limitCount);
+    }
+  }
+
+  Future<void> getAllFeeds(int page, int limit) async {
+    readTheNewsFeeds.clear();
+    final userId = await LocalStorage.getUserId();
+    if (page == totalPagecount) {
+    CircularProgressIndicator();
+    }
+    final result = await feedRepository.allNewsList(AllNewsEntity(
+        page: page.toString(), size: limit.toString(), createdById: userId));
+    if (result.status == 200) {
+      totalPagecount = result.count ?? 0;
+      if (pagenumber != 1) {
+        newsData.addAll(result.response ?? []);
+      } else {
+        newsData = result.response ?? [];
+      }
+    }
+    notifyListeners();
   }
 
   void toggleBottomNavigationBar() {
@@ -41,7 +78,7 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   screensBackAction({int? index}) {
-    screenIndex =index ?? 2;
+    screenIndex = index ?? 2;
     isSearch = false;
     notifyListeners();
   }
@@ -76,13 +113,14 @@ class DashBoardViewModel extends ChangeNotifier {
             .getAllPreferencesdata();
         break;
       case 2:
-        getAllFeeds();
+        getAllFeeds(pagenumber, limitCount);
         Provider.of<NotificationViewModel>(context, listen: false)
             .getNotificationCount();
         break;
       case 3:
         Provider.of<NotificationViewModel>(context, listen: false)
-            .response?.response= 0;
+            .response
+            ?.response = 0;
 
         Provider.of<NotificationViewModel>(context, listen: false)
             .getMyNotification();
@@ -121,17 +159,6 @@ class DashBoardViewModel extends ChangeNotifier {
         votetype == 'Maybe' ? post.maybeVotesCount! + 1 : post.maybeVotesCount;
     post.noVotesCount =
         votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount;
-    notifyListeners();
-  }
-
-  Future<void> getAllFeeds() async {
-    readTheNewsFeeds.clear();
-    final userId = await LocalStorage.getUserId();
-    final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: '1', size: '10', createdById: userId));
-    if (result.status == 200) {
-      newsData = result.response ?? [];
-    }
     notifyListeners();
   }
 

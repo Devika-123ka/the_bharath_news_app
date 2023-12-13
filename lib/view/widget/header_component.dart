@@ -131,7 +131,7 @@ class HeaderComponent extends StatelessWidget with BaseContextHelpers {
                               )),
                           PopupMenuItem(
                               onTap: () {
-                                _dashBoardViewModel.getAllFeeds();
+                                _dashBoardViewModel.getAllFeeds(1,10);
                               },
                               child: Text(
                                 StringConstants.refreshPage.t(context),

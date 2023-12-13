@@ -30,7 +30,7 @@ class AllNewsResp {
   }
 }
 
-class  NewsResponse {
+class NewsResponse {
   String? id;
   String? title;
   String? content;
@@ -95,8 +95,8 @@ class  NewsResponse {
     category = json['category'];
     feedType = json['feedType'];
     stage = json['stage'];
-  createdAt = json['createdAt'];
-    updatedAt= json['updatedAt'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
     shareUrl = json['shareUrl'];
     district = json['district'];
     likeCount = json['likeCount'];
