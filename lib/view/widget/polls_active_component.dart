@@ -70,8 +70,9 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                       child: CachedNetworkImage(
                         fit: BoxFit.fitHeight,
                         imageUrl: gallery,
-                        placeholder: (context, url) =>
-                            Center(child: const  CupertinoActivityIndicator(color: AppColors.app_primary_color)),
+                        placeholder: (context, url) => Center(
+                            child: const CupertinoActivityIndicator(
+                                color: AppColors.app_primary_color)),
                         errorWidget: (context, url, error) => Padding(
                           padding: const EdgeInsets.all(12),
                           child: new SvgPicture.asset(
@@ -93,7 +94,7 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                         maxLines: 2,
                         notificationTitle,
                         style: TextStyles.body1(
-                            fontWeight: FontWeight.normal, 
+                            fontWeight: FontWeight.normal,
                             color: AppColors.app_text_color,
                             fontSize: 16),
                       ),
@@ -102,7 +103,7 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                         TextSpan(
                           text: StringConstants.by.t(context),
                           style: TextStyles.body1(
-                              fontWeight: FontWeight.normal,  
+                              fontWeight: FontWeight.normal,
                               color: AppColors.app_text_color,
                               fontSize: 16),
                         ),
@@ -130,7 +131,7 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
                             height: getSize(context).height * 0.02,
                             width: getSize(context).height * 0.02,
                           ),
-                           addHorizontal(5),
+                          addHorizontal(5),
                         ],
                       ),
                     ],
@@ -139,15 +140,29 @@ class PollsAciveComponent extends StatelessWidget with BaseContextHelpers {
               ],
             ),
           ),
-     BottomUsersJudge(nostringscolor:votetype == 'No' ? AppColors.app_primary_color :AppColors.border_color,
-          nonumberscolor:votetype == 'No' ? AppColors.app_primary_color : AppColors.app_text_color,
-          yesstringscolor:votetype == 'Yes' ? AppColors.app_primary_color :AppColors.border_color ,
-          yesnumberscolor:votetype == 'Yes' ? AppColors.app_primary_color :AppColors.app_text_color ,
-          maybestringscolor:votetype == 'Maybe' ? AppColors.app_primary_color : AppColors.border_color,
-          maybenumberscolor:votetype == 'Maybe' ? AppColors.app_primary_color : AppColors.app_text_color,
-           yescount: activeyescount,
-          nocount: activenocount,
-          maybecount: activemaybecount,),
+          BottomUsersJudge(
+            nostringscolor: votetype == 'No'
+                ? AppColors.app_primary_color
+                : AppColors.border_color,
+            nonumberscolor: votetype == 'No'
+                ? AppColors.app_primary_color
+                : AppColors.app_text_color,
+            yesstringscolor: votetype == 'Yes'
+                ? AppColors.app_primary_color
+                : AppColors.border_color,
+            yesnumberscolor: votetype == 'Yes'
+                ? AppColors.app_primary_color
+                : AppColors.app_text_color,
+            maybestringscolor: votetype == 'Maybe'
+                ? AppColors.app_primary_color
+                : AppColors.border_color,
+            maybenumberscolor: votetype == 'Maybe'
+                ? AppColors.app_primary_color
+                : AppColors.app_text_color,
+            yescount: activeyescount,
+            nocount: activenocount,
+            maybecount: activemaybecount,
+          ),
         ],
       ),
     );

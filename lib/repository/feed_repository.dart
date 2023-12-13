@@ -15,6 +15,7 @@ class FeedRepository {
   Future<AllNewsResp> allNewsList(AllNewsEntity allNewsEntity) async {
     final response = await baseCilent.postCall(ApiConstants.allNewsEndPoint,
         payload: allNewsEntity.toJson());
+        print(allNewsEntity.toJson());
     return AllNewsResp.fromJson(response);
   }
 

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
+import '../../../../common/constants/route_constant.dart';
 import '../../../../common/extenstions/string_extenstions.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/image_constants.dart';
 import '../../../../common/constants/string_constants.dart';
 import '../../../../core/api_mixin.dart';
 import '../../../../view_model/all_feeds_viewmodel.dart';
+import '../../../../view_model/dash_board_viewmodel.dart';
 import '../../../widget/button.dart';
 import '../../../widget/polls_active_component.dart';
 import '../../../widget/polls_inactive_component.dart';
@@ -18,6 +20,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
+    final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     return Column(
       children: [
         ValueListenableBuilder(
@@ -87,24 +90,35 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                           itemBuilder: ((context, index) {
                             final obj =
                                 allFeedViewModel.pollsActiveList[index];
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 7),
-                              child: PollsAciveComponent(
-                                  notificationTitle: obj.title ?? '',
-                                  writerName:
-                                      obj.user?.displayName ?? '',
-                                  favoriteImage: ImageConstants.redheart,
-                                  like: '${obj.likeCount} ${StringConstants.likess.t(context)}',
-                                  timeImage: ImageConstants.clockpng,
-                                  gallery: obj.thumbNail ?? '',
-                                  bottomLiftRadius: Radius.circular(20),
-                                  bottomRightRadius: Radius.circular(20),
-                                  notification_update_time:
-                                      Jiffy.parse(obj.createdAt ?? '')
-                                          .fromNow(),
-                                  activeyescount: obj.yesVotesCount??0,
-                                  activemaybecount: obj.maybeVotesCount??0,
-                                  activenocount: obj.noVotesCount??0),
+                            return InkWell(
+                              onTap: () {
+                              dashBoardViewModel.isSearch = true;
+                              allFeedViewModel.SelectedIndex = index;
+                              dashBoardViewModel.searchData =
+                                  allFeedViewModel.pollsActiveList;
+                              Navigator.pushNamed(context,
+                                  RouteList.createActivePollFullScreen);
+                            },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 7),
+                                child: PollsAciveComponent(
+                                    notificationTitle: obj.title ?? '',
+                                    writerName:
+                                        obj.user?.displayName ?? '',
+                                    favoriteImage: ImageConstants.redheart,
+                                    like: '${obj.likeCount} ${StringConstants.likess.t(context)}',
+                                    timeImage: ImageConstants.clockpng,
+                                    gallery: obj.thumbNail ?? '',
+                                    bottomLiftRadius: Radius.circular(20),
+                                    bottomRightRadius: Radius.circular(20),
+                                    notification_update_time:
+                                        Jiffy.parse(obj.createdAt ?? '')
+                                            .fromNow(),
+                                            votetype: obj.voteType,
+                                    activeyescount: obj.yesVotesCount??0,
+                                    activemaybecount: obj.maybeVotesCount??0,
+                                    activenocount: obj.noVotesCount??0),
+                              ),
                             );
                           }),
                         ),
@@ -118,24 +132,34 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                           itemBuilder: ((context, index) {
                             final obj =
                                 allFeedViewModel.pollsInActiveList[index];
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 7),
-                              child: PollsInAciveComponent(
-                                  notificationTitle: obj.title ?? '',
-                                  writerName:
-                                       obj.user?.displayName ?? '',
-                                  favoriteImage: ImageConstants.redheart,
-                                  like: '${obj.likeCount} ${StringConstants.likess.t(context)}',
-                                  timeImage: ImageConstants.clockpng,
-                                  gallery: obj.thumbNail ?? '',
-                                  bottomLiftRadius: Radius.circular(20),
-                                  bottomRightRadius: Radius.circular(20),
-                                  notification_update_time:
-                                      Jiffy.parse(obj.createdAt ?? '')
-                                          .fromNow(),
-                                  inactiveyescount: obj.yesVotesCount??0,
-                                  inactivemaybecount: obj.maybeVotesCount??0,
-                                  inactivenocount:  obj.noVotesCount??0),
+                            return InkWell( 
+                              onTap: () {
+                              dashBoardViewModel.isSearch = true;
+                              allFeedViewModel.SelectedIndex = index;
+                              dashBoardViewModel.searchData =
+                                  allFeedViewModel.pollsInActiveList;
+                              Navigator.pushNamed(context,
+                                  RouteList.createInActivePollFullScreen);
+                            },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 7),
+                                child: PollsInAciveComponent(
+                                    notificationTitle: obj.title ?? '',
+                                    writerName:
+                                         obj.user?.displayName ?? '',
+                                    favoriteImage: ImageConstants.redheart,
+                                    like: '${obj.likeCount} ${StringConstants.likess.t(context)}',
+                                    timeImage: ImageConstants.clockpng,
+                                    gallery: obj.thumbNail ?? '',
+                                    bottomLiftRadius: Radius.circular(20),
+                                    bottomRightRadius: Radius.circular(20),
+                                    notification_update_time:
+                                        Jiffy.parse(obj.createdAt ?? '')
+                                            .fromNow(),
+                                    inactiveyescount: obj.yesVotesCount??0,
+                                    inactivemaybecount: obj.maybeVotesCount??0,
+                                    inactivenocount:  obj.noVotesCount??0),
+                              ),
                             );
                           }),
                         ),

@@ -31,66 +31,54 @@ class DashBoardViewModel extends ChangeNotifier {
   List<NewsResponse> searchData = [];
   NewsResponse? currentFeed;
   List<String> readTheNewsFeeds = [];
-   var scrollcontroller = ScrollController();
-  var isLoading = false;
+
+  var pageController = PageController();
   dynamic limitCount = 10;
   int pagenumber = 1;
   int totalPagecount = 0;
- 
- 
+
   DashBoardViewModel() {
-     addScrollListner();
-    getAllFeeds(pagenumber,limitCount);
-   
+    addScrollListner();
+    getAllFeeds(pagenumber, limitCount);
   }
-    addScrollListner() {
-    scrollcontroller.addListener(pagination);
+  addScrollListner() {
+    pageController.addListener(pagination);
   }
+
   pagination() {
-    if ((scrollcontroller.position.pixels ==
-        scrollcontroller.position.maxScrollExtent)) {
-      if (isLoading == false) {
-        pagenumber++;
-        getAllFeeds(pagenumber, limitCount);
-    
-      } else {
-        if (isLoading == false) {
-          pagenumber++;
-        getAllFeeds(pagenumber, limitCount);
-        }
-      }
+    if ((pageController.position.pixels ==
+        pageController.position.maxScrollExtent)) {
+      pagenumber++;
+      getAllFeeds(pagenumber, limitCount);
     }
   }
-  
 
-Future<void> getAllFeeds(int page,int limit) async {
+  Future<void> getAllFeeds(int page, int limit) async {
     readTheNewsFeeds.clear();
     final userId = await LocalStorage.getUserId();
-    if(page== totalPagecount){
-
-    }
+    if (page == totalPagecount) {
     CircularProgressIndicator();
-    isLoading= true;
-    final result = await feedRepository.allNewsList(
-        AllNewsEntity(page: page.toString(), size: limit.toString(), createdById: userId));
+    }
+    final result = await feedRepository.allNewsList(AllNewsEntity(
+        page: page.toString(), size: limit.toString(), createdById: userId));
     if (result.status == 200) {
-      totalPagecount=result.count??0;
-      if(pagenumber!= 1){
-        newsData.addAll(result.response??[]);
-      }else{
-      newsData = result.response ?? [];
+      totalPagecount = result.count ?? 0;
+      if (pagenumber != 1) {
+        newsData.addAll(result.response ?? []);
+      } else {
+        newsData = result.response ?? [];
       }
-      isLoading=false;
     }
     notifyListeners();
   }
+
   void toggleBottomNavigationBar() {
     isBottomNavigationBarVisible = !isBottomNavigationBarVisible;
     notifyListeners();
   }
 
   screensBackAction({int? index}) {
-    screenIndex =index ?? 2;
+    screenIndex = index ?? 2;
     isSearch = false;
     notifyListeners();
   }
@@ -125,13 +113,14 @@ Future<void> getAllFeeds(int page,int limit) async {
             .getAllPreferencesdata();
         break;
       case 2:
-        getAllFeeds(pagenumber,limitCount);
+        getAllFeeds(pagenumber, limitCount);
         Provider.of<NotificationViewModel>(context, listen: false)
             .getNotificationCount();
         break;
       case 3:
         Provider.of<NotificationViewModel>(context, listen: false)
-            .response?.response= 0;
+            .response
+            ?.response = 0;
 
         Provider.of<NotificationViewModel>(context, listen: false)
             .getMyNotification();
@@ -172,8 +161,6 @@ Future<void> getAllFeeds(int page,int limit) async {
         votetype == 'No' ? post.noVotesCount! + 1 : post.noVotesCount;
     notifyListeners();
   }
-
-  
 
   Future<void> newsLike(String? postId) async {
     updateTheNewsFeedLike(true, postId, isSearch ? searchData : newsData);

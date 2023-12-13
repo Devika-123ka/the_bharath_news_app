@@ -14,7 +14,8 @@ class ShowFullDetailsPolls extends StatelessWidget {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
     final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return WillPopScope(
-      onWillPop:() => _dashBoardViewModel.searchScreenDefaultBackAction(context),
+      onWillPop: () =>
+          _dashBoardViewModel.searchScreenDefaultBackAction(context),
       child: SafeArea(
         child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
