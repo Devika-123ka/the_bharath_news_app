@@ -71,7 +71,7 @@ class PollsContentFullScreen extends StatelessWidget with BaseContextHelpers {
                                               ),
                                             ),
                                             Text(
-                                              'No Image',
+                                              StringConstants.noImage.t(context),
                                               style: TextStyles.body2(
                                                   fontSize: 20,
                                                   fontWeight: FontWeight.w500,

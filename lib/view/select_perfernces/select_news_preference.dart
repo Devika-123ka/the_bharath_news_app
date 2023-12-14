@@ -53,6 +53,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                   onTap: () {
                     Navigator.pushNamed(
                         context, RouteList.selectStatePreference);
+                    addingPreferenceViewModel.getPreferenceData;
                   }),
               addVertical(10),
               titleHeading(
@@ -92,6 +93,7 @@ class SelectNewsPreference extends StatelessWidget with BaseContextHelpers {
                   hinttext: StringConstants.selectCategory.t(context),
                   onTap: () {
                     Navigator.pushNamed(context, RouteList.selectCategory);
+                    addingPreferenceViewModel.getAllPreferencesdata();
                   }),
               Spacer(),
               Center(

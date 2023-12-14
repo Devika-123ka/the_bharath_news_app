@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../../common/extenstions/string_extenstions.dart';
 import '../../../../../common/constants/app_colors.dart';
 import '../../../../../common/constants/image_constants.dart';
@@ -73,7 +72,7 @@ class CreateInActiveFeedFullScreen extends StatelessWidget
                                               ),
                                             ),
                                             Text(
-                                              'No Image',
+                                              StringConstants.noImage.t(context),
                                               style: TextStyles.body2(
                                                   fontSize: 20,
                                                   fontWeight: FontWeight.w500,

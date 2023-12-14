@@ -73,7 +73,7 @@ class FollowedFullContentScreen extends StatelessWidget
                                               ),
                                             ),
                                             Text(
-                                              'No Image',
+                                              StringConstants.noImage.t(context),
                                               style: TextStyles.body2(
                                                   fontSize: 20,
                                                   fontWeight: FontWeight.w500,
@@ -250,7 +250,7 @@ class FollowedFullContentScreen extends StatelessWidget
                               )
                             : FeedLikeShareComponent(
                                 time:
-                                    '${Jiffy.parse(e.newsPost?.createdAt ?? '').H} hrs ago',
+                                    '${Jiffy.parse(e.newsPost?.createdAt ?? '').H} ${StringConstants.hrsAgo.t(context)}',
                                 shareUrl: '',
                                 likeCount: e.newsPost?.likeCount ?? 0,
                                 postId: e.newsPost?.id ?? "",

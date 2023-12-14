@@ -34,13 +34,15 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<String>? preferedStateValueNotifier = [];
   List<String>? preferedDistValueNotifier = [];
   List<String>? preferedCategoryValueNotifier = [];
+  List<String>?preferedstate=[];
 
   String? selectedState;
   DateTime createdtime = DateTime.now();
   bool isChangePreference = false;
   List<AddStatesResponse> statesData = [];
   List<String> districtData = [];
-
+  List<String> states = [];
+  List<String> category = [];
   List<CategoryResponse> categoryData = [];
   GetAddPreferenceResponse? getPreferenceData;
   TextEditingController createFeedTitle = TextEditingController();
@@ -73,6 +75,11 @@ class CreateFeedViewModel extends ChangeNotifier {
   void toggleselected() {
     isselected = !isselected;
     notifyListeners();
+  }
+  void statenavigation(BuildContext context){
+   statevalueNotifier!.clear();
+  Navigator.pushNamed(context, RouteList.stateSelection);
+  notifyListeners();
   }
 
   void toggledistrictselected() {
@@ -178,6 +185,7 @@ class CreateFeedViewModel extends ChangeNotifier {
       print(result.response);
       statesData = result.response ?? [];
       statesData.sort((a, b) => a.state!.compareTo(b.state!));
+      states = result.response!.map((e) => e.state.toString()).toList();
     }
     notifyListeners();
   }
@@ -216,6 +224,8 @@ class CreateFeedViewModel extends ChangeNotifier {
       print(result.message);
       categoryData = result.response ?? [];
       categoryData.sort((a, b) => a.categoryName!.compareTo(b.categoryName!));
+      category =
+          result.response!.map((e) => e.categoryName.toString()).toList();
     }
     notifyListeners();
   }
@@ -276,6 +286,9 @@ class CreateFeedViewModel extends ChangeNotifier {
       contentTypeNotifier.value = null;
       youtubeurl.text = "";
       feedImageList.clear();
+      isnewsstateselected=false;
+      isnewsdistrictselected=false;
+      isnewscategoryselected=false;
     }
     notifyListeners();
   }
@@ -304,6 +317,7 @@ class CreateFeedViewModel extends ChangeNotifier {
       districtPerferenceValues.text = result.response?.districts ?? '';
       statePerferenceValues.text = result.response?.state ?? "";
       categoryPerferenceValues.text = result.response?.category ?? "";
+      //preferedstate=(result.response?.state??[]) as List<String>?;
     }
     notifyListeners();
   }
@@ -361,6 +375,38 @@ class CreateFeedViewModel extends ChangeNotifier {
     final data = filteredData + newsDistrictData;
     Set<String> uniqueFilteredData = data.toSet();
     newsDistrictData = uniqueFilteredData.toList();
+    notifyListeners();
+  }
+
+  void filterstatesPreferenceData(String value) {
+    List<String> filteredstateData = [];
+    if (value.isEmpty) {
+      filteredstateData.addAll(states);
+    } else {
+      filteredstateData = states
+          .where(
+              (element) => element.toLowerCase().contains(value.toLowerCase()))
+          .toList();
+    }
+    final data = filteredstateData + states;
+    Set<String> uniqueFilteredDataa = data.toSet();
+    states = uniqueFilteredDataa.toList();
+    notifyListeners();
+  }
+
+  void filtercategoryPreferenceData(String value) {
+    List<String> filteredcategoryData = [];
+    if (value.isEmpty) {
+      filteredcategoryData.addAll(category);
+    } else {
+      filteredcategoryData = category
+          .where((element) =>
+              element.toLowerCase().contains(value.toLowerCase()))
+          .toList();
+    }
+    final data = filteredcategoryData + category;
+    Set<String> uniqueFilteredDataa = data.toSet();
+    category = uniqueFilteredDataa.toList();
     notifyListeners();
   }
 

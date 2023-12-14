@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'view/user_instruction_intro_screens/swipe_up_screen.dart';
 import 'view/dash_board/add_feed/all_feed/create_feed_poll_full_content/create_active_feed_full_screen.dart';
 import 'view/dash_board/add_feed/all_feed/create_feed_poll_full_content/create_active_poll_full_screen.dart';
 import 'view/dash_board/add_feed/all_feed/create_feed_poll_full_content/inactive_feed_full_screen.dart';
@@ -85,8 +86,8 @@ class Routes {
       RouteList.postUserPollFullDetailsScreen: (context) =>
           ShowFullDetailsPolls(),
       RouteList.pollsConectFullScreen: (context) => PollsContentFullScreen(),
-      RouteList.followedConectFullScreen: (context) =>
-          FollowedFullContentScreen(),
+      RouteList.followedConectFullScreen: (context) => FollowedFullContentScreen(),
+      RouteList.swipeUpScreen: (context) => SwipeUpScreen(),
       RouteList.createActiveFeedFullScreen: (context) =>
           CreateActiveFeedFullScreen(),
       RouteList.createInActiveFeedFullScreen: (context) =>
