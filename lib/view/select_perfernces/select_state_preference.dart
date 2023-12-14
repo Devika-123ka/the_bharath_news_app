@@ -59,7 +59,7 @@ class _SelectStatePreferenceState extends State<SelectStatePreference> {
             ),
             SizedBox(height: 15,),
             ListTile(
-                    title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
+                    title: Text(StringConstants.selectAll.t(context),style: TextStyles.body4(color: AppColors.border_color)),
                     trailing:addingPreferenceViewModel.isselected
                     //&&addingPreferenceViewModel.states.toString()==addingPreferenceViewModel.preferedStateValueNotifier.toString()
                         ? Icon(

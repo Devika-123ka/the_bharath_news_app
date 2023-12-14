@@ -233,7 +233,11 @@ class StringConstants {
  static const String joinasJournalist ='joinasJournalist';
  static const String aadhaarVerified ='aadhaarVerified';
  static const String noSearchResult='noSearchResult';
-  static const String Nofeedorpolls='Nofeedorpolls';
-  static const String notInterested = 'notInterested';
-  static const String readMore = 'readMore';
+ static const String Nofeedorpolls='Nofeedorpolls';
+ static const String notInterested = 'notInterested';
+ static const String readMore = 'readMore';
+ static const String noImage = 'noImage';
+ static const String hrsAgo = 'hrsAgo';
+ static const String selectAll= 'selectAll';
+ static const String nOVOTES = 'nOVOTES';
 }

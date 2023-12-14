@@ -57,7 +57,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                               ),
                             ),
                             Text(
-                              'No Image',
+                             StringConstants.noImage.t(context),
                               style: TextStyles.body2(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w500,
@@ -218,7 +218,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
                     ),
                   )
                 : FeedLikeShareComponent(
-                    time: '${Jiffy.parse(newsData.createdAt ?? '').H} hrs ago',
+                    time: '${Jiffy.parse(newsData.createdAt ?? '').H} ${StringConstants.hrsAgo.t(context)}',
                     shareUrl: newsData.shareUrl ?? '',
                     likeCount: newsData.likeCount ?? 0,
                     postId: newsData.id ?? "",

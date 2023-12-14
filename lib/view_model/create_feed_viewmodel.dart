@@ -286,6 +286,9 @@ class CreateFeedViewModel extends ChangeNotifier {
       contentTypeNotifier.value = null;
       youtubeurl.text = "";
       feedImageList.clear();
+      isnewsstateselected=false;
+      isnewsdistrictselected=false;
+      isnewscategoryselected=false;
     }
     notifyListeners();
   }

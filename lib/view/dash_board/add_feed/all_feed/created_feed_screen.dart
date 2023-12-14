@@ -111,7 +111,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                                   bottomLiftRadius: Radius.circular(20),
                                   bottomRightRadius: Radius.circular(20),
                                   notification_update_time:
-                                      '${Jiffy.parse(obj.createdAt ?? '').H} hrs ago'),
+                                      '${Jiffy.parse(obj.createdAt ?? '').H} ${StringConstants.hrsAgo.t(context)}'),
                             ),
                           );
                         }),

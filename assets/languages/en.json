@@ -234,7 +234,11 @@
   "noSearchResult":"No search result",
   "Nofeedorpolls":"No feed or polls",
   "notInterested":"Not interested",
-  "readMore":"Read more"
+  "readMore":"Read more",
+  "noImage":"No Image",
+  "hrsAgo":"hrs ago",
+  "selectAll":"Select All",
+  "nOVOTES":"NO VOTES"
   
    
 }

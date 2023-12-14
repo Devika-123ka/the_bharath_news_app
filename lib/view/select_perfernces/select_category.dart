@@ -58,7 +58,7 @@ class _SelectCategoryState extends State<SelectCategory> {
             ),
             SizedBox(height: 15,),
              ListTile(
-                    title: Text('Select All',style: TextStyles.body4(color: AppColors.border_color)),
+                    title: Text(StringConstants.selectAll.t(context),style: TextStyles.body4(color: AppColors.border_color)),
                     trailing:addingpreferenceviewmodel.iscategoryselected
                     //&&addingpreferenceviewmodel.category.length==addingpreferenceviewmodel.preferedCategoryValueNotifier!.length
                         ? Icon(

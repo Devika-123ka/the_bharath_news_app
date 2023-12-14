@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../../common/extenstions/string_extenstions.dart';
 import '../../../../../core/api_mixin.dart';
 import '../../../../../common/constants/app_colors.dart';
@@ -61,7 +60,7 @@ class InactivePollsFullScreen extends StatelessWidget with BaseContextHelpers {
                                               ),
                                             ),
                                             Text(
-                                              'No Image',
+                                              StringConstants.noImage.t(context),
                                               style: TextStyles.body2(
                                                   fontSize: 20,
                                                   fontWeight: FontWeight.w500,
