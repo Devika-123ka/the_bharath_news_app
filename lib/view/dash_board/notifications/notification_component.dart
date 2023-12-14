@@ -167,7 +167,7 @@ class NotificationComponent extends StatelessWidget with BaseContextHelpers {
                               ? StringConstants.Yes.t(context)
                               :  ismaybevote!=0 
                                   ? StringConstants.Maybe.t(context)
-                                  :isnovote!=0 ? StringConstants.No.t(context):"NO VOTES",
+                                  :isnovote!=0 ? StringConstants.No.t(context):StringConstants.nOVOTES.t(context),
                               notification_update_time: notification_update_time,
                               ),                  
                         addVertical(10)

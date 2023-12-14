@@ -17,7 +17,7 @@ void showSnackBarMessage(BuildContext context, String message) {
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
     dismissDirection: DismissDirection.up,
     margin: EdgeInsets.only(
-        bottom: MediaQuery.of(context).size.height - 140, left: 10, right: 10),
+        bottom: MediaQuery.of(context).size.height - 180, left: 10, right: 10),
     backgroundColor: AppColors.app_primary_color,
     content: Center(
         child: Text(message, style: TextStyles.body2(color: AppColors.white))),

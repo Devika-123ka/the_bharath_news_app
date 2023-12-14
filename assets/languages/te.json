@@ -242,7 +242,11 @@
       "noSearchResult":"ఎటువంటి ఫలితాలు లభించలేదు",
       "Nofeedorpolls":"వార్తలు లేదా పోల్స్ లేవు",
       "notInterested":"ఆసక్తి లేదు",
-      "readMore":"ఇంకా చదవండి"
+      "readMore":"ఇంకా చదవండి",
+      "noImage":"చిత్రం లేదు",
+      "hrsAgo":"గంటల క్రితం",
+      "selectAll":"అన్ని ఎంచుకోండి",
+      "nOVOTES":"ఓట్లు లేవు"
     }
     
 

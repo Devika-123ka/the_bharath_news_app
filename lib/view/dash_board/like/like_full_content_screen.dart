@@ -67,7 +67,7 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
                                               ),
                                             ),
                                             Text(
-                                              'No Image',
+                                              StringConstants.noImage.t(context),
                                               style: TextStyles.body2(
                                                   fontSize: 20,
                                                   fontWeight: FontWeight.w500,
@@ -236,7 +236,7 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
                               )
                             : FeedLikeShareComponent(
                                 time:
-                                    '${Jiffy.parse(e.newsPost?.createdAt ?? '').H} hrs ago',
+                                    '${Jiffy.parse(e.newsPost?.createdAt ?? '').H} ${StringConstants.hrsAgo.t(context)}',
                                 shareUrl: e.newsPost?.shareUrl ?? '',
                                 likeCount: e.newsPost?.likeCount ?? 0,
                                 postId: e.postId ?? "",

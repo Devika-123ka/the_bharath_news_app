@@ -50,6 +50,7 @@ class RouteList {
       '/postUserPollFullDetailsScreen';
   static const String pollsConectFullScreen = '/pollsConectFullScreen';
   static const String followedConectFullScreen = '/followedConectFullScreen';
+   static const String swipeUpScreen = '/swipeUpScreen';
   static const String createActiveFeedFullScreen = '/createActiveFeedFullScreen';
   static const String createInActiveFeedFullScreen = '/createInActiveFeedFullScreen';
   static const String createActivePollFullScreen = '/createActivePollFullScreen';
