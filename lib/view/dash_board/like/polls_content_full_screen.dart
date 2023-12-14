@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:provider/provider.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/app_colors.dart';
@@ -12,8 +13,8 @@ import '../../../view_model/dash_board_viewmodel.dart';
 import '../../../view_model/likes_view_model.dart';
 import '../../../view_model/report_view_model.dart';
 import '../../widget/header_component.dart';
-import '../../widget/user_vote_component.dart';
 import '../../widget/youtube_video_component.dart';
+import '../bottom_navigation_bar/feed_like_share_component.dart';
 
 class PollsContentFullScreen extends StatelessWidget with BaseContextHelpers {
   const PollsContentFullScreen({super.key});
@@ -206,12 +207,15 @@ class PollsContentFullScreen extends StatelessWidget with BaseContextHelpers {
                                   ],
                                 ),
                               )
-                            : UserVoteComponent(
-                                postId: e.newsPost?.id,
-                                voteType: e.voteType ?? '',
-                                yesCount: e.newsPost?.yesVotesCount ?? 0,
-                                maybeCount: e.newsPost?.maybeVotesCount ?? 0,
-                                noCount: e.newsPost?.noVotesCount ?? 0,
+                            : FeedLikeShareComponent(
+                                time:
+                                    '${Jiffy.parse(e.newsPost?.createdAt ?? '').H} hrs ago',
+                                shareUrl: '',
+                                likeCount: e.newsPost?.likeCount ?? 0,
+                                postId: e.newsPost?.id ?? "",
+                                imageurl: e.newsPost?.thumbNail ?? '',
+                                title: e.newsPost?.title ?? '',
+                                contentType: e.newsPost?.contentType ?? '',
                               ),
                         addVertical(10),
                       ],
