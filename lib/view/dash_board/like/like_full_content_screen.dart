@@ -24,14 +24,16 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
   Widget build(BuildContext context) {
     final likesViewModel = Provider.of<LikesViewModel>(context);
     final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-   
+
     return WillPopScope(
-      onWillPop: () => dashBoardViewModel.searchScreenDefaultBackAction(context),
+      onWillPop: () =>
+          dashBoardViewModel.searchScreenDefaultBackAction(context),
       child: SafeArea(
         child: Scaffold(
           backgroundColor: AppColors.app_bgcolor,
           body: PageView(
-            controller: PageController(initialPage: likesViewModel.SelectedIndex),
+            controller:
+                PageController(initialPage: likesViewModel.SelectedIndex),
             scrollDirection: Axis.vertical,
             children: likesViewModel.likeList
                 .map((e) => Column(
@@ -48,9 +50,10 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
                                       fit: BoxFit.fitHeight,
                                       imageUrl: e.newsPost?.thumbNail ?? '',
                                       placeholder: (context, url) => Center(
-                                          child: const CupertinoActivityIndicator(
-                                              color:
-                                                  AppColors.app_primary_color)),
+                                          child:
+                                              const CupertinoActivityIndicator(
+                                                  color: AppColors
+                                                      .app_primary_color)),
                                       errorWidget: (context, url, error) =>
                                           Padding(
                                         padding: const EdgeInsets.all(8.0),
@@ -59,8 +62,10 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
                                               MainAxisAlignment.center,
                                           children: [
                                             Padding(
-                                              padding: const EdgeInsets.symmetric(
-                                                  horizontal: 60, vertical: 30),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 60,
+                                                      vertical: 30),
                                               child: new Image.asset(
                                                 ImageConstants.logo,
                                                 fit: BoxFit.fitWidth,
@@ -151,19 +156,26 @@ class LikeFullContentScreen extends StatelessWidget with BaseContextHelpers {
                                       splashColor: Colors.transparent,
                                       highlightColor: Colors.transparent,
                                       enableFeedback: false,
-                                      onTap: () {
-                                        e.isLike ?? false
-                                            ? dashBoardViewModel
-                                                .newsUnLike(e.postId)
-                                            : dashBoardViewModel
-                                                .newsLike(e.postId);
-                                      },
+                                      onTap: e.isLike ?? false
+                                          ? () {
+                                              likesViewModel
+                                                  .updateTheLikedListLikes(
+                                                      false, e.postId);
+                                              likesViewModel
+                                                  .newsUnLike(e.postId);
+                                            }
+                                          : () {
+                                              likesViewModel
+                                                  .updateTheLikedListLikes(
+                                                      true, e.postId);
+                                              likesViewModel.newsLike(e.postId);
+                                            },
                                       child: Center(
                                           child: e.isLike ?? false
                                               ? SvgPicture.asset(
                                                   ImageConstants.colorbglike)
-                                              : SvgPicture.asset(
-                                                  ImageConstants.backgroundlike)),
+                                              : SvgPicture.asset(ImageConstants
+                                                  .backgroundlike)),
                                     )))
                           ],
                         ),
