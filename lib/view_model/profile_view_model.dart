@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:the_bharat_news_app/utils/app_localization.dart';
 import 'package:the_bharat_news_app/view/select_languages/select_languages.dart';
 import 'dash_board_viewmodel.dart';
 import '../common/constants/route_constant.dart';
@@ -44,8 +45,10 @@ class ProfileViewModel extends ChangeNotifier {
     final selectedLag = await LocalStorageClass.getLanguage();
     if (selectedLag == "en") {
       selectLanguageNotifier.value = 0;
+      AppLocalizations.delegate.load(Locale('en'));
     } else {
-            selectLanguageNotifier.value = 2;
+      selectLanguageNotifier.value = 1;
+      AppLocalizations.delegate.load(Locale('te'));
     }
     await LocalStorageClass.setLanguage(selectedLag);
   }

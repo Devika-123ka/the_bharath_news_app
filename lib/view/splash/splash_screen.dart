@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view_model/profile_view_model.dart';
 import '../../data/local_storage.dart';
 import '../../common/constants/route_constant.dart';
 import '../../view_model/notification_viewmodel.dart';
@@ -23,6 +24,9 @@ class _SplashScreenState extends State<SplashScreen>
     Future.delayed(Duration(seconds: 1), () async {
       Provider.of<NotificationViewModel>(context, listen: false)
           .getNotificationCount();
+      Provider.of<ProfileViewModel>(context, listen: false)
+          .getSelectedLanguage();
+
       await LocalStorageClass.getAuthenticate() == true
           ? Navigator.pushNamedAndRemoveUntil(
               context, RouteList.homeScreen, (route) => false)
