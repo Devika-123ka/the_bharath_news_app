@@ -25,7 +25,7 @@ class GetProfileResp {
 }
 
 class Response {
-  String? id;
+   String? id;
   String? kycStatus;
   String? address;
   String? gender;
@@ -38,6 +38,13 @@ class Response {
   String? email;
   String? adharNo;
   String? coverImage;
+  Null? adharFullName;
+  Null? adharDateOfBirth;
+  bool? adharVerified;
+  String? createdAt;
+  Null? password;
+  Null? adharGender;
+  String? firstName;
 
   Response(
       {this.id,
@@ -52,10 +59,17 @@ class Response {
       this.phoneNumber,
       this.email,
       this.adharNo,
-      this.coverImage});
+      this.coverImage,
+      this.adharFullName,
+      this.adharDateOfBirth,
+      this.adharVerified,
+      this.createdAt,
+      this.password,
+      this.adharGender,
+      this.firstName});
 
   Response.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+     id = json['id'];
     kycStatus = json['KycStatus'];
     address = json['address'];
     gender = json['gender'];
@@ -68,6 +82,13 @@ class Response {
     email = json['email'];
     adharNo = json['adharNo'];
     coverImage = json['coverImage'];
+    adharFullName = json['adharFullName'];
+    adharDateOfBirth = json['adharDateOfBirth'];
+    adharVerified = json['adharVerified'];
+    createdAt = json['createdAt'];
+    password = json['password'];
+    adharGender = json['adharGender'];
+    firstName = json['firstName'];
   }
 
   Map<String, dynamic> toJson() {
@@ -85,6 +106,13 @@ class Response {
     data['email'] = this.email;
     data['adharNo'] = this.adharNo;
     data['coverImage'] = this.coverImage;
+    data['adharFullName'] = this.adharFullName;
+    data['adharDateOfBirth'] = this.adharDateOfBirth;
+    data['adharVerified'] = this.adharVerified;
+    data['createdAt'] = this.createdAt;
+    data['password'] = this.password;
+    data['adharGender'] = this.adharGender;
+    data['firstName'] = this.firstName;
     return data;
   }
 }

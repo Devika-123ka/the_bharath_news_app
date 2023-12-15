@@ -1,6 +1,6 @@
 class ProfileEntity {
   String? id;
-  String? displayName;
+  String? firstName;
   String? gender;
   String? dateOfBirth;
   String? email;
@@ -9,7 +9,7 @@ class ProfileEntity {
 
   ProfileEntity(
       {this.id,
-      this.displayName,
+      this.firstName,
       this.gender,
       this.dateOfBirth,
       this.email,
@@ -18,7 +18,7 @@ class ProfileEntity {
 
   ProfileEntity.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    displayName = json['displayName'];
+    firstName = json['firstName'];
     gender = json['gender'];
     dateOfBirth = json['dateOfBirth'];
     email = json['email'];
@@ -29,7 +29,7 @@ class ProfileEntity {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
-    data['displayName'] = this.displayName;
+    data['firstName'] = this.firstName;
     data['gender'] = this.gender;
     data['dateOfBirth'] = this.dateOfBirth;
     data['email'] = this.email;
