@@ -25,22 +25,20 @@ void showSnackBarMessage(BuildContext context, String message) {
   ));
 }
 
-
 Future<void> sucessAlertPopUp(BuildContext context,
     {required title,
     required subtitle,
-   required bool isBackAction,
+    required bool isBackAction,
     String? richtext1,
     String? richText2,
     Function? backNavigtion}) {
   return showDialog(
-    barrierDismissible: false,
+      barrierDismissible: false,
       context: context,
       builder: (_) {
         Future.delayed(Duration(seconds: 2), () async {
           Navigator.pop(context);
-          isBackAction ? 
-          backNavigtion!() : null;
+          isBackAction ? backNavigtion!() : null;
         });
         return AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
@@ -50,7 +48,10 @@ Future<void> sucessAlertPopUp(BuildContext context,
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15,),
+                  padding: const EdgeInsets.only(
+                    top: 28,
+                    bottom: 15,
+                  ),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),
@@ -67,7 +68,6 @@ Future<void> sucessAlertPopUp(BuildContext context,
                       ),
                       Text(
                         subtitle,
-                       
                         style: TextStyles.body3(
                             color: AppColors.sub_title_color.withOpacity(0.8)),
                         textAlign: TextAlign.center,
@@ -110,11 +110,11 @@ Future<void> deleteSucessAlertPopUp(
       //barrierDismissible: false,
       builder: (_) {
         Future.delayed(Duration(seconds: 2), () async {
-          await LocalStorage.setAuthenticate(false);
-         Navigator.pushNamedAndRemoveUntil(
-            context, RouteList.loginScreen, (route) => false);
+          await LocalStorageClass.setAuthenticate(false);
+          Navigator.pushNamedAndRemoveUntil(
+              context, RouteList.loginScreen, (route) => false);
         });
-        return  AlertDialog(
+        return AlertDialog(
             actionsPadding: EdgeInsets.symmetric(horizontal: 3),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
@@ -122,7 +122,8 @@ Future<void> deleteSucessAlertPopUp(
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 28, bottom: 15,left: 12,right: 12),
+                  padding: const EdgeInsets.only(
+                      top: 28, bottom: 15, left: 12, right: 12),
                   child: Column(
                     children: [
                       SvgPicture.asset(ImageConstants.sucessimg),

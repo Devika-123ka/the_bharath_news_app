@@ -56,9 +56,9 @@ class DashBoardViewModel extends ChangeNotifier {
 
   Future<void> getAllFeeds(int page, int limit) async {
     readTheNewsFeeds.clear();
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     if (page == totalPagecount) {
-    CircularProgressIndicator();
+      CircularProgressIndicator();
     }
     final result = await feedRepository.allNewsList(AllNewsEntity(
         page: page.toString(), size: limit.toString(), createdById: userId));
@@ -166,7 +166,7 @@ class DashBoardViewModel extends ChangeNotifier {
 
   Future<void> newsLike(String? postId) async {
     updateTheNewsFeedLike(true, postId, isSearch ? searchData : newsData);
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await feedRepository
         .addLike(LikeEntity(postId: postId, createdById: userId));
     if (result.status == 200) {}
@@ -175,7 +175,7 @@ class DashBoardViewModel extends ChangeNotifier {
 
   Future<void> newsUnLike(String? postId) async {
     updateTheNewsFeedLike(false, postId, isSearch ? searchData : newsData);
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await feedRepository
         .deleteLike(LikeEntity(postId: postId, createdById: userId));
     if (result.status == 200) {}
@@ -183,7 +183,7 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   Future<void> addVotes(String? voteType, String? postId, context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await feedRepository.addvote(AddVoteEntity(
       createdById: userId,
       postId: postId,
@@ -200,7 +200,7 @@ class DashBoardViewModel extends ChangeNotifier {
   Future<void> readTheNews(String? postId) async {
     final isRead =
         readTheNewsFeeds.where((element) => element == postId).toList().isEmpty;
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     if (isRead) {
       readTheNewsFeeds.add(postId ?? '');
       await feedRepository
@@ -212,7 +212,7 @@ class DashBoardViewModel extends ChangeNotifier {
   }
 
   Future<void> searchNewsList(BuildContext context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     Loaders.circularShowLoader(context);
     final result = await feedRepository.searchNews(NewsSearchEntity(
         page: "1",

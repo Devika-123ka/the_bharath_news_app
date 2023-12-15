@@ -12,28 +12,38 @@ Future<void> logoutWidget(BuildContext context) {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text(StringConstants.areYourSureYouWantToLogout.t(context),style:TextStyles.body1() ,textAlign: TextAlign.center,),
+          title: Text(
+            StringConstants.areYourSureYouWantToLogout.t(context),
+            style: TextStyles.body1(),
+            textAlign: TextAlign.center,
+          ),
           actions: [
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-               TextButton(
-                onPressed: () async {
-                  await LocalStorage.setAuthenticate(false);
-                  final userId = await LocalStorage.getUserId();
-                  FirebaseMessaging.instance.unsubscribeFromTopic(userId ?? '');
-                  Navigator.pushNamedAndRemoveUntil(
-                      context, RouteList.loginScreen, (route) => false);
-                },
-                child: Text(StringConstants.oK.t(context),style: TextStyles.body2(color: AppColors.blue),)),
-            TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: Text(StringConstants.cancel.t(context),style: TextStyles.body2(color: AppColors.blue),))
+                TextButton(
+                    onPressed: () async {
+                      await LocalStorageClass.setAuthenticate(false);
+                      final userId = await LocalStorageClass.getUserId();
+                      FirebaseMessaging.instance
+                          .unsubscribeFromTopic(userId ?? '');
+                      Navigator.pushNamedAndRemoveUntil(
+                          context, RouteList.loginScreen, (route) => false);
+                    },
+                    child: Text(
+                      StringConstants.oK.t(context),
+                      style: TextStyles.body2(color: AppColors.blue),
+                    )),
+                TextButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    child: Text(
+                      StringConstants.cancel.t(context),
+                      style: TextStyles.body2(color: AppColors.blue),
+                    ))
               ],
             )
-           
           ],
         );
       });

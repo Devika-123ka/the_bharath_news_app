@@ -34,7 +34,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<String>? preferedStateValueNotifier = [];
   List<String>? preferedDistValueNotifier = [];
   List<String>? preferedCategoryValueNotifier = [];
-  List<String>?preferedstate=[];
+  List<String>? preferedstate = [];
 
   String? selectedState;
   DateTime createdtime = DateTime.now();
@@ -76,10 +76,11 @@ class CreateFeedViewModel extends ChangeNotifier {
     isselected = !isselected;
     notifyListeners();
   }
-  void statenavigation(BuildContext context){
-   statevalueNotifier!.clear();
-  Navigator.pushNamed(context, RouteList.stateSelection);
-  notifyListeners();
+
+  void statenavigation(BuildContext context) {
+    statevalueNotifier!.clear();
+    Navigator.pushNamed(context, RouteList.stateSelection);
+    notifyListeners();
   }
 
   void toggledistrictselected() {
@@ -256,7 +257,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   Future<void> addNews(BuildContext context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await createFeedRepository.addFeed(AddFeedEntity(
         title: createFeedTitle.text,
         content: createFeedSubTitle.text,
@@ -286,15 +287,15 @@ class CreateFeedViewModel extends ChangeNotifier {
       contentTypeNotifier.value = null;
       youtubeurl.text = "";
       feedImageList.clear();
-      isnewsstateselected=false;
-      isnewsdistrictselected=false;
-      isnewscategoryselected=false;
+      isnewsstateselected = false;
+      isnewsdistrictselected = false;
+      isnewscategoryselected = false;
     }
     notifyListeners();
   }
 
   Future<void> addPreferences(BuildContext context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await createFeedRepository.addPreference(AddPreferenceEntity(
       category: categoryPerferenceValues.text,
       districts: districtPerferenceValues.text,
@@ -309,7 +310,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   Future<void> getAllPreferencesdata() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await createFeedRepository
         .getAddPreference(GetAddPreferenceEntity(userId: userId));
     if (result.status == 200) {
@@ -400,8 +401,8 @@ class CreateFeedViewModel extends ChangeNotifier {
       filteredcategoryData.addAll(category);
     } else {
       filteredcategoryData = category
-          .where((element) =>
-              element.toLowerCase().contains(value.toLowerCase()))
+          .where(
+              (element) => element.toLowerCase().contains(value.toLowerCase()))
           .toList();
     }
     final data = filteredcategoryData + category;
@@ -411,7 +412,7 @@ class CreateFeedViewModel extends ChangeNotifier {
   }
 
   Future<void> newsFeddShared(BuildContext context, String? postId) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await createFeedRepository
         .feedShared(FeedShareEntity(postId: postId, createdById: userId));
     if (result.status == 200) {

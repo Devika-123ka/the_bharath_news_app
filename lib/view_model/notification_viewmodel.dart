@@ -16,7 +16,7 @@ class NotificationViewModel extends ChangeNotifier {
     getNotificationCount();
   }
   Future<void> getMyNotification() async {
-    final usersId = await LocalStorage.getUserId();
+    final usersId = await LocalStorageClass.getUserId();
     final result = await notificationRepository.GetMyNotificationList(
       NotificationEntity(userId: usersId),
     );
@@ -27,7 +27,7 @@ class NotificationViewModel extends ChangeNotifier {
   }
 
   Future<void> getNotificationCount() async {
-    final usersId = await LocalStorage.getUserId();
+    final usersId = await LocalStorageClass.getUserId();
     final result = await notificationRepository.GetMyNotificationCount(
         NotificationCountEntity(userId: usersId));
     if (result.status == 200) {

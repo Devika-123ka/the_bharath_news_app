@@ -21,8 +21,9 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: 1), () async {
-      Provider.of<NotificationViewModel>(context, listen: false).getNotificationCount();
-      await LocalStorage.getAuthenticate() == true
+      Provider.of<NotificationViewModel>(context, listen: false)
+          .getNotificationCount();
+      await LocalStorageClass.getAuthenticate() == true
           ? Navigator.pushNamedAndRemoveUntil(
               context, RouteList.homeScreen, (route) => false)
           : Navigator.of(context).push(

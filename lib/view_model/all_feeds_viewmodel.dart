@@ -34,7 +34,7 @@ class AllFeedsViewModel extends ChangeNotifier {
   }
 
   Future<void> getCreateNewsActive() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
@@ -52,7 +52,7 @@ class AllFeedsViewModel extends ChangeNotifier {
   }
 
   Future<void> getCreateNewsInActive() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
@@ -70,7 +70,7 @@ class AllFeedsViewModel extends ChangeNotifier {
   }
 
   Future<void> getCreatePollsActive() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
@@ -82,13 +82,13 @@ class AllFeedsViewModel extends ChangeNotifier {
       ),
     );
     if (result.status == 200) {
-      pollsActiveList = result.response ?? []; 
+      pollsActiveList = result.response ?? [];
     }
     notifyListeners();
   }
 
   Future<void> getCreatePollsInActive() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result =
         await allFeedNewsAndPollRepository.getMyPostsActiveAndInActive(
       ActiveEntity(
@@ -106,7 +106,7 @@ class AllFeedsViewModel extends ChangeNotifier {
   }
 
   Future<void> getPostUserFeeds(BuildContext context, String postId) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await allFeedNewsAndPollRepository.getOtherPosts(
       GetPostUserPolls(
           page: "1",
@@ -123,7 +123,7 @@ class AllFeedsViewModel extends ChangeNotifier {
   }
 
   Future<void> getPostUserPolls(BuildContext context, String postId) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await allFeedNewsAndPollRepository.getOtherPosts(
       GetPostUserPolls(
           page: "1",

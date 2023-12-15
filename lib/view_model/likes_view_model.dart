@@ -51,9 +51,9 @@ class LikesViewModel extends ChangeNotifier {
         : post.newsPost!.likeCount! - 1;
     notifyListeners();
   }
-  
+
   Future<void> newsLike(String? postId) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await feedRepository
         .addLike(LikeEntity(postId: postId, createdById: userId));
     if (result.status == 200) {
@@ -63,7 +63,7 @@ class LikesViewModel extends ChangeNotifier {
   }
 
   Future<void> newsUnLike(String? postId) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await feedRepository
         .deleteLike(LikeEntity(postId: postId, createdById: userId));
     if (result.status == 200) {
@@ -73,7 +73,7 @@ class LikesViewModel extends ChangeNotifier {
   }
 
   Future<void> getMyLikesList() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result = await likeRepository.GetMyLikesList(
       GetLikesEntity(
         createdById: userId,
@@ -86,7 +86,7 @@ class LikesViewModel extends ChangeNotifier {
   }
 
   Future<void> getMyPolls() async {
-    final usersId = await LocalStorage.getUserId();
+    final usersId = await LocalStorageClass.getUserId();
     final result = await likeRepository.GetMyPollsList(
       PollsEntity(
           createdById: usersId, feedType: 'Poll', page: "1", size: "100"),
@@ -98,7 +98,7 @@ class LikesViewModel extends ChangeNotifier {
   }
 
   Future<void> getMyFollowers() async {
-    final usersId = await LocalStorage.getUserId();
+    final usersId = await LocalStorageClass.getUserId();
     final result = await likeRepository.GetMyFollowedList(
       FollowedEntity(userId: usersId, page: "1", size: "100"),
     );

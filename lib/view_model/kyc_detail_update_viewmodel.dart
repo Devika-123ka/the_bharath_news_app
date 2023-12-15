@@ -41,7 +41,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   }
 
   Future<void> addallKycDetails(BuildContext context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result =
         await createFeedRepository.addKycDetails(KycUserDetailsEntity(
       address: isnotintrested == true ? addressController.text : '',
@@ -78,7 +78,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   }
 
   Future<void> getProfileDetails() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
     if (result.status == 200) {
@@ -97,7 +97,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   }
 
   Future<void> kycRoleTypeUpdate(BuildContext context) async {
-    final id = await LocalStorage.getId();
+    final id = await LocalStorageClass.getId();
 
     final result = await createFeedRepository
         .addRoleTypeDetails(KycRoleTypeEntity(id: id, roleType: 'Reporter'));
