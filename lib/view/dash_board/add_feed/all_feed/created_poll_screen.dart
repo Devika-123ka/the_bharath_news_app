@@ -93,6 +93,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                             return InkWell(
                               onTap: () {
                               dashBoardViewModel.isSearch = true;
+                              dashBoardViewModel.isPostUserProfile = true;
                               allFeedViewModel.SelectedIndex = index;
                               dashBoardViewModel.searchData =
                                   allFeedViewModel.pollsActiveList;
@@ -135,6 +136,7 @@ class CreatedPoll extends StatelessWidget with BaseContextHelpers {
                             return InkWell( 
                               onTap: () {
                               dashBoardViewModel.isSearch = true;
+                              dashBoardViewModel.isPostUserProfile = true;
                               allFeedViewModel.SelectedIndex = index;
                               dashBoardViewModel.searchData =
                                   allFeedViewModel.pollsInActiveList;

@@ -90,6 +90,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           return InkWell(
                             onTap: () {
                               dashBoardViewModel.isSearch = true;
+                              dashBoardViewModel.isPostUserProfile = true;
                               allFeedViewModel.SelectedIndex = index;
                               dashBoardViewModel.searchData =
                                   allFeedViewModel.feedNewsActiveList;
@@ -129,6 +130,7 @@ class CreatedFeed extends StatelessWidget with BaseContextHelpers {
                           return InkWell(
                             onTap: () {
                               dashBoardViewModel.isSearch = true;
+                              dashBoardViewModel.isPostUserProfile = true;
                               allFeedViewModel.SelectedIndex = index;
                               Navigator.pushNamed(context,
                                   RouteList.createInActiveFeedFullScreen);

@@ -25,6 +25,7 @@ class PostUserFeeds extends StatelessWidget {
               return InkWell(
                 onTap: () {
                   _dashBoardViewModel.isSearch = true;
+                  _dashBoardViewModel.isPostUserProfile = true;
                   _dashBoardViewModel.selectedIndex = index;
                   _dashBoardViewModel.searchData =
                       allFeedViewModel.postUserFeedsList;

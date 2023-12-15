@@ -23,6 +23,7 @@ class DashBoardViewModel extends ChangeNotifier {
   bool isBottomNavigationBarVisible = true;
   bool isVoteNow = false;
   bool isSearch = false;
+  bool isPostUserProfile = false;
   int screenIndex = 2;
   int selectedIndex = 0;
   int get fetchCurrentScreenIndex => screenIndex;
@@ -85,6 +86,7 @@ class DashBoardViewModel extends ChangeNotifier {
 
   searchScreenDefaultBackAction(BuildContext context) {
     Navigator.pop(context);
+    isPostUserProfile = false;
     isSearch = false;
     searchData.clear();
     searchController.clear();
