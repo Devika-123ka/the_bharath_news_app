@@ -85,7 +85,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                         : Share.share(
                             '',
                             subject: title);
-                   viewmodel.newsFeddShared(context,postId);
+                  await viewmodel.newsFeddShared(context,postId);
                   },
                   child: rowWidget(ImageConstants.share,
                       StringConstants.share.t(context), context)),
