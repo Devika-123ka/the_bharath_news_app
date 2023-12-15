@@ -57,7 +57,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
               InkWell(
                   onTap: () async {
                     final dynamiclinkparms = DynamicLinkParameters(
-                        link: Uri.parse("https://thebharat.com"),
+                        link: Uri.parse("https://thebharatapp.com"),
                         uriPrefix: "https://thebharat/",
                         androidParameters: AndroidParameters(
                             packageName: "com.thebharat.app",
@@ -81,7 +81,7 @@ class FeedLikeShareComponent extends StatelessWidget with BaseContextHelpers {
                               mimeType: 'image/png',
                             ),
                           ],
-                            text: '$title/n  https://thebharat.page.link/rniX')
+                            text: '$title/n  https://thebharatapp.page.link/GMQ7')
                         : Share.share(
                             '',
                             subject: title);

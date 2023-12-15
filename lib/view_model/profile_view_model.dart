@@ -86,7 +86,7 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularShowLoader(context);
     final result = await profileRepository.profile(ProfileEntity(
       id: userId,
-      displayName: nameController.text,
+      firstName: nameController.text,
       gender: genderNotifier.value,
       dateOfBirth: dateOfBirthController.text,
       email: emailController.text,
@@ -116,7 +116,7 @@ class ProfileViewModel extends ChangeNotifier {
 
     if (result.status == 200) {
       emailController.text = result.response?.email ?? "";
-     nameController.text = result.response?.displayName ?? "";
+     nameController.text = result.response?.firstName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
       result.response?.gender == ''

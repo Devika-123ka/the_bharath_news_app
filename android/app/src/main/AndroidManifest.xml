@@ -37,7 +37,7 @@
     <category android:name="android.intent.category.DEFAULT"/>
     <category android:name="android.intent.category.BROWSABLE"/>
     <data
-        android:host="https://thebharat.page.link"
+        android:host="https://thebharatapp.page.link"
         android:scheme="https"/>
    </intent-filter>
         </activity>
