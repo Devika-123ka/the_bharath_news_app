@@ -74,8 +74,6 @@ class VoteComponent extends StatelessWidget with BaseContextHelpers {
                       onTap: onTap ??
                           () {
                             _dashBoardViewModel.voteNowUpdate(true);
-                            Provider.of<DashBoardViewModel>(context,
-                                listen: false);
                             print(
                                 'vote value  ${_dashBoardViewModel.isVoteNow}');
                           },

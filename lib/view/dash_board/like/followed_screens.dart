@@ -41,7 +41,7 @@ class FollowedScreens extends StatelessWidget with BaseContextHelpers {
                           dashBoardViewModel.isSearch = true;
                           followedViewModel.SelectedIndex = index;
                           Navigator.pushNamed(
-                              context, RouteList.likeFullDetailsScreen);
+                              context, RouteList.followedConectFullScreen);
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 7),
