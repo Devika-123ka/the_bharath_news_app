@@ -64,15 +64,9 @@ class AuthViewModel with ChangeNotifier {
       showSnackBarMessage(context, result.message ?? "");
       await LocalStorageClass.setPhoneNo(result.response?.phoneNumber ?? '');
       await LocalStorageClass.setUserId(result.response?.id ?? '');
+      await LocalStorageClass.setToken(result.response?.token ?? '');
       FirebaseMessaging.instance.subscribeToTopic(result.response?.id ?? '');
-      await LocalStorageClass.setUserName(
-          '${result.response?.displayName ?? ''}');
       await LocalStorageClass.setAuthenticate(true);
-      await LocalStorageClass.setEmail(result.response?.email ?? '');
-      await LocalStorageClass.setKycStatus(result.response?.kycStatus ?? '');
-      await LocalStorageClass.setGender(result.response?.gender ?? '');
-      await LocalStorageClass.setDataBirth(result.response?.dateOfBirth ?? '');
-      await LocalStorageClass.setId(result.response?.id ?? "");
       Provider.of<DashBoardViewModel>(context, listen: false).screenIndex = 2;
       Provider.of<DashBoardViewModel>(context, listen: false)
           .getAllFeeds(1, 10);

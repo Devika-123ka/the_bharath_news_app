@@ -97,7 +97,7 @@ class KycDetailsUpdate extends ChangeNotifier {
   }
 
   Future<void> kycRoleTypeUpdate(BuildContext context) async {
-    final id = await LocalStorageClass.getId();
+    final id = await LocalStorageClass.getUserId();
 
     final result = await createFeedRepository
         .addRoleTypeDetails(KycRoleTypeEntity(id: id, roleType: 'Reporter'));
