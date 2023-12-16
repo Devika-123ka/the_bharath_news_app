@@ -113,7 +113,6 @@ class ProfileViewModel extends ChangeNotifier {
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
       getProfileDetails();
-
       sucessAlertPopUp(context,
           title: StringConstants.profileUpdatedSuccessfully.t(context),
           subtitle: StringConstants.youCanEditAnytimeIfYouNeed.t(context),
