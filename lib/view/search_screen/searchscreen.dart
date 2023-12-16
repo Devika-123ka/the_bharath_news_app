@@ -26,15 +26,16 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
         appBar: AppBarWidget(
           title: StringConstants.searchNEWS.t(context),
           onTap: () {
+            _dashBoardViewModel.navigatorSearchToUserProfile = false;
             _dashBoardViewModel.searchScreenDefaultBackAction(context);
           },
         ),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            children: [
-              addVertical(20),
-              InputTextField(
+        body: Column(
+          children: [
+            addVertical(20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: InputTextField(
                 isfilled: true,
                 controller: _dashBoardViewModel.searchController,
                 fillcolor: AppColors.white,
@@ -61,50 +62,50 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
                   _dashBoardViewModel.searchNewsList(context);
                 },
               ),
-              addVertical(20),
-              _dashBoardViewModel.isSearch
-                  ? _dashBoardViewModel.searchData.isEmpty
-                      ? Center(
-                          child: Text(StringConstants.noSearchResult),
-                        )
-                      : Expanded(
-                          child: ListView.builder(
-                          itemCount: _dashBoardViewModel.searchData.length,
-                          itemBuilder: (context, index) {
-                            final obj = _dashBoardViewModel.searchData[index];
-                            return obj.feedType == 'Ads'
-                                ? SizedBox()
-                                : InkWell(
-                                    onTap: () {
-                                      _dashBoardViewModel.selectedIndex = index;
-                                      Navigator.pushNamed(
-                                          context, RouteList.searchListScreen);
-                                    },
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 7),
-                                      child: NotificationCard(
-                                          notificationTitle: obj.title ?? "",
-                                          writerName:
-                                              obj.user?.displayName ?? "",
-                                          favoriteImage: ImageConstants.like,
-                                          likes:
-                                              '${obj.likeCount} ${StringConstants.likess.t(context)}',
-                                          gallery: obj.thumbNail ?? "",
-                                          placeHolder: '',
-                                          bottomLiftRadius: Radius.circular(20),
-                                          bottomRightRadius:
-                                              Radius.circular(20),
-                                          notification_update_time:
-                                              Jiffy.parse(obj.updatedAt ?? '')
-                                                  .fromNow()),
-                                    ),
-                                  );
-                          },
-                        ))
-                  : SizedBox()
-            ],
-          ),
+            ),
+            addVertical(20),
+            _dashBoardViewModel.isSearch
+                ? _dashBoardViewModel.searchData.isEmpty
+                    ? Center(
+                        child: Text(StringConstants.noSearchResult),
+                      )
+                    : Expanded(
+                        child: ListView.builder(
+                        itemCount: _dashBoardViewModel.searchData.length,
+                        itemBuilder: (context, index) {
+                          final obj = _dashBoardViewModel.searchData[index];
+                          return obj.feedType == 'Ads'
+                              ? SizedBox()
+                              : InkWell(
+                                  onTap: () {
+                                    _dashBoardViewModel.navigatorSearchToUserProfile = true;
+                                    _dashBoardViewModel.selectedIndex = index;
+                                    Navigator.pushNamed(
+                                        context, RouteList.searchListScreen);
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 7),
+                                    child: NotificationCard(
+                                        notificationTitle: obj.title ?? "",
+                                        writerName:
+                                            obj.user?.displayName ?? "",
+                                        favoriteImage: ImageConstants.like,
+                                        likes:
+                                            '${obj.likeCount} ${StringConstants.likess.t(context)}',
+                                        gallery: obj.thumbNail ?? "",
+                                        placeHolder: '',
+                                        bottomLiftRadius: Radius.circular(20),
+                                        bottomRightRadius:
+                                            Radius.circular(20),
+                                        notification_update_time:
+                                            '${Jiffy.parse(obj.createdAt ?? '').H} hrs ago'),
+                                  ),
+                                );
+                        },
+                      ))
+                : SizedBox()
+          ],
         ),
       ),
     );
