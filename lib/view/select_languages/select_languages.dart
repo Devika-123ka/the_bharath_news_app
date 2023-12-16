@@ -1,9 +1,8 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/data/local_storage.dart';
+import '../../data/local_storage.dart';
 import '../../utils/app_localization.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';

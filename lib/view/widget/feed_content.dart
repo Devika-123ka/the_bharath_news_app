@@ -27,268 +27,291 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
   @override
   Widget build(BuildContext context) {
     final dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Stack(
+      clipBehavior: Clip.none,
       children: [
-        Stack(
-          clipBehavior: Clip.none,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: double.infinity,
-              height: getSize(context).height * 0.32,
-              child: newsData.contentType == "Image"
-                  ? CachedNetworkImage(
-                      fit: BoxFit.fitHeight,
-                      imageUrl: newsData.thumbNail ?? '',
-                      placeholder: (context, url) => Center(
-                          child: const CupertinoActivityIndicator(
-                              color: AppColors.app_primary_color)),
-                      errorWidget: (context, url, error) => Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 60, vertical: 30),
-                              child: new Image.asset(
-                                ImageConstants.logo,
-                                fit: BoxFit.fitWidth,
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: double.infinity,
+                  height: getSize(context).height * 0.32,
+                  child: newsData.contentType == "Image"
+                      ? CachedNetworkImage(
+                          fit: BoxFit.fitHeight,
+                          imageUrl: newsData.thumbNail ?? '',
+                          placeholder: (context, url) => Center(
+                              child: const CupertinoActivityIndicator(
+                                  color: AppColors.app_primary_color)),
+                          errorWidget: (context, url, error) => Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 60, vertical: 30),
+                                  child: new Image.asset(
+                                    ImageConstants.logo,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                ),
+                                Text(
+                                  StringConstants.noImage.t(context),
+                                  style: TextStyles.body2(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.white),
+                                )
+                              ],
+                            ),
+                          ),
+                        )
+                      : youtubeFeedVideos(videoURL: newsData.youTubeUrl ?? ''),
+                  decoration: BoxDecoration(
+                    color: Colors.grey,
+                  ),
+                ),
+                dashBoardViewModel.isBottomNavigationBarVisible
+                    ? dashBoardViewModel.isSearch
+                        ? Positioned(
+                            left: 16,
+                            top: 10,
+                            child: InkWell(
+                              onTap: () => Navigator.pop(context),
+                              child: CircleAvatar(
+                                radius: 22,
+                                backgroundColor: AppColors.white,
+                                child: Icon(
+                                  Icons.arrow_back,
+                                  color: AppColors.app_text_color,
+                                ),
                               ),
                             ),
-                            Text(
-                             StringConstants.noImage.t(context),
-                              style: TextStyles.body2(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.white),
-                            )
-                          ],
+                          )
+                        : SizedBox()
+                    : Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        child: HeaderComponent(
+                          prfPic: newsData.user?.profileImage ?? '',
+                          displayName: newsData.user?.displayName ?? '',
+                          postId: newsData.user?.id ?? '',
                         ),
                       ),
-                    )
-                  : youtubeFeedVideos(videoURL: newsData.youTubeUrl ?? ''),
-              decoration: BoxDecoration(
-                color: Colors.grey,
-              ),
+              ],
             ),
-            dashBoardViewModel.isBottomNavigationBarVisible
-                ? dashBoardViewModel.isSearch
-                    ? Positioned(
-                        left: 16,
-                        top: 10,
-                        child: InkWell(
-                          onTap: () => Navigator.pop(context),
-                          child: CircleAvatar(
-                            radius: 22,
-                            backgroundColor: AppColors.white,
-                            child: Icon(
-                              Icons.arrow_back,
-                              color: AppColors.app_text_color,
-                            ),
-                          ),
-                        ),
-                      )
-                    : SizedBox()
-                : Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 0,
-                    child: HeaderComponent(
-                      prfPic: newsData.user?.profileImage ?? '',
-                      displayName: newsData.user?.displayName ?? '',
-                      postId: newsData.user?.id ?? '',
-                    ),
+            Stack(
+              alignment: AlignmentDirectional.centerStart,
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: double.infinity,
+                  height: getSize(context).height * 0.06,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 10),
+                    child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Image.asset(
+                          ImageConstants.logo,
+                          height: getSize(context).height * 0.25,
+                          width: getSize(context).width * 0.25,
+                        )),
                   ),
-          ],
-        ),
-        Stack(
-          alignment: AlignmentDirectional.centerStart,
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              width: double.infinity,
-              height: getSize(context).height * 0.06,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 10),
-                child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Image.asset(
-                      ImageConstants.logo,
-                      height: getSize(context).height * 0.25,
-                      width: getSize(context).width * 0.25,
-                    )),
-              ),
-              color: AppColors.app_primary_color,
-            ),
-            newsData.feedType == 'Feed'
-                ? Positioned(
-                    top: -24,
-                    right: 22,
-                    child: Container(
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.app_bgcolor,
-                            boxShadow: [
-                              BoxShadow(
-                                blurRadius: 2,
-                              )
-                            ]),
-                        child: InkWell(
-                          splashColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          enableFeedback: false,
-                          onTap: () {
-                            newsData.isLike ?? false
-                                ? dashBoardViewModel.newsUnLike(newsData.id)
-                                : dashBoardViewModel.newsLike(newsData.id);
-                          },
-                          child: Center(
-                              child: newsData.isLike ?? false
-                                  ? SvgPicture.asset(ImageConstants.colorbglike)
-                                  : SvgPicture.asset(
-                                      ImageConstants.backgroundlike)),
-                        )))
-                : SizedBox(),
-          ],
-        ),
-        addVertical(10),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            newsData.title ?? '',
-            maxLines: 3,
-            style: TextStyles.body2(
-                fontWeight: FontWeight.w600, color: AppColors.black),
-          ),
-        ),
-        addVertical(10),
-        InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          enableFeedback: false,
-          onTap: () {
-            dashBoardViewModel.toggleBottomNavigationBar();
-            dashBoardViewModel.voteNowUpdate(false);
-            Provider.of<ReportViewModel>(context, listen: false).postId =
-                newsData.id;
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              newsData.content ?? '',
-              maxLines: 8,
-              style: TextStyles.body2(
-                  fontSize: 16,
-                  color: AppColors.black.withOpacity(0.7),
-                  fontWeight: FontWeight.w400),
-            ),
-          ),
-        ),
-        Spacer(),
-        newsData.feedType == "Feed"
-            ? dashBoardViewModel.isBottomNavigationBarVisible
-                ? Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Color.fromRGBO(0, 0, 0, 0.16),
-                            borderRadius: BorderRadius.circular(50),
-                          ),
-                          child: Center(
-                              child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 9, vertical: 1.5),
-                            child: Text(
-                              StringConstants.postBy.t(context),
-                              style: TextStyles.caption2(
-                                  color: AppColors.border_color),
-                              textAlign: TextAlign.center,
-                            ),
-                          )),
-                        ),
-                        addHorizontal(10),
-                        Text(
-                          newsData.user?.displayName ?? '',
-                          style: TextStyles.caption2(
-                              color: AppColors.border_color),
-                        )
-                      ],
-                    ),
-                  )
-                : FeedLikeShareComponent(
-                    time: '${Jiffy.parse(newsData.createdAt ?? '').H} ${StringConstants.hrsAgo.t(context)}',
-                    shareUrl: newsData.shareUrl ?? '',
-                    likeCount: newsData.likeCount ?? 0,
-                    postId: newsData.id ?? "",
-                    imageurl: newsData.thumbNail ?? '',
-                    title: newsData.title ?? '',
-                    contentType: newsData.contentType ?? '',
-                  )
-            : newsData.feedType == "Poll"
-                ? dashBoardViewModel.isBottomNavigationBarVisible
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Row(
-                          children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                color: Color.fromRGBO(0, 0, 0, 0.16),
-                                borderRadius: BorderRadius.circular(50),
-                              ),
+                  color: AppColors.app_primary_color,
+                ),
+                newsData.feedType == 'Feed'
+                    ? Positioned(
+                        top: -24,
+                        right: 22,
+                        child: Container(
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.app_bgcolor,
+                                boxShadow: [
+                                  BoxShadow(
+                                    blurRadius: 2,
+                                  )
+                                ]),
+                            child: InkWell(
+                              splashColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              enableFeedback: false,
+                              onTap: () {
+                                newsData.isLike ?? false
+                                    ? dashBoardViewModel.newsUnLike(newsData.id)
+                                    : dashBoardViewModel.newsLike(newsData.id);
+                              },
                               child: Center(
-                                  child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 9, vertical: 1.5),
-                                child: Text(
-                                  StringConstants.pollBy.t(context),
-                                  style: TextStyles.caption2(
-                                      color: AppColors.border_color),
-                                  textAlign: TextAlign.center,
-                                ),
-                              )),
+                                  child: newsData.isLike ?? false
+                                      ? SvgPicture.asset(
+                                          ImageConstants.colorbglike)
+                                      : SvgPicture.asset(
+                                          ImageConstants.backgroundlike)),
+                            )))
+                    : SizedBox(),
+              ],
+            ),
+            addVertical(10),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                newsData.title ?? '',
+                maxLines: 3,
+                style: TextStyles.body2(
+                    fontWeight: FontWeight.w600, color: AppColors.black),
+              ),
+            ),
+            addVertical(10),
+            InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              enableFeedback: false,
+              onTap: () {
+                dashBoardViewModel.toggleBottomNavigationBar();
+                dashBoardViewModel.voteNowUpdate(false);
+                Provider.of<ReportViewModel>(context, listen: false).postId =
+                    newsData.id;
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Text(
+                  newsData.content ?? '',
+                  maxLines: 10,
+                  style: TextStyles.body2(
+                      fontSize: 16,
+                      color: AppColors.black.withOpacity(0.7),
+                      fontWeight: FontWeight.w400),
+                ),
+              ),
+            ),
+            Spacer(),
+          ],
+        ),
+        Positioned(
+          left: 1,
+          right: 1,
+          bottom: 10,
+          child: newsData.feedType == "Feed"
+              ? dashBoardViewModel.isBottomNavigationBarVisible
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Color.fromRGBO(0, 0, 0, 0.16),
+                              borderRadius: BorderRadius.circular(50),
                             ),
-                            addHorizontal(10),
-                            Text(
-                              newsData.user?.displayName ?? '',
-                              style: TextStyles.caption2(
-                                  color: AppColors.border_color),
-                            )
-                          ],
-                        ),
-                      )
-                    : newsData.voteType == null
-                        ? dashBoardViewModel.isVoteNow
-                            ? UserVoteComponent(
-                                postId: newsData.id,
-                                voteType: newsData.voteType ?? '',
-                                yesCount: newsData.yesVotesCount ?? 0,
-                                maybeCount: newsData.maybeVotesCount ?? 0,
-                                noCount: newsData.noVotesCount ?? 0,
-                              )
-                            : VoteComponent()
-                        : dashBoardViewModel.isVoteNow
-                            ? UserVoteComponent(
-                                postId: newsData.id,
-                                voteType: newsData.voteType ?? '',
-                                yesCount: newsData.yesVotesCount ?? 0,
-                                maybeCount: newsData.maybeVotesCount ?? 0,
-                                noCount: newsData.noVotesCount ?? 0,
-                              )
-                            : FeedLikeShareComponent(
-                            time:
-                                '${Jiffy.parse(newsData.createdAt ?? '').H} hrs ago',
-                            shareUrl: newsData.shareUrl ?? '',
-                            likeCount: newsData.likeCount ?? 0,
-                            postId: newsData.id ?? "",
-                            imageurl: newsData.thumbNail ?? '',
-                            title: newsData.title ?? '',
-                            contentType: newsData.contentType ?? '',
+                            child: Center(
+                                child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 9, vertical: 1.5),
+                              child: Text(
+                                StringConstants.postBy.t(context),
+                                style: TextStyles.caption2(
+                                    color: AppColors.border_color),
+                                textAlign: TextAlign.center,
+                              ),
+                            )),
+                          ),
+                          addHorizontal(10),
+                          Text(
+                            newsData.user?.displayName ?? '',
+                            style: TextStyles.caption2(
+                                color: AppColors.border_color),
                           )
-                : SizedBox(),
-        addVertical(5),
+                        ],
+                      ),
+                    )
+                  : FeedLikeShareComponent(
+                      time:
+                          '${Jiffy.parse(newsData.createdAt ?? '').H} ${StringConstants.hrsAgo.t(context)}',
+                      shareUrl: newsData.shareUrl ?? '',
+                      likeCount: newsData.likeCount ?? 0,
+                      postId: newsData.id ?? "",
+                      imageurl: newsData.thumbNail ?? '',
+                      title: newsData.title ?? '',
+                      contentType: newsData.contentType ?? '',
+                    )
+              : newsData.feedType == "Poll"
+                  ? dashBoardViewModel.isBottomNavigationBarVisible
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Row(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: Color.fromRGBO(0, 0, 0, 0.16),
+                                  borderRadius: BorderRadius.circular(50),
+                                ),
+                                child: Center(
+                                    child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 9, vertical: 1.5),
+                                  child: Text(
+                                    StringConstants.pollBy.t(context),
+                                    style: TextStyles.caption2(
+                                        color: AppColors.border_color),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                )),
+                              ),
+                              addHorizontal(10),
+                              Text(
+                                newsData.user?.displayName ?? '',
+                                style: TextStyles.caption2(
+                                    color: AppColors.border_color),
+                              )
+                            ],
+                          ),
+                        )
+                      : newsData.voteType == null
+                          ? dashBoardViewModel.isVoteNow
+                              ? UserVoteComponent(
+                                  postId: newsData.id,
+                                  voteType: newsData.voteType ?? '',
+                                  yesCount: newsData.yesVotesCount ?? 0,
+                                  maybeCount: newsData.maybeVotesCount ?? 0,
+                                  noCount: newsData.noVotesCount ?? 0,
+                                )
+                              : VoteComponent()
+                          : dashBoardViewModel.isVoteNow
+                              ? UserVoteComponent(
+                                  postId: newsData.id,
+                                  voteType: newsData.voteType ?? '',
+                                  yesCount: newsData.yesVotesCount ?? 0,
+                                  maybeCount: newsData.maybeVotesCount ?? 0,
+                                  noCount: newsData.noVotesCount ?? 0,
+                                )
+                              : Column(
+                                  children: [
+                                    FeedLikeShareComponent(
+                                      time:
+                                          '${Jiffy.parse(newsData.createdAt ?? '').H} hrs ago',
+                                      shareUrl: newsData.shareUrl ?? '',
+                                      likeCount: newsData.likeCount ?? 0,
+                                      postId: newsData.id ?? "",
+                                      imageurl: newsData.thumbNail ?? '',
+                                      title: newsData.title ?? '',
+                                      contentType: newsData.contentType ?? '',
+                                    ),
+                                    addVertical(10),
+                                    UserVoteComponent(
+                                      postId: newsData.id,
+                                      voteType: newsData.voteType ?? '',
+                                      yesCount: newsData.yesVotesCount ?? 0,
+                                      maybeCount: newsData.maybeVotesCount ?? 0,
+                                      noCount: newsData.noVotesCount ?? 0,
+                                    )
+                                  ],
+                                )
+                  : SizedBox(),
+        )
       ],
     );
   }
