@@ -25,7 +25,7 @@ class GetProfileResp {
 }
 
 class Response {
-   String? id;
+  String? id;
   String? kycStatus;
   String? address;
   String? gender;
@@ -38,12 +38,12 @@ class Response {
   String? email;
   String? adharNo;
   String? coverImage;
-  Null? adharFullName;
-  Null? adharDateOfBirth;
+  dynamic adharFullName;
+  dynamic adharDateOfBirth;
   bool? adharVerified;
   String? createdAt;
-  Null? password;
-  Null? adharGender;
+  dynamic password;
+  dynamic adharGender;
   String? firstName;
 
   Response(
@@ -69,7 +69,7 @@ class Response {
       this.firstName});
 
   Response.fromJson(Map<String, dynamic> json) {
-     id = json['id'];
+    id = json['id'];
     kycStatus = json['KycStatus'];
     address = json['address'];
     gender = json['gender'];

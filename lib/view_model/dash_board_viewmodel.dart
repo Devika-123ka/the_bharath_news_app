@@ -26,6 +26,7 @@ class DashBoardViewModel extends ChangeNotifier {
   bool isPostUserProfile = false;
   int screenIndex = 2;
   int selectedIndex = 0;
+  bool navigatorSearchToUserProfile = false;
   int get fetchCurrentScreenIndex => screenIndex;
   TextEditingController searchController = TextEditingController();
   List<NewsResponse> newsData = [];
