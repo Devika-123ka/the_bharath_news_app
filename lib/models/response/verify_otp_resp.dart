@@ -44,6 +44,7 @@ class Response {
   String? createdAt;
   String? updatedAt;
   dynamic deletedAt;
+  String? token;
 
   Response(
       {this.id,
@@ -61,7 +62,8 @@ class Response {
       this.password,
       this.createdAt,
       this.updatedAt,
-      this.deletedAt});
+      this.deletedAt,
+      this.token});
 
   Response.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -80,6 +82,7 @@ class Response {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     deletedAt = json['deletedAt'];
+    token = json['token'];
   }
 
   Map<String, dynamic> toJson() {
@@ -100,6 +103,7 @@ class Response {
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['deletedAt'] = this.deletedAt;
+    data['token'] = this.token;
     return data;
   }
 }
