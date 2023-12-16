@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:the_bharat_news_app/utils/app_localization.dart';
+import 'package:the_bharat_news_app/view/select_languages/select_languages.dart';
 import 'dash_board_viewmodel.dart';
 import '../common/constants/route_constant.dart';
 import '../models/Entity/account_delete_entity.dart';
@@ -36,7 +38,21 @@ class ProfileViewModel extends ChangeNotifier {
   bool readonly = true;
   ProfileViewModel() {
     getProfileDetails();
+    getSelectedLanguage();
   }
+
+  getSelectedLanguage() async {
+    final selectedLag = await LocalStorageClass.getLanguage();
+    if (selectedLag == "en") {
+      selectLanguageNotifier.value = 0;
+      AppLocalizations.delegate.load(Locale('en'));
+    } else {
+      selectLanguageNotifier.value = 1;
+      AppLocalizations.delegate.load(Locale('te'));
+    }
+    await LocalStorageClass.setLanguage(selectedLag);
+  }
+
   void togglereadonly() {
     readonly = !readonly;
     notifyListeners();
@@ -82,7 +98,7 @@ class ProfileViewModel extends ChangeNotifier {
   }
 
   Future<void> profileUpdate(BuildContext context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     Loaders.circularShowLoader(context);
     final result = await profileRepository.profile(ProfileEntity(
       id: userId,
@@ -109,14 +125,14 @@ class ProfileViewModel extends ChangeNotifier {
   }
 
   Future<void> getProfileDetails() async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
 
     final result =
         await profileRepository.getProfile(GetProfileEntity(id: userId));
 
     if (result.status == 200) {
       emailController.text = result.response?.email ?? "";
-     nameController.text = result.response?.firstName ?? "";
+      nameController.text = result.response?.firstName ?? "";
       phonenoController.text = result.response?.phoneNumber ?? "";
       dateOfBirthController.text = result.response?.dateOfBirth ?? "";
       result.response?.gender == ''
@@ -160,13 +176,13 @@ class ProfileViewModel extends ChangeNotifier {
   }
 
   Future<void> accountDelete(BuildContext context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     Loaders.circularShowLoader(context);
     final result =
         await profileRepository.accountDelete(AccountDeleteEntity(id: userId));
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
- genderNotifier.value = null;
+      genderNotifier.value = null;
       Navigator.pushNamed(context, RouteList.accountDeletePopScreen);
     }
     notifyListeners();

@@ -1,7 +1,9 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/data/local_storage.dart';
 import '../../utils/app_localization.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/image_constants.dart';
@@ -13,11 +15,11 @@ import '../../core/api_mixin.dart';
 import '../../view_model/dash_board_viewmodel.dart';
 import '../../view_model/profile_view_model.dart';
 import '../widget/button.dart';
+  final ValueNotifier<int> selectLanguageNotifier = ValueNotifier<int>(0);
 
 class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
   SelectlanguagesScreen({super.key});
 
-  final ValueNotifier<int> selecteButtonNotifier = ValueNotifier<int>(0);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
       child: Scaffold(
         backgroundColor: AppColors.white,
         body: ValueListenableBuilder(
-            valueListenable: selecteButtonNotifier,
+            valueListenable: selectLanguageNotifier,
             builder: (context, value, child) {
               return Padding(
                 padding:
@@ -101,8 +103,9 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
                           onPressed: () async {
+                            await LocalStorageClass.setLanguage("en");
                             AppLocalizations.delegate.load(Locale('en'));
-                            selecteButtonNotifier.value = 0;
+                            selectLanguageNotifier.value = 0;
                           },
                         ),
                         addHorizontal(5),
@@ -116,8 +119,9 @@ class SelectlanguagesScreen extends StatelessWidget with BaseContextHelpers {
                               : AppColors.white,
                           borderRadius: BorderRadius.circular(10),
                           onPressed: () async {
+                            await LocalStorageClass.setLanguage("te");
                             AppLocalizations.delegate.load(Locale('te'));
-                            selecteButtonNotifier.value = 1;
+                            selectLanguageNotifier.value = 1;
                           },
                         ),
                       ],

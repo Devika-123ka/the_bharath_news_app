@@ -15,7 +15,7 @@ class ReportViewModel extends ChangeNotifier {
   final ValueNotifier<String> selectedReports = ValueNotifier<String>('');
   List<NewsResponse> response = [];
   Future<void> reportslist(BuildContext context) async {
-    final userId = await LocalStorage.getUserId();
+    final userId = await LocalStorageClass.getUserId();
     Loaders.circularShowLoader(context);
     final result = await Reportrepository.reportFeeds(ReportEntity(
         postId: postId,
@@ -26,17 +26,19 @@ class ReportViewModel extends ChangeNotifier {
     print(result);
     Loaders.circularHideLoader(context);
     if (result.status == 200) {
-      selectedReports.value= "";
+      selectedReports.value = "";
       showSnackBarMessage(context, result.message ?? "");
       Navigator.pop(context);
     } else {
-     showSnackBarMessage(context, result.message ?? "");
+      showSnackBarMessage(context, result.message ?? "");
     }
   }
-   Future<void> dontRecomendedNews(BuildContext context,String? postId) async {
-    final userId = await LocalStorage.getUserId();
+
+  Future<void> dontRecomendedNews(BuildContext context, String? postId) async {
+    final userId = await LocalStorageClass.getUserId();
     Loaders.circularShowLoader(context);
-    final result = await Reportrepository.dontRecommnded(DontRecomendedEntity(postId:postId,createdById: userId,reason: "" ));
+    final result = await Reportrepository.dontRecommnded(
+        DontRecomendedEntity(postId: postId, createdById: userId, reason: ""));
     print(result);
     Loaders.circularHideLoader(context);
     if (result.status == 409) {
@@ -44,7 +46,7 @@ class ReportViewModel extends ChangeNotifier {
       Navigator.pop(context);
     } else {
       showSnackBarMessage(context, result.message ?? "");
-       Navigator.pop(context);
+      Navigator.pop(context);
     }
   }
 }

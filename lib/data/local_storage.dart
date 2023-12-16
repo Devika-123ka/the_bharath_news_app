@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-class LocalStorage {
+class LocalStorageClass {
   static Future setUserId(String userid) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setString("userId", userid);
@@ -118,6 +118,6 @@ class LocalStorage {
 
   static Future<String?> getLanguage() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('selectedLanguage');
+    return prefs.getString('selectedLanguage') ?? "en";
   }
 }

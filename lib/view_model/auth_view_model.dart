@@ -62,18 +62,20 @@ class AuthViewModel with ChangeNotifier {
     if (result.status == 200) {
       phonenoController.clear();
       showSnackBarMessage(context, result.message ?? "");
-      await LocalStorage.setPhoneNo(result.response?.phoneNumber ?? '');
-      await LocalStorage.setUserId(result.response?.id ?? '');
+      await LocalStorageClass.setPhoneNo(result.response?.phoneNumber ?? '');
+      await LocalStorageClass.setUserId(result.response?.id ?? '');
       FirebaseMessaging.instance.subscribeToTopic(result.response?.id ?? '');
-      await LocalStorage.setUserName('${result.response?.displayName ?? ''}');
-      await LocalStorage.setAuthenticate(true);
-      await LocalStorage.setEmail(result.response?.email ?? '');
-      await LocalStorage.setKycStatus(result.response?.kycStatus ?? '');
-      await LocalStorage.setGender(result.response?.gender ?? '');
-      await LocalStorage.setDataBirth(result.response?.dateOfBirth ?? '');
-      await LocalStorage.setId(result.response?.id ?? "");
+      await LocalStorageClass.setUserName(
+          '${result.response?.displayName ?? ''}');
+      await LocalStorageClass.setAuthenticate(true);
+      await LocalStorageClass.setEmail(result.response?.email ?? '');
+      await LocalStorageClass.setKycStatus(result.response?.kycStatus ?? '');
+      await LocalStorageClass.setGender(result.response?.gender ?? '');
+      await LocalStorageClass.setDataBirth(result.response?.dateOfBirth ?? '');
+      await LocalStorageClass.setId(result.response?.id ?? "");
       Provider.of<DashBoardViewModel>(context, listen: false).screenIndex = 2;
-      Provider.of<DashBoardViewModel>(context, listen: false).getAllFeeds(1,10);
+      Provider.of<DashBoardViewModel>(context, listen: false)
+          .getAllFeeds(1, 10);
       Provider.of<LikesViewModel>(context, listen: false).getMyLikesList();
       Provider.of<ProfileViewModel>(context, listen: false).getProfileDetails();
     } else {
