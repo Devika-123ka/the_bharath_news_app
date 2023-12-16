@@ -14,7 +14,8 @@ import '../widget/text_field.dart';
 import '../../common/constants/text_styles.dart';
 
 class SearchScreen extends StatelessWidget with BaseContextHelpers {
-  const SearchScreen({super.key});
+  SearchScreen({super.key});
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     final _dashBoardViewModel = Provider.of<DashBoardViewModel>(context);
@@ -30,82 +31,95 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
             _dashBoardViewModel.searchScreenDefaultBackAction(context);
           },
         ),
-        body: Column(
-          children: [
-            addVertical(20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: InputTextField(
-                isfilled: true,
-                controller: _dashBoardViewModel.searchController,
-                fillcolor: AppColors.white,
-                textInputAction: TextInputAction.search,
-                hintText: StringConstants.search.t(context),
-                hintstyle: TextStyles.body2(
-                    color: AppColors.app_text_color.withOpacity(0.6)),
-                prefixIcon: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    addHorizontal(15),
-                    addVertical(4),
-                    Icon(Icons.search),
-                    VerticalDivider(
-                      thickness: 3,
-                      color: AppColors.app_text_color.withOpacity(0.5),
-                      endIndent: 6,
-                      indent: 6,
-                    ),
-                  ],
+        body: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              addVertical(20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: InputTextField(
+                  isfilled: true,
+                  validator: (val) {
+                    if (val!.isEmpty) {
+                      return 'Please enter data';
+                    }
+                    return null;
+                  },
+                  controller: _dashBoardViewModel.searchController,
+                  fillcolor: AppColors.white,
+                  textInputAction: TextInputAction.search,
+                  hintText: StringConstants.search.t(context),
+                  hintstyle: TextStyles.body2(
+                      color: AppColors.app_text_color.withOpacity(0.6)),
+                  prefixIcon: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      addHorizontal(15),
+                      addVertical(4),
+                      Icon(Icons.search),
+                      VerticalDivider(
+                        thickness: 3,
+                        color: AppColors.app_text_color.withOpacity(0.5),
+                        endIndent: 6,
+                        indent: 6,
+                      ),
+                    ],
+                  ),
+                  enableBorderColor: AppColors.border_color.withOpacity(0.5),
+                  onSubmitted: (val) {
+                    if (_formKey.currentState!.validate()) {
+                      _dashBoardViewModel.searchNewsList(context);
+                    }
+                  },
                 ),
-                enableBorderColor: AppColors.border_color.withOpacity(0.5),
-                onSubmitted: (val) {
-                  _dashBoardViewModel.searchNewsList(context);
-                },
               ),
-            ),
-            addVertical(20),
-            _dashBoardViewModel.isSearch
-                ? _dashBoardViewModel.searchData.isEmpty
-                    ? Center(
-                        child: Text(StringConstants.noSearchResult),
-                      )
-                    : Expanded(
-                        child: ListView.builder(
-                        itemCount: _dashBoardViewModel.searchData.length,
-                        itemBuilder: (context, index) {
-                          final obj = _dashBoardViewModel.searchData[index];
-                          return obj.feedType == 'Ads'
-                              ? SizedBox()
-                              : InkWell(
-                                  onTap: () {
-                                    _dashBoardViewModel.navigatorSearchToUserProfile = true;
-                                    _dashBoardViewModel.selectedIndex = index;
-                                    Navigator.pushNamed(
-                                        context, RouteList.searchListScreen);
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 7),
-                                    child: NotificationCard(
-                                        notificationTitle: obj.title ?? "",
-                                        writerName:
-                                            obj.user?.displayName ?? "",
-                                        favoriteImage: ImageConstants.like,
-                                        likes:
-                                            '${obj.likeCount} ${StringConstants.likess.t(context)}',
-                                        gallery: obj.thumbNail ?? "",
-                                        placeHolder: '',
-                                        bottomLiftRadius: Radius.circular(20),
-                                        bottomRightRadius:
-                                            Radius.circular(20),
-                                        notification_update_time:
-                                            '${Jiffy.parse(obj.createdAt ?? '').H} hrs ago'),
-                                  ),
-                                );
-                        },
-                      ))
-                : SizedBox()
-          ],
+              addVertical(20),
+              _dashBoardViewModel.isSearch
+                  ? _dashBoardViewModel.searchData.isEmpty
+                      ? Center(
+                          child: Text(StringConstants.noSearchResult),
+                        )
+                      : Expanded(
+                          child: ListView.builder(
+                          itemCount: _dashBoardViewModel.searchData.length,
+                          itemBuilder: (context, index) {
+                            final obj = _dashBoardViewModel.searchData[index];
+                            return obj.feedType == 'Ads'
+                                ? SizedBox()
+                                : InkWell(
+                                    onTap: () {
+                                      _dashBoardViewModel
+                                          .navigatorSearchToUserProfile = true;
+                                      _dashBoardViewModel.isSearch = true;
+                                      _dashBoardViewModel.selectedIndex = index;
+                                      Navigator.pushNamed(
+                                          context, RouteList.searchListScreen);
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 7),
+                                      child: NotificationCard(
+                                          notificationTitle: obj.title ?? "",
+                                          writerName:
+                                              obj.user?.displayName ?? "",
+                                          favoriteImage: ImageConstants.like,
+                                          likes:
+                                              '${obj.likeCount} ${StringConstants.likess.t(context)}',
+                                          gallery: obj.thumbNail ?? "",
+                                          placeHolder: '',
+                                          bottomLiftRadius: Radius.circular(20),
+                                          bottomRightRadius:
+                                              Radius.circular(20),
+                                          notification_update_time:
+                                              '${Jiffy.parse(obj.createdAt ?? '').H} hrs ago'),
+                                    ),
+                                  );
+                          },
+                        ))
+                  : SizedBox()
+            ],
+          ),
         ),
       ),
     );
