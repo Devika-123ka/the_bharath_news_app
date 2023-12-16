@@ -23,7 +23,9 @@ class PostUserProfileScreen extends StatelessWidget with BaseContextHelpers {
       appBar: AppBar(
         leading: IconButton(
             onPressed: () {
-              _dashBoardViewModel.searchScreenDefaultBackAction(context);
+              _dashBoardViewModel.navigatorSearchToUserProfile
+                  ? Navigator.pop(context)
+                  : _dashBoardViewModel.searchScreenDefaultBackAction(context);
             },
             icon: Icon(
               Icons.arrow_back,
