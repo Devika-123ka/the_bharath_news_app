@@ -42,7 +42,7 @@ class SearchScreen extends StatelessWidget with BaseContextHelpers {
                   isfilled: true,
                   validator: (val) {
                     if (val!.isEmpty) {
-                      return 'Please enter data';
+                      return StringConstants.pleaseEnterData.t(context);
                     }
                     return null;
                   },

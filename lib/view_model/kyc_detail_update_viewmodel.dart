@@ -57,7 +57,7 @@ class KycDetailsUpdate extends ChangeNotifier {
       message = result.message ?? "";
       isnotintrested == true
           ? sucessAlertPopUp(context,
-              title: StringConstants.kYCVerifiedSuccessfully.t(context),
+              title: StringConstants.kYCUpdatedSuccessfully.t(context),
               subtitle: StringConstants
                   .weWillVerifyYourAadhaarCardAndWeWillUpdateYouSoonToActiveYourJournalistProfile
                   .t(context),

@@ -240,4 +240,6 @@ class StringConstants {
  static const String hrsAgo = 'hrsAgo';
  static const String selectAll= 'selectAll';
  static const String nOVOTES = 'nOVOTES';
+ static const String pleaseEnterData="pleaseEnterData";
+ static const String kYCUpdatedSuccessfully='kYCUpdatedSuccessfully';
 }

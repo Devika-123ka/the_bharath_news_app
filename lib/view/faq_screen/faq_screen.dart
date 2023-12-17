@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../common/extenstions/string_extenstions.dart';
+import '../../common/constants/string_constants.dart';
 import '../../view_model/terms_viewmodel.dart';
 import '../widget/faq_component.dart';
 import '../../common/constants/app_colors.dart';
@@ -14,7 +16,7 @@ class FaqScreen extends StatelessWidget with BaseContextHelpers {
     final termsViewModel = Provider.of<TermsViewModel>(context);
     return Scaffold(
       backgroundColor: AppColors.app_bgcolor,
-      appBar: AppBarWidget(title: 'FAQs'),
+      appBar: AppBarWidget(title: StringConstants.fAQ.t(context)),
       body: Padding(
         padding: const EdgeInsets.only(top: 24),
         child: ListView.builder(
