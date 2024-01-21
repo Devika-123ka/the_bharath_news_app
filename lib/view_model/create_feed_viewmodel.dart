@@ -35,7 +35,10 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<String>? preferedDistValueNotifier = [];
   List<String>? preferedCategoryValueNotifier = [];
   List<String>? preferedstate = [];
-
+  int wordcount= 20 ;
+  int get wordCount => wordcount;
+  int subtitlewordcount=60;
+  int get subtitlewordCount => subtitlewordcount;
   String? selectedState;
   DateTime createdtime = DateTime.now();
   bool isChangePreference = false;
@@ -71,6 +74,17 @@ class CreateFeedViewModel extends ChangeNotifier {
   List<String> multiDistrictData = [];
   List<String> newsDistrictData = [];
   List<String> statepreferdata = [];
+
+   void updateWordCount(String text) {
+    wordcount =20-text.split(' ').length;
+    notifyListeners();
+  }
+
+void updatesubtitleWordCount(String text) {
+  subtitlewordcount =60-text.split(' ').length;
+    notifyListeners();
+  }
+
 
   void toggleselected() {
     isselected = !isselected;

@@ -162,7 +162,7 @@ class FeedContent extends StatelessWidget with BaseContextHelpers {
               child: Text(
                 newsData.title ?? '',
                 maxLines: 3,
-                style: TextStyles.body2(
+                style: TextStyles.body2(fontSize: 18,
                     fontWeight: FontWeight.w600, color: AppColors.black),
               ),
             ),

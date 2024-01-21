@@ -43,6 +43,7 @@ import 'view/select_languages/select_languages.dart';
 import 'view/splash/splash_screen.dart';
 import 'view/widget/account_delete_component.dart';
 
+
 class Routes {
   static Map<String, WidgetBuilder> get routes {
     return {
@@ -96,6 +97,7 @@ class Routes {
           CreateActivePollFullScreen(),
       RouteList.createInActivePollFullScreen: (context) =>
           InactivePollsFullScreen(),
+
     };
   }
 }

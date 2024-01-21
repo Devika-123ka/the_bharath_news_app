@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/dash_board/feed_screen/poll_multiselection_screen.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/route_constant.dart';
@@ -64,9 +65,12 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                             Navigator.pushNamed(
                                 context, RouteList.postUserProfileScreen);
                           },
-                          child: FeedContent(
+                          child:PollMultiSelection(newsData: e,)
+                          /* FeedContent(
                             newsData: e,
-                          )))
+                          )*/
+                          )
+                          )
               .toList(),
         ),
       ),

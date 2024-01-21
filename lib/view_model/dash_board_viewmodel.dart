@@ -33,12 +33,34 @@ class DashBoardViewModel extends ChangeNotifier {
   List<NewsResponse> searchData = [];
   NewsResponse? currentFeed;
   List<String> readTheNewsFeeds = [];
+  bool isnavigationbarvisible=true;
+  bool isvotedpoll=false;
 
+  bool issubmitbuttonvisible=false;
   var pageController = PageController();
   dynamic limitCount = 10;
   int pagenumber = 1;
   int totalPagecount = 0;
-
+  List<String> selectedpolllist =[];
+  
+  void bottomnavigationbar(){
+    if(selectedpolllist.isEmpty){
+   isBottomNavigationBarVisible=true;
+   issubmitbuttonvisible=false;
+    }else{
+      isBottomNavigationBarVisible=false;
+    issubmitbuttonvisible=true;
+    }
+   print(selectedpolllist);
+   notifyListeners();
+  }
+ 
+void ontappingsubmitbutton(){
+  isBottomNavigationBarVisible=true;
+  issubmitbuttonvisible=false;
+  isvotedpoll=true;
+  notifyListeners();
+}
   DashBoardViewModel() {
     addScrollListner();
     getAllFeeds(pagenumber, limitCount);

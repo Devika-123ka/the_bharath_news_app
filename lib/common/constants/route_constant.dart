@@ -55,4 +55,5 @@ class RouteList {
   static const String createInActiveFeedFullScreen = '/createInActiveFeedFullScreen';
   static const String createActivePollFullScreen = '/createActivePollFullScreen';
   static const String createInActivePollFullScreen = '/createInActivePollFullScreen';
+  static const String pollMultiselectionScreen ='/pollMultiselectionScreen';
 }
