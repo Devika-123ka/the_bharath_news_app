@@ -53,11 +53,11 @@ class NewsResponse {
   int? noVotesCount;
   int? maybeVotesCount;
   dynamic isMayBeVote;
-  dynamic  isYesVote;
-  dynamic  isNoVote;
- dynamic  voteType;
-  dynamic  isView;
-  dynamic  isPollOption;
+  dynamic isYesVote;
+  dynamic isNoVote;
+  dynamic voteType;
+  dynamic isView;
+  dynamic isPollOption;
   User? user;
 
   NewsResponse(
@@ -106,13 +106,13 @@ class NewsResponse {
     updatedAt = json['updatedAt'];
     shareUrl = json['shareUrl'];
     if (json['pollOptions'] != null) {
-  if (json['pollOptions'] is List) {
-    pollOptions = <PollOptions>[];
-    (json['pollOptions'] as List).forEach((v) {
-      pollOptions!.add(new PollOptions.fromJson(v));
-    });
-  }
-}
+      if (json['pollOptions'] is List) {
+        pollOptions = <PollOptions>[];
+        (json['pollOptions'] as List).forEach((v) {
+          pollOptions!.add(new PollOptions.fromJson(v));
+        });
+      }
+    }
     likeCount = json['likeCount'];
     sharesCount = json['sharesCount'];
     isLike = json['isLike'];

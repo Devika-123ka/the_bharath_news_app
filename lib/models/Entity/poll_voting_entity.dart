@@ -1,7 +1,7 @@
 class PollVotingEntity {
   String? postId;
   String? userId;
-  List<PollOptions>? pollOptions;
+  List<PollQuestionAnswer>? pollOptions;
 
   PollVotingEntity({this.postId, this.userId, this.pollOptions});
 
@@ -9,9 +9,9 @@ class PollVotingEntity {
     postId = json['postId'];
     userId = json['userId'];
     if (json['pollOptions'] != null) {
-      pollOptions = <PollOptions>[];
+      pollOptions = <PollQuestionAnswer>[];
       json['pollOptions'].forEach((v) {
-        pollOptions!.add(new PollOptions.fromJson(v));
+        pollOptions!.add(new PollQuestionAnswer.fromJson(v));
       });
     }
   }
@@ -27,18 +27,18 @@ class PollVotingEntity {
   }
 }
 
-class PollOptions {
+class PollQuestionAnswer {
   String? question;
-  List<AnswersList>? answersList;
+  List<NoOfAnswersList>? answersList;
 
-  PollOptions({this.question, this.answersList});
+  PollQuestionAnswer({this.question, this.answersList});
 
-  PollOptions.fromJson(Map<String, dynamic> json) {
+  PollQuestionAnswer.fromJson(Map<String, dynamic> json) {
     question = json['question'];
     if (json['answersList'] != null) {
-      answersList = <AnswersList>[];
+      answersList = <NoOfAnswersList>[];
       json['answersList'].forEach((v) {
-        answersList!.add(new AnswersList.fromJson(v));
+        answersList!.add(new NoOfAnswersList.fromJson(v));
       });
     }
   }
@@ -53,12 +53,12 @@ class PollOptions {
   }
 }
 
-class AnswersList {
+class NoOfAnswersList {
   String? answer;
 
-  AnswersList({this.answer});
+  NoOfAnswersList({this.answer});
 
-  AnswersList.fromJson(Map<String, dynamic> json) {
+  NoOfAnswersList.fromJson(Map<String, dynamic> json) {
     answer = json['answer'];
   }
 
