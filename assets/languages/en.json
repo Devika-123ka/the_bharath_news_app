@@ -68,7 +68,7 @@
     "createFeedOrPoll":"Create Feed/Poll",
     "contentFeedOrPoll":"Title-New Post/Poll",
     "enterYourFeedTilte":"Please submit a maximum of 20 words",
-    "twentywords":"20 Words",
+    "twentywords":"Words",
     "feedContentNewsOrPost":"Content-New Post/Poll",
     "enterYourFeedContentHere":"Please submit a maximum of 60 words",
     "sixtyWords":"60 Words",
@@ -239,6 +239,8 @@
   "hrsAgo":"hrs ago",
   "selectAll":"Select All",
   "nOVOTES":"NO VOTES",
-  "pleaseEnterData":"Please enter data"
+  "pleaseEnterData":"Please enter data",
+  "forOtherTypeHere":"For other type here..."
+  
  
 }

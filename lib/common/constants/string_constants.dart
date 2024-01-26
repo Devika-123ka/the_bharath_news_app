@@ -242,4 +242,5 @@ class StringConstants {
  static const String nOVOTES = 'nOVOTES';
  static const String pleaseEnterData="pleaseEnterData";
  static const String kYCUpdatedSuccessfully='kYCUpdatedSuccessfully';
+ static const String forOtherTypeHere='forOtherTypeHere';
 }

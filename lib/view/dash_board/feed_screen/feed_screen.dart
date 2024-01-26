@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/view/dash_board/feed_screen/poll_multiselection_screen.dart';
 import '../../../common/constants/string_constants.dart';
 import '../../../common/extenstions/string_extenstions.dart';
 import '../../../common/constants/route_constant.dart';
@@ -29,6 +30,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             _dashBoardViewModel.currentFeed = feed;
             // _dashBoardViewModel.readTheNews(feed.id);
             _dashBoardViewModel.voteNowUpdate(false);
+          _dashBoardViewModel.isvotedpoll=false ;   
             // call the viewd post api
           },
           controller: _dashBoardViewModel.pageController,
@@ -53,6 +55,8 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                                     addImageUrl: e.thumbNail ?? '',
                                   )),
                         )
+                      : e.feedType=="pollMultisection"? 
+                      PollMultiSelection(newsData: e,)
                       : GestureDetector(
                           onHorizontalDragUpdate: (details) {
                             allFeedViewModel.getPostUserFeeds(
@@ -64,9 +68,12 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                             Navigator.pushNamed(
                                 context, RouteList.postUserProfileScreen);
                           },
-                          child: FeedContent(
+                          child:
+                          FeedContent(
                             newsData: e,
-                          )))
+                          )
+                          )
+                          )
               .toList(),
         ),
       ),

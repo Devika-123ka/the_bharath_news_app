@@ -92,6 +92,7 @@ class FeedStepThree extends StatelessWidget
                       return null;
                     },
                     onChange: (value) {
+                      feedcontentviewmodel.updateWordCount(value);
                       feedcontentviewmodel.countWords();
                     },
                     isfilled: true,
@@ -107,7 +108,16 @@ class FeedStepThree extends StatelessWidget
                   Positioned(
                       left: MediaQuery.of(context).size.width * 0.68,
                       bottom: MediaQuery.of(context).size.width * 0.04,
-                      child: Text(StringConstants.twentywords.t(context)))
+                      child: Consumer<CreateFeedViewModel>(
+              builder: (context, wordCounter, _) {
+                return Text(
+                  '${wordCounter.wordCount} ${StringConstants.twentywords.t(context)}',
+                  style: TextStyle(fontSize: 18),
+                );
+              },
+            ),
+           // Text(StringConstants.twentywords.t(context))
+            )
                 ]),
                 addVertical(20),
                 title(StringConstants.feedContentNewsOrPost.t(context)),
@@ -129,6 +139,9 @@ class FeedStepThree extends StatelessWidget
                     hintText:
                         StringConstants.enterYourFeedContentHere.t(context),
                     maxLines: 15,
+                    onChange: (value) {
+                      feedcontentviewmodel.updatesubtitleWordCount(value);
+                    },
                     contentPadding: EdgeInsets.all(20),
                     hintstyle: TextStyles.body2(
                         color: AppColors.sub_title_color.withOpacity(0.4)),
@@ -138,7 +151,16 @@ class FeedStepThree extends StatelessWidget
                   Positioned(
                       left: MediaQuery.of(context).size.width * 0.68,
                       bottom: MediaQuery.of(context).size.width * 0.03,
-                      child: Text(StringConstants.sixtyWords.t(context)))
+                      child:  Consumer<CreateFeedViewModel>(
+              builder: (context, subtitlewordCounter, _) {
+                return Text(
+                  '${subtitlewordCounter.subtitlewordCount} ${StringConstants.twentywords.t(context)}',
+                  style: TextStyle(fontSize: 18),
+                );
+              },
+            ),
+                     // Text(StringConstants.sixtyWords.t(context))
+                      )
                 ]),
                 addVertical(15),
               ],
