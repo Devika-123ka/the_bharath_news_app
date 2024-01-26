@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:the_bharat_news_app/models/Entity/poll_voting_entity.dart';
 import '../models/Entity/feed_view_entity.dart';
 import '../models/Entity/news_search_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
@@ -247,6 +248,16 @@ void ontappingsubmitbutton(){
       isSearch = true;
       searchData = result.response ?? [];
     }
+    notifyListeners();
+  }
+  Future<void> addpollVotes(List<String>selectedpolllist, String? postId, context) async {
+    final userId = await LocalStorageClass.getUserId();
+    final result = await feedRepository.addpollvote(PollVotingEntity(
+     //pollOptions: ,
+      postId: postId,
+      userId: userId     
+    ));
+
     notifyListeners();
   }
 }

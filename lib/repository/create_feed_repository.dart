@@ -1,5 +1,4 @@
 import 'package:the_bharat_news_app/models/Entity/feed_share_entity.dart';
-
 import '../models/Entity/adding_preferences_entity.dart';
 import '../models/Entity/get_add_preference.dart';
 import '../models/Entity/kyc_role_type_entity.dart';

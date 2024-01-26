@@ -30,6 +30,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             _dashBoardViewModel.currentFeed = feed;
             // _dashBoardViewModel.readTheNews(feed.id);
             _dashBoardViewModel.voteNowUpdate(false);
+          _dashBoardViewModel.isvotedpoll=false ;   
             // call the viewd post api
           },
           controller: _dashBoardViewModel.pageController,
@@ -54,6 +55,8 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                                     addImageUrl: e.thumbNail ?? '',
                                   )),
                         )
+                      : e.feedType=="pollMultisection"? 
+                      PollMultiSelection(newsData: e,)
                       : GestureDetector(
                           onHorizontalDragUpdate: (details) {
                             allFeedViewModel.getPostUserFeeds(
@@ -65,10 +68,10 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
                             Navigator.pushNamed(
                                 context, RouteList.postUserProfileScreen);
                           },
-                          child:PollMultiSelection(newsData: e,)
-                          /* FeedContent(
+                          child:
+                          FeedContent(
                             newsData: e,
-                          )*/
+                          )
                           )
                           )
               .toList(),

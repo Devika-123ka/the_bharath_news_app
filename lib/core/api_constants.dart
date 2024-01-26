@@ -44,4 +44,5 @@ class ApiConstants {
   static const String getFaqEndPoint = "user/getAllQuestionAndAnswers";
   static const String feedsharedEndpoint = "news/feedSharing";
 static const String getPostUserPollsEndPoint = "news/getOtherUserPosts";
+static const String addingPollVoteEndPoint="news/pollOptionsAddingToFeed";
 }

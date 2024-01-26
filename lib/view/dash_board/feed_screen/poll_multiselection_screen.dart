@@ -124,35 +124,65 @@ class _PollMultiSelectionState extends State<PollMultiSelection> {
                             shrinkWrap: true,
                             itemExtent: 55,
                             padding: EdgeInsets.zero,
-                            itemCount: constantData.pollstype.length,
+                            itemCount: widget.newsData.pollOptions?.first.answersList?.length,
                             itemBuilder: (BuildContext context, int index) {
-                              final obj = constantData.pollstype[index];
+                              final obj = widget.newsData.pollOptions?.first.answersList?[index];
                               final selectedvalue = dashBoardViewModel
                                   .selectedpolllist
-                                  .contains(obj);
+                                  .contains(obj?.answer);
+                                  final selectedtextvalue = dashBoardViewModel
+                                  .selectedpolllist
+                                  .contains(newcontroller.text);
                               return InkWell(
                                 splashColor: Colors.transparent,
                                 child: ListTile(
-                                  leading: selectedvalue
+                                  leading: selectedvalue||selectedtextvalue
                                       ? Icon(Icons.check_box)
                                       : Icon(Icons
                                           .check_box_outline_blank_outlined),
                                   onTap: () {
                                     setState(() {
                                     if(dashBoardViewModel.isvotedpoll==true){
-
+                                   
                                     }else
-                                      {if (selectedvalue) {
-                                        dashBoardViewModel.selectedpolllist
-                                            .remove(obj);
+                                      {if (selectedvalue||selectedtextvalue) {
+                                      widget.newsData.pollOptions!.first.answersList!.first.type=="Enter Text"?dashBoardViewModel.selectedpolllist
+                                            .remove(newcontroller.text.toString()):  dashBoardViewModel.selectedpolllist
+                                            .remove(obj?.answer);
+                                        
                                       } else {
-                                        dashBoardViewModel.selectedpolllist
-                                            .add(obj);
+                                  widget.newsData.pollOptions!.first.answersList!.first.type=="Enter Text"? dashBoardViewModel.selectedpolllist
+                                            .add(newcontroller.text):      dashBoardViewModel.selectedpolllist
+                                            .add(obj?.answer??"");
+                                           
+                                            print(dashBoardViewModel.selectedpolllist);
+                                            print(dashBoardViewModel.selectedpolllist);
                                       }
                                        dashBoardViewModel.bottomnavigationbar();}
                                     });
                                   },
-                                  title: Text(obj),
+                                  title: widget.newsData.pollOptions!.first.answersList!.first.type=="Enter Text"?
+                                   TextFormField(
+                                          controller: newcontroller,
+                                          style: TextStyles.body3(
+                                              color: AppColors.app_text_color,
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 16),
+                                          autovalidateMode:
+                                              AutovalidateMode.onUserInteraction,
+                                        maxLines: 1,
+                                          textAlign: TextAlign.start,
+                                          decoration: InputDecoration(
+                                            hintText: StringConstants.forOtherTypeHere
+                                                .t(context),
+                                            hintStyle: TextStyles.body4(
+                                              color: AppColors.sub_title_color,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ):
+                                   Text(obj?.answer??"")
+                                 
                                 ),
                               );
                             }),
