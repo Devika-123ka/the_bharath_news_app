@@ -53,11 +53,12 @@ class NewsResponse {
   int? noVotesCount;
   int? maybeVotesCount;
   dynamic isMayBeVote;
-  dynamic  isYesVote;
-  dynamic  isNoVote;
- dynamic  voteType;
-  dynamic  isView;
-  dynamic  isPollOption;
+  dynamic isYesVote;
+  dynamic isNoVote;
+  dynamic voteType;
+  dynamic isView;
+  dynamic isPollOption;
+  List<SelectedPollOptions>? selectedPollOptions;
   User? user;
 
   NewsResponse(
@@ -88,6 +89,7 @@ class NewsResponse {
       this.voteType,
       this.isView,
       this.isPollOption,
+      this.selectedPollOptions,
       this.user});
 
   NewsResponse.fromJson(Map<String, dynamic> json) {
@@ -105,14 +107,20 @@ class NewsResponse {
     district = json['district'];
     updatedAt = json['updatedAt'];
     shareUrl = json['shareUrl'];
+     if (json['SelectedPollOptions'] != null) {
+      selectedPollOptions = <SelectedPollOptions>[];
+      json['SelectedPollOptions'].forEach((v) {
+        selectedPollOptions!.add(new SelectedPollOptions.fromJson(v));
+      });
+    }
     if (json['pollOptions'] != null) {
-  if (json['pollOptions'] is List) {
-    pollOptions = <PollOptions>[];
-    (json['pollOptions'] as List).forEach((v) {
-      pollOptions!.add(new PollOptions.fromJson(v));
-    });
-  }
-}
+      if (json['pollOptions'] is List) {
+        pollOptions = <PollOptions>[];
+        (json['pollOptions'] as List).forEach((v) {
+          pollOptions!.add(new PollOptions.fromJson(v));
+        });
+      }
+    }
     likeCount = json['likeCount'];
     sharesCount = json['sharesCount'];
     isLike = json['isLike'];
@@ -158,6 +166,13 @@ class NewsResponse {
     data['isNoVote'] = this.isNoVote;
     data['voteType'] = this.voteType;
     data['isView'] = this.isView;
+    if (this.selectedPollOptions != null) {
+      data['SelectedPollOptions'] =
+          this.selectedPollOptions!.map((v) => v.toJson()).toList();
+    }
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
+    }
     data['isPollOption'] = this.isPollOption;
     if (this.user != null) {
       data['user'] = this.user!.toJson();
@@ -207,6 +222,24 @@ class AnswersList {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['type'] = this.type;
     data['answer'] = this.answer;
+    return data;
+  }
+}
+class SelectedPollOptions {
+  String? question;
+  List<String>? answersList;
+
+  SelectedPollOptions({this.question, this.answersList});
+
+  SelectedPollOptions.fromJson(Map<String, dynamic> json) {
+    question = json['question'];
+    answersList = json['answersList'].cast<String>();
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['question'] = this.question;
+    data['answersList'] = this.answersList;
     return data;
   }
 }

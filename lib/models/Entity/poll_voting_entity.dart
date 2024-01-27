@@ -1,7 +1,7 @@
 class PollVotingEntity {
   String? postId;
   String? userId;
-  List<PollOptions>? pollOptions;
+  List<PollQuestionAnswer>? pollOptions;
 
   PollVotingEntity({this.postId, this.userId, this.pollOptions});
 
@@ -9,9 +9,9 @@ class PollVotingEntity {
     postId = json['postId'];
     userId = json['userId'];
     if (json['pollOptions'] != null) {
-      pollOptions = <PollOptions>[];
+      pollOptions = <PollQuestionAnswer>[];
       json['pollOptions'].forEach((v) {
-        pollOptions!.add(new PollOptions.fromJson(v));
+        pollOptions!.add(new PollQuestionAnswer.fromJson(v));
       });
     }
   }
@@ -27,44 +27,21 @@ class PollVotingEntity {
   }
 }
 
-class PollOptions {
+class PollQuestionAnswer {
   String? question;
-  List<AnswersList>? answersList;
+  List<String>? answersList;
 
-  PollOptions({this.question, this.answersList});
+  PollQuestionAnswer({this.question, this.answersList});
 
-  PollOptions.fromJson(Map<String, dynamic> json) {
+  PollQuestionAnswer.fromJson(Map<String, dynamic> json) {
     question = json['question'];
-    if (json['answersList'] != null) {
-      answersList = <AnswersList>[];
-      json['answersList'].forEach((v) {
-        answersList!.add(new AnswersList.fromJson(v));
-      });
-    }
+    answersList = json['answersList'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['question'] = this.question;
-    if (this.answersList != null) {
-      data['answersList'] = this.answersList!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
-
-class AnswersList {
-  String? answer;
-
-  AnswersList({this.answer});
-
-  AnswersList.fromJson(Map<String, dynamic> json) {
-    answer = json['answer'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['answer'] = this.answer;
+    data['answersList'] = this.answersList;
     return data;
   }
 }

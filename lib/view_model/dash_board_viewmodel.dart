@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:the_bharat_news_app/models/Entity/poll_voting_entity.dart';
+
+import '../models/Entity/poll_voting_entity.dart';
 import '../models/Entity/feed_view_entity.dart';
 import '../models/Entity/news_search_entity.dart';
 import '../models/Entity/add_vote_entity.dart';
@@ -34,34 +35,35 @@ class DashBoardViewModel extends ChangeNotifier {
   List<NewsResponse> searchData = [];
   NewsResponse? currentFeed;
   List<String> readTheNewsFeeds = [];
-  bool isnavigationbarvisible=true;
-  bool isvotedpoll=false;
-
-  bool issubmitbuttonvisible=false;
+  bool isnavigationbarvisible = true;
+  bool isvotedpoll = false;
+  bool isSubmitButtonVisible = false;
   var pageController = PageController();
   dynamic limitCount = 10;
   int pagenumber = 1;
   int totalPagecount = 0;
-  List<String> selectedpolllist =[];
-  
-  void bottomnavigationbar(){
-    if(selectedpolllist.isEmpty){
-   isBottomNavigationBarVisible=true;
-   issubmitbuttonvisible=false;
-    }else{
-      isBottomNavigationBarVisible=false;
-    issubmitbuttonvisible=true;
+  List<String> selectedPollList = [];
+
+  void bottomnavigationbar() {
+    if (selectedPollList.isEmpty) {
+      isBottomNavigationBarVisible = true;
+      isSubmitButtonVisible = false;
+    } else {
+      isBottomNavigationBarVisible = false;
+      isSubmitButtonVisible = true;
     }
-   print(selectedpolllist);
-   notifyListeners();
+    notifyListeners();
   }
- 
-void ontappingsubmitbutton(){
-  isBottomNavigationBarVisible=true;
-  issubmitbuttonvisible=false;
-  isvotedpoll=true;
-  notifyListeners();
-}
+
+  void ontappingsubmitbutton(String? question, String? postId, context) {
+    addpollVotes(question, postId, context);
+    //selectedPollList.clear();
+    isBottomNavigationBarVisible = true;
+    isSubmitButtonVisible = false;
+    isvotedpoll = true;
+    notifyListeners();
+  }
+
   DashBoardViewModel() {
     addScrollListner();
     getAllFeeds(pagenumber, limitCount);
@@ -90,9 +92,23 @@ void ontappingsubmitbutton(){
       totalPagecount = result.count ?? 0;
       if (pagenumber != 1) {
         newsData.addAll(result.response ?? []);
+       /*  List<String> findCommonAnswers() {
+    List<String> commonAnswers = [];
+
+    if (result.response!.first.pollOptions!.first. answersList != null && result.response!.first.selectedPollOptions!.first.answersList != null) {
+      for (var answer in result.response!.first.pollOptions!.first. answersList!) {
+        if (result.response!.first.selectedPollOptions!.first.answersList!.contains(answer.answer)) {
+          commonAnswers.add(answer.answer!);
+        }
+      }
+    }
+
+    return commonAnswers;
+  }*/
       } else {
         newsData = result.response ?? [];
       }
+      
     }
     notifyListeners();
   }
@@ -250,14 +266,22 @@ void ontappingsubmitbutton(){
     }
     notifyListeners();
   }
-  Future<void> addpollVotes(List<String>selectedpolllist, String? postId, context) async {
-    final userId = await LocalStorageClass.getUserId();
-    final result = await feedRepository.addpollvote(PollVotingEntity(
-     //pollOptions: ,
-      postId: postId,
-      userId: userId     
-    ));
 
+  Future updateTheIsPollOption(String? pollId) async {
+    final post = newsData.firstWhere((p) => p.id == pollId);
+    post.isPollOption = 1;
+    notifyListeners();
+  }
+
+  Future<void> addpollVotes(String? question, String? postId, context) async {
+    final userId = await LocalStorageClass.getUserId();
+    final result = await feedRepository.addpollvote(
+        PollVotingEntity(postId: postId, userId: userId, pollOptions: [
+      PollQuestionAnswer(question: question, answersList: selectedPollList),
+    ]));
+    if (result.status == 200) {
+      updateTheIsPollOption(postId);
+    }
     notifyListeners();
   }
 }

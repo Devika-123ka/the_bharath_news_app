@@ -54,6 +54,7 @@ class FeedRepository {
    Future<PollVotingResp> addpollvote(PollVotingEntity pollVotingEntity) async {
     final response = await baseCilent.postCall(ApiConstants.addingPollVoteEndPoint,
         payload: pollVotingEntity.toJson());
+        print(pollVotingEntity.toJson());
     return PollVotingResp.fromJson(response);
 }
 }
