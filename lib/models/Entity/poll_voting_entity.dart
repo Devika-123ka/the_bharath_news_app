@@ -29,42 +29,19 @@ class PollVotingEntity {
 
 class PollQuestionAnswer {
   String? question;
-  List<NoOfAnswersList>? answersList;
+  List<String>? answersList;
 
   PollQuestionAnswer({this.question, this.answersList});
 
   PollQuestionAnswer.fromJson(Map<String, dynamic> json) {
     question = json['question'];
-    if (json['answersList'] != null) {
-      answersList = <NoOfAnswersList>[];
-      json['answersList'].forEach((v) {
-        answersList!.add(new NoOfAnswersList.fromJson(v));
-      });
-    }
+    answersList = json['answersList'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['question'] = this.question;
-    if (this.answersList != null) {
-      data['answersList'] = this.answersList!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
-
-class NoOfAnswersList {
-  String? answer;
-
-  NoOfAnswersList({this.answer});
-
-  NoOfAnswersList.fromJson(Map<String, dynamic> json) {
-    answer = json['answer'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['answer'] = this.answer;
+    data['answersList'] = this.answersList;
     return data;
   }
 }

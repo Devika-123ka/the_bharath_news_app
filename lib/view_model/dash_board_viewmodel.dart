@@ -37,7 +37,6 @@ class DashBoardViewModel extends ChangeNotifier {
   List<String> readTheNewsFeeds = [];
   bool isnavigationbarvisible = true;
   bool isvotedpoll = false;
-
   bool isSubmitButtonVisible = false;
   var pageController = PageController();
   dynamic limitCount = 10;
@@ -58,6 +57,7 @@ class DashBoardViewModel extends ChangeNotifier {
 
   void ontappingsubmitbutton(String? question, String? postId, context) {
     addpollVotes(question, postId, context);
+    //selectedPollList.clear();
     isBottomNavigationBarVisible = true;
     isSubmitButtonVisible = false;
     isvotedpoll = true;
@@ -92,9 +92,23 @@ class DashBoardViewModel extends ChangeNotifier {
       totalPagecount = result.count ?? 0;
       if (pagenumber != 1) {
         newsData.addAll(result.response ?? []);
+       /*  List<String> findCommonAnswers() {
+    List<String> commonAnswers = [];
+
+    if (result.response!.first.pollOptions!.first. answersList != null && result.response!.first.selectedPollOptions!.first.answersList != null) {
+      for (var answer in result.response!.first.pollOptions!.first. answersList!) {
+        if (result.response!.first.selectedPollOptions!.first.answersList!.contains(answer.answer)) {
+          commonAnswers.add(answer.answer!);
+        }
+      }
+    }
+
+    return commonAnswers;
+  }*/
       } else {
         newsData = result.response ?? [];
       }
+      
     }
     notifyListeners();
   }
@@ -263,7 +277,7 @@ class DashBoardViewModel extends ChangeNotifier {
     final userId = await LocalStorageClass.getUserId();
     final result = await feedRepository.addpollvote(
         PollVotingEntity(postId: postId, userId: userId, pollOptions: [
-      PollQuestionAnswer(question: question, answersList: []),
+      PollQuestionAnswer(question: question, answersList: selectedPollList),
     ]));
     if (result.status == 200) {
       updateTheIsPollOption(postId);
