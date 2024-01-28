@@ -21,6 +21,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return SafeArea(
       child: Scaffold(
+        resizeToAvoidBottomInset: true,
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
           onPageChanged: (value) {
