@@ -149,7 +149,7 @@ class _PollMultiSelectionState extends State<PollMultiSelection> {
                                               .check_box_outline_blank_outlined),
                                       onTap: () {
                                         widget.newsData.isPollOption == 1
-                                            ?dashBoardViewModel.selectedPollList.add(dashBoardViewModel.commonAnswers[index])
+                                            ?print("List Length: ${widget.newsData.selectedPollOptions?.first.answersList?.length}")
                                             : setState(() {
                                                 if (dashBoardViewModel
                                                         .isvotedpoll ==
@@ -207,7 +207,8 @@ class _PollMultiSelectionState extends State<PollMultiSelection> {
                                                 }
                                               });
                                       },
-                                      title: widget.newsData.pollOptions!.first
+                                      title:widget.newsData.isPollOption==1 ? Text(widget.newsData.selectedPollOptions?.first.answersList?[index]??''):
+                                       widget.newsData.pollOptions!.first
                                                   .answersList?[index].type ==
                                               "Enter Text"
                                           ? TextFormField(
