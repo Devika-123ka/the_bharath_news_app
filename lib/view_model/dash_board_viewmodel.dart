@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/Entity/poll_voting_entity.dart';
 import '../models/Entity/feed_view_entity.dart';
@@ -35,6 +36,7 @@ class DashBoardViewModel extends ChangeNotifier {
   List<NewsResponse> searchData = [];
   NewsResponse? currentFeed;
   List<String> readTheNewsFeeds = [];
+     List<String> commonAnswers = [];
   bool isnavigationbarvisible = true;
   bool isvotedpoll = false;
   bool isSubmitButtonVisible = false;
@@ -66,6 +68,7 @@ class DashBoardViewModel extends ChangeNotifier {
 
   DashBoardViewModel() {
     addScrollListner();
+     initializeSelectedPollList(); // Initialize selectedPollList
     getAllFeeds(pagenumber, limitCount);
   }
   addScrollListner() {
@@ -80,6 +83,7 @@ class DashBoardViewModel extends ChangeNotifier {
     }
   }
 
+
   Future<void> getAllFeeds(int page, int limit) async {
     readTheNewsFeeds.clear();
     final userId = await LocalStorageClass.getUserId();
@@ -92,9 +96,8 @@ class DashBoardViewModel extends ChangeNotifier {
       totalPagecount = result.count ?? 0;
       if (pagenumber != 1) {
         newsData.addAll(result.response ?? []);
-       /*  List<String> findCommonAnswers() {
-    List<String> commonAnswers = [];
-
+        List<String> findCommonAnswers() {
+ 
     if (result.response!.first.pollOptions!.first. answersList != null && result.response!.first.selectedPollOptions!.first.answersList != null) {
       for (var answer in result.response!.first.pollOptions!.first. answersList!) {
         if (result.response!.first.selectedPollOptions!.first.answersList!.contains(answer.answer)) {
@@ -102,9 +105,11 @@ class DashBoardViewModel extends ChangeNotifier {
         }
       }
     }
-
+   print(commonAnswers);
     return commonAnswers;
-  }*/
+  
+  
+  }
       } else {
         newsData = result.response ?? [];
       }
@@ -284,4 +289,20 @@ class DashBoardViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
+Future<void> initializeSelectedPollList() async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  List<String>? selectedOptions = prefs.getStringList('selectedOptions_${currentFeed?.id}');
+  if (selectedOptions != null) {
+    selectedPollList = selectedOptions;
+    print('Selected options loaded: $selectedPollList');
+  }
+}
+
+// ...
+
+Future<void> saveSelectedOptions(List<String> selectedOptions) async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  await prefs.setStringList('selectedOptions_${currentFeed?.id}', selectedOptions);
+  print('Selected options saved: $selectedOptions');
+}
 }

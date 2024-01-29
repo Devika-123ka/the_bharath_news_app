@@ -21,6 +21,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
     final allFeedViewModel = Provider.of<AllFeedsViewModel>(context);
     return SafeArea(
       child: Scaffold(
+        resizeToAvoidBottomInset: true,
         backgroundColor: AppColors.app_bgcolor,
         body: PageView(
           onPageChanged: (value) {
@@ -28,7 +29,7 @@ class FeedScreen extends StatelessWidget with BaseContextHelpers {
             Provider.of<ReportViewModel>(context, listen: false).postId =
                 feed.id;
             _dashBoardViewModel.currentFeed = feed;
-            _dashBoardViewModel.readTheNews(feed.id);
+        //    _dashBoardViewModel.readTheNews(feed.id);
             _dashBoardViewModel.voteNowUpdate(false);
           _dashBoardViewModel.isvotedpoll=false ;   
             // call the viewd post api
