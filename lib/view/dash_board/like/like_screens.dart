@@ -12,7 +12,7 @@ import '../../../view_model/likes_view_model.dart';
 import '../notifications/notificationcardcomponents.dart';
 
 class LikedFeedScreens extends StatelessWidget with BaseContextHelpers {
-  LikedFeedScreens({
+   LikedFeedScreens({
     super.key,
   });
 
